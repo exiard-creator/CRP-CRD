@@ -413,6 +413,41 @@ theorem finiteCovariantCirculationFrom_gauge_invariant
   rw [hphase, hconnection]
   ring
 
+
+/-- Exact response of finite covariant circulation to independent
+phase and connection perturbations on an arbitrary finite interval.
+The phase perturbation contributes only its endpoint difference,
+while an arbitrary connection perturbation contributes its finite
+path sum. -/
+theorem finiteCovariantCirculationFrom_perturbation_response
+    (hbar mass : ℝ) (θ A δ B : ℕ → ℝ)
+    (start length : ℕ) :
+    finiteCovariantCirculationFrom hbar mass
+        (fun i => θ i + δ i)
+        (fun i => A i + B i) start length =
+      finiteCovariantCirculationFrom hbar mass θ A start length +
+        (hbar / mass) * (δ (start + length) - δ start) -
+          finiteConnectionIncrementSumFrom B start length := by
+  have hphase :
+      finitePhaseIncrementSumFrom
+          (fun i => θ i + δ i) start length =
+        finitePhaseIncrementSumFrom θ start length +
+          (δ (start + length) - δ start) := by
+    rw [finitePhaseIncrementSumFrom_eq_endpoint_difference,
+      finitePhaseIncrementSumFrom_eq_endpoint_difference,
+      finitePhaseIncrementSumFrom_eq_endpoint_difference]
+    ring
+  have hconnection :
+      finiteConnectionIncrementSumFrom
+          (fun i => A i + B i) start length =
+        finiteConnectionIncrementSumFrom A start length +
+          finiteConnectionIncrementSumFrom B start length := by
+    unfold finiteConnectionIncrementSumFrom
+    rw [Finset.sum_add_distrib]
+  unfold finiteCovariantCirculationFrom
+  rw [hphase, hconnection]
+  ring
+
 end
 
 end CRPCRD
