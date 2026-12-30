@@ -776,5 +776,37 @@ theorem finiteComplexRelationalDirichlet_additive_orthogonality_iff_zero_cross_t
     simp only [hzero, mul_zero, add_zero]
 
 
+/-- Independent unit phases may be applied on distinct connected
+components of the nonzero-weight support without changing the
+finite complex relational Dirichlet energy. The phase field must
+have unit modulus at every vertex and agree across every edge with
+nonzero weight; no positivity, symmetry, or connectivity assumption
+on the directed weights is needed.
+
+**Assumptions:** a finite vertex type, arbitrary real coupling and
+directed edge weights, a complex amplitude field, and a vertexwise
+unit-modulus phase field constant across each nonzero-weight edge. -/
+theorem finiteComplexRelationalDirichlet_componentwisePhase_invariant
+    {n : ℕ} (γ : ℝ) (W : Fin n → Fin n → ℝ)
+    (ψ θ : Fin n → ℂ)
+    (hθ : ∀ i, Complex.normSq (θ i) = 1)
+    (hedge : ∀ i j, W i j ≠ 0 → θ i = θ j) :
+    finiteComplexRelationalDirichlet γ W
+        (fun i => θ i * ψ i) =
+      finiteComplexRelationalDirichlet γ W ψ := by
+  unfold finiteComplexRelationalDirichlet
+  congr 1
+  apply Finset.sum_congr rfl
+  intro i hi
+  apply Finset.sum_congr rfl
+  intro j hj
+  by_cases hW : W i j = 0
+  · simp [hW]
+  · rw [show θ i * ψ i - θ j * ψ j =
+      θ i * (ψ i - ψ j) by
+        rw [hedge i j hW]
+        ring]
+    rw [Complex.normSq_mul, hθ i, one_mul]
+
 
 end CRPCRD.Omnidirectional
