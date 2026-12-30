@@ -134,4 +134,35 @@ theorem finiteTensorCompositionExtension_basis
   rw [← Fintype.sum_prod_type']
   simp [smul_ite, Finset.sum_ite_eq']
 
+
+/-- A finite pure tensor vanishes exactly when at least one factor
+vanishes. Thus the coordinate realization of the algebraic tensor
+product has no nontrivial zero divisors among pure amplitudes.
+
+**Assumptions:** arbitrary finite coordinate dimensions and complex
+amplitudes; no nonzero-dimension or normalization assumption. -/
+theorem finitePureTensorAmplitude_eq_zero_iff
+    {m n : ℕ} (u : FiniteAmplitude m) (v : FiniteAmplitude n) :
+    finitePureTensorAmplitude u v = 0 ↔ u = 0 ∨ v = 0 := by
+  constructor
+  · intro hzero
+    by_cases hu : u = 0
+    · exact Or.inl hu
+    · right
+      have hex : ∃ i, u i ≠ 0 := by
+        by_contra hnone
+        apply hu
+        funext i
+        by_contra hne
+        exact hnone ⟨i, hne⟩
+      obtain ⟨i, hi⟩ := hex
+      funext j
+      have hcoord : u i * v j = 0 := by
+        have h := congrFun hzero (i, j)
+        simpa [finitePureTensorAmplitude] using h
+      exact (mul_eq_zero.mp hcoord).resolve_left hi
+  · rintro (hu | hv)
+    · simp [finitePureTensorAmplitude, hu]
+    · simp [finitePureTensorAmplitude, hv]
+
 end CRPCRD
