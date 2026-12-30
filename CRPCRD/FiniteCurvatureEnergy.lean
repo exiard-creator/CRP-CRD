@@ -1290,4 +1290,96 @@ theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_energy_strict_
     rw [hledger]
     linarith
 
+
+/-- Under a nonnegative local energy ledger at every step of a
+fully time-varying forced explicit-Euler curvature trajectory, strict
+endpoint energy growth occurs exactly when at least one step has a
+strictly positive local ledger. This is the source-driven counterpart
+to the strict energy-loss criterion and identifies the precise update
+at which net energy is injected.
+
+**Assumptions:** real inner-product spaces with the specified
+curvature/codifferential adjunction; an explicit-Euler trajectory with
+independently time-varying step sizes, damping parameters, and source
+couplings; ordered endpoints m ≤ n; and nonnegative exact local energy
+ledger at every step in the interval. -/
+theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_energy_increase_iff_exists_positive_step
+    {A F : Type*}
+    [NormedAddCommGroup A] [InnerProductSpace ℝ A]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    (D : FiniteCurvatureAdjunction A F)
+    (m n : ℕ) (τ η coupling : ℕ → ℝ)
+    (curvature : ℕ → F) (source : ℕ → A)
+    (hupdate : ∀ k,
+      curvature (k + 1) =
+        curvature k + τ k •
+          D.d (finiteConnectionVelocity D (η k) (coupling k)
+            (curvature k) (source k)))
+    (hmn : m ≤ n)
+    (hstep_nonneg : ∀ k, m ≤ k → k < n →
+      0 ≤
+        2 * τ k *
+            (-(η k) * ‖D.codifferential (curvature k)‖ ^ 2 +
+              coupling k *
+                (inner (D.codifferential (curvature k)) (source k) : ℝ)) +
+          (τ k) ^ 2 *
+            ‖D.d (finiteConnectionVelocity D (η k) (coupling k)
+              (curvature k) (source k))‖ ^ 2) :
+    ‖curvature m‖ ^ 2 < ‖curvature n‖ ^ 2 ↔
+      ∃ k, m ≤ k ∧ k < n ∧
+        0 <
+          2 * τ k *
+              (-(η k) * ‖D.codifferential (curvature k)‖ ^ 2 +
+                coupling k *
+                  (inner (D.codifferential (curvature k)) (source k) : ℝ)) +
+            (τ k) ^ 2 *
+              ‖D.d (finiteConnectionVelocity D (η k) (coupling k)
+                (curvature k) (source k))‖ ^ 2 := by
+  let balance : ℕ → ℝ := fun k =>
+    2 * τ k *
+        (-(η k) * ‖D.codifferential (curvature k)‖ ^ 2 +
+          coupling k *
+            (inner (D.codifferential (curvature k)) (source k) : ℝ)) +
+      (τ k) ^ 2 *
+        ‖D.d (finiteConnectionVelocity D (η k) (coupling k)
+          (curvature k) (source k))‖ ^ 2
+  have hledger :=
+    finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_exact_balance
+      D m n τ η coupling curvature source hupdate hmn
+  have hnonneg : ∀ j ∈ Finset.range (n - m), 0 ≤ balance (m + j) := by
+    intro j hj
+    have hjlt : j < n - m := Finset.mem_range.mp hj
+    have hjmn : m + j < n := by omega
+    exact hstep_nonneg (m + j) (Nat.le_add_right _ _) hjmn
+  constructor
+  · intro hstrict
+    have hsumpos : (∑ j in Finset.range (n - m), balance (m + j)) > 0 := by
+      rw [hledger]
+      linarith
+    by_contra hnone
+    push_neg at hnone
+    have hsum_nonpos :
+        (∑ j in Finset.range (n - m), balance (m + j)) ≤ 0 := by
+      apply Finset.sum_nonpos
+      intro j hj
+      exact hnone j hj
+    linarith
+  · rintro ⟨k, hmk, hkn, hkpos⟩
+    have hjlt : k - m < n - m := by omega
+    have hjmem : k - m ∈ Finset.range (n - m) := Finset.mem_range.mpr hjlt
+    have hsum_nonneg :
+        0 ≤ ∑ j in Finset.range (n - m), balance (m + j) :=
+      Finset.sum_nonneg hnonneg
+    have hsingle :
+        balance (m + (k - m)) ≤
+          ∑ j in Finset.range (n - m), balance (m + j) := by
+      exact Finset.single_le_sum (fun j hj => hnonneg j hj) hjmem
+    have hindex : m + (k - m) = k := Nat.add_sub_of_le hmk
+    have hsumpos :
+        0 < ∑ j in Finset.range (n - m), balance (m + j) := by
+      rw [← hindex] at hsingle
+      exact lt_of_lt_of_le (by simpa [balance] using hkpos) hsingle
+    rw [hledger]
+    linarith
+
 end CRPCRD
