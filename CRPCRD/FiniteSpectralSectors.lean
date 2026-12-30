@@ -3603,4 +3603,42 @@ theorem finiteModeDirichletEnergy_heat_strict_iff_exists_active_nonzero_mode
 
 
 
+
+
+/-- The finite heat Dirichlet energy strictly decreases for every
+nonzero initial profile over every strictly positive time interval
+exactly when every spectral value is strictly positive.
+
+**Assumptions:** a finite coordinate type, positive damping, and
+strictly ordered times. No upper or lower spectral bound is required. -/
+theorem finiteModeDirichletEnergy_heat_strict_all_nonzero_profiles_iff_positive_spectrum
+    {n : ℕ} (κ s t : ℝ) (eigenvalue : Fin n → ℝ)
+    (hκ : 0 < κ) (hst : s < t) :
+    (∀ f : Fin n → ℝ, (∃ i, f i ≠ 0) →
+      finiteModeDirichletEnergy eigenvalue
+          (finiteModeHeatEvolution κ t eigenvalue f) <
+        finiteModeDirichletEnergy eigenvalue
+          (finiteModeHeatEvolution κ s eigenvalue f)) ↔
+      ∀ i, 0 < eigenvalue i := by
+  constructor
+  · intro hall i
+    let f : Fin n → ℝ := fun j => if j = i then 1 else 0
+    have hnonzero : ∃ j, f j ≠ 0 := by
+      exact ⟨i, by simp [f]⟩
+    have hstrict := hall f hnonzero
+    have hactive :=
+      (finiteModeDirichletEnergy_heat_strict_iff_exists_active_positive_mode
+        κ s t eigenvalue f hκ hst).mp hstrict
+    obtain ⟨j, hjpos, hjf⟩ := hactive
+    have hji : j = i := by
+      by_contra hne
+      exact hjf (by simp [f, Ne.symm hne])
+    simpa [hji] using hjpos
+  · intro hall f hnonzero
+    obtain ⟨i, hfi⟩ := hnonzero
+    exact
+      (finiteModeDirichletEnergy_heat_strict_iff_exists_active_positive_mode
+        κ s t eigenvalue f hκ hst).mpr
+        ⟨i, hall i, hfi⟩
+
 end CRPCRD.Omnidirectional
