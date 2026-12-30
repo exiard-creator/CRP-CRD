@@ -154,6 +154,7 @@ theorem halfAngleLift_shift_periodicity
             rw [halfAngleLift_two_pi]
       _ = -halfAngleLift J θ ψ := by
             simp [halfAngleLift]
+            abel
   · calc
       halfAngleLift J (θ + 4 * Real.pi) ψ =
           halfAngleLift J θ
