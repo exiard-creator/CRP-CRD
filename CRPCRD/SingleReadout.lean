@@ -241,7 +241,7 @@ theorem realScalarLinearMap_kernel_complement_decomposition
   intro v
   refine ⟨v - (B v / B x) • x, ?_, B v / B x, ?_⟩
   · simp only [map_sub, map_smul]
-    rw [div_mul_cancel₀ (B v) hx]
+    rw [smul_eq_mul, div_mul_cancel₀ (B v) hx]
     ring
   · abel
 
