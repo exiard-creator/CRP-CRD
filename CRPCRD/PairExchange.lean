@@ -286,4 +286,25 @@ theorem pairExchangeFlow_frequency_add
   have hangle : ω * t + ν * t = (ω + ν) * t := by ring
   rw [← hangle, Real.cos_add, Real.sin_add]
 
+/-- Pair-exchange flows with arbitrary angular rates and arbitrary
+elapsed times commute. This expresses the abelian character of the
+full two-parameter family, not only the equal-time frequency-addition
+special case.
+
+**Assumptions:** any two real angular rates, any two real elapsed
+times, and any initial vector in the real balance--contrast plane. -/
+theorem pairExchangeFlow_different_times_commute
+    (ω ν t s : ℝ) (x : RealPair) :
+    pairExchangeFlow ω t (pairExchangeFlow ν s x) =
+      pairExchangeFlow ν s (pairExchangeFlow ω t x) := by
+  unfold pairExchangeFlow
+  have h₁ := pairRotation_compose
+    (Real.cos (ω * t)) (Real.sin (ω * t))
+    (Real.cos (ν * s)) (Real.sin (ν * s)) x
+  have h₂ := pairRotation_compose
+    (Real.cos (ν * s)) (Real.sin (ν * s))
+    (Real.cos (ω * t)) (Real.sin (ω * t)) x
+  rw [h₁, h₂]
+  congr 1 <;> ring
+
 end CRPCRD
