@@ -1067,4 +1067,28 @@ theorem finiteNonlinearUnresolvedErrorEnvelope_positive_iff_active_last_update
         (le_add_of_nonneg_left
           (mul_nonneg (hr n) (hnonneg n)))
 
+
+/-- Additive superposition of independent uncertainty sources in the
+finite nonlinear-memory error envelope. If the initial discrepancy
+bound and the injected input-error profile are decomposed into two
+source families, the propagated envelope is exactly the sum of the
+two separately propagated envelopes.
+
+**Assumptions:** arbitrary real time-dependent feedback coefficients,
+input gains, two input-error profiles, two initial error bounds, and a
+finite time horizon. No sign, contraction, or stationarity condition
+is required. -/
+theorem finiteNonlinearUnresolvedErrorEnvelope_add_sources
+    (r c δ₁ δ₂ : ℕ → ℝ) (D₁ D₂ : ℝ) (n : ℕ) :
+    finiteNonlinearUnresolvedErrorEnvelope r c
+        (fun k => δ₁ k + δ₂ k) (D₁ + D₂) n =
+      finiteNonlinearUnresolvedErrorEnvelope r c δ₁ D₁ n +
+        finiteNonlinearUnresolvedErrorEnvelope r c δ₂ D₂ n := by
+  induction n with
+  | zero =>
+      simp [finiteNonlinearUnresolvedErrorEnvelope]
+  | succ n ih =>
+      simp only [finiteNonlinearUnresolvedErrorEnvelope, ih]
+      ring
+
 end CRPCRD.Omnidirectional
