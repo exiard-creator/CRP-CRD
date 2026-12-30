@@ -276,6 +276,49 @@ theorem finiteWeightedReferenceRoutedKernel_path_change
   simp [finiteWeightedSampleKernel, finiteReferenceRoutedKernel_path_change,
     mul_assoc] <;> ring
 
+/-- Two successive endpoint route changes compose to one weighted
+route change by the pointwise product of their factors. The identity
+holds for arbitrary complex factors, including non-unit and zero
+values, and is preserved by nonnegative finite sampling.
+
+**Assumptions:** finite endpoint and feature sets, arbitrary complex
+features, initial route factors, two arbitrary complex endpoint
+rescalings, and nonnegative sampling weights. -/
+theorem finiteWeightedReferenceRoutedKernel_path_change_comp
+    {N M : ℕ} (φ : Fin N → Fin M → ℂ)
+    (τ ρ σ : Fin N → ℂ) (w : FiniteNonnegativeWeights N)
+    (i j : Fin N) :
+    finiteWeightedSampleKernel
+      (finiteReferenceRoutedKernel φ
+        (fun a => σ a * (ρ a * τ a))) w i j =
+      star (σ i * ρ i) *
+        finiteWeightedSampleKernel
+          (finiteReferenceRoutedKernel φ τ) w i j *
+        (σ j * ρ j) := by
+  calc
+    finiteWeightedSampleKernel
+        (finiteReferenceRoutedKernel φ
+          (fun a => σ a * (ρ a * τ a))) w i j =
+      star (σ i) *
+        finiteWeightedSampleKernel
+          (finiteReferenceRoutedKernel φ (fun a => ρ a * τ a)) w i j *
+        σ j := by
+          exact finiteWeightedReferenceRoutedKernel_path_change
+            φ (fun a => ρ a * τ a) σ w i j
+    _ = star (σ i) *
+        (star (ρ i) *
+          finiteWeightedSampleKernel
+            (finiteReferenceRoutedKernel φ τ) w i j * ρ j) *
+        σ j := by
+          rw [finiteWeightedReferenceRoutedKernel_path_change
+            φ τ ρ w i j]
+    _ = star (σ i * ρ i) *
+        finiteWeightedSampleKernel
+          (finiteReferenceRoutedKernel φ τ) w i j *
+        (σ j * ρ j) := by
+          simp only [star_mul]
+          ring
+
 /-- The weighted coherent readout is gauge invariant when detector
 coefficients are transformed contragrediently with the endpoint
 transport factors. -/
