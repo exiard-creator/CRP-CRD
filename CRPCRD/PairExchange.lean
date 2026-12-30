@@ -511,7 +511,12 @@ theorem pairExchangeFlow_finite_phase_schedule_inverse
     pairExchangeFlow_finite_phase_schedule]
   have hsum : (phases.reverse.map (fun θ => -θ)).sum =
       -phases.sum := by
-    simp
+    have hneg : (phases.map (fun θ => -θ)).sum = -phases.sum := by
+      induction phases with
+      | nil => simp
+      | cons θ rest ih => simp only [List.map_cons, List.sum_cons, ih]; ring
+    rw [List.map_reverse, List.sum_reverse]
+    exact hneg
   rw [hsum]
   have hcancel :
       pairExchangeFlow 1 (-phases.sum)
