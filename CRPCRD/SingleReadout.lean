@@ -155,4 +155,38 @@ theorem realScalarLinearMap_kernel_finrank
   have hrank := LinearMap.finrank_range_add_finrank_ker B
   omega
 
+
+/--
+A nonzero scalar linear readout is injective exactly in the
+one-dimensional case. Combined with the exact kernel-dimension
+formula, this identifies the sharp dimensional boundary between
+lossless and necessarily lossy scalar readout.
+
+**Assumptions:** a finite-dimensional real vector space and a
+nonzero real-linear functional to ℝ.
+-/
+theorem realScalarLinearMap_injective_iff_finrank_eq_one
+    {V : Type*} [AddCommGroup V] [Module ℝ V]
+    [FiniteDimensional ℝ V]
+    (B : V →ₗ[ℝ] ℝ) (hB : B ≠ 0) :
+    Function.Injective B ↔ Module.finrank ℝ V = 1 := by
+  constructor
+  · intro hinj
+    have hker : LinearMap.ker B = ⊥ :=
+      LinearMap.ker_eq_bot.mpr hinj
+    have hrank := realScalarLinearMap_kernel_finrank B hB
+    rw [hker] at hrank
+    simp at hrank
+    omega
+  · intro hdim
+    have hrank := realScalarLinearMap_kernel_finrank B hB
+    have hzero : Module.finrank ℝ (LinearMap.ker B) = 0 := by
+      omega
+    have hker : LinearMap.ker B = ⊥ := by
+      by_contra hne
+      have hpos : 1 ≤ Module.finrank ℝ (LinearMap.ker B) :=
+        (Submodule.one_le_finrank_iff).mpr hne
+      omega
+    exact LinearMap.ker_eq_bot.mp hker
+
 end CRPCRD.Omnidirectional
