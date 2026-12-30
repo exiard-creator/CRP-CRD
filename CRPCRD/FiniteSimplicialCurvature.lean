@@ -210,7 +210,9 @@ theorem discreteFanCurvature_reverse
         have htri :
             discreteTriangleCurvature A anchor z y =
               - discreteTriangleCurvature A anchor y z := by
-          simp [discreteTriangleCurvature, hA]
+          simp only [discreteTriangleCurvature]
+          rw [hA y z, hA anchor y, hA z anchor]
+          ring
         calc
           discreteFanCurvature A anchor ((z :: zs).reverse ++ [y]) =
               discreteFanCurvature A anchor (zs.reverse ++ [z, y]) := by
