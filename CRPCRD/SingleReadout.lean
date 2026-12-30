@@ -189,4 +189,37 @@ theorem realScalarLinearMap_injective_iff_finrank_eq_one
       omega
     exact LinearMap.ker_eq_bot.mp hker
 
+
+/--
+A real scalar readout reaches every scalar value exactly when it is
+not the zero linear map. This complements the kernel-dimension result:
+a nonzero readout has both a codimension-one invisible subspace and
+the full scalar line as its observable range.
+
+**Assumptions:** a real-linear map from a real vector space to ℝ.
+Finite-dimensionality is not needed for this range characterization.
+-/
+theorem realScalarLinearMap_surjective_iff_nonzero
+    {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (B : V →ₗ[ℝ] ℝ) :
+    Function.Surjective B ↔ B ≠ 0 := by
+  constructor
+  · intro hsurj hzero
+    obtain ⟨x, hx⟩ := hsurj (1 : ℝ)
+    have hBx : B x = 0 := by
+      rw [hzero]
+      simp
+    rw [hBx] at hx
+    norm_num at hx
+  · intro hB y
+    have hnonzero : ∃ x : V, B x ≠ 0 := by
+      by_contra h
+      apply hB
+      ext x
+      exact not_ne_iff.mp (not_exists.mp h x)
+    obtain ⟨x, hx⟩ := hnonzero
+    refine ⟨(y / B x) • x, ?_⟩
+    rw [map_smul]
+    field_simp [hx]
+
 end CRPCRD.Omnidirectional
