@@ -295,6 +295,8 @@ theorem finiteQuantumDensityRate_weighted_test_function_integration_by_parts
             intro i hi
             apply Finset.sum_congr rfl
             intro j hj
+            show φ i * finiteHermitianEdgeCurrent H ψ j i =
+              φ i * -finiteHermitianEdgeCurrent H ψ i j
             rw [finiteHermitianEdgeCurrent_antisymmetric H ψ hH i j]
       _ = -(∑ i, ∑ j, φ i * J i j) := by
             simp [Finset.sum_neg_distrib]
