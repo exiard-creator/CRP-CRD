@@ -521,4 +521,36 @@ theorem realScalarLinearMap_kernelProjection_linear
     congr 1
     field_simp
 
+
+/--
+Two canonical invisible-kernel projections defined using different
+visible directions absorb one another: applying either projection
+after the other leaves the latter result unchanged.
+
+**Assumptions:** one real-linear scalar readout and two directions
+whose readouts are nonzero. No finite-dimensionality or inner product
+is required.
+-/
+theorem realScalarLinearMap_kernelProjection_absorption
+    {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (B : V →ₗ[ℝ] ℝ) (x y : V)
+    (hx : B x ≠ 0) (hy : B y ≠ 0) (v : V) :
+    realScalarLinearMap_kernelProjection B x hx
+        (realScalarLinearMap_kernelProjection B y hy v) =
+      realScalarLinearMap_kernelProjection B y hy v ∧
+    realScalarLinearMap_kernelProjection B y hy
+        (realScalarLinearMap_kernelProjection B x hx v) =
+      realScalarLinearMap_kernelProjection B x hx v := by
+  constructor
+  · exact
+      (realScalarLinearMap_kernelProjection_properties
+        B x hx (realScalarLinearMap_kernelProjection B y hy v)).2.1
+        (realScalarLinearMap_kernelProjection B y hy v)
+        (realScalarLinearMap_kernelProjection_properties B y hy v).1
+  · exact
+      (realScalarLinearMap_kernelProjection_properties
+        B y hy (realScalarLinearMap_kernelProjection B x hx v)).2.1
+        (realScalarLinearMap_kernelProjection B x hx v)
+        (realScalarLinearMap_kernelProjection_properties B x hx v).1
+
 end CRPCRD.Omnidirectional
