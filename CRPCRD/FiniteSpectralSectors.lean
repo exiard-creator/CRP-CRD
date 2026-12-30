@@ -3271,8 +3271,8 @@ theorem finiteModeDirichletEnergy_heat_monotone_all_profiles_iff
           nlinarith
         have hgain :
             eigenvalue i <
-              eigenvalue i * (Real.exp (-κ * eigenvalue i)) ^ 2 :=
-          (mul_lt_mul_of_pos_left hsquare hλpos)
+              eigenvalue i * (Real.exp (-κ * eigenvalue i)) ^ 2 := by
+          simpa using (mul_lt_mul_of_pos_left hsquare hλpos)
         linarith
       · have hλle : eigenvalue i ≤ 0 := le_of_not_gt hλpos
         have hλneg : eigenvalue i < 0 :=
