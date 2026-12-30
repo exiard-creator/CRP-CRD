@@ -1138,10 +1138,12 @@ theorem finiteDirectionalDirichletForm_pairwise_ensemble_variance
         ((f a i - f a j) -
           ((∑ b, α b * f b i) / mass -
             (∑ b, α b * f b j) / mass))) = 0 := by
-    dsimp [mass]
-    rw [← Finset.sum_sub_distrib]
-    field_simp [hmass_ne]
-    ring
+    simp_rw [mul_sub]
+    rw [Finset.sum_sub_distrib, Finset.sum_sub_distrib,
+      Finset.sum_sub_distrib, ← Finset.sum_mul, ← Finset.sum_mul]
+    have hmne : (∑ a, α a) ≠ 0 := hmass_ne
+    dsimp only [mass]
+    field_simp [hmne]
   have hedge (i j : Fin n) :
       (∑ a, α a *
         ((f a i - f a j) -
@@ -1159,18 +1161,159 @@ theorem finiteDirectionalDirichletForm_pairwise_ensemble_variance
             ((f a i - f a j) -
               ((∑ b, α b * f b i) / mass -
                 (∑ b, α b * f b j) / mass)) ^ 2) := by
-      simp_rw [sub_sq]
-      simp_rw [Finset.sum_sub_distrib, Finset.sum_add_distrib]
-      simp_rw [Finset.sum_mul]
-      simp_rw [← Finset.mul_sum]
-      field_simp [hmass_ne]
-      ring
+      let d : ℝ :=
+        (∑ b, α b * f b i) / mass -
+          (∑ b, α b * f b j) / mass
+      have hcenter :
+          (∑ a, α a * ((f a i - f a j) - d)) = 0 := hmean'
+      calc
+        (∑ a, ∑ b, α a * α b *
+            ((f a i - f a j) - (f b i - f b j)) ^ 2) =
+            ∑ a, ∑ b,
+              (α b * (α a * ((f a i - f a j) - d) ^ 2) -
+                2 * (α a * ((f a i - f a j) - d)) *
+                  (α b * ((f b i - f b j) - d)) +
+                α a * (α b * ((f b i - f b j) - d) ^ 2)) := by
+              apply Finset.sum_congr rfl
+              intro a _
+              apply Finset.sum_congr rfl
+              intro b _
+              ring
+        _ = (∑ a, ∑ b,
+              α b * (α a * ((f a i - f a j) - d) ^ 2)) -
+            (∑ a, ∑ b,
+              2 * (α a * ((f a i - f a j) - d)) *
+                (α b * ((f b i - f b j) - d))) +
+            (∑ a, ∑ b,
+              α a * (α b * ((f b i - f b j) - d) ^ 2)) := by
+              simp only [Finset.sum_add_distrib,
+                Finset.sum_sub_distrib]
+        _ = mass *
+              (∑ a, α a * ((f a i - f a j) - d) ^ 2) -
+            2 * (∑ a, α a * ((f a i - f a j) - d)) *
+              (∑ b, α b * ((f b i - f b j) - d)) +
+            mass *
+              (∑ b, α b * ((f b i - f b j) - d) ^ 2) := by
+              congr 1
+              · congr 1
+                · calc
+                    (∑ a, ∑ b,
+                        α b * (α a * ((f a i - f a j) - d) ^ 2)) =
+                        ∑ a, (∑ b, α b) *
+                          (α a * ((f a i - f a j) - d) ^ 2) := by
+                          apply Finset.sum_congr rfl
+                          intro a _
+                          rw [← Finset.sum_mul]
+                    _ = mass *
+                          (∑ a, α a *
+                            ((f a i - f a j) - d) ^ 2) := by
+                          rw [Finset.mul_sum]
+                · calc
+                    (∑ a, ∑ b,
+                        2 * (α a * ((f a i - f a j) - d)) *
+                          (α b * ((f b i - f b j) - d))) =
+                        2 * ((∑ a, α a * ((f a i - f a j) - d)) *
+                          (∑ b, α b * ((f b i - f b j) - d))) := by
+                          rw [Finset.sum_mul_sum, Finset.mul_sum]
+                          apply Finset.sum_congr rfl
+                          intro a _
+                          rw [Finset.mul_sum]
+                          apply Finset.sum_congr rfl
+                          intro b _
+                          ring
+                    _ = 2 * (∑ a, α a * ((f a i - f a j) - d)) *
+                          (∑ b, α b * ((f b i - f b j) - d)) := by
+                          ring
+              · calc
+                  (∑ a, ∑ b,
+                      α a * (α b * ((f b i - f b j) - d) ^ 2)) =
+                      ∑ a, α a *
+                        (∑ b, α b * ((f b i - f b j) - d) ^ 2) := by
+                        apply Finset.sum_congr rfl
+                        intro a _
+                        rw [Finset.mul_sum]
+                  _ = mass *
+                        (∑ b, α b * ((f b i - f b j) - d) ^ 2) := by
+                        rw [← Finset.sum_mul]
+        _ = 2 * mass *
+              (∑ a, α a *
+                ((f a i - f a j) -
+                  ((∑ b, α b * f b i) / mass -
+                    (∑ b, α b * f b j) / mass)) ^ 2) := by
+              rw [hcenter]
+              ring
     rw [hpair]
     field_simp [hmass_ne]
-  unfold finiteDirectionalDirichletForm
-  simp_rw [Finset.mul_sum]
-  simp_rw [← Finset.sum_mul]
+  have hleft :
+      (∑ a, α a *
+        finiteDirectionalDirichletForm w
+          (fun i => f a i -
+            (∑ b, α b * f b i) / (∑ b, α b))) =
+        ∑ i, ∑ j, w i j *
+          (∑ a, α a *
+            ((f a i - f a j) -
+              ((∑ b, α b * f b i) / mass -
+                (∑ b, α b * f b j) / mass)) ^ 2) := by
+    unfold finiteDirectionalDirichletForm
+    simp_rw [Finset.mul_sum]
+    rw [Finset.sum_comm]
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [Finset.sum_comm]
+    apply Finset.sum_congr rfl
+    intro j _
+    apply Finset.sum_congr rfl
+    intro a _
+    ring
+  have hright :
+      (1 / (2 * (∑ a, α a))) *
+          ∑ a, ∑ b, α a * α b *
+            finiteDirectionalDirichletForm w
+              (fun i => f a i - f b i) =
+        ∑ i, ∑ j, w i j *
+          ((1 / (2 * mass)) *
+            ∑ a, ∑ b, α a * α b *
+              ((f a i - f a j) - (f b i - f b j)) ^ 2) := by
+    show (1 / (2 * mass)) *
+          ∑ a, ∑ b, α a * α b *
+            finiteDirectionalDirichletForm w
+              (fun i => f a i - f b i) = _
+    unfold finiteDirectionalDirichletForm
+    simp_rw [Finset.mul_sum]
+    have swap :
+        ∀ F : Fin k → Fin k → Fin n → Fin n → ℝ,
+          (∑ a, ∑ b, ∑ i, ∑ j, F a b i j) =
+            ∑ i, ∑ j, ∑ a, ∑ b, F a b i j := by
+      intro F
+      calc
+        (∑ a, ∑ b, ∑ i, ∑ j, F a b i j) =
+            ∑ a, ∑ i, ∑ b, ∑ j, F a b i j := by
+              apply Finset.sum_congr rfl
+              intro a _
+              rw [Finset.sum_comm]
+        _ = ∑ i, ∑ a, ∑ b, ∑ j, F a b i j :=
+              Finset.sum_comm
+        _ = ∑ i, ∑ a, ∑ j, ∑ b, F a b i j := by
+              apply Finset.sum_congr rfl
+              intro i _
+              apply Finset.sum_congr rfl
+              intro a _
+              rw [Finset.sum_comm]
+        _ = ∑ i, ∑ j, ∑ a, ∑ b, F a b i j := by
+              apply Finset.sum_congr rfl
+              intro i _
+              rw [Finset.sum_comm]
+    rw [swap]
+    apply Finset.sum_congr rfl
+    intro i _
+    apply Finset.sum_congr rfl
+    intro j _
+    apply Finset.sum_congr rfl
+    intro a _
+    apply Finset.sum_congr rfl
+    intro b _
+    ring
+  rw [hleft, hright]
   simp_rw [hedge]
-  ring
 
 end CRPCRD.Omnidirectional
