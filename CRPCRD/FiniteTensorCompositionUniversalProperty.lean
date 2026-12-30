@@ -177,4 +177,41 @@ theorem finiteTensorCompositionExtension_surjective_of_pure_span
   exact ⟨ψ, hψ⟩
 
 
+
+
+/-- The finite tensor-coordinate extension is surjective exactly when
+the values of the original bilinear composition on pure inputs span the
+entire codomain. This gives a necessary-and-sufficient finite
+surjectivity criterion, complementing the sufficient span condition.
+
+**Assumptions:** finite coordinate dimensions; a complex-bilinear
+composition into an additive commutative group equipped with a complex
+module structure; and no injectivity, inner-product preservation,
+normalization, or nonzero-dimension assumption.
+-/
+theorem finiteTensorCompositionExtension_surjective_iff_pure_span
+    {m n : ℕ} {K : Type*} [AddCommGroup K] [Module ℂ K]
+    (f : FiniteBilinearComposition m n K) :
+    Function.Surjective (finiteTensorCompositionExtension f) ↔
+      Submodule.span ℂ
+        (Set.range (fun p : FiniteAmplitude m × FiniteAmplitude n =>
+          f p.1 p.2)) = ⊤ := by
+  constructor
+  · intro hsurj
+    apply top_le_iff.mpr
+    intro y hy
+    obtain ⟨ψ, hψ⟩ := hsurj y
+    rw [← hψ, finiteTensorBasis_expansion ψ]
+    simp only [map_sum, map_smul]
+    apply Finset.sum_mem
+    intro i hi
+    apply Finset.sum_mem
+    intro j hj
+    apply Submodule.smul_mem
+    apply Submodule.subset_span
+    refine ⟨(finiteAmplitudeBasis i, finiteAmplitudeBasis j), ?_⟩
+    rw [finiteTensorCompositionExtension_basis]
+  · intro hspan
+    exact finiteTensorCompositionExtension_surjective_of_pure_span f hspan
+
 end CRPCRD
