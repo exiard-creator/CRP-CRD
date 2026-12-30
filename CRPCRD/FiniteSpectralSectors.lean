@@ -3823,4 +3823,43 @@ theorem finiteModeRetainedEnergy_heat_loss_eq_modal_sum
   · simp [hP]
 
 
+/-- Exact interval factorization of heat-energy loss restricted to an
+arbitrary retained spectral sector. Each retained mode contributes its
+energy at the interval's initial time multiplied by the relative
+dissipation over the interval; discarded modes contribute zero.
+
+**Assumptions:** a finite coordinate type, a decidable mode-selection
+predicate, and arbitrary real damping, initial time, interval length,
+spectral values, and initial amplitudes. No sign or time-order
+condition is required. -/
+theorem finiteModeRetainedEnergy_heat_interval_loss_factorization
+    {n : ℕ} (κ s t : ℝ) (eigenvalue f : Fin n → ℝ)
+    (P : Fin n → Prop) [DecidablePred P] :
+    finiteModeRetainedEnergy eigenvalue
+        (finiteModeHeatEvolution κ s eigenvalue f) P -
+      finiteModeRetainedEnergy eigenvalue
+        (finiteModeHeatEvolution κ (s + t) eigenvalue f) P =
+      ∑ i, if P i then
+        eigenvalue i *
+          (Real.exp (-κ * s * eigenvalue i)) ^ 2 *
+          (1 - (Real.exp (-κ * t * eigenvalue i)) ^ 2) *
+          (f i) ^ 2
+        else 0 := by
+  rw [finiteModeRetainedEnergy_heat_loss_eq_modal_sum]
+  apply Finset.sum_congr rfl
+  intro i hi
+  by_cases hP : P i
+  · simp [hP]
+    have hexp :
+        Real.exp (-κ * (s + t) * eigenvalue i) =
+          Real.exp (-κ * s * eigenvalue i) *
+            Real.exp (-κ * t * eigenvalue i) := by
+      rw [← Real.exp_add]
+      congr 1
+      ring
+    rw [hexp]
+    ring
+  · simp [hP]
+
+
 end CRPCRD.Omnidirectional
