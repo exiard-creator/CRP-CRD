@@ -659,7 +659,8 @@ theorem finiteWeightedSampleComplexPureKernel_trace_gt_lower_bound_iff_active_ab
       intro i
       by_cases hψ : ψ i = 0
       · simp [hψ]
-      · have hle : w.value i ≤ m := le_of_not_gt (hactive i hψ)
+      · have hle : w.value i ≤ m :=
+          le_of_not_gt (fun hgt => hψ (hactive i hgt))
         have heq : w.value i = m := le_antisymm hle (hweight i)
         simp [heq]
     have hsumzero := hzero.mpr hallzero
@@ -671,11 +672,11 @@ theorem finiteWeightedSampleComplexPureKernel_trace_gt_lower_bound_iff_active_ab
       mul_pos (sub_pos.mpr hiw) (Complex.normSq_pos.mpr hψ)
     have hsum :
         0 < ∑ j, (w.value j - m) * Complex.normSq (ψ j) :=
-      Finset.sum_pos
+      Finset.sum_pos'
         (fun j hj =>
           mul_nonneg (sub_nonneg.mpr (hweight j))
             (Complex.normSq_nonneg _))
-        (Finset.mem_univ i) hterm
+        ⟨i, Finset.mem_univ i, hterm⟩
     rw [hgap] at hsum
     linarith
 
