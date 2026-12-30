@@ -550,6 +550,18 @@ theorem finiteWeightedSamplePositiveKernelChain_kernel_eq_product_sample
                  simp only [List.map_cons, List.prod_cons]
                  exact mul_nonneg (w.nonneg i) ih } :
           FiniteNonnegativeWeights N) := by
+  have hprod_nonneg :
+      ∀ (ws : List (FiniteNonnegativeWeights N)) (x : Fin N),
+        0 ≤ (ws.map (fun v => v.value x)).prod := by
+    intro ws
+    induction ws with
+    | nil =>
+        intro x
+        simp
+    | cons v vs ihv =>
+        intro x
+        simp only [List.map_cons, List.prod_cons]
+        exact mul_nonneg (v.nonneg x) (ihv x)
   induction weights generalizing K with
   | nil =>
       funext i j
@@ -563,35 +575,21 @@ theorem finiteWeightedSamplePositiveKernelChain_kernel_eq_product_sample
           finiteWeightedSampleKernel K.kernel
             ({ value := fun x => w.value x *
                 (ws.map (fun v => v.value x)).prod
-               nonneg := fun x => mul_nonneg (w.nonneg x) (by
-                 induction ws with
-                 | nil => simp
-                 | cons v vs ihv =>
-                     simp only [List.map_cons, List.prod_cons]
-                     exact mul_nonneg (v.nonneg x) ihv) } :
+               nonneg := fun x =>
+                 mul_nonneg (w.nonneg x) (hprod_nonneg ws x) } :
               FiniteNonnegativeWeights N) i j
       rw [ih]
       change
         finiteWeightedSampleKernel
           (finiteWeightedSampleKernel K.kernel w)
           ({ value := fun x => (ws.map (fun v => v.value x)).prod
-             nonneg := by
-               intro x
-               induction ws with
-               | nil => simp
-               | cons v vs ihv =>
-                   simp only [List.map_cons, List.prod_cons]
-                   exact mul_nonneg (v.nonneg x) ihv } :
+             nonneg := fun x => hprod_nonneg ws x } :
             FiniteNonnegativeWeights N) i j =
           finiteWeightedSampleKernel K.kernel
             ({ value := fun x => w.value x *
                 (ws.map (fun v => v.value x)).prod
-               nonneg := fun x => mul_nonneg (w.nonneg x) (by
-                 induction ws with
-                 | nil => simp
-                 | cons v vs ihv =>
-                     simp only [List.map_cons, List.prod_cons]
-                     exact mul_nonneg (v.nonneg x) ihv) } :
+               nonneg := fun x =>
+                 mul_nonneg (w.nonneg x) (hprod_nonneg ws x) } :
               FiniteNonnegativeWeights N) i j
       rw [finiteWeightedSampleKernel_compose]
 
