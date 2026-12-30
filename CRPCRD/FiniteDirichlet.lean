@@ -299,6 +299,31 @@ theorem finiteDirectionalDirichletForm_eq_symmetrized_weights
   ring
 
 
+/-- Reversing every directed edge weight leaves the finite real
+Dirichlet energy unchanged. Hence this quadratic energy sees only the
+symmetric part of a directed weighting, even for signed weights.
+
+**Assumptions:** a finite vertex set, an arbitrary real profile, and
+arbitrary real directed edge weights. No positivity, symmetry, or
+connectivity assumption is imposed. -/
+theorem finiteDirectionalDirichletForm_transpose_invariant
+    {n : ℕ} (w : Fin n → Fin n → ℝ) (f : Fin n → ℝ) :
+    finiteDirectionalDirichletForm (fun i j => w j i) f =
+      finiteDirectionalDirichletForm w f := by
+  unfold finiteDirectionalDirichletForm
+  calc
+    (∑ i, ∑ j, w j i * (f i - f j) ^ 2) =
+      ∑ j, ∑ i, w j i * (f i - f j) ^ 2 := by
+        rw [Finset.sum_comm]
+    _ = ∑ i, ∑ j, w i j * (f i - f j) ^ 2 := by
+        apply Finset.sum_congr rfl
+        intro i hi
+        apply Finset.sum_congr rfl
+        intro j hj
+        congr 1
+        ring
+
+
 /-- Adding an arbitrary antisymmetric component to directed edge weights
 does not change the finite Dirichlet energy. Thus the antisymmetric
 part of a directed weighting is invisible to this quadratic energy;
