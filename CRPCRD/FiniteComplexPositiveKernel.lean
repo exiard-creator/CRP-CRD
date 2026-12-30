@@ -557,6 +557,51 @@ theorem finiteWeightedSamplePositiveKernelChain_trace_eq
       ring
 
 
+/-- A uniform positive lower bound m on every coordinate weight at
+every sampling stage gives a matching lower bound m^k on the final
+trace, where k is the number of stages. This complements the existing
+upper bound and remains valid for empty chains and m = 0.
+
+**Assumptions:** a finite Hermitian positive-semidefinite kernel,
+m ≥ 0, and every sampling weight is at least m coordinatewise. -/
+theorem finiteWeightedSamplePositiveKernelChain_trace_ge_pow
+    {N : ℕ} (K : FiniteComplexPositiveKernel N)
+    (weights : List (FiniteNonnegativeWeights N)) (m : ℝ)
+    (hm : 0 ≤ m)
+    (hweight : ∀ w ∈ weights, ∀ i, m ≤ w.value i) :
+    m ^ weights.length * finiteComplexPositiveKernelTrace K ≤
+      finiteComplexPositiveKernelTrace
+        (finiteWeightedSamplePositiveKernelChain K weights) := by
+  have hprod :
+      ∀ ws : List (FiniteNonnegativeWeights N),
+        (∀ w ∈ ws, ∀ i, m ≤ w.value i) →
+        ∀ i, m ^ ws.length ≤ (ws.map (fun w => w.value i)).prod := by
+    intro ws
+    induction ws with
+    | nil =>
+        intro h i
+        simp
+    | cons w ws ih =>
+        intro h i
+        have hw : m ≤ w.value i := h w (by simp) i
+        have htail : ∀ v ∈ ws, ∀ j, m ≤ v.value j := by
+          intro v hv j
+          exact h v (by simp [hv]) j
+        simp only [List.map_cons, List.prod_cons, List.length_cons]
+        exact mul_le_mul hw (ih htail i) (pow_nonneg hm _) (w.nonneg i)
+  rw [finiteWeightedSamplePositiveKernelChain_trace_eq]
+  calc
+    m ^ weights.length * finiteComplexPositiveKernelTrace K =
+        ∑ i, m ^ weights.length * (K.kernel i i).re := by
+          rw [finiteComplexPositiveKernelTrace, Finset.mul_sum]
+    _ ≤ ∑ i, (weights.map (fun w => w.value i)).prod *
+          (K.kernel i i).re := by
+          apply Finset.sum_le_sum
+          intro i hi
+          exact mul_le_mul_of_nonneg_right
+            (hprod weights hweight i)
+            (finiteComplexPositiveKernel_diagonal_nonneg K i).1
+
 
 /-- Exact trace law for a finite chain of spatially uniform samplings.
 If every stage multiplies every coordinate by the same nonnegative
