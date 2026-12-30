@@ -157,4 +157,30 @@ theorem finiteCross3_zero_state_finite_cancellation_iff
   rw [hfactor]
   simp only [smul_eq_zero, ht, false_or]
 
+
+/-- For two nonzero finite perturbation parameters, the mixed finite
+difference of the transverse shear vanishes exactly when the two
+cross-coupled first-order perturbations cancel. This is a necessary
+and sufficient criterion for the absence of mixed interaction; both
+increments must be nonzero to recover the interaction coefficient.
+
+**Assumptions:** arbitrary real three-vectors and two nonzero real
+increments. No regularity, positivity, or nondegeneracy of the
+background vectors is required. -/
+theorem finiteCross3_mixed_finite_difference_zero_iff_interaction_zero
+    (gradρ dGradρ₁ dGradρ₂ phase dPhase₁ dPhase₂ : Vec3)
+    (s t : ℝ) (hs : s ≠ 0) (ht : t ≠ 0) :
+    cross3 (gradρ + s • dGradρ₁ + t • dGradρ₂)
+        (phase + s • dPhase₁ + t • dPhase₂)
+      - cross3 (gradρ + s • dGradρ₁) (phase + s • dPhase₁)
+      - cross3 (gradρ + t • dGradρ₂) (phase + t • dPhase₂)
+      + cross3 gradρ phase = 0 ↔
+    cross3 dGradρ₁ dPhase₂ + cross3 dGradρ₂ dPhase₁ = 0 := by
+  rw [finiteCross3_mixed_finite_difference_eq_interaction]
+  constructor
+  · intro h
+    exact (smul_eq_zero.mp h).resolve_left (mul_ne_zero hs ht)
+  · intro h
+    simp [h]
+
 end CRPCRD.SpatialClosure
