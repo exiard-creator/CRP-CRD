@@ -170,13 +170,6 @@ theorem pairRotation_determinant_scaling
   simp [pairRotation]
   ring
 
-/-- Two successive planar pair rotations scale every oriented
-two-vector area by the product of their determinant factors. This is
-the multiplicative composition law for area distortion and does not
-require either rotation to preserve the Euclidean norm.
-
-**Assumptions:** arbitrary real coefficients for both rotations and
-two arbitrary real balance–contrast vectors. -/
 /-- A planar pair rotation preserves every oriented two-vector area
 if and only if its determinant factor is one. Unlike the scaling identity,
 this characterizes area preservation from its action on all pairs.
@@ -195,10 +188,18 @@ theorem pairRotation_orientedArea_iff_unit_determinant
     have hxy := h (1, 0) (0, 1)
     rw [pairRotation_determinant_scaling] at hxy
     norm_num at hxy
+    exact hxy
   · intro h x y
     rw [pairRotation_determinant_scaling, h]
     ring
 
+/-- Two successive planar pair rotations scale every oriented
+two-vector area by the product of their determinant factors. This is
+the multiplicative composition law for area distortion and does not
+require either rotation to preserve the Euclidean norm.
+
+**Assumptions:** arbitrary real coefficients for both rotations and
+two arbitrary real balance–contrast vectors. -/
 theorem pairRotation_compose_area_scaling
     (c₁ s₁ c₂ s₂ : ℝ) (x y : RealPair) :
     (pairRotation c₁ s₁ (pairRotation c₂ s₂ x)).1 *
