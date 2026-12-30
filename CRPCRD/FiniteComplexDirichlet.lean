@@ -958,4 +958,52 @@ theorem finiteComplexRelationalDirichlet_complexTwoProfile_quadratic_expansion
   simpa only [← mul_sub, Complex.normSq_mul] using hcross
 
 
+
+/-- The finite complex relational Dirichlet energy splits exactly
+into the sum of the real-part and imaginary-part Dirichlet energies.
+This identifies the complex quadratic energy with two independent
+real quadratic energies, even for signed asymmetric directed weights.
+
+**Assumptions:** a finite vertex type, an arbitrary complex amplitude
+field, arbitrary real directed edge weights, and arbitrary real
+coupling. No positivity, symmetry, connectivity, or normalization
+assumption is imposed. -/
+theorem finiteComplexRelationalDirichlet_real_imag_decomposition
+    {n : ℕ} (γ : ℝ) (W : Fin n → Fin n → ℝ)
+    (ψ : Fin n → ℂ) :
+    finiteComplexRelationalDirichlet γ W ψ =
+      (γ / 2) *
+        ((∑ i, ∑ j, W i j * ((ψ i).re - (ψ j).re) ^ 2) +
+          (∑ i, ∑ j, W i j * ((ψ i).im - (ψ j).im) ^ 2)) := by
+  have hnorm (z : ℂ) :
+      Complex.normSq z = z.re ^ 2 + z.im ^ 2 := by
+    simp [Complex.normSq]
+  have hsum :
+      (∑ i, ∑ j,
+        W i j * Complex.normSq (ψ i - ψ j)) =
+      (∑ i, ∑ j,
+        W i j * ((ψ i).re - (ψ j).re) ^ 2) +
+      (∑ i, ∑ j,
+        W i j * ((ψ i).im - (ψ j).im) ^ 2) := by
+    calc
+      (∑ i, ∑ j,
+          W i j * Complex.normSq (ψ i - ψ j)) =
+        ∑ i, ∑ j,
+          (W i j * ((ψ i).re - (ψ j).re) ^ 2 +
+            W i j * ((ψ i).im - (ψ j).im) ^ 2) := by
+              apply Finset.sum_congr rfl
+              intro i hi
+              apply Finset.sum_congr rfl
+              intro j hj
+              rw [hnorm]
+              simp only [Complex.sub_re, Complex.sub_im]
+      _ = (∑ i, ∑ j,
+            W i j * ((ψ i).re - (ψ j).re) ^ 2) +
+          (∑ i, ∑ j,
+            W i j * ((ψ i).im - (ψ j).im) ^ 2) := by
+              simp only [Finset.sum_add_distrib]
+  unfold finiteComplexRelationalDirichlet
+  rw [hsum]
+
+
 end CRPCRD.Omnidirectional
