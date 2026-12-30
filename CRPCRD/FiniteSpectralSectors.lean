@@ -1135,6 +1135,108 @@ theorem finiteModeCoupling_implicitMidpoint_normSq_eq
   exact sub_eq_zero.mp hdiff
 
 
+
+/--
+An implicit-midpoint update preserves every diagonal weighted
+quadratic energy whose weights make the coupling skew-adjoint in that
+weighted pairing. The weights may have either sign and need not be
+constant on spectral sectors; no block-diagonality or step-size
+restriction is required.
+
+**Assumptions:** a finite coordinate type, arbitrary real weights,
+a real coupling matrix satisfying
+w_i V_ij = -w_j V_ji, and the stated implicit-midpoint update.
+-/
+theorem finiteModeCoupling_implicitMidpoint_weightedEnergy_eq
+    {n : ℕ} (w : Fin n → ℝ) (x xNext : Fin n → ℝ)
+    (V : Fin n → Fin n → ℝ) (τ : ℝ)
+    (hweightedSkew : ∀ i j, w i * V i j = -(w j * V j i))
+    (hstep : ∀ i,
+      xNext i - x i =
+        τ * finiteModeCoupling V (fun j => (xNext j + x j) / 2)) :
+    (∑ i : Fin n, w i * xNext i ^ 2) =
+      ∑ i : Fin n, w i * x i ^ 2 := by
+  classical
+  let mid : Fin n → ℝ := fun i => (xNext i + x i) / 2
+  have hdouble :
+      (∑ i : Fin n, ∑ j : Fin n,
+        (w i * mid i * V i j * mid j +
+          w j * mid j * V j i * mid i)) = 0 := by
+    apply Finset.sum_eq_zero
+    intro i hi
+    apply Finset.sum_eq_zero
+    intro j hj
+    calc
+      w i * mid i * V i j * mid j +
+          w j * mid j * V j i * mid i =
+        (w i * V i j + w j * V j i) * (mid i * mid j) := by ring
+      _ = 0 := by rw [hweightedSkew i j]; ring
+  have hswap :
+      (∑ i : Fin n, ∑ j : Fin n,
+        w j * mid j * V j i * mid i) =
+      ∑ i : Fin n, ∑ j : Fin n,
+        w i * mid i * V i j * mid j := by
+    calc
+      (∑ i : Fin n, ∑ j : Fin n,
+          w j * mid j * V j i * mid i) =
+        ∑ j : Fin n, ∑ i : Fin n,
+          w j * mid j * V j i * mid i := Finset.sum_comm
+      _ = ∑ i : Fin n, ∑ j : Fin n,
+          w i * mid i * V i j * mid j := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            apply Finset.sum_congr rfl
+            intro j hj
+            ring
+  have hzero :
+      (∑ i : Fin n, mid i * w i *
+        finiteModeCoupling V mid i) = 0 := by
+    have hsplit :
+        (∑ i : Fin n, ∑ j : Fin n,
+          (w i * mid i * V i j * mid j +
+            w j * mid j * V j i * mid i)) =
+        (∑ i : Fin n, ∑ j : Fin n,
+          w i * mid i * V i j * mid j) +
+        (∑ i : Fin n, ∑ j : Fin n,
+          w j * mid j * V j i * mid i) := by
+      rw [Finset.sum_add_distrib, Finset.sum_add_distrib]
+    rw [hsplit, hswap] at hdouble
+    have hS :
+        (∑ i : Fin n, ∑ j : Fin n,
+          w i * mid i * V i j * mid j) = 0 := by
+      linarith
+    simpa [finiteModeCoupling, mul_assoc, mul_left_comm,
+      mul_comm] using hS
+  have hdiff :
+      (∑ i : Fin n, w i * xNext i ^ 2) -
+        ∑ i : Fin n, w i * x i ^ 2 = 0 := by
+    calc
+      (∑ i : Fin n, w i * xNext i ^ 2) -
+          ∑ i : Fin n, w i * x i ^ 2 =
+        ∑ i : Fin n, w i * (xNext i - x i) *
+          (xNext i + x i) := by
+            rw [← Finset.sum_sub_distrib]
+            apply Finset.sum_congr rfl
+            intro i hi
+            ring
+      _ = ∑ i : Fin n, w i *
+          (τ * finiteModeCoupling V mid i) * (2 * mid i) := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            rw [hstep i]
+            dsimp [mid]
+            ring
+      _ = 2 * τ *
+          (∑ i : Fin n, mid i * w i *
+            finiteModeCoupling V mid i) := by
+            rw [Finset.mul_sum]
+            apply Finset.sum_congr rfl
+            intro i hi
+            ring
+      _ = 0 := by rw [hzero]; ring
+  exact sub_eq_zero.mp hdiff
+
+
 /--
 Two implicit-midpoint updates driven by the same skew-symmetric
 finite mode-coupling matrix preserve the Euclidean inner product
