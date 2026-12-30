@@ -157,7 +157,9 @@ theorem discreteFanCurvature_append_triangle
           simp [discreteFanCurvature]
       | cons y rest =>
           simp only [List.cons_append, discreteFanCurvature]
+          simp only [List.cons_append] at ih
           rw [ih]
+          ring
 
 
 end CRPCRD.Omnidirectional
