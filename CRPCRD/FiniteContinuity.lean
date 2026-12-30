@@ -490,3 +490,94 @@ theorem finiteWeightedDensityDerivative_region_nonHermitian_internal_defect_spli
   ring
 
 end CRPCRD
+
+
+/-- Complex-valued extension of the unrestricted finite regional
+density-rate balance. For an arbitrary complex directed edge current
+and an arbitrary complex vertex test function, the weighted regional
+rate splits into antisymmetric internal transport, the symmetric
+internal-current defect, and weighted outward boundary transport.
+
+**Assumptions:** a finite vertex type, an arbitrary complex directed
+edge current, a complex vertex test function, and a finite vertex
+region. No Hermiticity, antisymmetry, sign, or nonvanishing assumption
+is required. -/
+def finiteComplexDivergence {n : ℕ}
+    (J : Fin n → Fin n → ℂ) (i : Fin n) : ℂ :=
+  ∑ j, J i j
+
+/-- Complex density derivative defined as minus the complex divergence. -/
+def finiteComplexDensityDerivative {n : ℕ}
+    (J : Fin n → Fin n → ℂ) (i : Fin n) : ℂ :=
+  -finiteComplexDivergence J i
+
+/--
+For arbitrary complex directed edge currents, the regional weighted
+density rate is the sum of an antisymmetric transport pairing, a
+symmetric internal defect, and the weighted outward boundary flux.
+This is the complex-scalar finite graph identity without a Hermiticity
+or antisymmetry restriction.
+-/
+theorem finiteComplexWeightedDensityDerivative_region_nonHermitian_internal_defect_split
+    {n : ℕ} (J : Fin n → Fin n → ℂ)
+    (φ : Fin n → ℂ) (S : Finset (Fin n)) :
+    (∑ i ∈ S, φ i * finiteComplexDensityDerivative J i) =
+      -(1 / 2 : ℂ) *
+        (∑ i ∈ S, ∑ j ∈ S, (φ i - φ j) * J i j) -
+      (1 / 2 : ℂ) *
+        (∑ i ∈ S, ∑ j ∈ S, φ i * (J i j + J j i)) -
+      (∑ i ∈ S, φ i * (∑ j ∈ Sᶜ, J i j)) := by
+  classical
+  have hcross :
+      (∑ i ∈ S, ∑ j ∈ S, φ j * J i j) =
+        ∑ i ∈ S, ∑ j ∈ S, φ i * J j i := by
+    rw [Finset.sum_comm]
+  have hexpand :
+      (∑ i ∈ S, ∑ j ∈ S, (φ i - φ j) * J i j) +
+        (∑ i ∈ S, ∑ j ∈ S, φ i * (J i j + J j i)) =
+      2 * (∑ i ∈ S, ∑ j ∈ S, φ i * J i j) := by
+    simp only [sub_mul, mul_add, Finset.sum_sub_distrib,
+      Finset.sum_add_distrib]
+    rw [hcross]
+    ring
+  have hinternal :
+      (∑ i ∈ S, φ i * (∑ j ∈ S, J i j)) =
+        (1 / 2 : ℂ) *
+          ((∑ i ∈ S, ∑ j ∈ S, (φ i - φ j) * J i j) +
+            ∑ i ∈ S, ∑ j ∈ S, φ i * (J i j + J j i)) := by
+    have hmul :
+        (∑ i ∈ S, φ i * (∑ j ∈ S, J i j)) =
+          ∑ i ∈ S, ∑ j ∈ S, φ i * J i j := by
+      simp_rw [Finset.mul_sum]
+    rw [hmul, hexpand]
+    ring
+  have hsplit (i : Fin n) :
+      (∑ j, J i j) =
+        (∑ j ∈ S, J i j) + (∑ j ∈ Sᶜ, J i j) := by
+    simpa using
+      (Finset.sum_add_sum_compl
+        (s := S) (f := fun j => J i j)).symm
+  have hbase :
+      (∑ i ∈ S, φ i * finiteComplexDensityDerivative J i) =
+        -(∑ i ∈ S, φ i * (∑ j ∈ S, J i j)) -
+          (∑ i ∈ S, φ i * (∑ j ∈ Sᶜ, J i j)) := by
+    calc
+      (∑ i ∈ S, φ i * finiteComplexDensityDerivative J i) =
+          ∑ i ∈ S, -(φ i * (∑ j, J i j)) := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            simp [finiteComplexDensityDerivative, finiteComplexDivergence]
+      _ = ∑ i ∈ S,
+            -(φ i *
+              ((∑ j ∈ S, J i j) + (∑ j ∈ Sᶜ, J i j))) := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            rw [hsplit i]
+      _ = -(∑ i ∈ S, φ i * (∑ j ∈ S, J i j)) -
+            (∑ i ∈ S, φ i * (∑ j ∈ Sᶜ, J i j)) := by
+            simp only [mul_add, neg_add, Finset.sum_add_distrib,
+              Finset.sum_neg_distrib]
+            ring
+  rw [hinternal] at hbase
+  rw [hbase]
+  ring
