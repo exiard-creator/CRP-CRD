@@ -909,4 +909,26 @@ theorem finiteQuantumDensityDerivative_region_constant_shift_invariant_iff_bound
     finiteQuantumDensityRate_eq_neg_boundaryFlux H ψ hH S]
   simp
 
+
+/-- The weighted weak density-rate functional is modular on finite
+regions: for overlapping regions, the pairing on their union plus
+the pairing on their intersection equals the sum of the two regional
+pairings. This gives an exact inclusion-exclusion composition law for
+localized weak observables, with no Hermiticity assumption.
+
+**Assumptions:** a finite vertex type, an arbitrary complex coupling
+matrix and amplitude, a real test function, and two finite vertex
+regions. -/
+theorem finiteQuantumDensityRate_weighted_region_union_intersection
+    {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ)
+    (φ : Fin n → ℝ) (S T : Finset (Fin n)) :
+    (∑ i ∈ S ∪ T,
+        φ i * finiteQuantumDensityDerivative H ψ i) +
+      (∑ i ∈ S ∩ T,
+        φ i * finiteQuantumDensityDerivative H ψ i) =
+      (∑ i ∈ S, φ i * finiteQuantumDensityDerivative H ψ i) +
+        (∑ i ∈ T, φ i * finiteQuantumDensityDerivative H ψ i) := by
+  exact Finset.sum_union_inter
+
+
 end CRPCRD
