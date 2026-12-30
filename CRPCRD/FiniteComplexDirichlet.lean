@@ -653,6 +653,46 @@ theorem finiteComplexRelationalDirichlet_cross_term_expansion
   simp only [Complex.star_def]
 
 
+/-- Real polarization recovers the weighted interference pairing
+from the difference between the energies of a sum and a difference.
+This gives an exact bilinear observable even for signed asymmetric
+directed weights.
+
+**Assumptions:** a finite vertex type, two complex amplitude fields,
+arbitrary real coupling, and arbitrary real directed edge weights. -/
+theorem finiteComplexRelationalDirichlet_real_polarization_identity
+    {n : ℕ} (γ : ℝ) (W : Fin n → Fin n → ℝ)
+    (ψ φ : Fin n → ℂ) :
+    finiteComplexRelationalDirichlet γ W (fun i => ψ i + φ i) -
+      finiteComplexRelationalDirichlet γ W (fun i => ψ i - φ i) =
+    γ * ∑ i, ∑ j, W i j *
+      ((ψ i - ψ j) * star (φ i - φ j)).re := by
+  have hplus :=
+    finiteComplexRelationalDirichlet_cross_term_expansion γ W ψ φ
+  have hminus :=
+    finiteComplexRelationalDirichlet_cross_term_expansion
+      γ W ψ (fun i => -φ i)
+  have hminus' :
+      finiteComplexRelationalDirichlet γ W (fun i => ψ i - φ i) =
+        (γ / 2) * ∑ i, ∑ j,
+          W i j *
+            (Complex.normSq (ψ i - ψ j) +
+              Complex.normSq (φ i - φ j) -
+              2 * ((ψ i - ψ j) * star (φ i - φ j)).re) := by
+    simpa [sub_eq_add_neg, Complex.normSq_neg, star_neg,
+      neg_mul, mul_neg] using hminus
+  rw [hplus, hminus']
+  simp only [sub_eq_add_neg]
+  rw [← Finset.sum_sub_distrib]
+  congr 1
+  apply Finset.sum_congr rfl
+  intro i hi
+  rw [← Finset.sum_sub_distrib]
+  apply Finset.sum_congr rfl
+  intro j hj
+  ring
+
+
 /-- Reversing every directed edge weight leaves the finite complex
 relational Dirichlet energy unchanged. Thus the energy depends only
 on the symmetric part of an arbitrary signed directed weight matrix;
