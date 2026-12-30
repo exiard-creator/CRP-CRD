@@ -4050,4 +4050,52 @@ theorem finiteModeDiscardedTailEnergy_heat_strict_iff_exists_active_positive_mod
     κ t₁ t₂ eigenvalue f (fun i => ¬ P i) hκ ht heigenvalue
 
 
+/--
+Two successive finite diagonal heat evolutions with possibly distinct
+spectral profiles agree, for every initial profile, with a third
+diagonal heat evolution exactly when their coordinatewise accumulated
+damping-time exposures agree.
+
+**Assumptions:** a finite coordinate type, three arbitrary real
+damping-time pairs, and three arbitrary real spectral profiles. No
+sign, ordering, nonzero, or normalization assumptions are imposed.
+-/
+theorem finiteModeHeatEvolution_compose_distinct_spectra_iff_exposure_eq
+    {n : ℕ} (κ₁ t₁ κ₂ t₂ κ₃ t₃ : ℝ)
+    (eigenvalue₁ eigenvalue₂ eigenvalue₃ : Fin n → ℝ) :
+    (∀ f : Fin n → ℝ,
+      finiteModeHeatEvolution κ₁ t₁ eigenvalue₁
+          (finiteModeHeatEvolution κ₂ t₂ eigenvalue₂ f) =
+        finiteModeHeatEvolution κ₃ t₃ eigenvalue₃ f) ↔
+      ∀ i, κ₁ * t₁ * eigenvalue₁ i +
+        κ₂ * t₂ * eigenvalue₂ i =
+          κ₃ * t₃ * eigenvalue₃ i := by
+  constructor
+  · intro h i
+    let f : Fin n → ℝ := fun j => if j = i then 1 else 0
+    have hcoord := congrFun (h f) i
+    have hcoeff :
+        Real.exp (-κ₁ * t₁ * eigenvalue₁ i) *
+          Real.exp (-κ₂ * t₂ * eigenvalue₂ i) =
+        Real.exp (-κ₃ * t₃ * eigenvalue₃ i) := by
+      simpa [finiteModeHeatEvolution, f] using hcoord
+    have hexp :
+        Real.exp ((-κ₁ * t₁ * eigenvalue₁ i) +
+          (-κ₂ * t₂ * eigenvalue₂ i)) =
+        Real.exp (-κ₃ * t₃ * eigenvalue₃ i) := by
+      rw [Real.exp_add]
+      exact hcoeff
+    have harg := Real.exp_injective hexp
+    nlinarith
+  · intro hexposure f
+    funext i
+    have harg :
+        (-κ₁ * t₁ * eigenvalue₁ i) +
+          (-κ₂ * t₂ * eigenvalue₂ i) =
+        -κ₃ * t₃ * eigenvalue₃ i := by
+      have h := hexposure i
+      nlinarith
+    simp only [finiteModeHeatEvolution]
+    rw [← Real.exp_add, harg]
+
 end CRPCRD.Omnidirectional
