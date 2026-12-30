@@ -3788,4 +3788,39 @@ theorem finiteModeRetainedEnergy_heat_monotone_all_profiles_iff
       rw [hzero_at t, hzero_at s]
 
 
+
+/-- Exact modal decomposition of heat-energy loss restricted to an
+arbitrary selected spectral sector. Each retained mode contributes
+its signed eigenvalue times the squared exponential multiplier
+difference and its initial amplitude square; discarded modes
+contribute zero.
+
+**Assumptions:** a finite coordinate type, a decidable mode-selection
+predicate, and arbitrary real damping, times, eigenvalues, and
+initial amplitudes. No spectral-sign or time-order condition is
+required. -/
+theorem finiteModeRetainedEnergy_heat_loss_eq_modal_sum
+    {n : ℕ} (κ s t : ℝ) (eigenvalue f : Fin n → ℝ)
+    (P : Fin n → Prop) [DecidablePred P] :
+    finiteModeRetainedEnergy eigenvalue
+        (finiteModeHeatEvolution κ s eigenvalue f) P -
+      finiteModeRetainedEnergy eigenvalue
+        (finiteModeHeatEvolution κ t eigenvalue f) P =
+      ∑ i, if P i then
+        eigenvalue i *
+          ((Real.exp (-κ * s * eigenvalue i)) ^ 2 -
+            (Real.exp (-κ * t * eigenvalue i)) ^ 2) *
+          (f i) ^ 2
+        else 0 := by
+  classical
+  unfold finiteModeRetainedEnergy
+  rw [← Finset.sum_sub_distrib]
+  apply Finset.sum_congr rfl
+  intro i hi
+  by_cases hP : P i
+  · simp [hP, finiteModeHeatEvolution]
+    ring
+  · simp [hP]
+
+
 end CRPCRD.Omnidirectional
