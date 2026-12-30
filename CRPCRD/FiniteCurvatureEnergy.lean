@@ -589,4 +589,52 @@ theorem finiteCurvatureEnergy_explicitEuler_varying_step_exact_iterated_balance
       nlinarith [ih, hlocal]
 
 
+
+/-- Prefixwise monotonicity of a forced explicit-Euler curvature
+trajectory is equivalent to nonpositivity of the cumulative signed
+energy ledger at every finite prefix. Unlike a one-time terminal
+estimate, this criterion identifies exactly which accumulated
+dissipation, source correlation, and discrete correction budgets
+must balance at each intermediate horizon.
+
+**Assumptions:** a real curvature/codifferential adjunction, fixed
+damping, arbitrary time-varying real step sizes and source couplings,
+and an explicit-Euler trajectory. No spectral-gap, sign, or
+small-step assumptions are imposed. -/
+theorem finiteCurvatureEnergy_explicitEuler_prefix_nonincreasing_iff_cumulative_balance_nonpositive
+    {A F : Type*}
+    [NormedAddCommGroup A] [InnerProductSpace ℝ A]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    (D : FiniteCurvatureAdjunction A F)
+    (η : ℝ) (N : ℕ) (τ coupling : ℕ → ℝ)
+    (curvature : ℕ → F) (source : ℕ → A)
+    (hupdate : ∀ k,
+      curvature (k + 1) =
+        curvature k + τ k •
+          D.d (finiteConnectionVelocity D η (coupling k)
+            (curvature k) (source k))) :
+    (∀ n, n ≤ N → ‖curvature n‖ ^ 2 ≤ ‖curvature 0‖ ^ 2) ↔
+      (∀ n, n ≤ N →
+        ∑ k in Finset.range n,
+          (2 * τ k *
+              (-η * ‖D.codifferential (curvature k)‖ ^ 2 +
+                coupling k *
+                  (inner (D.codifferential (curvature k)) (source k) : ℝ)) +
+            (τ k) ^ 2 *
+              ‖D.d (finiteConnectionVelocity D η (coupling k)
+                (curvature k) (source k))‖ ^ 2) ≤ 0) := by
+  constructor
+  · intro h n hn
+    have hledger :=
+      finiteCurvatureEnergy_explicitEuler_varying_step_exact_iterated_balance
+        D η n τ coupling curvature source hupdate
+    rw [hledger]
+    exact sub_nonpos.mpr (h n hn)
+  · intro h n hn
+    have hledger :=
+      finiteCurvatureEnergy_explicitEuler_varying_step_exact_iterated_balance
+        D η n τ coupling curvature source hupdate
+    rw [hledger]
+    exact add_le_iff_nonpos_right.mpr (h n hn)
+
 end CRPCRD
