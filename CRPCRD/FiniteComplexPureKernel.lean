@@ -625,12 +625,14 @@ theorem finiteWeightedSampleComplexPureKernel_trace_gt_lower_bound_iff_active_ab
         (∑ i, w.value i * Complex.normSq (ψ i)) - m := by
     calc
       (∑ i, (w.value i - m) * Complex.normSq (ψ i)) =
-          (∑ i, w.value i * Complex.normSq (ψ i)) -
-            ∑ i, m * Complex.normSq (ψ i) := by
-              rw [Finset.sum_sub_distrib]
+          ∑ i, (w.value i * Complex.normSq (ψ i) -
+            m * Complex.normSq (ψ i)) := by
               apply Finset.sum_congr rfl
               intro i hi
               ring
+      _ = (∑ i, w.value i * Complex.normSq (ψ i)) -
+            ∑ i, m * Complex.normSq (ψ i) := by
+              rw [Finset.sum_sub_distrib]
       _ = (∑ i, w.value i * Complex.normSq (ψ i)) - m := by
               rw [← Finset.mul_sum, hnorm]
               ring
@@ -650,44 +652,31 @@ theorem finiteWeightedSampleComplexPureKernel_trace_gt_lower_bound_iff_active_ab
         (Complex.normSq_nonneg _)
   constructor
   · intro h
-    have hgap_pos :
-        0 < ∑ i, (w.value i - m) * Complex.normSq (ψ i) := by
-      rw [hgap]
-      linarith
     by_contra hactive
     push_neg at hactive
     have hallzero :
         ∀ i, (w.value i - m) * Complex.normSq (ψ i) = 0 := by
-      apply hzero.mp
-      by_contra hne
-      have hpos :
-          0 < ∑ i, (w.value i - m) * Complex.normSq (ψ i) :=
-        lt_of_le_of_ne hnonneg (Ne.symm hne)
-      exact (ne_of_gt hgap_pos) (ne_of_gt hpos)
-    obtain ⟨i, hiw⟩ := hnorm.ne'
-    have hcoord : ψ i ≠ 0 := by
-      intro hz
-      simp [hz] at hiw
-    have hterm := hallzero i
-    have hnormsq : Complex.normSq (ψ i) ≠ 0 :=
-      (Complex.normSq_eq_zero).not.mpr hcoord
-    have hweight_eq : w.value i - m = 0 :=
-      (mul_eq_zero.mp hterm).resolve_right hnormsq
-    have : w.value i = m := sub_eq_zero.mp hweight_eq
-    exact (not_lt_of_ge (le_of_eq this)) (hactive i hcoord)
+      intro i
+      by_cases hψ : ψ i = 0
+      · simp [hψ]
+      · have hle : w.value i ≤ m := le_of_not_gt (hactive i hψ)
+        have heq : w.value i = m := le_antisymm hle (hweight i)
+        simp [heq]
+    have hsumzero := hzero.mpr hallzero
+    rw [hgap] at hsumzero
+    linarith
   · rintro ⟨i, hiw, hψ⟩
     have hterm :
         0 < (w.value i - m) * Complex.normSq (ψ i) :=
-      mul_pos (sub_pos.mpr hiw)
-        (Complex.normSq_pos.mpr hψ)
+      mul_pos (sub_pos.mpr hiw) (Complex.normSq_pos.mpr hψ)
     have hsum :
         0 < ∑ j, (w.value j - m) * Complex.normSq (ψ j) :=
-      Finset.sum_pos (fun j hj =>
-        mul_nonneg (sub_nonneg.mpr (hweight j))
-          (Complex.normSq_nonneg _)) ⟨i, Finset.mem_univ i⟩
-        (by simpa using hterm)
+      Finset.sum_pos
+        (fun j hj =>
+          mul_nonneg (sub_nonneg.mpr (hweight j))
+            (Complex.normSq_nonneg _))
+        (Finset.mem_univ i) hterm
     rw [hgap] at hsum
     linarith
-
 
 end CRPCRD.Omnidirectional
