@@ -1007,4 +1007,47 @@ theorem finiteQuantumDensityRate_region_weighted_internal_boundary_decomposition
             ring
 
 
+/-- The weak density-rate pairing localized to a finite region is
+the edge pairing of the zero-extended test function. Edges internal
+to the region see the usual test-function difference, edges crossing
+the boundary see the one-sided test value, and edges outside the
+region contribute zero. This is the regional finite-graph
+integration-by-parts identity.
+
+**Assumptions:** a finite vertex type, a Hermitian complex coupling
+matrix, an arbitrary complex amplitude, a real test function, and a
+finite vertex region. -/
+theorem finiteQuantumDensityRate_region_weighted_test_function_integration_by_parts
+    {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ)
+    (hH : ∀ i j, H j i = star (H i j))
+    (φ : Fin n → ℝ) (S : Finset (Fin n)) :
+    (∑ i ∈ S, φ i * finiteQuantumDensityDerivative H ψ i) =
+      -(1 / 2 : ℝ) *
+        (∑ i, ∑ j,
+          ((if i ∈ S then φ i else 0) -
+            (if j ∈ S then φ j else 0)) *
+              finiteHermitianEdgeCurrent H ψ i j) := by
+  classical
+  let φS : Fin n → ℝ := fun i => if i ∈ S then φ i else 0
+  have hglobal :=
+    finiteQuantumDensityRate_weighted_test_function_integration_by_parts
+      H ψ hH φS
+  have hleft :
+      (∑ i, φS i * finiteQuantumDensityDerivative H ψ i) =
+        ∑ i ∈ S, φ i * finiteQuantumDensityDerivative H ψ i := by
+    calc
+      (∑ i, φS i * finiteQuantumDensityDerivative H ψ i) =
+          ∑ i ∈ S, φS i * finiteQuantumDensityDerivative H ψ i := by
+            symm
+            apply Finset.sum_subset (Finset.subset_univ S)
+            intro i hi hnot
+            simp [φS, hnot]
+      _ = ∑ i ∈ S, φ i * finiteQuantumDensityDerivative H ψ i := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            simp [φS, hi]
+  rw [← hleft] at hglobal
+  simpa [φS] using hglobal
+
+
 end CRPCRD
