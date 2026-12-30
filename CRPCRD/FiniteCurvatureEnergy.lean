@@ -1260,7 +1260,7 @@ theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_energy_strict_
       push_neg at hnone
       have hallzero : ∀ j ∈ Finset.range (n - m), balance (m + j) = 0 := by
         intro j hj
-        have hnonneg : 0 ≤ balance (m + j) := le_of_not_gt (hnone j hj)
+        have hnonneg : 0 ≤ balance (m + j) := hnone j hj
         exact le_antisymm (hnonpos j hj) hnonneg
       have hzero : (∑ j in Finset.range (n - m), balance (m + j)) = 0 := by
         apply Finset.sum_eq_zero
