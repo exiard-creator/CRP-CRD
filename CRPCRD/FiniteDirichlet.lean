@@ -325,4 +325,42 @@ theorem finiteDirectionalDirichletForm_parallelogram_identity
 
 
 
+/-- Polarization recovers the symmetric bilinear interaction associated
+with the finite directed Dirichlet quadratic form. In particular, the
+energy of a sum is the sum of the two individual energies plus twice
+the weighted cross-difference term. No sign, symmetry, or connectivity
+condition on the directed edge weights is required.
+
+**Assumptions:** a finite vertex set, two real profiles, and arbitrary
+real directed edge weights. -/
+theorem finiteDirectionalDirichletForm_polarization_identity
+    {n : ℕ} (w : Fin n → Fin n → ℝ)
+    (f g : Fin n → ℝ) :
+    finiteDirectionalDirichletForm w (fun i => f i + g i) =
+      finiteDirectionalDirichletForm w f +
+        finiteDirectionalDirichletForm w g +
+          2 * (∑ i, ∑ j,
+            w i j * (f i - f j) * (g i - g j)) := by
+  unfold finiteDirectionalDirichletForm
+  calc
+    (∑ i, ∑ j,
+        w i j * ((f i + g i) - (f j + g j)) ^ 2) =
+      ∑ i, ∑ j,
+        (w i j * (f i - f j) ^ 2 +
+          w i j * (g i - g j) ^ 2 +
+          2 * (w i j * (f i - f j) * (g i - g j))) := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            apply Finset.sum_congr rfl
+            intro j hj
+            ring
+    _ = (∑ i, ∑ j, w i j * (f i - f j) ^ 2) +
+        (∑ i, ∑ j, w i j * (g i - g j) ^ 2) +
+        2 * (∑ i, ∑ j,
+          w i j * (f i - f j) * (g i - g j)) := by
+            simp only [Finset.sum_add_distrib, Finset.mul_sum]
+            ring
+
+
+
 end CRPCRD.Omnidirectional
