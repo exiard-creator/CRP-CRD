@@ -1208,4 +1208,29 @@ theorem finiteDirectionalTemporalKernelResponse_bilinear_expansion
   simp_rw [add_mul, mul_add, Finset.sum_add_distrib]
   abel
 
+
+/-- Exact finite multi-channel expansion of a direction-time response.
+The kernel and unresolved input may each be arbitrary finite weighted
+mixtures with independent channel index sets. The response is the
+double sum over every kernel/input channel pair, so all cross-channel
+interactions are retained rather than discarded.
+
+**Assumptions:** finite direction and channel index sets, arbitrary
+real channel coefficients, arbitrary real direction-time kernel and
+input families, and a finite time horizon. No positivity, symmetry,
+separability, stationarity, or contraction assumption is imposed. -/
+theorem finiteDirectionalTemporalKernelResponse_finite_channel_expansion
+    {D α β : Type*} [DecidableEq D] [DecidableEq α] [DecidableEq β]
+    (directions : Finset D) (S : Finset α) (T : Finset β)
+    (K : α → D → ℕ → ℝ) (u : β → D → ℕ → ℝ)
+    (p : α → ℝ) (q : β → ℝ) (N : ℕ) :
+    finiteDirectionalTemporalKernelResponse directions
+        (fun d k => ∑ a in S, p a * K a d k)
+        (fun d k => ∑ b in T, q b * u b d k) N =
+      ∑ k ∈ Finset.range N, ∑ d ∈ directions,
+        ∑ a in S, ∑ b in T,
+          (p a * K a d k) * (q b * u b d k) := by
+  unfold finiteDirectionalTemporalKernelResponse
+  simp_rw [Finset.sum_mul, Finset.mul_sum]
+
 end CRPCRD.Omnidirectional
