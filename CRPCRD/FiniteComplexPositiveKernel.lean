@@ -770,12 +770,8 @@ theorem finiteWeightedSamplePositiveKernelChain_trace_pos_iff_active_coordinate
       exact (ne_of_gt htrace) hzero
     push_neg at hnot
     obtain ⟨i, hi⟩ := hnot
-    have hp : (weights.map (fun w => w.value i)).prod ≠ 0 := by
-      intro hz
-      exact hi (Or.inl hz)
-    have hd : (K.kernel i i).re ≠ 0 := by
-      intro hz
-      exact hi (Or.inr hz)
+    have hp : (weights.map (fun w => w.value i)).prod ≠ 0 := hi.1
+    have hd : (K.kernel i i).re ≠ 0 := hi.2
     exact ⟨i, lt_of_le_of_ne (hprod_nonneg i) (Ne.symm hp),
       lt_of_le_of_ne (hdiag_nonneg i) (Ne.symm hd)⟩
   · rintro ⟨i, hp, hd⟩
