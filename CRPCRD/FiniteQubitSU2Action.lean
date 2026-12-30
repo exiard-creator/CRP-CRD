@@ -279,19 +279,13 @@ theorem finiteTwoQubitDiagonalSU2Action_preserves_swap_symmetric
       (∑ a : Fin 2, ∑ b : Fin 2,
         (U : Matrix (Fin 2) (Fin 2) ℂ) i a *
           (U : Matrix (Fin 2) (Fin 2) ℂ) j b * ψ (a, b)) := by
-    rw [← Fintype.sum_prod_type, ← Fintype.sum_prod_type]
-    exact Fintype.sum_equiv (Equiv.prodComm (Fin 2) (Fin 2))
-      (fun x : Fin 2 × Fin 2 =>
-        (U : Matrix (Fin 2) (Fin 2) ℂ) j x.1 *
-          (U : Matrix (Fin 2) (Fin 2) ℂ) i x.2 * ψ (x.1, x.2))
-      (fun x : Fin 2 × Fin 2 =>
-        (U : Matrix (Fin 2) (Fin 2) ℂ) i x.1 *
-          (U : Matrix (Fin 2) (Fin 2) ℂ) j x.2 * ψ (x.1, x.2))
-      (by
-        intro x
-        rcases x with ⟨a, b⟩
-        rw [hsymm b a]
-        ring)
+    rw [Finset.sum_comm]
+    apply Finset.sum_congr rfl
+    intro a _
+    apply Finset.sum_congr rfl
+    intro b _
+    rw [hsymm b a]
+    ring
   exact hsum.symm
 
 end CRPCRD
