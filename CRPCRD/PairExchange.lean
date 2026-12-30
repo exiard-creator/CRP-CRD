@@ -268,4 +268,24 @@ theorem pairExchangeFlow_inverse (ω t : ℝ) (x : RealPair) :
     rw [show t + -t = 0 by ring, hz] at h
     exact h.symm
 
+
+/-- Simultaneous pair-exchange flows with two angular rates commute
+and combine into the flow whose angular rate is their sum. This is
+the finite two-generator composition law for the abelian rotation
+group, with no restriction on either rate, elapsed time, or initial
+balance--contrast pair.
+
+**Assumptions:** arbitrary real angular rates, a real elapsed time,
+and an arbitrary vector in the finite real pair plane. -/
+theorem pairExchangeFlow_frequency_add
+    (ω ν t : ℝ) (x : RealPair) :
+    pairExchangeFlow ω t (pairExchangeFlow ν t x) =
+      pairExchangeFlow (ω + ν) t x := by
+  unfold pairExchangeFlow
+  rw [pairRotation_compose]
+  have hangle : ω * t + ν * t = (ω + ν) * t := by ring
+  rw [← hangle, Real.cos_add, Real.sin_add]
+  simp only [pairRotation]
+  congr 1 <;> ring
+
 end CRPCRD
