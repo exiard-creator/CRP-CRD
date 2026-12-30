@@ -1172,4 +1172,67 @@ theorem finiteWeightedSamplePositiveKernelChain_trace_loss_append_additive
   ring
 
 
+/-- A coordinate-dependent lower sampling profile yields a sharp
+finite trace lower bound: after any finite sampling chain, each
+original diagonal population is weighted below by the product of
+the corresponding lower-coordinate bounds. This retains spatial
+variation in the guaranteed sampling strength instead of replacing
+it by one global scalar minimum.
+
+**Assumptions:** a finite Hermitian positive-semidefinite kernel,
+a finite list of nonnegative sampling profiles, and one
+coordinatewise nonnegative lower profile bounded above by every
+stage at every coordinate. Zero lower weights and empty chains
+are allowed. -/
+theorem finiteWeightedSamplePositiveKernelChain_trace_ge_coordinatewise_product
+    {N : ℕ} (K : FiniteComplexPositiveKernel N)
+    (weights : List (FiniteNonnegativeWeights N))
+    (lower : FiniteNonnegativeWeights N)
+    (hbound : ∀ w ∈ weights, ∀ i, lower.value i ≤ w.value i) :
+    (∑ i, (weights.map (fun _ => lower.value i)).prod *
+        (K.kernel i i).re) ≤
+      finiteComplexPositiveKernelTrace
+        (finiteWeightedSamplePositiveKernelChain K weights) := by
+  have hlower_prod_nonneg :
+      ∀ ws : List (FiniteNonnegativeWeights N) (i : Fin N),
+        0 ≤ (ws.map (fun _ => lower.value i)).prod := by
+    intro ws
+    induction ws with
+    | nil =>
+        intro i
+        simp
+    | cons w ws ih =>
+        intro i
+        simp only [List.map_cons, List.prod_cons]
+        exact mul_nonneg (lower.nonneg i) (ih i)
+  have hprod :
+      ∀ ws : List (FiniteNonnegativeWeights N),
+        (∀ w ∈ ws, ∀ i, lower.value i ≤ w.value i) →
+        ∀ i,
+          (ws.map (fun _ => lower.value i)).prod ≤
+            (ws.map (fun w => w.value i)).prod := by
+    intro ws
+    induction ws with
+    | nil =>
+        intro h i
+        simp
+    | cons w ws ih =>
+        intro h i
+        have hw : lower.value i ≤ w.value i :=
+          h w (by simp) i
+        have htail : ∀ v ∈ ws, ∀ j,
+            lower.value j ≤ v.value j := by
+          intro v hv j
+          exact h v (by simp [hv]) j
+        simp only [List.map_cons, List.prod_cons]
+        exact mul_le_mul hw (ih htail i) (w.nonneg i)
+          (hlower_prod_nonneg ws i)
+  rw [finiteWeightedSamplePositiveKernelChain_trace_eq]
+  apply Finset.sum_le_sum
+  intro i hi
+  exact mul_le_mul_of_nonneg_right
+    (hprod weights hbound i)
+    (finiteComplexPositiveKernel_diagonal_nonneg K i).1
+
+
 end CRPCRD.Omnidirectional
