@@ -155,6 +155,6 @@ theorem finiteCross3_zero_state_finite_cancellation_iff
     rw [pow_two]
     module
   rw [hfactor]
-  simp [ht]
+  simp only [smul_eq_zero, ht, false_or]
 
 end CRPCRD.SpatialClosure
