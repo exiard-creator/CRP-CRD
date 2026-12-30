@@ -362,6 +362,43 @@ theorem finiteWeightedReferenceRoutedKernel_readout_covariant
   field_simp [hρ i, hρ j]
   <;> ring
 
+
+
+/-- The full sesquilinear detector pairing is invariant under arbitrary
+nonzero endpoint route rescalings when both detector slots are transformed
+contragrediently. This extends quadratic readout covariance to two
+independent input and output detector profiles.
+
+**Assumptions:** finite endpoint and feature sets, arbitrary complex
+features and route factors, nonzero route factors at every endpoint,
+nonnegative sampling weights, and arbitrary left and right detector
+profiles. -/
+theorem finiteWeightedReferenceRoutedKernel_bilinear_readout_covariant
+    {N M : ℕ} (φ : Fin N → Fin M → ℂ)
+    (τ ρ : Fin N → ℂ) (w : FiniteNonnegativeWeights N)
+    (hρ : ∀ i, ρ i ≠ 0) (a b : Fin N → ℂ) :
+    (∑ i, ∑ j,
+      star (a i / ρ i) *
+        finiteWeightedSampleKernel
+          (finiteReferenceRoutedKernel φ (fun k => ρ k * τ k)) w i j *
+        (b j / ρ j)) =
+    (∑ i, ∑ j,
+      star (a i) *
+        finiteWeightedSampleKernel
+          (finiteReferenceRoutedKernel φ τ) w i j *
+        b j) := by
+  classical
+  apply Finset.sum_congr rfl
+  intro i hi
+  apply Finset.sum_congr rfl
+  intro j hj
+  rw [finiteWeightedReferenceRoutedKernel_path_change
+    φ τ ρ w i j]
+  simp only [star_div, star_star]
+  field_simp [hρ i, hρ j]
+  <;> ring
+
+
 /-- Coherent reference routing and nonnegative sampling are
 compatible with rectangular isometric changes of the finite feature
 space. Thus a route-dependent reference fiber does not obstruct
