@@ -1323,4 +1323,35 @@ theorem finiteQuantumDensityRate_region_nonHermitian_control_volume_balance
               (finiteHermitianEdgeCurrent H ψ i j +
                 finiteHermitianEdgeCurrent H ψ j i)) := by ring
 
+
+/-- Complex-valued regional weak density-rate pairing is the
+edge-current pairing of the zero-extended complex test function.
+This extends the regional finite integration-by-parts identity from
+real tests to arbitrary complex tests, retaining both interior and
+boundary-crossing contributions in one formula.
+
+**Assumptions:** a finite vertex type, a Hermitian complex coupling
+matrix, an arbitrary complex amplitude and test function, and a
+finite vertex region. -/
+theorem finiteQuantumDensityRate_region_complex_test_function_integration_by_parts
+    {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ)
+    (hH : ∀ i j, H j i = star (H i j))
+    (φ : Fin n → ℂ) (S : Finset (Fin n)) :
+    (∑ i ∈ S, φ i *
+        (finiteQuantumDensityDerivative H ψ i : ℂ)) =
+      -((1 / 2 : ℝ) : ℂ) *
+        (∑ i, ∑ j,
+          ((if i ∈ S then φ i else 0) -
+            (if j ∈ S then φ j else 0)) *
+              (finiteHermitianEdgeCurrent H ψ i j : ℂ)) := by
+  have hre :=
+    finiteQuantumDensityRate_region_zeroExtended_test_function_pairing
+      H ψ hH (fun i => (φ i).re) S
+  have him :=
+    finiteQuantumDensityRate_region_zeroExtended_test_function_pairing
+      H ψ hH (fun i => (φ i).im) S
+  apply Complex.ext
+  · simpa [Complex.mul_re] using hre
+  · simpa [Complex.mul_im] using him
+
 end CRPCRD
