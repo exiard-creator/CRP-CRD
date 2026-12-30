@@ -605,6 +605,15 @@ theorem finiteWeightedSamplePositiveKernelChain_trace_eq_zero_iff_coordinatewise
         (finiteWeightedSamplePositiveKernelChain K weights) = 0 ↔
       ∀ i, (weights.map (fun w => w.value i)).prod = 0 ∨
         (K.kernel i i).re = 0 := by
+  have hprod : ∀ i,
+      0 ≤ (weights.map (fun w => w.value i)).prod := by
+    intro i
+    induction weights with
+    | nil =>
+        simp
+    | cons w ws ih =>
+        simp only [List.map_cons, List.prod_cons]
+        exact mul_nonneg (w.nonneg i) ih
   rw [finiteWeightedSamplePositiveKernelChain_trace_eq]
   constructor
   · intro htrace i
@@ -615,13 +624,11 @@ theorem finiteWeightedSamplePositiveKernelChain_trace_eq_zero_iff_coordinatewise
             (K.kernel j j).re := by
       exact Finset.single_le_sum
         (fun j hj => mul_nonneg
-          (List.prod_nonneg (List.map_nonneg_iff.mpr
-            (fun w hw => w.nonneg j)))
+          (hprod j)
           (finiteComplexPositiveKernel_diagonal_nonneg K j).1)
         (Finset.mem_univ i)
     have hprod : 0 ≤ (weights.map (fun w => w.value i)).prod :=
-      List.prod_nonneg (List.map_nonneg_iff.mpr
-        (fun w hw => w.nonneg i))
+      hprod i
     have hdiag : 0 ≤ (K.kernel i i).re :=
       (finiteComplexPositiveKernel_diagonal_nonneg K i).1
     have hzero :
