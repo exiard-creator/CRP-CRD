@@ -556,11 +556,6 @@ theorem finiteWeightedSamplePositiveKernelChain_kernel_eq_product_sample
       simp [finiteWeightedSamplePositiveKernelChain,
         finiteWeightedSampleKernel, Real.sqrt_one]
   | cons w ws ih =>
-      have htail :
-          0 ≤ (ws.map (fun v => v.value ·)).prod := by
-        -- This auxiliary expression is pointwise in the coordinate;
-        -- the coordinate-specific nonnegativity is established below.
-        exact le_of_eq rfl
       funext i j
       change
         (finiteWeightedSamplePositiveKernelChain
