@@ -507,7 +507,7 @@ theorem finiteModeDirichletEnergy_heat_antitone_all_spectral_values
       have hsum :
           0 ≤ Real.exp (-κ * t₁ * eigenvalue i) +
             Real.exp (-κ * t₂ * eigenvalue i) :=
-        add_nonneg hnonneg₂ hnonneg₁
+        add_nonneg hnonneg₁ hnonneg₂
       nlinarith [mul_nonneg hdiff hsum]
     have hweighted :=
       mul_le_mul_of_nonneg_left hsquare heig
@@ -538,7 +538,7 @@ theorem finiteModeDirichletEnergy_heat_antitone_all_spectral_values
       have hsum :
           0 ≤ Real.exp (-κ * t₂ * eigenvalue i) +
             Real.exp (-κ * t₁ * eigenvalue i) :=
-        add_nonneg hnonneg₁ hnonneg₂
+        add_nonneg hnonneg₂ hnonneg₁
       nlinarith [mul_nonneg hdiff hsum]
     have hweighted :=
       mul_le_mul_of_nonpos_left hsquare heig'
