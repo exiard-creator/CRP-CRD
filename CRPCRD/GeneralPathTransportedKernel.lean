@@ -229,7 +229,8 @@ theorem groupTransportedKernel_central_loop_factor
     dsimp [base]
     calc
       (ψ base)⁻¹ * z * ψ base =
-          (ψ base)⁻¹ * ψ base * z := by rw [hz]; group
+          (ψ base)⁻¹ * ψ base * z := by
+            rw [mul_assoc, hz (ψ base), ← mul_assoc]
       _ = z := by group
   calc
     groupTransportedKernel g ψ start ((pre ++ loop) ++ suffix) =
