@@ -598,6 +598,5 @@ theorem finiteDiagonalReduction_pairwise_hilbertSchmidt_distance_eq_iff_offDiago
       _ = (∑ i, Complex.normSq (K i i - L i i)) + 0 := by simp
       _ = ∑ i, ∑ j, Complex.normSq (K i j - L i j) := by
           rw [hpyth, htail]
-          ring
 
 end CRPCRD.Omnidirectional
