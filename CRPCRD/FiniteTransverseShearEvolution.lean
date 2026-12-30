@@ -131,4 +131,30 @@ theorem finiteCross3_mixed_finite_difference_eq_interaction
     simp [cross3, Pi.smul_apply] <;>
     ring
 
+
+/-- At a zero-shear initial state, a finite perturbation returns
+exactly to zero shear precisely when its first-order response is
+cancelled by the quadratic cross term. The nonzero-step hypothesis
+is essential: at step zero the final shear vanishes regardless of
+the perturbation.
+
+**Assumptions:** arbitrary real three-vectors and a nonzero real
+increment; no regularity or nondegeneracy of the input vectors. -/
+theorem finiteCross3_zero_state_finite_cancellation_iff
+    (gradρ dGradρ phase dPhase : Vec3) (t : ℝ)
+    (hzero : cross3 gradρ phase = 0) (ht : t ≠ 0) :
+    cross3 (gradρ + t • dGradρ) (phase + t • dPhase) = 0 ↔
+      finiteCross3FirstVariation gradρ dGradρ phase dPhase +
+        t • cross3 dGradρ dPhase = 0 := by
+  rw [finiteCross3_zero_state_increment gradρ dGradρ phase dPhase t hzero]
+  have hfactor :
+      t • finiteCross3FirstVariation gradρ dGradρ phase dPhase +
+          t ^ 2 • cross3 dGradρ dPhase =
+        t • (finiteCross3FirstVariation gradρ dGradρ phase dPhase +
+          t • cross3 dGradρ dPhase) := by
+    rw [pow_two]
+    module
+  rw [hfactor]
+  simp [ht]
+
 end CRPCRD.SpatialClosure
