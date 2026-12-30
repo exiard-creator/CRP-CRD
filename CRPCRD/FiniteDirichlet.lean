@@ -145,6 +145,36 @@ theorem finiteDirectionalDirichletForm_eq_zero_iff_positive_support_agreement
       simp
 
 
+
+/-- A profile-dependent translation that is constant across every
+positive-weight directed edge leaves the finite Dirichlet energy
+unchanged. Thus independent offsets may be chosen on distinct
+components of the undirected support graph; no global connectedness
+or symmetry assumption is needed.
+
+**Assumptions:** a finite vertex set, nonnegative directed edge
+weights, and an offset field agreeing at the endpoints of every
+strictly positive-weight edge. -/
+theorem finiteDirectionalDirichletForm_supportTranslation_invariant
+    {n : ℕ} (w : Fin n → Fin n → ℝ)
+    (f z : Fin n → ℝ)
+    (hw : ∀ i j, 0 ≤ w i j)
+    (hz : ∀ i j, 0 < w i j → z i = z j) :
+    finiteDirectionalDirichletForm w (fun i => f i + z i) =
+      finiteDirectionalDirichletForm w f := by
+  unfold finiteDirectionalDirichletForm
+  apply Finset.sum_congr rfl
+  intro i hi
+  apply Finset.sum_congr rfl
+  intro j hj
+  by_cases hzero : w i j = 0
+  · simp [hzero]
+  · have hpos : 0 < w i j :=
+      lt_of_le_of_ne (hw i j) (Ne.symm hzero)
+    rw [hz i j hpos]
+    ring
+
+
 /-- Relabeling the vertices of a finite weighted directed graph by
 any permutation leaves its Dirichlet energy unchanged, provided both
 the edge weights and the profile are transported by that same
