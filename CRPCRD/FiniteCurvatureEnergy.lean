@@ -1137,7 +1137,7 @@ theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_energy_eq_iff_
           D.d (finiteConnectionVelocity D (η k) (coupling k)
             (curvature k) (source k)))
     (hmn : m ≤ n)
-    (hstep_nonpos : ∀ k, m ≤ k → k < n,
+    (hstep_nonpos : ∀ k, m ≤ k → k < n →
       2 * τ k *
           (-(η k) * ‖D.codifferential (curvature k)‖ ^ 2 +
             coupling k *
