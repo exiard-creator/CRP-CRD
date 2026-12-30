@@ -213,8 +213,10 @@ theorem finiteReferenceRoutedKernel_diagonal_path_invariant_iff_unit
                 rw [← hscale]
         _ = 0 := sub_self _
     rcases mul_eq_zero.mp hfactor with hunit | hzero
-    · exact_mod_cast hunit
-    · exact (hdiag i) hzero
+    · have hreal : Complex.normSq (ρ i) - 1 = 0 := by
+        exact_mod_cast hunit
+      exact sub_eq_zero.mp hreal
+    · exact absurd hzero (hdiag i)
   · intro hunit i
     exact finiteReferenceRoutedKernel_diagonal_path_invariant
       φ τ ρ hunit i
