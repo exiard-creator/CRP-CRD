@@ -398,7 +398,6 @@ theorem finiteCovariantCirculationFrom_gauge_invariant
     rw [finitePhaseIncrementSumFrom_eq_endpoint_difference,
       finitePhaseIncrementSumFrom_eq_endpoint_difference,
       finitePhaseIncrementSumFrom_eq_endpoint_difference]
-    simp only [Nat.add_assoc]
     ring
   have hconnection :
       finiteConnectionIncrementSumFrom
