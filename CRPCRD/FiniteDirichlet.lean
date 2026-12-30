@@ -576,6 +576,62 @@ theorem finiteDirectionalDirichletCrossTerm_antisymmetric_weight_perturbation_in
           rw [hzero]
           ring
 
+/-- The polarized cross-difference pairing of two finite profiles
+depends only on the symmetric part of arbitrary directed edge weights.
+This is the bilinear counterpart of the symmetric-weight
+representation of the quadratic Dirichlet energy, and applies to
+signed weights without positivity or graph-connectivity assumptions.
+
+**Assumptions:** a finite vertex set, two real profiles, and arbitrary
+real directed edge weights. -/
+theorem finiteDirectionalDirichletCrossTerm_eq_symmetrized_weights
+    {n : ℕ} (w : Fin n → Fin n → ℝ)
+    (f g : Fin n → ℝ) :
+    (∑ i, ∑ j,
+      w i j * (f i - f j) * (g i - g j)) =
+      (1 / 2 : ℝ) * ∑ i, ∑ j,
+        (w i j + w j i) * (f i - f j) * (g i - g j) := by
+  have hswap :
+      (∑ i, ∑ j,
+        w j i * (f i - f j) * (g i - g j)) =
+      ∑ i, ∑ j,
+        w i j * (f i - f j) * (g i - g j) := by
+    calc
+      (∑ i, ∑ j,
+          w j i * (f i - f j) * (g i - g j)) =
+        ∑ j, ∑ i,
+          w j i * (f i - f j) * (g i - g j) := by
+            rw [Finset.sum_comm]
+      _ = ∑ i, ∑ j,
+          w i j * (f i - f j) * (g i - g j) := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            apply Finset.sum_congr rfl
+            intro j hj
+            ring
+  have hsplit :
+      (∑ i, ∑ j,
+        (w i j + w j i) * (f i - f j) * (g i - g j)) =
+      (∑ i, ∑ j,
+        w i j * (f i - f j) * (g i - g j)) +
+      (∑ i, ∑ j,
+        w j i * (f i - f j) * (g i - g j)) := by
+    calc
+      (∑ i, ∑ j,
+          (w i j + w j i) * (f i - f j) * (g i - g j)) =
+        ∑ i, ((∑ j, w i j * (f i - f j) * (g i - g j)) +
+          ∑ j, w j i * (f i - f j) * (g i - g j)) := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            rw [← Finset.sum_add_distrib]
+            apply Finset.sum_congr rfl
+            intro j hj
+            ring
+      _ = _ := Finset.sum_add_distrib
+  rw [hsplit, hswap]
+  ring
+
+
 
 /-- On a strongly connected positive-support directed graph, zero
 finite Dirichlet energy is equivalent to global constancy of the
