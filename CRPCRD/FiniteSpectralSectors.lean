@@ -1153,7 +1153,7 @@ theorem finiteModeCoupling_implicitMidpoint_weightedEnergy_eq
     (hweightedSkew : ∀ i j, w i * V i j = -(w j * V j i))
     (hstep : ∀ i,
       xNext i - x i =
-        τ * finiteModeCoupling V (fun j => (xNext j + x j) / 2)) :
+        τ * finiteModeCoupling V (fun j => (xNext j + x j) / 2) i) :
     (∑ i : Fin n, w i * xNext i ^ 2) =
       ∑ i : Fin n, w i * x i ^ 2 := by
   classical
