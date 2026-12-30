@@ -906,4 +906,46 @@ theorem finiteHolonomyFeedback_fullyVarying_channel_product_block_factorization
     A₀ damping returned Φ start vertices τ η coupling b hclosed
 
 
+/-- The fully varying finite-channel holonomy product is invariant under
+a bijective relabeling of its channel indices. Channelwise time steps,
+damping coefficients, source couplings, and both edge cochains are
+transported along the inverse relabeling, so the resulting product is
+exactly the same complex number.
+
+**Assumptions:** a finite channel index type, a permutation of that
+type, a common closed finite path, a common initial connection and
+temporal-gauge potential, and arbitrary real channel parameters and
+edge cochains. -/
+theorem finiteHolonomyFeedback_fullyVarying_channel_product_reindex
+    {V ι : Type*} [DecidableEq ι]
+    (A₀ : DiscreteConnection V)
+    (damping returned : ι → DiscreteConnection V)
+    (Φ : DiscreteGaugeParameter V)
+    (start : V) (vertices : List V)
+    (τ η coupling : ι → ℝ)
+    (e : ι ≃ ι) (s : Finset ι)
+    (hclosed : discretePathEndpoint start vertices = start) :
+    (∏ k ∈ s,
+      discretePathHolonomy
+        (finiteAffineConnection A₀
+          (finiteHolonomyFeedbackVelocity (η k) (coupling k)
+            (damping k) (returned k) Φ) (τ k))
+        start vertices) =
+    (∏ k ∈ s.map e.toEmbedding,
+      discretePathHolonomy
+        (finiteAffineConnection A₀
+          (finiteHolonomyFeedbackVelocity (η (e.symm k)) (coupling (e.symm k))
+            (damping (e.symm k)) (returned (e.symm k)) Φ)
+          (τ (e.symm k)))
+        start vertices) := by
+  classical
+  rw [finiteHolonomyFeedback_fullyVarying_channel_product
+    A₀ damping returned Φ start vertices τ η coupling s hclosed]
+  rw [finiteHolonomyFeedback_fullyVarying_channel_product
+    A₀ (damping ∘ e.symm) (returned ∘ e.symm) Φ start vertices
+    (τ ∘ e.symm) (η ∘ e.symm) (coupling ∘ e.symm)
+    (s.map e.toEmbedding) hclosed]
+  simp [Finset.sum_map]
+
+
 end CRPCRD.Omnidirectional
