@@ -1185,4 +1185,72 @@ theorem finiteHermitianEdgeCurrent_universal_antisymmetric_iff_hermitian
   · intro hH ψ i j
     exact finiteHermitianEdgeCurrent_antisymmetric H ψ hH i j
 
+
+
+/-- For an arbitrary complex coupling, the total density-rate change
+inside a finite region splits into an outward boundary flux and an
+internal non-antisymmetric current defect. The latter is the symmetric
+part of the directed edge current restricted to pairs entirely inside
+the region. Thus non-Hermiticity contributes an explicit internal
+source/sink term in addition to transport across the boundary.
+
+**Assumptions:** a finite vertex type, an arbitrary complex coupling
+matrix and amplitude, and an arbitrary finite vertex region. -/
+theorem finiteQuantumDensityRate_region_nonHermitian_control_volume_balance
+    {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ)
+    (S : Finset (Fin n)) :
+    (∑ i ∈ S, finiteQuantumDensityDerivative H ψ i) =
+      -finiteCutFlux (finiteHermitianEdgeCurrent H ψ) S -
+        (1 / 2 : ℝ) *
+          (∑ i ∈ S, ∑ j ∈ S,
+            (finiteHermitianEdgeCurrent H ψ i j +
+              finiteHermitianEdgeCurrent H ψ j i)) := by
+  classical
+  have hregional :=
+    finiteQuantumDensityRate_region_weighted_internal_boundary_decomposition
+      H ψ (fun _ => 1) S
+  have hregional' :
+      (∑ i ∈ S, finiteQuantumDensityDerivative H ψ i) =
+        -(∑ i ∈ S, ∑ j ∈ S, finiteHermitianEdgeCurrent H ψ i j) -
+          finiteCutFlux (finiteHermitianEdgeCurrent H ψ) S := by
+    simpa [finiteCutFlux] using hregional
+  have hswap :
+      (∑ i ∈ S, ∑ j ∈ S,
+        finiteHermitianEdgeCurrent H ψ j i) =
+      ∑ i ∈ S, ∑ j ∈ S, finiteHermitianEdgeCurrent H ψ i j := by
+    rw [Finset.sum_comm]
+  have hinternal :
+      (∑ i ∈ S, ∑ j ∈ S, finiteHermitianEdgeCurrent H ψ i j) =
+        (1 / 2 : ℝ) *
+          (∑ i ∈ S, ∑ j ∈ S,
+            (finiteHermitianEdgeCurrent H ψ i j +
+              finiteHermitianEdgeCurrent H ψ j i)) := by
+    calc
+      (∑ i ∈ S, ∑ j ∈ S, finiteHermitianEdgeCurrent H ψ i j) =
+          (1 / 2 : ℝ) *
+            ((∑ i ∈ S, ∑ j ∈ S,
+                finiteHermitianEdgeCurrent H ψ i j) +
+              ∑ i ∈ S, ∑ j ∈ S,
+                finiteHermitianEdgeCurrent H ψ i j) := by ring
+      _ = (1 / 2 : ℝ) *
+            (∑ i ∈ S, ∑ j ∈ S,
+              (finiteHermitianEdgeCurrent H ψ i j +
+                finiteHermitianEdgeCurrent H ψ j i)) := by
+          congr 1
+          simp only [Finset.sum_add_distrib]
+          rw [hswap]
+  rw [hinternal] at hregional'
+  calc
+    (∑ i ∈ S, finiteQuantumDensityDerivative H ψ i) =
+        -(1 / 2 : ℝ) *
+            (∑ i ∈ S, ∑ j ∈ S,
+              (finiteHermitianEdgeCurrent H ψ i j +
+                finiteHermitianEdgeCurrent H ψ j i)) -
+          finiteCutFlux (finiteHermitianEdgeCurrent H ψ) S := hregional'
+    _ = -finiteCutFlux (finiteHermitianEdgeCurrent H ψ) S -
+          (1 / 2 : ℝ) *
+            (∑ i ∈ S, ∑ j ∈ S,
+              (finiteHermitianEdgeCurrent H ψ i j +
+                finiteHermitianEdgeCurrent H ψ j i)) := by ring
+
 end CRPCRD
