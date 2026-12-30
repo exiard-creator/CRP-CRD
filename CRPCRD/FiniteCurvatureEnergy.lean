@@ -1375,10 +1375,11 @@ theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_energy_increas
           ∑ j in Finset.range (n - m), balance (m + j) := by
       exact Finset.single_le_sum (fun j hj => hnonneg j hj) hjmem
     have hindex : m + (k - m) = k := Nat.add_sub_of_le hmk
+    have hkpos' : 0 < balance (m + (k - m)) := by
+      simpa [hindex, balance] using hkpos
     have hsumpos :
-        0 < ∑ j in Finset.range (n - m), balance (m + j) := by
-      rw [← hindex] at hsingle
-      exact lt_of_lt_of_le (by simpa [balance] using hkpos) hsingle
+        0 < ∑ j in Finset.range (n - m), balance (m + j) :=
+      lt_of_lt_of_le hkpos' hsingle
     rw [hledger]
     linarith
 
