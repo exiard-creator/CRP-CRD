@@ -289,9 +289,9 @@ theorem discreteFanCurvature_boundary_subdivision_defect
     rw [hA anchor w, hA u v]
     ring
   have hnew := discreteFanCurvature_concat_split
-    A anchor (xs ++ [u]) w (v :: ys)
+    A anchor xs u (w :: v :: ys)
   have hold := discreteFanCurvature_concat_split
-    A anchor (xs ++ [u]) u (v :: ys)
+    A anchor xs u (v :: ys)
   have hnewTail :
       discreteFanCurvature A anchor (w :: v :: ys) =
         discreteTriangleCurvature A anchor w v +
