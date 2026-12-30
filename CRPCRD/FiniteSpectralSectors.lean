@@ -3806,7 +3806,7 @@ theorem finiteModeDiscardedTailEnergy_heat_monotone_all_profiles_iff
         finiteModeDiscardedTailEnergy eigenvalue
           (finiteModeHeatEvolution κ s eigenvalue f) P) ↔
       0 ≤ κ ∨ ∀ i, ¬ P i → eigenvalue i = 0 := by
-  have htail (u : ℝ) :
+  have htail (f : Fin n → ℝ) (u : ℝ) :
       finiteModeDiscardedTailEnergy eigenvalue
           (finiteModeHeatEvolution κ u eigenvalue f) P =
         finiteModeRetainedEnergy eigenvalue
@@ -3824,7 +3824,7 @@ theorem finiteModeDiscardedTailEnergy_heat_monotone_all_profiles_iff
             finiteModeRetainedEnergy eigenvalue
               (finiteModeHeatEvolution κ s eigenvalue f) (fun i => ¬ P i) := by
       intro f s t hst
-      rw [← htail t, ← htail s]
+      rw [← htail f t, ← htail f s]
       exact hmono f s t hst
     exact
       (finiteModeRetainedEnergy_heat_monotone_all_profiles_iff
@@ -3833,12 +3833,12 @@ theorem finiteModeDiscardedTailEnergy_heat_monotone_all_profiles_iff
     · have hret :=
         (finiteModeRetainedEnergy_heat_monotone_all_profiles_iff
           κ eigenvalue (fun i => ¬ P i)).mpr (Or.inl hκ)
-      rw [htail t, htail s]
+      rw [htail f t, htail f s]
       exact hret f s t hst
     · have hret :=
         (finiteModeRetainedEnergy_heat_monotone_all_profiles_iff
           κ eigenvalue (fun i => ¬ P i)).mpr (Or.inr hzero)
-      rw [htail t, htail s]
+      rw [htail f t, htail f s]
       exact hret f s t hst
 
 
