@@ -244,38 +244,25 @@ theorem finiteTransitionCocycle_same_factorization_iff_nonzero_global_scalar
     (hf : ∀ i j, g i j = f i * (f j)⁻¹)
     (hh : ∀ i j, g i j = h i * (h j)⁻¹)
     (hf0 : ∀ i, f i ≠ 0) (hh0 : ∀ i, h i ≠ 0) :
-    (∀ i j, f i * (f j)⁻¹ = h i * (h j)⁻¹) ↔
-      ∃ c : ℂ, c ≠ 0 ∧ ∀ i, h i = f i * c := by
-  constructor
-  · intro hsame
-    let c : ℂ := h 0 * (f 0)⁻¹
-    have hc : c ≠ 0 := by
-      dsimp [c]
-      exact mul_ne_zero (hh0 0) (inv_ne_zero (hf0 0))
-    refine ⟨c, hc, ?_⟩
-    intro i
-    have hratio := hsame i 0
-    have hcross : f i * h 0 = h i * f 0 := by
-      dsimp at hratio ⊢
-      field_simp [hf0 0, hh0 0] at hratio ⊢
-      nlinarith [hratio]
+    ∃ c : ℂ, c ≠ 0 ∧ ∀ i, h i = f i * c := by
+  let c : ℂ := h 0 * (f 0)⁻¹
+  have hc : c ≠ 0 := by
     dsimp [c]
-    calc
-      h i = h i * (f 0 * (f 0)⁻¹) := by
-        rw [mul_inv_cancel₀ (hf0 0)]
-        ring
-      _ = (h i * f 0) * (f 0)⁻¹ := by ring
-      _ = (f i * h 0) * (f 0)⁻¹ := by rw [← hcross]
-      _ = f i * (h 0 * (f 0)⁻¹) := by ring
-  · rintro ⟨c, hc, hfactor⟩ i j
-    rw [hfactor i, hfactor j]
-    have hfc : f j * c ≠ 0 := mul_ne_zero (hf0 j) hc
-    calc
-      (f i * c) * (f j * c)⁻¹ =
-          (f i * c) * ((f j)⁻¹ * c⁻¹) := by
-            rw [mul_inv_rev]
-      _ = f i * (f j)⁻¹ := by
-            rw [mul_assoc, mul_assoc, mul_inv_cancel₀ hc]
-            ring
+    exact mul_ne_zero (hh0 0) (inv_ne_zero (hf0 0))
+  refine ⟨c, hc, ?_⟩
+  intro i
+  have hratio : f i * (f 0)⁻¹ = h i * (h 0)⁻¹ := by
+    rw [← hf i 0, ← hh i 0]
+  have hcross : f i * h 0 = h i * f 0 := by
+    field_simp [hf0 0, hh0 0] at hratio
+    nlinarith [hratio]
+  dsimp [c]
+  calc
+    h i = h i * (f 0 * (f 0)⁻¹) := by
+      rw [mul_inv_cancel₀ (hf0 0)]
+      ring
+    _ = (h i * f 0) * (f 0)⁻¹ := by ring
+    _ = (f i * h 0) * (f 0)⁻¹ := by rw [← hcross]
+    _ = f i * (h 0 * (f 0)⁻¹) := by ring
 
 end CRPCRD.Omnidirectional
