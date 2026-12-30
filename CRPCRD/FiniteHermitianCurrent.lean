@@ -510,8 +510,15 @@ theorem finiteQuantumDensityDerivative_localPhaseGauge_invariant
           (-Complex.I * finiteHamiltonianAction H ψ i) := by
     rw [haction]
     simp only [star_mul]
-    rw [hg i]
-    ring
+    calc
+      star (ψ i) * star (g i) *
+            (-Complex.I * (g i * finiteHamiltonianAction H ψ i)) =
+          (star (g i) * g i) *
+            (star (ψ i) * (-Complex.I * finiteHamiltonianAction H ψ i)) := by
+              ring
+      _ = star (ψ i) * (-Complex.I * finiteHamiltonianAction H ψ i) := by
+            rw [hg i]
+            ring
   unfold finiteQuantumDensityDerivative finiteSchrodingerDerivative
   exact congrArg (fun z : ℂ => 2 * z.re) hterm
 
