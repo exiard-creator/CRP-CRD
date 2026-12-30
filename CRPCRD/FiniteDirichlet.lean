@@ -362,4 +362,47 @@ theorem finiteDirectionalDirichletForm_polarization_identity
 
 
 
+/-- The finite directed Dirichlet form of an arbitrary real linear
+combination of two profiles has an exact quadratic expansion into the
+two individual energies and their weighted cross-difference term.
+This identifies the full two-dimensional quadratic form, not merely
+the special sum/difference identity.
+
+**Assumptions:** a finite vertex set, arbitrary real directed edge
+weights, two real profiles, and arbitrary real coefficients. No sign,
+symmetry, connectivity, or normalization condition is imposed. -/
+theorem finiteDirectionalDirichletForm_two_profile_quadratic_expansion
+    {n : ℕ} (w : Fin n → Fin n → ℝ)
+    (f g : Fin n → ℝ) (a b : ℝ) :
+    finiteDirectionalDirichletForm w
+        (fun i => a * f i + b * g i) =
+      a ^ 2 * finiteDirectionalDirichletForm w f +
+        b ^ 2 * finiteDirectionalDirichletForm w g +
+          (2 * a * b) * (∑ i, ∑ j,
+            w i j * (f i - f j) * (g i - g j)) := by
+  unfold finiteDirectionalDirichletForm
+  calc
+    (∑ i, ∑ j,
+        w i j *
+          ((a * f i + b * g i) - (a * f j + b * g j)) ^ 2) =
+      ∑ i, ∑ j,
+        (a ^ 2 * (w i j * (f i - f j) ^ 2) +
+          b ^ 2 * (w i j * (g i - g j) ^ 2) +
+          (2 * a * b) *
+            (w i j * (f i - f j) * (g i - g j))) := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          apply Finset.sum_congr rfl
+          intro j hj
+          ring
+    _ = (a ^ 2 * (∑ i, ∑ j, w i j * (f i - f j) ^ 2)) +
+        (b ^ 2 * (∑ i, ∑ j, w i j * (g i - g j) ^ 2)) +
+          (2 * a * b) *
+            (∑ i, ∑ j,
+              w i j * (f i - f j) * (g i - g j)) := by
+          simp only [Finset.sum_add_distrib, Finset.mul_sum]
+          ring
+
+
+
 end CRPCRD.Omnidirectional
