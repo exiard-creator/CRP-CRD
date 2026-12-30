@@ -706,4 +706,53 @@ theorem finiteCurvatureEnergy_explicitEuler_interval_nonincreasing_iff_interval_
   rw [hfinal]
   constructor <;> intro h <;> linarith
 
+
+/-- Global monotonicity of a forced explicit-Euler curvature trajectory
+is equivalent to nonpositivity of the exact energy-ledger contribution
+at every individual update. This removes any spectral-gap, sign, or
+small-step assumptions: arbitrary time-varying steps and source
+couplings are allowed, and the criterion is both necessary and
+sufficient rather than merely a cumulative finite-horizon bound.
+
+**Assumptions:** real inner-product spaces with the specified
+curvature/codifferential adjunction, fixed damping, arbitrary
+time-varying real step sizes and source couplings, and an
+explicit-Euler trajectory. -/
+theorem finiteCurvatureEnergy_explicitEuler_global_nonincreasing_iff_each_step_balance_nonpositive
+    {A F : Type*}
+    [NormedAddCommGroup A] [InnerProductSpace ℝ A]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    (D : FiniteCurvatureAdjunction A F)
+    (η : ℝ) (τ coupling : ℕ → ℝ)
+    (curvature : ℕ → F) (source : ℕ → A)
+    (hupdate : ∀ k,
+      curvature (k + 1) =
+        curvature k + τ k •
+          D.d (finiteConnectionVelocity D η (coupling k)
+            (curvature k) (source k))) :
+    (∀ m n, m ≤ n → ‖curvature n‖ ^ 2 ≤ ‖curvature m‖ ^ 2) ↔
+      (∀ k,
+        2 * τ k *
+            (-η * ‖D.codifferential (curvature k)‖ ^ 2 +
+              coupling k *
+                (inner (D.codifferential (curvature k)) (source k) : ℝ)) +
+          (τ k) ^ 2 *
+            ‖D.d (finiteConnectionVelocity D η (coupling k)
+              (curvature k) (source k))‖ ^ 2 ≤ 0) := by
+  constructor
+  · intro hmono k
+    have hinterval :=
+      finiteCurvatureEnergy_explicitEuler_interval_nonincreasing_iff_interval_balance_nonpositive
+        D η k (k + 1) τ coupling curvature source hupdate (Nat.le_succ k)
+    have hstep := hinterval.mp (hmono k (k + 1) (Nat.le_succ k))
+    simpa using hstep
+  · intro hstep m n hmn
+    have hinterval :=
+      finiteCurvatureEnergy_explicitEuler_interval_nonincreasing_iff_interval_balance_nonpositive
+        D η m n τ coupling curvature source hupdate hmn
+    apply hinterval.mpr
+    apply Finset.sum_nonpos
+    intro j hj
+    exact hstep (m + j)
+
 end CRPCRD
