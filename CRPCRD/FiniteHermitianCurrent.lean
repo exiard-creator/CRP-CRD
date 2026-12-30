@@ -250,6 +250,77 @@ theorem finiteQuantumDensityRate_region_complement
     finiteHermitianCurrent_cutFlux_complement H ψ hH S]
   ring
 
+
+/-- Discrete integration by parts for the Hermitian quantum current:
+the pairing of the density rate with any real vertex test function
+equals one half of the edge-current pairing with the test-function
+difference. This is the finite-graph weak form of the continuity
+equation.
+
+**Assumptions:** a finite vertex set, a Hermitian coupling matrix,
+an arbitrary complex amplitude, and an arbitrary real test function.
+-/
+theorem finiteQuantumDensityRate_weighted_test_function_integration_by_parts
+    {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ)
+    (hH : ∀ i j, H j i = star (H i j))
+    (φ : Fin n → ℝ) :
+    (∑ i, φ i * finiteQuantumDensityDerivative H ψ i) =
+      -(1 / 2 : ℝ) *
+        (∑ i, ∑ j,
+          (φ i - φ j) * finiteHermitianEdgeCurrent H ψ i j) := by
+  let J := finiteHermitianEdgeCurrent H ψ
+  have hlocal (i : Fin n) :
+      finiteQuantumDensityDerivative H ψ i =
+        -finiteHermitianCurrentDivergence H ψ i := by
+    have h := finiteQuantumContinuityEquation H ψ i
+    change finiteQuantumDensityDerivative H ψ i +
+      finiteHermitianCurrentDivergence H ψ i = 0 at h
+    linarith
+  have hdiv :
+      (∑ i, φ i * finiteHermitianCurrentDivergence H ψ i) =
+        ∑ i, ∑ j, φ i * J i j := by
+    unfold finiteHermitianCurrentDivergence
+    simp [J, Finset.mul_sum]
+  have hswap :
+      (∑ i, ∑ j, φ j * J i j) =
+        ∑ i, ∑ j, φ i * J j i := by
+    rw [Finset.sum_comm]
+  have hreverse :
+      (∑ i, ∑ j, φ i * J j i) =
+        -(∑ i, ∑ j, φ i * J i j) := by
+    calc
+      (∑ i, ∑ j, φ i * J j i) =
+          ∑ i, ∑ j, φ i * (-J i j) := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            apply Finset.sum_congr rfl
+            intro j hj
+            rw [finiteHermitianEdgeCurrent_antisymmetric H ψ hH i j]
+      _ = -(∑ i, ∑ j, φ i * J i j) := by
+            simp [Finset.sum_neg_distrib]
+  have hpair :
+      (∑ i, ∑ j, (φ i - φ j) * J i j) =
+        2 * (∑ i, ∑ j, φ i * J i j) := by
+    calc
+      (∑ i, ∑ j, (φ i - φ j) * J i j) =
+          (∑ i, ∑ j, φ i * J i j) -
+            (∑ i, ∑ j, φ j * J i j) := by
+              simp [sub_mul, Finset.sum_sub_distrib]
+      _ = (∑ i, ∑ j, φ i * J i j) -
+            (-(∑ i, ∑ j, φ i * J i j)) := by
+              rw [hswap, hreverse]
+      _ = 2 * (∑ i, ∑ j, φ i * J i j) := by ring
+  calc
+    (∑ i, φ i * finiteQuantumDensityDerivative H ψ i) =
+        -(∑ i, φ i * finiteHermitianCurrentDivergence H ψ i) := by
+          simp_rw [hlocal]
+          simp [Finset.sum_neg_distrib]
+    _ = -(∑ i, ∑ j, φ i * J i j) := by rw [hdiv]
+    _ = -(1 / 2 : ℝ) *
+          (∑ i, ∑ j, (φ i - φ j) * J i j) := by
+            rw [hpair]
+            ring
+
 end
 
 end CRPCRD
