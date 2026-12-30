@@ -6530,6 +6530,49 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_two_graph_pairing
                   rw [hsum]
 
 
+/-- Exact criterion for reciprocity between solutions of two
+possibly different finite weighted-graph Schrödinger operators.
+Cross-pairing symmetry holds precisely when the potential/shift
+mismatch and the weighted-edge mismatch cancel in the associated
+bilinear defect. Thus equality of the two operators is sufficient,
+but not necessary: nonzero operator differences may still cancel on
+the particular pair of solutions.
+
+**Assumptions:** a common finite vertex type; two symmetric
+nonnegative weighted graphs; arbitrary real shifts, sources, and
+candidate solutions satisfying their respective coordinatewise
+resolvent equations. No connectedness, invertibility, or equality of
+the graph coefficients is assumed. -/
+theorem finiteWeightedGraphP123Schrodinger_resolvent_reciprocity_iff_operator_defect_cancellation
+    {n : ℕ} (G W : FiniteWeightedGraphP123 n) (c d : ℝ)
+    (f g x y : Fin n → ℝ)
+    (hx : ∀ i,
+      c * x i +
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i) = f i)
+    (hy : ∀ i,
+      d * y i +
+        (W.potential i * y i +
+          finiteWeightedGraphP123LaplacianAction W y i) = g i) :
+    (∑ i, y i * f i) = (∑ i, x i * g i) ↔
+      (∑ i, ((c - d) +
+        (G.potential i - W.potential i)) * x i * y i) +
+        (1 / 2 : ℝ) *
+          (∑ i, ∑ j,
+            (G.kappa i j - W.kappa i j) *
+              (x i - x j) * (y i - y j)) = 0 := by
+  have hpair :=
+    finiteWeightedGraphP123Schrodinger_resolvent_two_graph_pairing
+      G W c d f g x y hx hy
+  constructor
+  · intro hrec
+    rw [hpair] at hrec
+    linarith
+  · intro hdefect
+    rw [hpair, hdefect]
+    ring
+
+
 /-- Green reciprocity for two finite weighted-graph Schrödinger
 resolvents with the same operator. Pairing the solution of either
 source equation against the other source gives the same scalar.
