@@ -45,6 +45,36 @@ theorem finiteTransitionCocycle_is_coboundary
     _ = g i 0 * star (g j 0) := by
       rw [hcompose i j 0]
 
+/-- Under unitary normalization at the reference patch, the full
+triple-composition law is equivalent to reconstruction of every
+transition from the two reference-relative frame factors. This gives
+an exact finite algebraic characterization of when the transition
+system is a reference-based coboundary.
+
+**Assumptions:** a finite nonempty patch index, a complex transition
+system, and unitary normalization of each transition to the reference
+patch. -/
+theorem finiteTransitionCocycle_composition_iff_reference_factorization
+    {N : ℕ} [NeZero N] (g : FiniteTransitionSystem N)
+    (hunit : ∀ j, g j 0 * star (g j 0) = 1) :
+    (∀ i j k, g i j * g j k = g i k) ↔
+      ∀ i j, g i j = g i 0 * star (g j 0) := by
+  constructor
+  · intro hcompose
+    exact finiteTransitionCocycle_is_coboundary g hcompose hunit
+  · intro hfactor i j k
+    rw [hfactor i j, hfactor j k]
+    have hunit' : star (g j 0) * g j 0 = 1 := by
+      simpa [mul_comm] using hunit j
+    calc
+      (g i 0 * star (g j 0)) *
+          (g j 0 * star (g k 0)) =
+        g i 0 * (star (g j 0) * g j 0) *
+          star (g k 0) := by ring
+      _ = g i 0 * star (g k 0) := by rw [hunit']; ring
+      _ = g i k := by rw [← hfactor i k]
+
+
 /-- In the reference frame, all transition factors become the
 identity after removing the recovered local frame factors. -/
 theorem finiteTransitionCocycle_trivialized
