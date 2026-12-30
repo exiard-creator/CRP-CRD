@@ -6969,6 +6969,63 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_energy_bound_eq_iff_pointwi
 
 
 
+/-- Strictness criterion for the finite weighted-graph Schrödinger
+resolvent energy estimate. The source-solution pairing exceeds the
+coercive baseline exactly when the solution activates either a vertex
+whose shifted on-site coefficient is strictly above the baseline, or
+an edge of positive weight across which the solution is nonconstant.
+
+**Assumptions:** a finite undirected weighted graph with symmetric
+nonnegative edge weights, a real shift and baseline, a pointwise
+lower bound on every shifted on-site coefficient, and a real solution
+of the coordinatewise inhomogeneous resolvent equation. No
+connectedness or strict positivity of all edge weights is required. -/
+theorem finiteWeightedGraphP123Schrodinger_resolvent_energy_bound_strict_iff_active_defect
+    {n : ℕ} (G : FiniteWeightedGraphP123 n) (c δ : ℝ)
+    (hdiag : ∀ i : Fin n, δ ≤ c + G.potential i)
+    (f x : Fin n → ℝ)
+    (hsolve : ∀ i,
+      c * x i +
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i) = f i) :
+    δ * (∑ i, (x i) ^ 2) < ∑ i, x i * f i ↔
+      (∃ i, c + G.potential i > δ ∧ x i ≠ 0) ∨
+        (∃ i j, 0 < G.kappa i j ∧ x i ≠ x j) := by
+  classical
+  have hbound :=
+    finiteWeightedGraphP123Schrodinger_resolvent_solution_energy_bound
+      G c δ hdiag f x hsolve
+  have hsat :=
+    finiteWeightedGraphP123Schrodinger_resolvent_energy_bound_eq_iff_pointwise_saturation
+      G c δ hdiag f x hsolve
+  constructor
+  · intro hstrict
+    by_contra hinactive
+    have hvertex : ∀ i, c + G.potential i > δ → x i = 0 := by
+      intro i hi
+      by_contra hxi
+      exact hinactive (Or.inl ⟨i, hi, hxi⟩)
+    have hedge : ∀ i j, 0 < G.kappa i j → x i = x j := by
+      intro i j hij
+      by_contra hneq
+      exact hinactive (Or.inr ⟨i, j, hij, hneq⟩)
+    have heq :
+        δ * (∑ i, (x i) ^ 2) = ∑ i, x i * f i :=
+      hsat.mpr ⟨hvertex, hedge⟩
+    linarith
+  · intro hactive
+    have hne :
+        δ * (∑ i, (x i) ^ 2) ≠ ∑ i, x i * f i := by
+      intro heq
+      have hs := hsat.mp heq
+      rcases hactive with hvertex | hedge
+      · obtain ⟨i, hi, hxi⟩ := hvertex
+        exact hxi (hs.1 i hi)
+      · obtain ⟨i, j, hij, hneq⟩ := hedge
+        exact hneq (hs.2 i j hij)
+    exact lt_of_le_of_ne hbound hne
+
+
 /-- Under a strictly positive shifted on-site coefficient, the
 source-solution pairing for the finite weighted-graph Schrödinger
 resolvent is strictly positive exactly when the source is nonzero.
