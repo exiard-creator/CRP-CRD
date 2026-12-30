@@ -122,7 +122,8 @@ theorem groupTransportedKernel_cancel_endpoint_spur
     dsimp
     rw [pathTransport_edge_roundtrip g hinv
       (pathTransport g start vertices).2 next]
-    simp
+    simp only [one_mul]
+    rfl
   unfold groupTransportedKernel
   rw [hpath]
 
