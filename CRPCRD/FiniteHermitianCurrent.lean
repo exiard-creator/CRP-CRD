@@ -562,7 +562,7 @@ theorem finiteHermitianEdgeCurrent_commonScalar_scale
     simp only [star_mul]
     ring
   have him : (star c * c).im = 0 := by
-    simp [Complex.mul_im, Complex.star_def]
+    simp [Complex.mul_im, Complex.star_def] <;> ring
   unfold finiteHermitianEdgeCurrent
   rw [hfactor]
   simp only [Complex.mul_im, him, zero_mul, add_zero]
