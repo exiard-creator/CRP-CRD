@@ -152,6 +152,30 @@ theorem finiteReferenceRoutedKernel_diagonal_path_invariant
           ring
 
 
+/-- The diagonal population of a reference-routed Gram kernel
+scales by the squared magnitude of the endpoint route factor. Unlike
+the unit-phase invariance statement, this identity allows arbitrary
+complex route factors and quantifies exactly how non-unit transport
+changes the local population.
+
+**Assumptions:** finite endpoint and feature sets, arbitrary complex
+features and route factors, and one endpoint. No normalization or
+unit-modulus condition is imposed on the route factor. -/
+theorem finiteReferenceRoutedKernel_diagonal_scale {N M : ℕ}
+    (φ : Fin N → Fin M → ℂ) (τ ρ : Fin N → ℂ)
+    (i : Fin N) :
+    finiteReferenceRoutedKernel φ (fun a => ρ a * τ a) i i =
+      (Complex.normSq (ρ i) : ℂ) *
+        finiteReferenceRoutedKernel φ τ i i := by
+  rw [finiteReferenceRoutedKernel_path_change φ τ ρ i i]
+  calc
+    star (ρ i) * finiteReferenceRoutedKernel φ τ i i * ρ i =
+        (star (ρ i) * ρ i) *
+          finiteReferenceRoutedKernel φ τ i i := by ring
+    _ = (Complex.normSq (ρ i) : ℂ) *
+          finiteReferenceRoutedKernel φ τ i i := by
+            rw [routedStarMul_eq_normSq]
+
 /-- Package a reference-routed finite kernel with its Hermitian and
 positive-semidefinite proofs. -/
 def finiteReferenceRoutedPositiveKernel {N M : ℕ}
