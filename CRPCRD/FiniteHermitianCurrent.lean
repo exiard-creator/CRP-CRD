@@ -1520,7 +1520,8 @@ theorem finiteQuantumDensityRate_region_weighted_nonHermitian_internal_defect_sp
     finiteQuantumDensityRate_region_weighted_internal_boundary_decomposition
       H ψ φ S
   rw [hinternal] at hbase
-  simpa [J] using hbase
+  rw [hbase]
+  ring
 
 
 end CRPCRD
