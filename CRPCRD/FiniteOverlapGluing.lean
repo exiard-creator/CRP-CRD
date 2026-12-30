@@ -113,30 +113,24 @@ theorem finiteTransitionCocycle_reference_factorization_unique_up_to_global_phas
     (hhunit : ∀ i, h i * star (h i) = 1) :
     ∃ c : ℂ, c * star c = 1 ∧ ∀ i, h i = f i * c := by
   refine ⟨star (f 0) * h 0, ?_, ?_⟩
-  · have hf0 := hunit 0
+  · have hf0' : star (f 0) * f 0 = 1 := by
+      simpa [mul_comm] using hunit 0
     have hh0 := hhunit 0
-    have hf0' : star (f 0) * f 0 = 1 := by
-      simpa [mul_comm] using hf0
-    have hh0' : star (h 0) * h 0 = 1 := by
-      simpa [mul_comm] using hh0
     calc
       (star (f 0) * h 0) * star (star (f 0) * h 0) =
           (star (f 0) * f 0) * (h 0 * star (h 0)) := by
-            simp [map_mul, mul_assoc, mul_comm]
+            simp only [star_mul, star_star]
+            ring
       _ = 1 := by rw [hf0', hh0]; norm_num
   · intro i
-    have hf0' : star (f 0) * f 0 = 1 := by
-      simpa [mul_comm] using hunit 0
-    have hfactor := hh i 0
-    have ffactor := hf i 0
+    have hh0' : star (h 0) * h 0 = 1 := by
+      simpa [mul_comm] using hhunit 0
+    have heq : f i * star (f 0) = h i * star (h 0) := by
+      rw [← hf i 0, ← hh i 0]
     calc
-      h i = (star (f 0) * f 0) * h i := by rw [hf0']; ring
-      _ = star (f 0) * (f 0 * h i) := by ring
-      _ = star (f 0) * (star (f 0) * (f i * star (f 0)) * h i) := by
-        rw [ffactor]
-        simp [mul_assoc, hf0']
-      _ = f i * (star (f 0) * h 0) := by
-        rw [hfactor]
-        simp [mul_assoc, mul_comm, mul_left_comm]
+      h i = h i * (star (h 0) * h 0) := by rw [hh0']; ring
+      _ = (h i * star (h 0)) * h 0 := by ring
+      _ = (f i * star (f 0)) * h 0 := by rw [← heq]
+      _ = f i * (star (f 0) * h 0) := by ring
 
 end CRPCRD.Omnidirectional
