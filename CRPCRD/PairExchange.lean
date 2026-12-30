@@ -395,4 +395,23 @@ theorem pairExchangeFlow_different_times_commute
   rw [h₁, h₂]
   congr 1 <;> ring
 
+
+/-- The composition of two pair-exchange flows with independent
+angular rates and elapsed times is exactly the unit-rate flow at the
+sum of their accumulated phases. Thus the full two-parameter action
+factors through the additive phase map (ω,t) ↦ ωt, not merely through
+equal-time frequency addition.
+
+**Assumptions:** arbitrary real angular rates and elapsed times, and
+an arbitrary initial vector in the finite real pair plane. -/
+theorem pairExchangeFlow_compose_as_single_phase
+    (ω ν t s : ℝ) (x : RealPair) :
+    pairExchangeFlow ω t (pairExchangeFlow ν s x) =
+      pairExchangeFlow 1 (ω * t + ν * s) x := by
+  unfold pairExchangeFlow
+  rw [pairRotation_compose]
+  have hangle : ω * t + ν * s = 1 * (ω * t + ν * s) := by ring
+  rw [hangle, Real.cos_add, Real.sin_add]
+  congr 1 <;> ring
+
 end CRPCRD
