@@ -1029,21 +1029,32 @@ theorem finiteModeCoupling_weightedPower_vanishes_iff_weighted_skew
   · intro h i j
     by_cases hij : i = j
     · subst j
-      have hs := h (Pi.single i 1)
+      have hs := h ((fun k => if k = i then (1 : ℝ) else 0))
       have hd : w i * V i i = 0 := by
         simpa [finiteModeCoupling] using hs
       linarith
     · let e : Fin n → ℝ := fun k =>
-        (Pi.single i 1) k + (Pi.single j 1) k
-      have hi := h (Pi.single i 1)
-      have hj := h (Pi.single j 1)
+        ((fun k => if k = i then (1 : ℝ) else 0)) k + ((fun k => if k = j then (1 : ℝ) else 0)) k
+      have hi := h ((fun k => if k = i then (1 : ℝ) else 0))
+      have hj := h ((fun k => if k = j then (1 : ℝ) else 0))
       have he := h e
       have hcross :
           (∑ k : Fin n, w k * e k * finiteModeCoupling V e k) =
             w i * V i i + w i * V i j +
               (w j * V j i + w j * V j j) := by
-        simp [e, finiteModeCoupling, hij, Ne.symm hij]
-        <;> ring
+        have hsub :
+            (∑ k : Fin n, w k * e k * finiteModeCoupling V e k) =
+              ∑ k ∈ ({i, j} : Finset (Fin n)),
+                w k * e k * finiteModeCoupling V e k := by
+          apply Eq.symm
+          apply Finset.sum_subset (Finset.subset_univ _)
+          intro k _ hk
+          simp only [Finset.mem_insert, Finset.mem_singleton,
+            not_or] at hk
+          simp [e, hk.1, hk.2]
+        rw [hsub, Finset.sum_pair hij]
+        simp [e, finiteModeCoupling, hij, Ne.symm hij, mul_add,
+          Finset.sum_add_distrib]
       have hdi : w i * V i i = 0 := by
         simpa [finiteModeCoupling] using hi
       have hdj : w j * V j j = 0 := by
