@@ -599,4 +599,29 @@ theorem finiteDiagonalReduction_pairwise_hilbertSchmidt_distance_eq_iff_offDiago
       _ = ∑ i, ∑ j, Complex.normSq (K i j - L i j) := by
           rw [hpyth, htail]
 
+
+
+/-- Complete diagonal dephasing of an arbitrary finite complex Gram
+kernel has an explicit quadratic-energy formula: each state coordinate
+contributes its coefficient norm-square times the total squared norm
+of that coordinate's full feature vector. This extends the rank-one
+pure-kernel calculation to an arbitrary finite feature dimension.
+
+**Assumptions:** a finite feature map with state dimension N and feature
+dimension M, and an arbitrary coefficient vector. No normalization,
+full-rank, or linear-independence assumption is required. -/
+theorem finiteDiagonalReduction_gramKernel_quadratic_eq_feature_energy
+    {N M : ℕ} (φ : Fin N → Fin M → ℂ) (c : Fin N → ℂ) :
+    finiteComplexKernelQuadratic
+        (finiteDiagonalReduction (finiteComplexGramKernel φ)) c =
+      (∑ i, Complex.normSq (c i) *
+        (∑ k, Complex.normSq (φ i k)) : ℝ) := by
+  rw [finiteDiagonalReduction_quadratic_eq_diagonal_sum
+    (finiteComplexGramPositiveKernel φ) c]
+  apply congrArg Complex.ofReal
+  apply Finset.sum_congr rfl
+  intro i hi
+  simp [finiteComplexGramPositiveKernel, finiteComplexGramKernel,
+    Complex.normSq_eq_conj_mul_self]
+
 end CRPCRD.Omnidirectional
