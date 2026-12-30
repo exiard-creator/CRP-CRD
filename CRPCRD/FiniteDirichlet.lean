@@ -299,6 +299,29 @@ theorem finiteDirectionalDirichletForm_eq_symmetrized_weights
   ring
 
 
+/-- Adding an arbitrary antisymmetric component to directed edge weights
+does not change the finite Dirichlet energy. Thus the antisymmetric
+part of a directed weighting is invisible to this quadratic energy;
+no positivity or symmetry assumption on the original weights is needed.
+
+**Assumptions:** a finite vertex set, a real profile, arbitrary real
+directed weights, and an antisymmetric real perturbation. -/
+theorem finiteDirectionalDirichletForm_antisymmetric_weight_perturbation_invariant
+    {n : ℕ} (w d : Fin n → Fin n → ℝ) (f : Fin n → ℝ)
+    (hd : ∀ i j, d j i = -d i j) :
+    finiteDirectionalDirichletForm (fun i j => w i j + d i j) f =
+      finiteDirectionalDirichletForm w f := by
+  rw [finiteDirectionalDirichletForm_eq_symmetrized_weights,
+    finiteDirectionalDirichletForm_eq_symmetrized_weights]
+  congr 1
+  apply Finset.sum_congr rfl
+  intro i hi
+  apply Finset.sum_congr rfl
+  intro j hj
+  rw [hd i j]
+  ring
+
+
 /-- The finite directed Dirichlet energy obeys the parallelogram
 identity: the sum of the energies of the pointwise sum and difference
 of two profiles equals twice the sum of their individual energies.
