@@ -628,13 +628,11 @@ theorem finiteCurvatureEnergy_explicitEuler_prefix_nonincreasing_iff_cumulative_
     have hledger :=
       finiteCurvatureEnergy_explicitEuler_varying_step_exact_iterated_balance
         D η n τ coupling curvature source hupdate
-    rw [hledger]
-    exact sub_nonpos.mpr (h n hn)
+    linarith [hledger, h n hn]
   · intro h n hn
     have hledger :=
       finiteCurvatureEnergy_explicitEuler_varying_step_exact_iterated_balance
         D η n τ coupling curvature source hupdate
-    rw [hledger]
-    exact add_le_iff_nonpos_right.mpr (h n hn)
+    linarith [hledger, h n hn]
 
 end CRPCRD
