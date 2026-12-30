@@ -661,7 +661,7 @@ edge weights, two real profiles whose difference is nonconstant, and
 an interpolation parameter strictly between zero and one. -/
 theorem finiteDirectionalDirichletForm_affine_mixture_strict
     {n : ℕ} (w : Fin n → Fin n → ℝ)
-    (f g : Fin n → ℝ)
+    (f g : Fin n → ℝ) (t : ℝ)
     (hw : ∀ i j, 0 < w i j)
     (hnonconst : ∃ i j, f i - g i ≠ f j - g j)
     (ht₀ : 0 < t) (ht₁ : t < 1) :
