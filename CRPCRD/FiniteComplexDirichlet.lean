@@ -809,4 +809,48 @@ theorem finiteComplexRelationalDirichlet_componentwisePhase_invariant
     rw [Complex.normSq_mul, hθ i, one_mul]
 
 
+/-- The imaginary part of the weighted complex interference pairing is
+recovered by comparing the Dirichlet energies of the superpositions
+with opposite quarter-turns of the second amplitude field. Together
+with real polarization, this recovers the full complex edge pairing.
+
+**Assumptions:** a finite vertex type, two complex amplitude fields,
+arbitrary real directed edge weights, and arbitrary real coupling.
+No positivity, symmetry, or connectivity assumption is required. -/
+theorem finiteComplexRelationalDirichlet_imaginary_polarization_identity
+    {n : ℕ} (γ : ℝ) (W : Fin n → Fin n → ℝ)
+    (ψ φ : Fin n → ℂ) :
+    finiteComplexRelationalDirichlet γ W
+        (fun i => ψ i + Complex.I * φ i) -
+      finiteComplexRelationalDirichlet γ W
+        (fun i => ψ i - Complex.I * φ i) =
+      2 * γ * ∑ i, ∑ j, W i j *
+        ((ψ i - ψ j) * star (φ i - φ j)).im := by
+  have hreal :=
+    finiteComplexRelationalDirichlet_real_polarization_identity
+      γ W ψ (fun i => Complex.I * φ i)
+  have hpoint (z w : ℂ) :
+      (z * star (Complex.I * w)).re = (z * star w).im := by
+    simp [Complex.star_mul, Complex.mul_re, Complex.mul_im]
+  calc
+    finiteComplexRelationalDirichlet γ W
+        (fun i => ψ i + Complex.I * φ i) -
+      finiteComplexRelationalDirichlet γ W
+        (fun i => ψ i - Complex.I * φ i) =
+      2 * γ * ∑ i, ∑ j, W i j *
+        ((ψ i - ψ j) * star
+          (Complex.I * φ i - Complex.I * φ j)).re := by
+            simpa [sub_mul, Complex.mul_sub] using hreal
+    _ = 2 * γ * ∑ i, ∑ j, W i j *
+          ((ψ i - ψ j) * star (φ i - φ j)).im := by
+            congr 2
+            apply Finset.sum_congr rfl
+            intro i hi
+            apply Finset.sum_congr rfl
+            intro j hj
+            rw [show Complex.I * φ i - Complex.I * φ j =
+              Complex.I * (φ i - φ j) by ring]
+            exact hpoint (ψ i - ψ j) (φ i - φ j)
+
+
 end CRPCRD.Omnidirectional
