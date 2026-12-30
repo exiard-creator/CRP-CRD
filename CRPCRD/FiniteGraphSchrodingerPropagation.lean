@@ -6968,4 +6968,74 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_energy_bound_eq_iff_pointwi
       exact this
 
 
+
+/-- Under a strictly positive shifted on-site coefficient, the
+source-solution pairing for the finite weighted-graph Schrödinger
+resolvent is strictly positive exactly when the source is nonzero.
+This strengthens the one-way strict positivity estimate to a
+necessary-and-sufficient nondegeneracy criterion.
+
+**Assumptions:** a finite symmetric nonnegative weighted graph, a
+real shift with strictly positive shifted potential at every vertex,
+and a candidate solution satisfying the coordinatewise resolvent
+equation. No connectedness or lower bound on individual edge weights
+is required. -/
+theorem finiteWeightedGraphP123Schrodinger_resolvent_positive_pairing_iff_nonzero_source
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (c : ℝ) (hdiag : ∀ i : Fin n, 0 < c + G.potential i)
+    (x f : Fin n → ℝ)
+    (hsolve : ∀ i,
+      c * x i +
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i) = f i) :
+    (0 < ∑ i, f i * x i) ↔ f ≠ 0 := by
+  constructor
+  · intro hpair hf
+    have hzero : f = 0 := by
+      funext i
+      exact congrFun hf i
+    have henergy :=
+      finiteWeightedGraphP123Schrodinger_resolvent_energy_identity
+        G c x f hsolve
+    have hsum :
+        (∑ i, (c + G.potential i) * (x i) ^ 2) = 0 := by
+      have hedge :
+          0 ≤ (1 / 2 : ℝ) *
+            ∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2 := by
+        apply mul_nonneg (by norm_num)
+        apply Finset.sum_nonneg
+        intro i hi
+        apply Finset.sum_nonneg
+        intro j hj
+        exact mul_nonneg (G.kappa_nonneg i j) (sq_nonneg (x i - x j))
+      rw [hzero] at henergy
+      have hpairzero : (∑ i, f i * x i) = 0 := by simp [hzero]
+      rw [hpairzero] at henergy
+      linarith
+    have hxzero : x = 0 := by
+      funext i
+      have hterm :
+          0 ≤ (c + G.potential i) * (x i) ^ 2 :=
+        mul_nonneg (le_of_lt (hdiag i)) (sq_nonneg (x i))
+      have hle :
+          (c + G.potential i) * (x i) ^ 2 ≤ 0 := by
+        calc
+          (c + G.potential i) * (x i) ^ 2 ≤
+              ∑ j, (c + G.potential j) * (x j) ^ 2 :=
+            Finset.single_le_sum
+              (fun j hj => mul_nonneg (le_of_lt (hdiag j))
+                (sq_nonneg (x j))) (Finset.mem_univ i)
+          _ = 0 := hsum
+      have hprod :
+          (c + G.potential i) * (x i) ^ 2 = 0 :=
+        le_antisymm hle hterm
+      have hsq : (x i) ^ 2 = 0 :=
+        (mul_eq_zero.mp hprod).resolve_left (ne_of_gt (hdiag i))
+      exact (sq_eq_zero_iff).mp hsq
+    rw [hxzero]
+    simp
+  · intro hf
+    exact finiteWeightedGraphP123Schrodinger_resolvent_strict_positive_pairing_of_nonzero_source
+      G c hdiag x f hf hsolve
+
 end CRPCRD
