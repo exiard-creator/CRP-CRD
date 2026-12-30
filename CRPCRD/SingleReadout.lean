@@ -365,7 +365,14 @@ theorem realScalarLinearMap_kernelProjection_properties
   refine ⟨hproj, ?_, ?_⟩
   · intro k hk
     simp [realScalarLinearMap_kernelProjection, hk]
-  · simp [realScalarLinearMap_kernelProjection, hproj]
+  · have hexpand :
+        realScalarLinearMap_kernelProjection B x hx
+            (realScalarLinearMap_kernelProjection B x hx v) =
+          realScalarLinearMap_kernelProjection B x hx v -
+            (B (realScalarLinearMap_kernelProjection B x hx v) /
+              B x) • x := rfl
+    rw [hexpand, hproj]
+    simp
 
 
 end CRPCRD.Omnidirectional
