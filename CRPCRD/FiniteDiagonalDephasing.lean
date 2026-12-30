@@ -492,4 +492,111 @@ theorem finiteDiagonalReduction_hilbertSchmidt_pairwise_pythagorean
                 (L i j - finiteDiagonalReduction L i j))) := by
           rw [hdiag, hoff]
 
+
+/-- Complete diagonal dephasing preserves the Hilbert--Schmidt
+distance between two finite complex kernels exactly when their
+off-diagonal entries already agree. Thus the contraction is strict
+precisely when the two kernels differ in at least one erased
+off-diagonal relation.
+
+**Assumptions:** two arbitrary finite complex kernels of the same
+dimension. No positivity, Hermiticity, or normalization assumption
+is required. -/
+theorem finiteDiagonalReduction_pairwise_hilbertSchmidt_distance_eq_iff_offDiagonal_equal
+    {N : ℕ} (K L : Fin N → Fin N → ℂ) :
+    (∑ i, ∑ j,
+      Complex.normSq
+        (finiteDiagonalReduction K i j -
+          finiteDiagonalReduction L i j)) =
+      ∑ i, ∑ j, Complex.normSq (K i j - L i j) ↔
+    ∀ i j, i ≠ j → K i j = L i j := by
+  have hdiag :
+      (∑ i, ∑ j,
+        Complex.normSq
+          (finiteDiagonalReduction K i j -
+            finiteDiagonalReduction L i j)) =
+        ∑ i, Complex.normSq (K i i - L i i) := by
+    apply Finset.sum_congr rfl
+    intro i hi
+    rw [Finset.sum_eq_single i]
+    · simp [finiteDiagonalReduction]
+    · intro j hj hji
+      simp [finiteDiagonalReduction, Ne.symm hji]
+    · intro hi'
+      exact absurd (Finset.mem_univ i) hi'
+  have hpyth :=
+    finiteDiagonalReduction_hilbertSchmidt_pairwise_pythagorean K L
+  constructor
+  · intro heq i j hij
+    have htail :
+        (∑ a, ∑ b,
+          Complex.normSq
+            ((K a b - finiteDiagonalReduction K a b) -
+              (L a b - finiteDiagonalReduction L a b))) = 0 := by
+      rw [← hpyth, ← hdiag]
+      linarith
+    have hinner :
+        Complex.normSq
+            ((K i j - finiteDiagonalReduction K i j) -
+              (L i j - finiteDiagonalReduction L i j)) ≤
+          ∑ b, Complex.normSq
+            ((K i b - finiteDiagonalReduction K i b) -
+              (L i b - finiteDiagonalReduction L i b)) :=
+      Finset.single_le_sum
+        (f := fun b =>
+          Complex.normSq
+            ((K i b - finiteDiagonalReduction K i b) -
+              (L i b - finiteDiagonalReduction L i b)))
+        (fun b hb => Complex.normSq_nonneg _) (Finset.mem_univ j)
+    have houter :
+        (∑ b, Complex.normSq
+          ((K i b - finiteDiagonalReduction K i b) -
+            (L i b - finiteDiagonalReduction L i b))) ≤
+          ∑ a, ∑ b, Complex.normSq
+            ((K a b - finiteDiagonalReduction K a b) -
+              (L a b - finiteDiagonalReduction L a b)) :=
+      Finset.single_le_sum
+        (f := fun a => ∑ b,
+          Complex.normSq
+            ((K a b - finiteDiagonalReduction K a b) -
+              (L a b - finiteDiagonalReduction L a b)))
+        (fun a ha => Finset.sum_nonneg fun b hb =>
+          Complex.normSq_nonneg _) (Finset.mem_univ i)
+    have hzero :
+        Complex.normSq
+          ((K i j - finiteDiagonalReduction K i j) -
+            (L i j - finiteDiagonalReduction L i j)) = 0 :=
+      le_antisymm (by linarith) (Complex.normSq_nonneg _)
+    have hentry :
+        (K i j - finiteDiagonalReduction K i j) -
+          (L i j - finiteDiagonalReduction L i j) = 0 :=
+      Complex.normSq_eq_zero.mp hzero
+    have hdiff : K i j - L i j = 0 := by
+      simpa [finiteDiagonalReduction, hij] using hentry
+    exact sub_eq_zero.mp hdiff
+  · intro hoff
+    have htail :
+        (∑ i, ∑ j,
+          Complex.normSq
+            ((K i j - finiteDiagonalReduction K i j) -
+              (L i j - finiteDiagonalReduction L i j))) = 0 := by
+      apply Finset.sum_eq_zero
+      intro i hi
+      apply Finset.sum_eq_zero
+      intro j hj
+      by_cases hij : i = j
+      · subst j
+        simp [finiteDiagonalReduction]
+      · simp [finiteDiagonalReduction, hij, hoff i j hij]
+    calc
+      (∑ i, ∑ j,
+          Complex.normSq
+            (finiteDiagonalReduction K i j -
+              finiteDiagonalReduction L i j)) =
+          ∑ i, Complex.normSq (K i i - L i i) := hdiag
+      _ = (∑ i, Complex.normSq (K i i - L i i)) + 0 := by simp
+      _ = ∑ i, ∑ j, Complex.normSq (K i j - L i j) := by
+          rw [← hpyth, htail]
+          ring
+
 end CRPCRD.Omnidirectional
