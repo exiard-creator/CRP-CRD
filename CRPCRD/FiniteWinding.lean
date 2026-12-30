@@ -689,20 +689,25 @@ theorem finiteCovariantCirculationFrom_perturbation_nonincreasing_all_intervals_
   constructor
   · intro hglobal i
     have hstep := hglobal i 1
+    have hdiff :
+        finiteCovariantCirculationFrom hbar mass
+            (fun j => θ j + δ j)
+            (fun j => A j + B j) i 1 -
+          finiteCovariantCirculationFrom hbar mass θ A i 1 ≤ 0 :=
+      sub_nonpos.mpr hstep
     rw [finiteCovariantCirculationFrom_perturbation_response_eq_sum_local_defect]
-      at hstep
-    simpa using hstep
+      at hdiff
+    simpa using hdiff
   · intro hpoint start length
-    rw [finiteCovariantCirculationFrom_perturbation_response_eq_sum_local_defect]
-    have hsum :
-        (∑ i ∈ Finset.range length,
-          ((hbar / mass) *
-            (δ (start + i + 1) - δ (start + i)) -
-              B (start + i))) ≤ 0 := by
+    have hdiff :
+        finiteCovariantCirculationFrom hbar mass
+            (fun i => θ i + δ i)
+            (fun i => A i + B i) start length -
+          finiteCovariantCirculationFrom hbar mass θ A start length ≤ 0 := by
+      rw [finiteCovariantCirculationFrom_perturbation_response_eq_sum_local_defect]
       apply Finset.sum_nonpos
       intro i hi
       exact hpoint (start + i)
-    linarith
-
+    exact sub_nonpos.mp hdiff
 
 end CRPCRD
