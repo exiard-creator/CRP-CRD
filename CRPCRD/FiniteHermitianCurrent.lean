@@ -1351,7 +1351,7 @@ theorem finiteQuantumDensityRate_region_complex_test_function_integration_by_par
     finiteQuantumDensityRate_region_zeroExtended_test_function_pairing
       H ψ hH (fun i => (φ i).im) S
   apply Complex.ext
-  · simpa [Complex.mul_re] using hre
-  · simpa [Complex.mul_im] using him
+  · simpa [Complex.mul_re, apply_ite Complex.re] using hre
+  · simpa [Complex.mul_im, apply_ite Complex.im] using him
 
 end CRPCRD
