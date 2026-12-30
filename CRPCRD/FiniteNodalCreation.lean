@@ -305,6 +305,25 @@ theorem quadraticNode_negative_branch_secant
     _ = -(1 / (Real.sqrt t + Real.sqrt s)) := by
       rw [quadraticNode_positive_branch_secant hs ht hst]
 
+/-- The separation of the two regular nodal branches has an exact
+finite secant law: its change per unit change of the control parameter
+is twice the reciprocal mean of the two square-root branch scales.
+
+**Assumptions:** two distinct positive control parameters in the
+finite quadratic-node normal form. -/
+theorem quadraticNode_branch_separation_secant
+    {s t : ℝ} (hs : 0 < s) (ht : 0 < t) (hst : s ≠ t) :
+    ((Real.sqrt t - (-Real.sqrt t)) -
+      (Real.sqrt s - (-Real.sqrt s))) / (t - s) =
+        2 / (Real.sqrt t + Real.sqrt s) := by
+  rw [quadraticNode_branch_separation, quadraticNode_branch_separation]
+  calc
+    (2 * Real.sqrt t - 2 * Real.sqrt s) / (t - s) =
+        2 * ((Real.sqrt t - Real.sqrt s) / (t - s)) := by ring
+    _ = 2 / (Real.sqrt t + Real.sqrt s) := by
+      rw [quadraticNode_positive_branch_secant hs ht hst]
+
+
 /-- The product of the absolute transverse Jacobians on the two
 regular branches equals the squared branch separation. -/
 theorem quadraticNode_abs_jacobian_product_eq_separation_sq
