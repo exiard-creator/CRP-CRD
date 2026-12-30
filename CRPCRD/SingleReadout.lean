@@ -375,6 +375,30 @@ theorem realScalarLinearMap_kernelProjection_properties
     simp
 
 
+
+/-- The image of the canonical invisible-component projection is
+exactly the kernel of the scalar readout. The projection is therefore
+a surjective retraction onto the full invisible subspace, not merely
+a map whose values happen to lie in that kernel.
+
+**Assumptions:** a real-linear scalar readout and a chosen direction
+with nonzero readout. No finite-dimensionality or inner product is
+required. -/
+theorem realScalarLinearMap_kernelProjection_range
+    {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (B : V →ₗ[ℝ] ℝ) (x : V) (hx : B x ≠ 0) :
+    Set.range (realScalarLinearMap_kernelProjection B x hx) =
+      {v : V | B v = 0} := by
+  ext v
+  constructor
+  · rintro ⟨u, rfl⟩
+    exact (realScalarLinearMap_kernelProjection_properties
+      B x hx u).1
+  · intro hv
+    exact ⟨v, (realScalarLinearMap_kernelProjection_properties
+      B x hx v).2.1 v hv⟩
+
+
 /--
 A state is fixed by the canonical invisible-component projection
 exactly when its scalar readout vanishes. Thus the fixed-point set of
