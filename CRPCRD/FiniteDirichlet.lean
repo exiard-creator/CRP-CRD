@@ -171,6 +171,8 @@ theorem finiteDirectionalDirichletForm_supportTranslation_invariant
   · simp [hzero]
   · have hpos : 0 < w i j :=
       lt_of_le_of_ne (hw i j) (Ne.symm hzero)
+    show w i j * ((f i + z i) - (f j + z j)) ^ 2 =
+      w i j * (f i - f j) ^ 2
     rw [hz i j hpos]
     ring
 
