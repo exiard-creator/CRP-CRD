@@ -947,4 +947,81 @@ theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_exact_balance
   exact hfinal
 
 
+
+/-- The exact energy ledger for a fully time-varying forced Euler
+trajectory is additive across adjacent finite time intervals. In
+particular, splitting an observation window at an arbitrary
+intermediate time introduces no extra boundary or discretization
+term: the first interval and the restarted second interval sum to
+the ledger of the whole interval.
+
+**Assumptions:** real inner-product spaces with the specified
+curvature/codifferential adjunction; arbitrary time-dependent real
+step sizes, damping parameters, and source couplings; an
+explicit-Euler trajectory; and ordered endpoints m ≤ k ≤ n. No
+positivity, spectral-gap, or small-step assumption is imposed. -/
+theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_balance_additive
+    {A F : Type*}
+    [NormedAddCommGroup A] [InnerProductSpace ℝ A]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    (D : FiniteCurvatureAdjunction A F)
+    (m k n : ℕ) (τ η coupling : ℕ → ℝ)
+    (curvature : ℕ → F) (source : ℕ → A)
+    (hupdate : ∀ j,
+      curvature (j + 1) =
+        curvature j + τ j •
+          D.d (finiteConnectionVelocity D (η j) (coupling j)
+            (curvature j) (source j)))
+    (hmk : m ≤ k) (hkn : k ≤ n) :
+    (∑ j in Finset.range (n - m),
+      (2 * τ (m + j) *
+          (-(η (m + j)) * ‖D.codifferential (curvature (m + j))‖ ^ 2 +
+            coupling (m + j) *
+              (inner (D.codifferential (curvature (m + j)))
+                (source (m + j)) : ℝ)) +
+        (τ (m + j)) ^ 2 *
+          ‖D.d (finiteConnectionVelocity D (η (m + j))
+            (coupling (m + j)) (curvature (m + j))
+            (source (m + j)))‖ ^ 2)) =
+    (∑ j in Finset.range (k - m),
+      (2 * τ (m + j) *
+          (-(η (m + j)) * ‖D.codifferential (curvature (m + j))‖ ^ 2 +
+            coupling (m + j) *
+              (inner (D.codifferential (curvature (m + j)))
+                (source (m + j)) : ℝ)) +
+        (τ (m + j)) ^ 2 *
+          ‖D.d (finiteConnectionVelocity D (η (m + j))
+            (coupling (m + j)) (curvature (m + j))
+            (source (m + j)))‖ ^ 2)) +
+    (∑ j in Finset.range (n - k),
+      (2 * τ (k + j) *
+          (-(η (k + j)) * ‖D.codifferential (curvature (k + j))‖ ^ 2 +
+            coupling (k + j) *
+              (inner (D.codifferential (curvature (k + j)))
+                (source (k + j)) : ℝ)) +
+        (τ (k + j)) ^ 2 *
+          ‖D.d (finiteConnectionVelocity D (η (k + j))
+            (coupling (k + j)) (curvature (k + j))
+            (source (k + j)))‖ ^ 2)) := by
+  let ledger : ℕ → ℝ := fun j =>
+    2 * τ j *
+        (-(η j) * ‖D.codifferential (curvature j)‖ ^ 2 +
+          coupling j *
+            (inner (D.codifferential (curvature j)) (source j) : ℝ)) +
+      (τ j) ^ 2 *
+        ‖D.d (finiteConnectionVelocity D (η j) (coupling j)
+          (curvature j) (source j))‖ ^ 2
+  have hwhole :=
+    finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_exact_balance
+      D m n τ η coupling curvature source hupdate (le_trans hmk hkn)
+  have hleft :=
+    finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_exact_balance
+      D m k τ η coupling curvature source hupdate hmk
+  have hright :=
+    finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_exact_balance
+      D k n τ η coupling curvature source hupdate hkn
+  dsimp [ledger] at *
+  linarith
+
+
 end CRPCRD
