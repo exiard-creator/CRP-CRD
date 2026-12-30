@@ -3260,9 +3260,9 @@ theorem finiteModeDirichletEnergy_heat_monotone_all_profiles_iff
         simp [finiteModeDirichletEnergy, finiteModeHeatEvolution, g]
       have hbad := hmono g 0 1 (by norm_num)
       rw [hzero, hone] at hbad
-      by_cases hλpos : 0 < eigenvalue i
+      by_cases heigpos : 0 < eigenvalue i
       · have harg : 0 < -κ * eigenvalue i :=
-          mul_pos (neg_pos.mpr hκneg) hλpos
+          mul_pos (neg_pos.mpr hκneg) heigpos
         have hexp : 1 < Real.exp (-κ * eigenvalue i) := by
           simpa using (Real.exp_lt_exp.mpr harg)
         have hsquare : 1 < (Real.exp (-κ * eigenvalue i)) ^ 2 := by
@@ -3272,13 +3272,13 @@ theorem finiteModeDirichletEnergy_heat_monotone_all_profiles_iff
         have hgain :
             eigenvalue i <
               eigenvalue i * (Real.exp (-κ * eigenvalue i)) ^ 2 := by
-          simpa using (mul_lt_mul_of_pos_left hsquare hλpos)
+          simpa using (mul_lt_mul_of_pos_left hsquare heigpos)
         linarith
-      · have hλle : eigenvalue i ≤ 0 := le_of_not_gt hλpos
-        have hλneg : eigenvalue i < 0 :=
-          lt_of_le_of_ne hλle hne
+      · have heigle : eigenvalue i ≤ 0 := le_of_not_gt heigpos
+        have heigneg : eigenvalue i < 0 :=
+          lt_of_le_of_ne heigle hne
         have harg : -κ * eigenvalue i < 0 :=
-          mul_neg_of_pos_of_neg (neg_pos.mpr hκneg) hλneg
+          mul_neg_of_pos_of_neg (neg_pos.mpr hκneg) heigneg
         have hexp : Real.exp (-κ * eigenvalue i) < 1 := by
           simpa using (Real.exp_lt_exp.mpr harg)
         have hsquare :
@@ -3289,7 +3289,7 @@ theorem finiteModeDirichletEnergy_heat_monotone_all_profiles_iff
         have hgain :
             eigenvalue i <
               eigenvalue i * (Real.exp (-κ * eigenvalue i)) ^ 2 := by
-          nlinarith [mul_lt_mul_of_neg_left hsquare hλneg]
+          nlinarith [mul_lt_mul_of_neg_left hsquare heigneg]
         linarith
   · rintro (hκ | hzero) f s t hst
     · exact finiteModeDirichletEnergy_heat_antitone_all_spectral_values
