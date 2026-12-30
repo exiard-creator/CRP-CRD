@@ -1023,4 +1023,45 @@ theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_balance_additi
   linarith
 
 
+/-- Exact saturation criterion for a fully time-varying forced
+explicit-Euler curvature trajectory: the curvature energy is unchanged
+between two arbitrary ordered endpoints if and only if the signed
+dissipation, source-correlation, and quadratic-correction ledger over
+that interval vanishes. This distinguishes exact conservation from
+mere nonincrease without imposing sign or small-step restrictions.
+
+**Assumptions:** real inner-product spaces with the specified
+curvature/codifferential adjunction; arbitrary time-dependent real
+step sizes, damping parameters, and source couplings; an
+explicit-Euler trajectory; and interval endpoints m ≤ n. -/
+theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_energy_eq_iff_balance_zero
+    {A F : Type*}
+    [NormedAddCommGroup A] [InnerProductSpace ℝ A]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    (D : FiniteCurvatureAdjunction A F)
+    (m n : ℕ) (τ η coupling : ℕ → ℝ)
+    (curvature : ℕ → F) (source : ℕ → A)
+    (hupdate : ∀ k,
+      curvature (k + 1) =
+        curvature k + τ k •
+          D.d (finiteConnectionVelocity D (η k) (coupling k)
+            (curvature k) (source k)))
+    (hmn : m ≤ n) :
+    ‖curvature n‖ ^ 2 = ‖curvature m‖ ^ 2 ↔
+      ∑ k in Finset.range (n - m),
+        (2 * τ (m + k) *
+            (-(η (m + k)) * ‖D.codifferential (curvature (m + k))‖ ^ 2 +
+              coupling (m + k) *
+                (inner (D.codifferential (curvature (m + k)))
+                  (source (m + k)) : ℝ)) +
+          (τ (m + k)) ^ 2 *
+            ‖D.d (finiteConnectionVelocity D (η (m + k))
+              (coupling (m + k)) (curvature (m + k))
+              (source (m + k)))‖ ^ 2) = 0 := by
+  have hledger :=
+    finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_exact_balance
+      D m n τ η coupling curvature source hupdate hmn
+  constructor <;> intro h <;> linarith [hledger]
+
+
 end CRPCRD
