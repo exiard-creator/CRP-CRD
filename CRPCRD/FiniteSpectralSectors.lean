@@ -3191,4 +3191,36 @@ theorem finiteModeDirichletEnergy_heat_loss_cocycle
           (finiteModeHeatEvolution κ u eigenvalue f)) := by
   ring
 
+
+/-- Exact interval factorization of finite spectral heat-energy loss.
+Each mode's contribution separates into its energy at the initial time
+and the relative dissipation over the elapsed interval. No sign
+restriction on the spectral values, damping, or times is required.
+
+**Assumptions:** a finite coordinate type and arbitrary real damping,
+initial time, interval length, spectral values, and amplitudes. -/
+theorem finiteModeDirichletEnergy_heat_interval_loss_factorization
+    {n : ℕ} (κ s t : ℝ) (eigenvalue f : Fin n → ℝ) :
+    finiteModeDirichletEnergy eigenvalue
+        (finiteModeHeatEvolution κ s eigenvalue f) -
+      finiteModeDirichletEnergy eigenvalue
+        (finiteModeHeatEvolution κ (s + t) eigenvalue f) =
+      ∑ i, eigenvalue i *
+        (Real.exp (-κ * s * eigenvalue i)) ^ 2 *
+        (1 - (Real.exp (-κ * t * eigenvalue i)) ^ 2) *
+        (f i) ^ 2 := by
+  rw [finiteModeDirichletEnergy_heat_loss_eq_modal_sum]
+  apply Finset.sum_congr rfl
+  intro i hi
+  have hexp :
+      Real.exp (-κ * (s + t) * eigenvalue i) =
+        Real.exp (-κ * s * eigenvalue i) *
+          Real.exp (-κ * t * eigenvalue i) := by
+    rw [← Real.exp_add]
+    congr 1
+    ring
+  rw [hexp]
+  ring
+
+
 end CRPCRD.Omnidirectional
