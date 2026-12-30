@@ -401,7 +401,6 @@ theorem finiteDirectionalDirichletForm_two_profile_quadratic_expansion
             (∑ i, ∑ j,
               w i j * (f i - f j) * (g i - g j)) := by
           simp only [Finset.sum_add_distrib, Finset.mul_sum]
-          ring
 
 
 
