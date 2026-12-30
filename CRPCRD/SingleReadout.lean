@@ -317,9 +317,11 @@ theorem realScalarLinearMap_kernel_complement_decomposition_unique
           field_simp [hx]
         _ = B v / B x := by rw [← hBr]
     constructor
-    · rw [hv, hr]
-      simp [smul_eq_mul]
-      abel
+    · have hkv : k = v - r • x := by
+        rw [hv]
+        abel
+      rw [hr] at hkv
+      exact hkv
     · exact hr
   · rintro ⟨rfl, rfl⟩
     constructor
