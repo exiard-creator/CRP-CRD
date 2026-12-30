@@ -439,7 +439,7 @@ theorem finiteMultiviewObjective_gap_le_residual_normSq_div_coercivity
       dot3 (H e) e ≤ normSq3 (H e) / m := by
     apply (le_div_iff₀ hm).2
     by_cases hq : dot3 (H e) e = 0
-    · simp [hq]
+    · simpa [hq] using hres_nonneg
     · have hqpos : 0 < dot3 (H e) e :=
         lt_of_le_of_ne hq_nonneg (Ne.symm hq)
       nlinarith [hmul]
