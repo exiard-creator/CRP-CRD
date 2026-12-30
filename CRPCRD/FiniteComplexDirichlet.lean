@@ -508,20 +508,15 @@ theorem finiteComplexRelationalDirichlet_antisymmetricWeight_perturbation_invari
               rw [hA j i]
               rw [show ψ j - ψ i = -(ψ i - ψ j) by ring,
                 Complex.normSq_neg]
+              ring
         _ = - ∑ i, ∑ j, A i j * Complex.normSq (ψ i - ψ j) := by
               simp only [Finset.sum_neg_distrib]
     rw [hswap] at hneg
     linarith
   unfold finiteComplexRelationalDirichlet
-  rw [Finset.sum_add_distrib]
-  simp only [mul_add]
-  rw [Finset.sum_add_distrib]
-  have hinner :
-      (∑ i, ∑ j, A i j * Complex.normSq (ψ i - ψ j)) = 0 :=
-    hantisym
-  rw [hinner]
+  simp only [add_mul, Finset.sum_add_distrib]
+  rw [hantisym]
   ring
-
 
 /-- Constant unit amplitude on a two-point direction set. -/
 def twoPointUnitAmplitude : Fin 2 → ℂ := fun _ => 1
