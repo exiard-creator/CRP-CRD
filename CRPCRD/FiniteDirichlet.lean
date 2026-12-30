@@ -781,4 +781,84 @@ theorem finiteDirectionalDirichletForm_eq_zero_iff_weakComponentwise_constant
     intro i j hij
     exact h i j (Relation.ReflTransGen.single (Or.inl hij))
 
+
+/-- Exact finite weighted-variance decomposition on every directed
+edge. The squared difference of the barycentric profile is the
+weighted mean of the individual squared differences minus the
+within-ensemble variance, equivalently the weighted mean splits into
+the barycentric square plus the centered variance.
+
+**Assumptions:** finite profile and vertex sets, arbitrary real
+profiles and real mixture coefficients whose total weight is one.
+No symmetry or sign condition on the edge weights is needed; the
+nonnegative coefficient condition is included for the variance
+interpretation. -/
+theorem finiteDirectionalDirichletForm_edgewise_weighted_variance_decomposition
+    {n k : ℕ} (α : Fin k → ℝ) (f : Fin k → Fin n → ℝ)
+    (hα : ∑ a, α a = 1)
+    (hα_nonneg : ∀ a, 0 ≤ α a) (i j : Fin n) :
+    (∑ a, α a * (f a i - f a j) ^ 2) =
+      ((∑ a, α a * f a i) - (∑ a, α a * f a j)) ^ 2 +
+        ∑ a, α a *
+          ((f a i - f a j) -
+            ((∑ b, α b * f b i) - (∑ b, α b * f b j))) ^ 2 := by
+  classical
+  let x : Fin k → ℝ := fun a => f a i - f a j
+  let m : ℝ := (∑ a, α a * f a i) - (∑ a, α a * f a j)
+  have hm : m = ∑ a, α a * x a := by
+    dsimp [m, x]
+    rw [Finset.sum_sub_distrib]
+  have hcenter : ∑ a, α a * (x a - m) = 0 := by
+    calc
+      (∑ a, α a * (x a - m)) =
+          (∑ a, α a * x a) - (∑ a, α a) * m := by
+            simp_rw [mul_sub]
+            rw [Finset.sum_sub_distrib, ← Finset.sum_mul]
+      _ = 0 := by
+            rw [hm, hα]
+            ring
+  have hcross :
+      (∑ a, α a * (2 * (x a - m) * m)) =
+        2 * m * (∑ a, α a * (x a - m)) := by
+    calc
+      (∑ a, α a * (2 * (x a - m) * m)) =
+          ∑ a, (2 * m) * (α a * (x a - m)) := by
+            apply Finset.sum_congr rfl
+            intro a ha
+            ring
+      _ = 2 * m * (∑ a, α a * (x a - m)) := by
+            rw [Finset.mul_sum]
+  have hconstant :
+      (∑ a, α a * m ^ 2) = m ^ 2 * (∑ a, α a) := by
+    calc
+      (∑ a, α a * m ^ 2) =
+          ∑ a, m ^ 2 * α a := by
+            apply Finset.sum_congr rfl
+            intro a ha
+            ring
+      _ = m ^ 2 * (∑ a, α a) := by
+            rw [Finset.mul_sum]
+  calc
+    (∑ a, α a * x a ^ 2) =
+        ∑ a, α a * ((x a - m) + m) ^ 2 := by
+          apply Finset.sum_congr rfl
+          intro a ha
+          congr 1
+          ring
+    _ = ∑ a,
+        (α a * (x a - m) ^ 2 +
+          α a * (2 * (x a - m) * m) +
+          α a * m ^ 2) := by
+          apply Finset.sum_congr rfl
+          intro a ha
+          ring
+    _ = (∑ a, α a * (x a - m) ^ 2) +
+        2 * m * (∑ a, α a * (x a - m)) +
+        m ^ 2 * (∑ a, α a) := by
+          simp only [Finset.sum_add_distrib]
+          rw [hcross, hconstant]
+    _ = (∑ a, α a * (x a - m) ^ 2) + m ^ 2 := by
+          rw [hcenter, hα]
+          ring
+
 end CRPCRD.Omnidirectional
