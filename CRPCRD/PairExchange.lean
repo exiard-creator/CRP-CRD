@@ -154,7 +154,6 @@ theorem pairRotation_determinant_scaling
 def pairExchangeFlow (ω t : ℝ) (x : RealPair) : RealPair :=
   pairRotation (Real.cos (ω * t)) (Real.sin (ω * t)) x
 
-/-- The trigonometric pair-exchange flow is a one-parameter group. -/
 /-- A real planar rotation is bijective exactly when its determinant
 factor is nonzero. In the degenerate case both coefficients vanish and
 the map collapses the plane; otherwise the inverse is the rotation with
@@ -176,7 +175,8 @@ theorem pairRotation_bijective_iff_nonzero_determinant_factor
           pairRotation c s (1, 0) := by
       simp [pairRotation, hc, hs]
     have h := hbij.1 hEq
-    norm_num at h
+    have hfst := congrArg Prod.fst h
+    simp at hfst
   · intro hq
     constructor
     · intro x y hxy
@@ -213,6 +213,7 @@ theorem pairRotation_bijective_iff_nonzero_determinant_factor
           (-s / (c ^ 2 + s ^ 2)) y, ?_⟩
       ext <;> simp [pairRotation] <;> field_simp [hq] <;> ring
 
+/-- The trigonometric pair-exchange flow is a one-parameter group. -/
 theorem pairExchangeFlow_add (ω t s : ℝ) (x : RealPair) :
     pairExchangeFlow ω (t + s) x =
       pairExchangeFlow ω t (pairExchangeFlow ω s x) := by
