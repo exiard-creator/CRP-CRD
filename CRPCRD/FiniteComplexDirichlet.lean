@@ -854,4 +854,31 @@ theorem finiteComplexRelationalDirichlet_imaginary_polarization_identity
             rw [hpoint (ψ i - ψ j) (φ i - φ j)]
 
 
+/-- The complex relational Dirichlet energy of an arbitrary complex
+linear combination of two amplitude fields has an exact quadratic
+expansion. The diagonal terms are weighted by the squared moduli of
+the two coefficients, while the mixed term is the real part of the
+corresponding coefficient-weighted interference pairing.
+
+**Assumptions:** a finite vertex type, arbitrary complex amplitude
+fields and coefficients, arbitrary real directed edge weights, and
+an arbitrary real coupling. No positivity, symmetry, or connectivity
+assumption is imposed. -/
+theorem finiteComplexRelationalDirichlet_complexTwoProfile_quadratic_expansion
+    {n : ℕ} (γ : ℝ) (W : Fin n → Fin n → ℝ)
+    (ψ φ : Fin n → ℂ) (α β : ℂ) :
+    finiteComplexRelationalDirichlet γ W
+        (fun i => α * ψ i + β * φ i) =
+      (γ / 2) * ∑ i, ∑ j,
+        W i j *
+          (Complex.normSq α * Complex.normSq (ψ i - ψ j) +
+            Complex.normSq β * Complex.normSq (φ i - φ j) +
+            2 * ((α * (ψ i - ψ j)) *
+              star (β * (φ i - φ j))).re) := by
+  have hcross :=
+    finiteComplexRelationalDirichlet_cross_term_expansion
+      γ W (fun i => α * ψ i) (fun i => β * φ i)
+  simpa only [← mul_sub, Complex.normSq_mul] using hcross
+
+
 end CRPCRD.Omnidirectional
