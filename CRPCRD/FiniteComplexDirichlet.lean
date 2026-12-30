@@ -518,6 +518,38 @@ theorem finiteComplexRelationalDirichlet_antisymmetricWeight_perturbation_invari
   rw [hantisym]
   ring
 
+/-- The finite complex relational Dirichlet energy is exactly the
+energy computed from the symmetric part of an arbitrary directed
+real weight matrix. This gives an explicit undirected representative
+of the energy and shows that no information in the antisymmetric
+weight component affects it.
+
+**Assumptions:** a finite vertex type, arbitrary complex amplitudes,
+an arbitrary real coupling, and arbitrary directed real edge weights.
+No positivity, symmetry, or connectivity assumption is required. -/
+theorem finiteComplexRelationalDirichlet_eq_symmetrized_weights
+    {n : ℕ} (γ : ℝ) (W : Fin n → Fin n → ℝ)
+    (ψ : Fin n → ℂ) :
+    finiteComplexRelationalDirichlet γ
+        (fun i j => (W i j + W j i) / 2) ψ =
+      finiteComplexRelationalDirichlet γ W ψ := by
+  let A : Fin n → Fin n → ℝ :=
+    fun i j => (W j i - W i j) / 2
+  have hA : ∀ i j, A j i = -A i j := by
+    intro i j
+    dsimp [A]
+    ring
+  have h := finiteComplexRelationalDirichlet_antisymmetricWeight_perturbation_invariant
+    γ W A ψ hA
+  have hweights :
+      (fun i j => W i j + A i j) =
+        (fun i j => (W i j + W j i) / 2) := by
+    funext i j
+    dsimp [A]
+    ring
+  rw [hweights] at h
+  exact h
+
 /-- Constant unit amplitude on a two-point direction set. -/
 def twoPointUnitAmplitude : Fin 2 → ℂ := fun _ => 1
 
