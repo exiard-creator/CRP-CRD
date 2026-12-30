@@ -1192,4 +1192,102 @@ theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_energy_eq_iff_
     have hzero := hall (m + j) (Nat.le_add_right _ _) (by omega)
     simpa [balance] using hzero
 
+
+/-- Under a nonpositive local energy ledger at every step of an
+arbitrary finite interval, strict endpoint energy loss occurs exactly
+when at least one step has a strictly negative local ledger. This
+identifies the active dissipative step and rules out strict loss being
+caused by an unlocalized cumulative cancellation.
+
+**Assumptions:** real inner-product spaces with the specified
+curvature/codifferential adjunction; an explicit-Euler trajectory with
+independently time-varying step sizes, damping parameters, and source
+couplings; ordered endpoints m ≤ n; and nonpositive exact local energy
+ledger at every step in the interval. -/
+theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_energy_strict_iff_exists_negative_step
+    {A F : Type*}
+    [NormedAddCommGroup A] [InnerProductSpace ℝ A]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    (D : FiniteCurvatureAdjunction A F)
+    (m n : ℕ) (τ η coupling : ℕ → ℝ)
+    (curvature : ℕ → F) (source : ℕ → A)
+    (hupdate : ∀ k,
+      curvature (k + 1) =
+        curvature k + τ k •
+          D.d (finiteConnectionVelocity D (η k) (coupling k)
+            (curvature k) (source k)))
+    (hmn : m ≤ n)
+    (hstep_nonpos : ∀ k, m ≤ k → k < n →
+      2 * τ k *
+          (-(η k) * ‖D.codifferential (curvature k)‖ ^ 2 +
+            coupling k *
+              (inner (D.codifferential (curvature k)) (source k) : ℝ)) +
+        (τ k) ^ 2 *
+          ‖D.d (finiteConnectionVelocity D (η k) (coupling k)
+            (curvature k) (source k))‖ ^ 2 ≤ 0) :
+    ‖curvature n‖ ^ 2 < ‖curvature m‖ ^ 2 ↔
+      ∃ k, m ≤ k ∧ k < n ∧
+        2 * τ k *
+            (-(η k) * ‖D.codifferential (curvature k)‖ ^ 2 +
+              coupling k *
+                (inner (D.codifferential (curvature k)) (source k) : ℝ)) +
+          (τ k) ^ 2 *
+            ‖D.d (finiteConnectionVelocity D (η k) (coupling k)
+              (curvature k) (source k))‖ ^ 2 < 0 := by
+  let balance : ℕ → ℝ := fun k =>
+    2 * τ k *
+        (-(η k) * ‖D.codifferential (curvature k)‖ ^ 2 +
+          coupling k *
+            (inner (D.codifferential (curvature k)) (source k) : ℝ)) +
+      (τ k) ^ 2 *
+        ‖D.d (finiteConnectionVelocity D (η k) (coupling k)
+          (curvature k) (source k))‖ ^ 2
+  have hledger :=
+    finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_exact_balance
+      D m n τ η coupling curvature source hupdate hmn
+  have hnonpos : ∀ j ∈ Finset.range (n - m), balance (m + j) ≤ 0 := by
+    intro j hj
+    have hjlt : j < n - m := Finset.mem_range.mp hj
+    have hjmn : m + j < n := by omega
+    exact hstep_nonpos (m + j) (Nat.le_add_right _ _) hjmn
+  constructor
+  · intro hstrict
+    have hsumlt : (∑ j in Finset.range (n - m), balance (m + j)) < 0 := by
+      rw [hledger] at hstrict
+      linarith
+    have hexists : ∃ j ∈ Finset.range (n - m), balance (m + j) < 0 := by
+      by_contra hnone
+      push_neg at hnone
+      have hallzero : ∀ j ∈ Finset.range (n - m), balance (m + j) = 0 := by
+        intro j hj
+        have hnonneg : 0 ≤ balance (m + j) := le_of_not_gt (hnone j hj)
+        exact le_antisymm (hnonpos j hj) hnonneg
+      have hzero : (∑ j in Finset.range (n - m), balance (m + j)) = 0 := by
+        apply Finset.sum_eq_zero
+        intro j hj
+        exact hallzero j hj
+      linarith
+    obtain ⟨j, hj, hjneg⟩ := hexists
+    have hjlt : j < n - m := Finset.mem_range.mp hj
+    refine ⟨m + j, Nat.le_add_right _ _, ?_, ?_⟩
+    · omega
+    · simpa [balance] using hjneg
+  · rintro ⟨k, hmk, hkn, hkneg⟩
+    have hjlt : k - m < n - m := by omega
+    have hjmem : k - m ∈ Finset.range (n - m) := Finset.mem_range.mpr hjlt
+    have hindex : m + (k - m) = k := Nat.add_sub_of_le hmk
+    have hsum_ne :
+        (∑ j in Finset.range (n - m), balance (m + j)) ≠ 0 := by
+      intro hzero
+      have hallzero :=
+        (Finset.sum_eq_zero_iff_of_nonpos hnonpos).mp hzero
+      have hkzero := hallzero (k - m) hjmem
+      rw [hindex] at hkzero
+      exact (ne_of_lt (by simpa [balance] using hkneg)) hkzero
+    have hsumlt : (∑ j in Finset.range (n - m), balance (m + j)) < 0 := by
+      have hsumle := Finset.sum_nonpos hnonpos
+      exact lt_of_le_of_ne hsumle (Ne.symm hsum_ne)
+    rw [hledger]
+    linarith
+
 end CRPCRD
