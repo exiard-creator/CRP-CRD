@@ -468,6 +468,54 @@ theorem finiteHermitianCoupling_localPhaseGauge_comp
   ring
 
 
+/-- Under a vertexwise unit-modulus gauge transformation of both the
+coupling and the state, the instantaneous Schrödinger density derivative
+at every vertex is unchanged.
+
+**Assumptions:** a finite vertex set, an arbitrary complex coupling
+matrix and state, and a unit-modulus complex factor at each vertex. -/
+theorem finiteQuantumDensityDerivative_localPhaseGauge_invariant
+    {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ g : Fin n → ℂ)
+    (hg : ∀ i, star (g i) * g i = 1) (i : Fin n) :
+    finiteQuantumDensityDerivative
+        (fun i j => g i * H i j * star (g j))
+        (fun i => g i * ψ i) i =
+      finiteQuantumDensityDerivative H ψ i := by
+  have haction :
+      finiteHamiltonianAction
+          (fun i j => g i * H i j * star (g j))
+          (fun i => g i * ψ i) i =
+        g i * finiteHamiltonianAction H ψ i := by
+    unfold finiteHamiltonianAction
+    calc
+      (∑ j, (g i * H i j * star (g j)) * (g j * ψ j)) =
+          ∑ j, g i * (H i j * ψ j) := by
+            apply Finset.sum_congr rfl
+            intro j hj
+            calc
+              (g i * H i j * star (g j)) * (g j * ψ j) =
+                  g i * (H i j * (star (g j) * g j) * ψ j) := by ring
+              _ = g i * (H i j * ψ j) := by
+                    rw [hg j]
+                    ring
+      _ = g i * (∑ j, H i j * ψ j) := by
+            rw [← Finset.mul_sum]
+  have hterm :
+      star (g i * ψ i) *
+          (-Complex.I *
+            finiteHamiltonianAction
+              (fun i j => g i * H i j * star (g j))
+              (fun i => g i * ψ i) i) =
+        star (ψ i) *
+          (-Complex.I * finiteHamiltonianAction H ψ i) := by
+    rw [haction]
+    simp only [star_mul]
+    rw [hg i]
+    ring
+  unfold finiteQuantumDensityDerivative finiteSchrodingerDerivative
+  exact congrArg (fun z : ℂ => 2 * z.re) hterm
+
+
 end
 
 end CRPCRD
