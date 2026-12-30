@@ -1412,4 +1412,44 @@ theorem finiteWeightedSamplePositiveKernelChain_trace_ge_coordinatewise_product
     (finiteComplexPositiveKernel_diagonal_nonneg K i).1
 
 
+
+/-- The excess above a coordinatewise lower sampling bound is exactly
+the sum of the original diagonal populations weighted by the
+coordinatewise product gap between the actual sampling chain and the
+lower profile. The identity gives a quantitative slack decomposition,
+not merely a scalar lower estimate.
+
+**Assumptions:** a finite Hermitian positive-semidefinite kernel, a
+finite list of nonnegative sampling profiles, and a nonnegative lower
+profile bounded above by every stage at every coordinate. Empty chains
+and zero lower weights are allowed. -/
+theorem finiteWeightedSamplePositiveKernelChain_trace_lower_bound_slack
+    {N : ℕ} (K : FiniteComplexPositiveKernel N)
+    (weights : List (FiniteNonnegativeWeights N))
+    (lower : FiniteNonnegativeWeights N)
+    (hbound : ∀ w ∈ weights, ∀ i, lower.value i ≤ w.value i) :
+    0 ≤
+        finiteComplexPositiveKernelTrace
+            (finiteWeightedSamplePositiveKernelChain K weights) -
+          ∑ i, (weights.map (fun _ => lower.value i)).prod *
+            (K.kernel i i).re ∧
+      finiteComplexPositiveKernelTrace
+          (finiteWeightedSamplePositiveKernelChain K weights) -
+        ∑ i, (weights.map (fun _ => lower.value i)).prod *
+          (K.kernel i i).re =
+        ∑ i,
+          ((weights.map (fun w => w.value i)).prod -
+            (weights.map (fun _ => lower.value i)).prod) *
+              (K.kernel i i).re := by
+  constructor
+  · exact sub_nonneg.mpr
+      (finiteWeightedSamplePositiveKernelChain_trace_ge_coordinatewise_product
+        K weights lower hbound)
+  · rw [finiteWeightedSamplePositiveKernelChain_trace_eq]
+    rw [← Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl
+    intro i hi
+    ring
+
+
 end CRPCRD.Omnidirectional
