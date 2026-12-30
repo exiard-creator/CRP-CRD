@@ -930,5 +930,24 @@ theorem finiteQuantumDensityRate_weighted_region_union_intersection
         (∑ i ∈ T, φ i * finiteQuantumDensityDerivative H ψ i) := by
   exact Finset.sum_union_inter
 
+/-- A weighted density-rate pairing splits exactly across a finite
+region and its complement. This gives a complementary-domain
+decomposition of the weak continuity functional, without requiring
+Hermiticity or any sign condition on the density rate.
+
+**Assumptions:** a finite vertex type, an arbitrary complex coupling
+matrix and amplitude, a real test function, and a finite vertex region. -/
+theorem finiteQuantumDensityRate_weighted_region_complement_decomposition
+    {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ)
+    (φ : Fin n → ℝ) (S : Finset (Fin n)) :
+    (∑ i ∈ S, φ i * finiteQuantumDensityDerivative H ψ i) +
+      (∑ i ∈ Sᶜ, φ i * finiteQuantumDensityDerivative H ψ i) =
+        ∑ i, φ i * finiteQuantumDensityDerivative H ψ i := by
+  classical
+  simpa using
+    (Finset.sum_add_sum_compl
+      (s := S) (f := fun i => φ i * finiteQuantumDensityDerivative H ψ i))
+
+
 
 end CRPCRD
