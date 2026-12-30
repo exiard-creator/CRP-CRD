@@ -502,12 +502,12 @@ internal-current defect, and weighted outward boundary transport.
 edge current, a complex vertex test function, and a finite vertex
 region. No Hermiticity, antisymmetry, sign, or nonvanishing assumption
 is required. -/
-def finiteComplexDivergence {n : ℕ}
+noncomputable def finiteComplexDivergence {n : ℕ}
     (J : Fin n → Fin n → ℂ) (i : Fin n) : ℂ :=
   ∑ j, J i j
 
 /-- Complex density derivative defined as minus the complex divergence. -/
-def finiteComplexDensityDerivative {n : ℕ}
+noncomputable def finiteComplexDensityDerivative {n : ℕ}
     (J : Fin n → Fin n → ℂ) (i : Fin n) : ℂ :=
   -finiteComplexDivergence J i
 
