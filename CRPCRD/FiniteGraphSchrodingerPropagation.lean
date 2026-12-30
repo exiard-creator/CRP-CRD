@@ -7099,4 +7099,46 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_positive_pairing_iff_nonzer
     exact finiteWeightedGraphP123Schrodinger_resolvent_strict_positive_pairing_of_nonzero_source
       G c hdiag x f hf hsolve
 
+
+
+/-- Nondegeneracy criterion for a finite weighted-graph
+Schrödinger resolvent: under a strictly positive shifted on-site
+coefficient, the source-solution pairing is positive exactly when the
+solution itself is nonzero. The result combines strict coercive
+positivity with injectivity of the homogeneous resolvent equation.
+
+**Assumptions:** a finite undirected weighted graph with symmetric
+nonnegative edge weights, a real shift making every shifted
+on-site coefficient strictly positive, and a real solution of the
+coordinatewise inhomogeneous resolvent equation. No connectedness
+or strict positivity of individual edge weights is required. -/
+theorem finiteWeightedGraphP123Schrodinger_resolvent_positive_pairing_iff_nonzero_solution
+    {n : ℕ} (G : FiniteWeightedGraphP123 n)
+    (c : ℝ) (hdiag : ∀ i : Fin n, 0 < c + G.potential i)
+    (x f : Fin n → ℝ)
+    (hsolve : ∀ i,
+      c * x i +
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i) = f i) :
+    (0 < ∑ i, f i * x i) ↔ x ≠ 0 := by
+  rw [finiteWeightedGraphP123Schrodinger_resolvent_positive_pairing_iff_nonzero_source
+    G c hdiag x f hsolve]
+  constructor
+  · intro hf hx
+    apply hf
+    funext i
+    have hi := hsolve i
+    rw [hx] at hi
+    simp only [Pi.zero_apply, mul_zero, zero_add,
+      finiteWeightedGraphP123LaplacianAction] at hi
+    simpa using hi.symm
+  · intro hx hf
+    apply hx
+    apply finiteWeightedGraphP123Schrodinger_resolvent_kernel_trivial
+      G c hdiag x
+    intro i
+    have hi := hsolve i
+    rw [hf] at hi
+    simpa using hi
+
 end CRPCRD
