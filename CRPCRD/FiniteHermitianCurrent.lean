@@ -263,7 +263,7 @@ theorem finiteQuantumTotalDensityDerivative_universal_zero_implies_real_diagonal
         (if k = i then (H i i).im else 0) := by
     by_cases hk : k = i
     · subst k
-      simp [e]
+      simp [e, apply_ite Complex.im]
     · simp [e, hk]
   have hsum :
       (∑ k, ∑ j,
