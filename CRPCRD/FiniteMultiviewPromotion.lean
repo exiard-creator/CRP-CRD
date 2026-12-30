@@ -447,9 +447,41 @@ theorem finiteMultiviewObjective_gap_le_residual_normSq_div_coercivity
   simpa [e] using hbound
 
 
+/-- A finite operator-norm upper bound complements the coercive
+residual certificate: the squared normal-equation residual cannot be
+too small relative to the objective gap. Together with
+`finiteMultiviewObjective_gap_le_residual_normSq_div_coercivity`,
+this gives a two-sided residual certificate for the objective gap.
+
+**Assumptions:** a finite three-dimensional real coordinate space,
+a self-adjoint information operator, coercivity constant m > 0,
+a squared operator bound L > 0 satisfying
+‖H e‖² ≤ L‖e‖² for every error vector, and a normal-equation
+solution H xstar = b. No spectral decomposition is required. -/
+theorem finiteMultiviewObjective_residual_lower_bound_from_operator_bound
+    (H : Vec3 →ₗ[ℝ] Vec3) (b xstar x : Vec3)
+    (m L : ℝ) (hm : 0 < m) (hL : 0 < L)
+    (hself : ∀ u v, dot3 (H u) v = dot3 u (H v))
+    (hcoercive : ∀ e, m * normSq3 e ≤ dot3 (H e) e)
+    (hoperator : ∀ e, normSq3 (H e) ≤ L * normSq3 e)
+    (hnormal : H xstar = b) :
+    m * normSq3 (H (x - xstar)) ≤
+      L * (finiteMultiviewObjective H b x -
+        finiteMultiviewObjective H b xstar) := by
+  rw [finiteMultiviewObjective_difference H b xstar x hself hnormal]
+  let e := x - xstar
+  have hmain : m * normSq3 (H e) ≤ L * dot3 (H e) e := by
+    calc
+      m * normSq3 (H e) ≤ m * (L * normSq3 e) :=
+        mul_le_mul_of_nonneg_left (hoperator e) (le_of_lt hm)
+      _ = L * (m * normSq3 e) := by ring
+      _ ≤ L * dot3 (H e) e :=
+        mul_le_mul_of_nonneg_left (hcoercive e) (le_of_lt hL)
+  simpa [e] using hmain
+
 
 /--
-A normal-equation solution is a global minimizer of the finite
+A normal-equation solution of the finite
 multiview objective exactly when the self-adjoint information operator
 is positive semidefinite. This characterizes global minimality even
 when the operator has flat directions, distinguishing it from the
