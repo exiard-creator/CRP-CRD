@@ -578,4 +578,53 @@ theorem realScalarLinearMap_visibleProjection_range
     simp [realScalarLinearMap_visibleProjection, map_smul,
       smul_eq_mul, mul_div_cancel_right₀ r hx]
 
+
+
+/--
+A finite chronological sequence of canonical invisible-kernel
+projections, all defined by the same scalar readout, has the same
+action as its first projection. Every later projection fixes the
+kernel-valued output of the first one.
+
+**Assumptions:** a real vector space, one real-linear scalar readout,
+a first direction with nonzero readout, and a finite list of further
+directions each with nonzero readout. No finite-dimensionality or
+inner product is required.
+-/
+theorem realScalarLinearMap_kernelProjection_finite_fold_absorption
+    {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (B : V →ₗ[ℝ] ℝ)
+    (d : {x : V // B x ≠ 0})
+    (ds : List {x : V // B x ≠ 0}) (v : V) :
+    List.foldl
+        (fun w e =>
+          realScalarLinearMap_kernelProjection B e.1 e.2 w)
+        v (d :: ds) =
+      realScalarLinearMap_kernelProjection B d.1 d.2 v := by
+  have hfixed :
+      ∀ (es : List {x : V // B x ≠ 0}) (w : V),
+        B w = 0 →
+        List.foldl
+            (fun z e =>
+              realScalarLinearMap_kernelProjection B e.1 e.2 z)
+            w es = w := by
+    intro es
+    induction es with
+    | nil =>
+        intro w hw
+        rfl
+    | cons e es ih =>
+        intro w hw
+        simp only [List.foldl_cons]
+        have hfix :=
+          (realScalarLinearMap_kernelProjection_properties
+            B e.1 e.2 w).2.1 w hw
+        rw [hfix]
+        exact ih w hw
+  simp only [List.foldl_cons]
+  exact hfixed ds
+    (realScalarLinearMap_kernelProjection B d.1 d.2 v)
+    (realScalarLinearMap_kernelProjection_properties
+      B d.1 d.2 v).1
+
 end CRPCRD.Omnidirectional
