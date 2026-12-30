@@ -1130,5 +1130,46 @@ theorem finiteWeightedSamplePositiveKernelChain_trace_loss_eq_weighted_diagonal_
   intro i hi
   ring
 
+ 
+/-- The trace loss of a concatenated finite sampling schedule is the
+sum of the loss over its first segment and the loss over its second
+segment, measured from the kernel produced by the first segment.
+This is an exact interval-composition law, not merely a bound.
+
+**Assumptions:** a finite Hermitian positive-semidefinite kernel and
+two finite lists of coordinatewise nonnegative sampling profiles.
+No contraction or strict-positivity assumption is required. -/
+theorem finiteWeightedSamplePositiveKernelChain_trace_loss_append_additive
+    {N : ℕ} (K : FiniteComplexPositiveKernel N)
+    (weights later : List (FiniteNonnegativeWeights N)) :
+    finiteComplexPositiveKernelTrace K -
+        finiteComplexPositiveKernelTrace
+          (finiteWeightedSamplePositiveKernelChain K (weights ++ later)) =
+      (finiteComplexPositiveKernelTrace K -
+        finiteComplexPositiveKernelTrace
+          (finiteWeightedSamplePositiveKernelChain K weights)) +
+      (finiteComplexPositiveKernelTrace
+          (finiteWeightedSamplePositiveKernelChain K weights) -
+        finiteComplexPositiveKernelTrace
+          (finiteWeightedSamplePositiveKernelChain
+            (finiteWeightedSamplePositiveKernelChain K weights) later)) := by
+  have hchain :
+      ∀ (ws vs : List (FiniteNonnegativeWeights N))
+        (L : FiniteComplexPositiveKernel N),
+        finiteWeightedSamplePositiveKernelChain L (ws ++ vs) =
+          finiteWeightedSamplePositiveKernelChain
+            (finiteWeightedSamplePositiveKernelChain L ws) vs := by
+    intro ws
+    induction ws with
+    | nil =>
+        intro vs L
+        rfl
+    | cons w ws ih =>
+        intro vs L
+        simpa [finiteWeightedSamplePositiveKernelChain] using
+          (ih vs (finiteWeightedSamplePositiveKernel L w))
+  rw [hchain weights later K]
+  ring
+
 
 end CRPCRD.Omnidirectional
