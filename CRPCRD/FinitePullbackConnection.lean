@@ -1247,29 +1247,29 @@ the prefix endpoint. -/
 theorem discretePathHolonomy_stutter_invariant
     {V : Type*} (A : DiscreteConnection V)
     (hA : ∀ x y, A y x = -A x y)
-    (start : V) (prefix suffix : List V) (x : V)
-    (hendpoint : discretePathEndpoint start prefix = x) :
-    discretePathHolonomy A start (prefix ++ x :: suffix) =
-      discretePathHolonomy A start (prefix ++ suffix) := by
+    (start : V) (pre suffix : List V) (x : V)
+    (hendpoint : discretePathEndpoint start pre = x) :
+    discretePathHolonomy A start (pre ++ x :: suffix) =
+      discretePathHolonomy A start (pre ++ suffix) := by
   have hxx : A x x = 0 := by
     have h := hA x x
     linarith
   have htransport :
-      discretePathIntegral A start (prefix ++ x :: suffix) =
-        discretePathIntegral A start (prefix ++ suffix) := by
+      discretePathIntegral A start (pre ++ x :: suffix) =
+        discretePathIntegral A start (pre ++ suffix) := by
     calc
-      discretePathIntegral A start (prefix ++ x :: suffix) =
-          discretePathIntegral A start prefix +
+      discretePathIntegral A start (pre ++ x :: suffix) =
+          discretePathIntegral A start pre +
             discretePathIntegral A
-              (discretePathEndpoint start prefix) (x :: suffix) := by
+              (discretePathEndpoint start pre) (x :: suffix) := by
                 rw [discretePathIntegral_append]
-      _ = discretePathIntegral A start prefix +
+      _ = discretePathIntegral A start pre +
             discretePathIntegral A x (x :: suffix) := by
               rw [hendpoint]
-      _ = discretePathIntegral A start prefix +
+      _ = discretePathIntegral A start pre +
             discretePathIntegral A x suffix := by
               simp [discretePathIntegral, hxx]
-      _ = discretePathIntegral A start (prefix ++ suffix) := by
+      _ = discretePathIntegral A start (pre ++ suffix) := by
             rw [discretePathIntegral_append, hendpoint]
   unfold discretePathHolonomy
   rw [htransport]
