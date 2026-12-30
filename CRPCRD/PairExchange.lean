@@ -233,6 +233,24 @@ theorem pairRotation_bijective_iff_nonzero_determinant_factor
           (-s / (c ^ 2 + s ^ 2)) y, ?_⟩
       ext <;> simp [pairRotation] <;> field_simp [hq] <;> ring
 
+/-- When the determinant factor is nonzero, the inverse of a
+real planar pair rotation is explicitly the rotation with coefficients
+(c / (c²+s²), -s / (c²+s²)). The identity holds on both sides, so it
+provides a concrete inverse rather than only a bijectivity criterion.
+
+**Assumptions:** arbitrary real coefficients with c²+s² ≠ 0 and an
+arbitrary vector in the finite real pair plane. -/
+theorem pairRotation_inverse_formula
+    (c s : ℝ) (hq : c ^ 2 + s ^ 2 ≠ 0) (x : RealPair) :
+    pairRotation (c / (c ^ 2 + s ^ 2)) (-s / (c ^ 2 + s ^ 2))
+        (pairRotation c s x) = x ∧
+      pairRotation c s
+        (pairRotation (c / (c ^ 2 + s ^ 2))
+          (-s / (c ^ 2 + s ^ 2)) x) = x := by
+  constructor
+  · ext <;> simp [pairRotation] <;> field_simp [hq] <;> ring
+  · ext <;> simp [pairRotation] <;> field_simp [hq] <;> ring
+
 /-- The trigonometric pair-exchange flow is a one-parameter group. -/
 theorem pairExchangeFlow_add (ω t s : ℝ) (x : RealPair) :
     pairExchangeFlow ω (t + s) x =
