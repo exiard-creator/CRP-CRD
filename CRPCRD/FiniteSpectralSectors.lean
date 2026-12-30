@@ -926,6 +926,57 @@ theorem finiteModeCoupling_implicitMidpoint_cutoff_energy_exchange
       simpa [mid] using hretained
     linarith [hretained']
 
+
+/-- Characterization of exact retained-energy conservation for a
+single implicit-midpoint step. When the step size is nonzero, the
+selected spectral sector conserves its energy exactly when the
+midpoint coupling flux across the cutoff boundary vanishes. This
+allows cancellation between different boundary edges; it does not
+require the coupling to preserve the cutoff coordinatewise.
+
+**Assumptions:** finite coordinates, arbitrary real spectral weights,
+state vectors, skew-symmetric coupling with no entries between
+unequal spectral values, nonzero step size, and the implicit-midpoint
+update equation. -/
+theorem finiteModeCoupling_implicitMidpoint_cutoff_energy_conserved_iff_zero_cross_flux
+    {n : ℕ} (eigenvalue x xNext : Fin n → ℝ)
+    (V : Fin n → Fin n → ℝ) (τ : ℝ)
+    (P : Fin n → Prop) [DecidablePred P]
+    (hskew : ∀ i j, V i j = -V j i)
+    (hblock : ∀ i j, eigenvalue i ≠ eigenvalue j → V i j = 0)
+    (hstep : ∀ i,
+      xNext i - x i =
+        τ * finiteModeCoupling V (fun j => (xNext j + x j) / 2) i)
+    (hτ : τ ≠ 0) :
+    finiteModeRetainedEnergy eigenvalue xNext P =
+        finiteModeRetainedEnergy eigenvalue x P ↔
+      (∑ i, if P i then
+        eigenvalue i * ((xNext i + x i) / 2) *
+          finiteModeCoupling V
+            (fun j => if P j then 0 else (xNext j + x j) / 2) i
+        else 0) = 0 := by
+  have hexchange :=
+    finiteModeCoupling_implicitMidpoint_cutoff_energy_exchange
+      eigenvalue x xNext V τ P hskew hblock hstep
+  constructor
+  · intro henergy
+    have hzero :
+        2 * τ *
+          (∑ i, if P i then
+            eigenvalue i * ((xNext i + x i) / 2) *
+              finiteModeCoupling V
+                (fun j => if P j then 0 else (xNext j + x i) / 2) i
+            else 0) = 0 := by
+      rw [← hexchange.1]
+      rw [henergy]
+      ring
+    rcases mul_eq_zero.mp hzero with htwo | hrest
+    · norm_num at htwo
+    · exact (mul_eq_zero.mp hrest).resolve_left hτ
+  · intro hflux
+    rw [hexchange.1, hflux]
+    ring
+
 /--
 An implicit-midpoint update driven by a skew-symmetric finite
 mode-coupling matrix preserves the Euclidean squared norm exactly.
