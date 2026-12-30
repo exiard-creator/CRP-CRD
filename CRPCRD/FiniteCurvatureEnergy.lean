@@ -1354,16 +1354,24 @@ theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_energy_increas
   constructor
   · intro hstrict
     have hsumpos : (∑ j in Finset.range (n - m), balance (m + j)) > 0 := by
-      rw [hledger]
+      rw [hledger] at hstrict
       linarith
-    by_contra hnone
-    push_neg at hnone
-    have hsum_nonpos :
-        (∑ j in Finset.range (n - m), balance (m + j)) ≤ 0 := by
-      apply Finset.sum_nonpos
-      intro j hj
-      exact hnone j hj
-    linarith
+    have hexists : ∃ j ∈ Finset.range (n - m), 0 < balance (m + j) := by
+      by_contra hnone
+      push_neg at hnone
+      have hallzero : ∀ j ∈ Finset.range (n - m), balance (m + j) = 0 := by
+        intro j hj
+        exact le_antisymm (hnone j hj) (hnonneg j hj)
+      have hzero : (∑ j in Finset.range (n - m), balance (m + j)) = 0 := by
+        apply Finset.sum_eq_zero
+        intro j hj
+        exact hallzero j hj
+      linarith
+    obtain ⟨j, hj, hjpos⟩ := hexists
+    have hjlt : j < n - m := Finset.mem_range.mp hj
+    refine ⟨m + j, Nat.le_add_right _ _, ?_, ?_⟩
+    · omega
+    · simpa [balance] using hjpos
   · rintro ⟨k, hmk, hkn, hkpos⟩
     have hjlt : k - m < n - m := by omega
     have hjmem : k - m ∈ Finset.range (n - m) := Finset.mem_range.mpr hjlt
