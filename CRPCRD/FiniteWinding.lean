@@ -434,7 +434,6 @@ theorem finiteCovariantCirculationFrom_perturbation_response
         finitePhaseIncrementSumFrom θ start length +
           (δ (start + length) - δ start) := by
     rw [finitePhaseIncrementSumFrom_eq_endpoint_difference,
-      finitePhaseIncrementSumFrom_eq_endpoint_difference,
       finitePhaseIncrementSumFrom_eq_endpoint_difference]
     ring
   have hconnection :
