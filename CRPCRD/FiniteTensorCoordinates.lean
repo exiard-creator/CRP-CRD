@@ -162,7 +162,11 @@ theorem finitePureTensorAmplitude_eq_zero_iff
         simpa [finitePureTensorAmplitude] using h
       exact (mul_eq_zero.mp hcoord).resolve_left hi
   · rintro (hu | hv)
-    · simp [finitePureTensorAmplitude, hu]
-    · simp [finitePureTensorAmplitude, hv]
+    · subst hu
+      funext p
+      simp [finitePureTensorAmplitude]
+    · subst hv
+      funext p
+      simp [finitePureTensorAmplitude]
 
 end CRPCRD
