@@ -959,6 +959,57 @@ theorem finiteModeCoupling_implicitMidpoint_weightedEnergy_conserved_iff_zero_po
     exact sub_eq_zero.mp hdiff
 
 
+
+/-- Exact energy balance for an arbitrary weighted implicit-midpoint
+update, without assuming skew-symmetry or conservation. The complete
+change in the weighted quadratic energy is twice the step size times
+the weighted midpoint power. In particular, the identity quantifies
+the energy defect when the weighted-skew condition fails.
+
+**Assumptions:** a finite coordinate type, arbitrary real coordinate
+weights, state vectors, coupling matrix and step size, and the
+coordinatewise implicit-midpoint update equation. No sign or symmetry
+condition is imposed. -/
+theorem finiteModeCoupling_implicitMidpoint_weightedEnergy_balance
+    {n : ℕ} (w : Fin n → ℝ) (x xNext : Fin n → ℝ)
+    (V : Fin n → Fin n → ℝ) (τ : ℝ)
+    (hstep : ∀ i,
+      xNext i - x i =
+        τ * finiteModeCoupling V (fun j => (xNext j + x j) / 2) i) :
+    (∑ i : Fin n, w i * xNext i ^ 2) -
+        ∑ i : Fin n, w i * x i ^ 2 =
+      2 * τ *
+        (∑ i : Fin n,
+          w i * ((xNext i + x i) / 2) *
+            finiteModeCoupling V (fun j => (xNext j + x j) / 2) i) := by
+  calc
+    (∑ i : Fin n, w i * xNext i ^ 2) -
+        ∑ i : Fin n, w i * x i ^ 2 =
+      ∑ i : Fin n, w i * (xNext i - x i) *
+        (xNext i + x i) := by
+          rw [← Finset.sum_sub_distrib]
+          apply Finset.sum_congr rfl
+          intro i hi
+          ring
+    _ = ∑ i : Fin n,
+        w i * (τ * finiteModeCoupling V
+          (fun j => (xNext j + x j) / 2) i) *
+          (2 * ((xNext i + x i) / 2)) := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          rw [hstep i]
+          ring
+    _ = 2 * τ *
+        (∑ i : Fin n,
+          w i * ((xNext i + x i) / 2) *
+            finiteModeCoupling V
+              (fun j => (xNext j + x j) / 2) i) := by
+          rw [Finset.mul_sum]
+          apply Finset.sum_congr rfl
+          intro i hi
+          ring
+
+
 /-- Exact finite cutoff energy exchange under a skew, spectrally
 block-diagonal implicit-midpoint coupling. The change in energy retained
 by an arbitrary selected set of modes is precisely the flux from the
