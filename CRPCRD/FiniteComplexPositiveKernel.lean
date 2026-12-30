@@ -1173,6 +1173,14 @@ theorem finiteWeightedSamplePositiveKernelChain_trace_lt_original_iff_some_stage
           exact h u (by simp [hu]) k
         have htail_le : (vs.map (fun u => u.value j)).prod ≤ 1 :=
           hprod_le vs htail j
+        have htail_nonneg :
+            0 ≤ (vs.map (fun u => u.value j)).prod := by
+          induction vs with
+          | nil =>
+              simp
+          | cons u us ihus =>
+              simp only [List.map_cons, List.prod_cons]
+              exact mul_nonneg (u.nonneg j) ihus
         have htail_iff :=
           ih htail j
         simp only [List.map_cons, List.prod_cons]
@@ -1199,7 +1207,8 @@ theorem finiteWeightedSamplePositiveKernelChain_trace_lt_original_iff_some_stage
                   (vs.map (fun u => u.value j)).prod := by
               nlinarith [mul_nonneg
                 (1 - v.value j)
-                (vs.map (fun u => u.value j)).prod]
+                (vs.map (fun u => u.value j)).prod,
+                htail_nonneg]
             exact lt_of_le_of_lt hmul htail_lt
   have hstrict :=
     finiteWeightedSamplePositiveKernelChain_trace_lt_original_iff_active_coordinate
