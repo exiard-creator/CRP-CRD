@@ -361,7 +361,7 @@ theorem finiteQuantumDensityRate_region_union_intersection
       (∑ i ∈ S ∩ T, finiteQuantumDensityDerivative H ψ i) =
         (∑ i ∈ S, finiteQuantumDensityDerivative H ψ i) +
           (∑ i ∈ T, finiteQuantumDensityDerivative H ψ i) := by
-  exact Finset.sum_union_inter (fun i => finiteQuantumDensityDerivative H ψ i) S T
+  exact Finset.sum_union_inter
 
 
 end
