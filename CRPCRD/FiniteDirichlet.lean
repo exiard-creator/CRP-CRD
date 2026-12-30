@@ -857,7 +857,7 @@ theorem finiteDirectionalDirichletForm_edgewise_weighted_variance_decomposition
         m ^ 2 * (∑ a, α a) := by
           simp only [Finset.sum_add_distrib]
           rw [hcross, hconstant]
-    _ = (∑ a, α a * (x a - m) ^ 2) + m ^ 2 := by
+    _ = m ^ 2 + (∑ a, α a * (x a - m) ^ 2) := by
           rw [hcenter, hα]
           ring
 
