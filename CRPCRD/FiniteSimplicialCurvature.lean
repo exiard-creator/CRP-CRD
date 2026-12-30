@@ -386,9 +386,18 @@ theorem discreteFanCurvature_reanchor_invariant
       hboundary anchor first rest
     _ = discretePathIntegral A first ((rest ++ [anchor]) ++ [first]) :=
       hcycle
-    _ = discreteFanBoundaryCirculation A first (rest ++ [anchor]) :=
-      (hboundary first (List.getLast? (rest ++ [anchor]) |>.getD anchor)
-        ((rest ++ [anchor]).dropLast)).symm
+    _ = discreteFanBoundaryCirculation A first (rest ++ [anchor]) := by
+      have hright :
+          discreteFanBoundaryCirculation A first (rest ++ [anchor]) =
+            discretePathIntegral A first
+              ((rest ++ [anchor]) ++ [first]) := by
+        cases rest with
+        | nil =>
+            simpa using hboundary first anchor []
+        | cons next tail =>
+            simpa [List.cons_append] using
+              hboundary first next (tail ++ [anchor])
+      exact hright.symm
     _ = discreteFanCurvature A first (rest ++ [anchor]) :=
       (discreteFanCurvature_eq_boundary A hA first
         (rest ++ [anchor])).symm
