@@ -945,4 +945,91 @@ theorem finiteHolonomyFeedback_fullyVarying_channel_product_reindex
   simp
 
 
+
+/-- Channel relabeling is functorial under composition: transporting a
+fully heterogeneous finite holonomy product first along one equivalence
+and then along a second equivalence gives exactly the same product as
+transporting once along their composite. This records compatibility of
+the finite channel product with successive changes of channel labels,
+including the inverse transport of every time, damping, source, and
+cochain parameter.
+
+**Assumptions:** a finite channel index type with decidable equality,
+two equivalences of that type, a common closed finite path, a common
+initial connection and temporal-gauge potential, and arbitrary real
+channel parameters and edge cochains. -/
+theorem finiteHolonomyFeedback_fullyVarying_channel_product_reindex_comp
+    {V ι : Type*} [DecidableEq ι]
+    (A₀ : DiscreteConnection V)
+    (damping returned : ι → DiscreteConnection V)
+    (Φ : DiscreteGaugeParameter V)
+    (start : V) (vertices : List V)
+    (τ η coupling : ι → ℝ)
+    (e f : ι ≃ ι) (s : Finset ι)
+    (hclosed : discretePathEndpoint start vertices = start) :
+    (∏ k ∈ s,
+      discretePathHolonomy
+        (finiteAffineConnection A₀
+          (finiteHolonomyFeedbackVelocity (η k) (coupling k)
+            (damping k) (returned k) Φ) (τ k))
+        start vertices) =
+    (∏ k ∈ s.map (e.trans f).toEmbedding,
+      discretePathHolonomy
+        (finiteAffineConnection A₀
+          (finiteHolonomyFeedbackVelocity
+            (η ((e.trans f).symm k)) (coupling ((e.trans f).symm k))
+            (damping ((e.trans f).symm k))
+            (returned ((e.trans f).symm k)) Φ)
+          (τ ((e.trans f).symm k)))
+        start vertices) := by
+  calc
+    (∏ k ∈ s,
+        discretePathHolonomy
+          (finiteAffineConnection A₀
+            (finiteHolonomyFeedbackVelocity (η k) (coupling k)
+              (damping k) (returned k) Φ) (τ k))
+          start vertices) =
+      (∏ k ∈ s.map e.toEmbedding,
+        discretePathHolonomy
+          (finiteAffineConnection A₀
+            (finiteHolonomyFeedbackVelocity
+              (η (e.symm k)) (coupling (e.symm k))
+              (damping (e.symm k)) (returned (e.symm k)) Φ)
+            (τ (e.symm k)))
+          start vertices) :=
+      finiteHolonomyFeedback_fullyVarying_channel_product_reindex
+        A₀ damping returned Φ start vertices τ η coupling e s hclosed
+    _ =
+      (∏ k ∈ (s.map e.toEmbedding).map f.toEmbedding,
+        discretePathHolonomy
+          (finiteAffineConnection A₀
+            (finiteHolonomyFeedbackVelocity
+              (η (e.symm (f.symm k)))
+              (coupling (e.symm (f.symm k)))
+              (damping (e.symm (f.symm k)))
+              (returned (e.symm (f.symm k))) Φ)
+            (τ (e.symm (f.symm k))))
+          start vertices) :=
+      finiteHolonomyFeedback_fullyVarying_channel_product_reindex
+        A₀ (fun k => damping (e.symm k))
+          (fun k => returned (e.symm k)) Φ start vertices
+          (fun k => τ (e.symm k))
+          (fun k => η (e.symm k))
+          (fun k => coupling (e.symm k))
+          f (s.map e.toEmbedding) hclosed
+    _ =
+      (∏ k ∈ s.map (e.trans f).toEmbedding,
+        discretePathHolonomy
+          (finiteAffineConnection A₀
+            (finiteHolonomyFeedbackVelocity
+              (η ((e.trans f).symm k))
+              (coupling ((e.trans f).symm k))
+              (damping ((e.trans f).symm k))
+              (returned ((e.trans f).symm k)) Φ)
+            (τ ((e.trans f).symm k)))
+          start vertices) := by
+            rw [Finset.map_map]
+            simp
+
+
 end CRPCRD.Omnidirectional
