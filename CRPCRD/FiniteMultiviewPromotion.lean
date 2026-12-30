@@ -511,4 +511,61 @@ theorem finiteMultiviewObjective_strict_minimizer_iff_positive_definite
     linarith
 
 
+/-- Under a positive-semidefinite self-adjoint information operator,
+the normal-equation solution is the unique global minimizer exactly
+when the information quadratic form is positive definite. This
+distinguishes mere global minimality (which permits flat directions)
+from uniqueness of the minimizing reconstruction.
+
+**Assumptions:** the finite three-dimensional real coordinate space,
+a self-adjoint linear information operator, a normal-equation solution
+H xstar = b, and positive semidefiniteness of the quadratic form.
+No quantitative coercivity constant or spectral decomposition is
+required. -/
+theorem finiteMultiview_global_minimizer_unique_iff_positive_definite
+    (H : Vec3 →ₗ[ℝ] Vec3) (b xstar : Vec3)
+    (hself : ∀ u v, dot3 (H u) v = dot3 u (H v))
+    (hnormal : H xstar = b)
+    (hpositive : ∀ e, 0 ≤ dot3 (H e) e) :
+    (∀ x : Vec3,
+      (∀ y : Vec3,
+        finiteMultiviewObjective H b x ≤
+          finiteMultiviewObjective H b y) →
+      x = xstar) ↔
+    ∀ e : Vec3, e ≠ 0 → 0 < dot3 (H e) e := by
+  constructor
+  · intro hunique e he
+    have hnonzero : dot3 (H e) e ≠ 0 := by
+      intro hz
+      have hdisp : (xstar + e) - xstar = e := by
+        abel
+      have hchar :=
+        finiteMultiview_global_minimizer_iff_zero_displacement_energy
+          H b xstar hself hnormal hpositive (xstar + e)
+      have hmin : ∀ y : Vec3,
+          finiteMultiviewObjective H b (xstar + e) ≤
+            finiteMultiviewObjective H b y := by
+        apply hchar.mpr
+        rw [hdisp, hz]
+      have heq := hunique (xstar + e) hmin
+      have hsum : xstar + e = xstar + 0 := by
+        simpa using heq
+      exact he (add_left_cancel hsum)
+    have hnonneg := hpositive e
+    linarith
+  · intro hdefinite x hmin
+    have hchar :=
+      finiteMultiview_global_minimizer_iff_zero_displacement_energy
+        H b xstar hself hnormal hpositive x
+    have hzero := hchar.mp hmin
+    by_cases hEq : x = xstar
+    · exact hEq
+    · have he : x - xstar ≠ 0 := by
+        intro hsub
+        apply hEq
+        exact sub_eq_zero.mp hsub
+      have hstrict := hdefinite (x - xstar) he
+      linarith
+
+
 end CRPCRD.Omnidirectional
