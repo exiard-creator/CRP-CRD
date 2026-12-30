@@ -98,6 +98,33 @@ theorem skew2_generator_parameter_unique
   simp [pairGenerator, pairJMatrix] at h₁₀ h₂₀
   exact h₁₀.symm.trans h₂₀
 
+
+/-- A real two-dimensional matrix has a unique scalar representation
+by the oriented pair-exchange generator exactly when it is
+skew-symmetric. This combines existence and parameter uniqueness into
+a complete finite-dimensional classification.
+
+**Assumptions:** an arbitrary real matrix indexed by Fin 2; no
+continuity, norm, or nonzero-generator assumption is imposed. -/
+theorem skew2_generator_existsUnique_iff_skew
+    (G : Fin 2 → Fin 2 → ℝ) :
+    (∃! ω : ℝ, ∀ i j, G i j = pairGenerator ω i j) ↔
+      ∀ i j, G i j = -G j i := by
+  constructor
+  · rintro ⟨ω, hω, huniq⟩ i j
+    have h00 := hω 0 0
+    have h01 := hω 0 1
+    have h10 := hω 1 0
+    have h11 := hω 1 1
+    simp [pairGenerator, pairJMatrix] at h00 h01 h10 h11
+    fin_cases i <;> fin_cases j <;>
+      simp [h00, h01, h10, h11]
+  · intro hskew
+    obtain ⟨ω, hω⟩ := skew2_generator_is_pair_exchange G hskew
+    refine ⟨ω, hω, ?_⟩
+    intro ω' hω'
+    exact skew2_generator_parameter_unique G ω ω' hω hω'
+
 /-- The complex number corresponding to a real pair. -/
 def pairToComplex (x : RealPair) : ℂ :=
   ⟨x.1, x.2⟩
