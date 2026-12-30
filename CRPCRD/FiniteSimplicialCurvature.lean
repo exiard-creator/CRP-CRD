@@ -211,8 +211,10 @@ theorem discreteFanCurvature_reverse
             discreteTriangleCurvature A anchor z y =
               - discreteTriangleCurvature A anchor y z := by
           simp only [discreteTriangleCurvature]
-          rw [hA y z, hA anchor y, hA z anchor]
-          ring
+          have h1 := hA y z
+          have h2 := hA anchor y
+          have h3 := hA z anchor
+          linarith
         calc
           discreteFanCurvature A anchor ((z :: zs).reverse ++ [y]) =
               discreteFanCurvature A anchor (zs.reverse ++ [z, y]) := by
