@@ -75,6 +75,41 @@ theorem finiteTransitionCocycle_composition_iff_reference_factorization
       _ = g i k := by rw [← hfactor i k]
 
 
+/-- The finite complex transition cocycle law is equivalent to
+factorization by reference transitions even without unitary
+normalization. Nonvanishing of each reference transition is enough
+to use its multiplicative inverse; the factors need not have unit
+modulus.
+
+**Assumptions:** a finite nonempty patch index, an arbitrary complex
+transition system, and nonzero transitions from every patch to the
+reference patch 0. -/
+theorem finiteTransitionCocycle_composition_iff_nonzero_reference_factorization
+    {N : ℕ} [NeZero N] (g : FiniteTransitionSystem N)
+    (hnonzero : ∀ j, g j 0 ≠ 0) :
+    (∀ i j k, g i j * g j k = g i k) ↔
+      ∀ i j, g i j = g i 0 * (g j 0)⁻¹ := by
+  constructor
+  · intro hcompose i j
+    calc
+      g i j = g i j * (g j 0 * (g j 0)⁻¹) := by
+        rw [mul_inv_cancel₀ (hnonzero j)]
+        ring
+      _ = (g i j * g j 0) * (g j 0)⁻¹ := by ring
+      _ = g i 0 * (g j 0)⁻¹ := by rw [hcompose i j 0]
+  · intro hfactor i j k
+    rw [hfactor i j, hfactor j k]
+    calc
+      (g i 0 * (g j 0)⁻¹) *
+          (g j 0 * (g k 0)⁻¹) =
+        g i 0 * ((g j 0)⁻¹ * g j 0) *
+          (g k 0)⁻¹ := by ring
+      _ = g i 0 * (g k 0)⁻¹ := by
+        rw [inv_mul_cancel₀ (hnonzero j)]
+        ring
+      _ = g i k := by rw [← hfactor i k]
+
+
 /-- In the reference frame, all transition factors become the
 identity after removing the recovered local frame factors. -/
 theorem finiteTransitionCocycle_trivialized
