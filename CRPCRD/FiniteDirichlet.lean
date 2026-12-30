@@ -605,4 +605,47 @@ theorem finiteDirectionalDirichletForm_eq_zero_iff_constant_of_stronglyConnected
 
 
 
+/-- Exact affine-mixture identity for finite directional Dirichlet
+energy. The energy of an interpolated profile equals the interpolated
+energies minus the variance term of the profile difference. This
+identity requires no sign, symmetry, or normalization condition on
+the directed edge weights and no restriction on the real parameter.
+
+**Assumptions:** a finite vertex type, arbitrary real directed edge
+weights, two real profiles, and a real interpolation parameter. -/
+theorem finiteDirectionalDirichletForm_affine_mixture_identity
+    {n : ℕ} (w : Fin n → Fin n → ℝ)
+    (f g : Fin n → ℝ) (t : ℝ) :
+    finiteDirectionalDirichletForm w
+        (fun i => t * f i + (1 - t) * g i) =
+      t * finiteDirectionalDirichletForm w f +
+        (1 - t) * finiteDirectionalDirichletForm w g -
+          (t * (1 - t)) *
+            finiteDirectionalDirichletForm w (fun i => f i - g i) := by
+  unfold finiteDirectionalDirichletForm
+  calc
+    (∑ i, ∑ j,
+        w i j *
+          ((t * f i + (1 - t) * g i) -
+            (t * f j + (1 - t) * g j)) ^ 2) =
+      ∑ i, ∑ j,
+        (t * (w i j * (f i - f j) ^ 2) +
+          (1 - t) * (w i j * (g i - g j) ^ 2) -
+            (t * (1 - t)) *
+              (w i j * ((f i - g i) - (f j - g j)) ^ 2)) := by
+        apply Finset.sum_congr rfl
+        intro i hi
+        apply Finset.sum_congr rfl
+        intro j hj
+        ring
+    _ =
+      t * (∑ i, ∑ j, w i j * (f i - f j) ^ 2) +
+        (1 - t) * (∑ i, ∑ j, w i j * (g i - g j) ^ 2) -
+          (t * (1 - t)) *
+            (∑ i, ∑ j,
+              w i j * ((f i - g i) - (f j - g j)) ^ 2) := by
+        simp only [Finset.sum_sub_distrib, Finset.sum_add_distrib]
+        rw [← Finset.mul_sum, ← Finset.mul_sum, ← Finset.mul_sum]
+
+
 end CRPCRD.Omnidirectional
