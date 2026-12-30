@@ -975,8 +975,7 @@ theorem finiteWeightedSamplePositiveKernelChain_trace_lt_original_iff_active_coo
             exact h v (by simp [hv]) k) j
         have hw0 : 0 ≤ w.value j := w.nonneg j
         simp only [List.map_cons, List.prod_cons]
-        nlinarith [mul_nonneg (sub_nonneg.mpr hw)
-          (sub_nonneg.mpr ht)]
+        nlinarith [mul_nonneg hw0 (sub_nonneg.mpr ht)]
   have hle :=
     finiteWeightedSamplePositiveKernelChain_trace_le_original
       K weights hweight
