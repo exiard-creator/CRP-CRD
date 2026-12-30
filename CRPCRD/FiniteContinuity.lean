@@ -288,4 +288,26 @@ theorem finiteCutFlux_disjoint_union
   simp_rw [Finset.sum_add_distrib]
   linear_combination -hcross
 
+
+/-- The outward flux of a union plus the outward flux of the
+intersection equals the sum of the two individual outward fluxes.
+Unlike the disjoint-union law, this modularity identity allows the
+two regions to overlap arbitrarily; the shared region is counted
+exactly once on each side.
+
+**Assumptions:** a finite vertex type, an antisymmetric real edge
+current, and any two finite vertex regions. -/
+theorem finiteCutFlux_union_intersection
+    {n : ℕ} (J : Fin n → Fin n → ℝ)
+    (hanti : ∀ i j, J j i = -J i j)
+    (S T : Finset (Fin n)) :
+    finiteCutFlux J (S ∪ T) + finiteCutFlux J (S ∩ T) =
+      finiteCutFlux J S + finiteCutFlux J T := by
+  classical
+  rw [← finiteDivergence_sum_eq_cutFlux J hanti (S ∪ T),
+    ← finiteDivergence_sum_eq_cutFlux J hanti (S ∩ T),
+    ← finiteDivergence_sum_eq_cutFlux J hanti S,
+    ← finiteDivergence_sum_eq_cutFlux J hanti T]
+  exact Finset.sum_union_inter (fun i => finiteDivergence J i) S T
+
 end CRPCRD
