@@ -444,4 +444,44 @@ theorem finiteMultiview_global_minimizer_iff_zero_displacement_energy
     linarith
 
 
+/-- Strict minimality of a finite multiview normal-equation solution
+is equivalent to positive definiteness of the information quadratic
+form. This gives a converse to the usual coercivity-to-uniqueness
+direction without requiring a uniform coercivity constant.
+
+**Assumptions:** a self-adjoint real-linear information operator on
+the finite coordinate space and a normal-equation solution H xstar = b.
+No quantitative lower bound or spectral decomposition is assumed. -/
+theorem finiteMultiviewObjective_strict_minimizer_iff_positive_definite
+    (H : Vec3 →ₗ[ℝ] Vec3) (b xstar : Vec3)
+    (hself : ∀ u v, dot3 (H u) v = dot3 u (H v))
+    (hnormal : H xstar = b) :
+    (∀ x : Vec3, x ≠ xstar →
+      finiteMultiviewObjective H b xstar <
+        finiteMultiviewObjective H b x) ↔
+    ∀ e : Vec3, e ≠ 0 → 0 < dot3 (H e) e := by
+  constructor
+  · intro hstrict e he
+    have hne : xstar + e ≠ xstar := by
+      intro hEq
+      apply he
+      have hsum : xstar + e = xstar + 0 := by simpa using hEq
+      exact add_left_cancel hsum
+    have hmin := hstrict (xstar + e) hne
+    have hdiff := finiteMultiviewObjective_difference
+      H b xstar (xstar + e) hself hnormal
+    have hcancel : (xstar + e) - xstar = e := by abel
+    rw [hcancel] at hdiff
+    linarith
+  · intro hpositive x hne
+    have he : x - xstar ≠ 0 := by
+      intro hzero
+      apply hne
+      exact sub_eq_zero.mp hzero
+    have hpos := hpositive (x - xstar) he
+    have hdiff := finiteMultiviewObjective_difference
+      H b xstar x hself hnormal
+    linarith
+
+
 end CRPCRD.Omnidirectional
