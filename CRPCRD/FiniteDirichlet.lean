@@ -913,4 +913,139 @@ theorem finiteDirectionalDirichletForm_weighted_ensemble_variance_decomposition
   intro a ha
   ring
 
+
+/-- Exact finite Dirichlet-energy variance decomposition for an
+unnormalized finite ensemble. The total ensemble mass is allowed to be
+any positive real number, and the barycenter is normalized by that
+mass. Thus the identity does not require the ensemble coefficients
+themselves to sum to one.
+
+**Assumptions:** finite vertex and ensemble types, arbitrary real
+directed edge weights and real profiles, nonnegative ensemble
+coefficients, and strictly positive total coefficient mass. No
+symmetry, connectivity, or sign condition on the edge weights is
+required. -/
+theorem finiteDirectionalDirichletForm_unnormalized_weighted_ensemble_variance_decomposition
+    {n k : ℕ} (w : Fin n → Fin n → ℝ)
+    (α : Fin k → ℝ) (f : Fin k → Fin n → ℝ)
+    (hα_nonneg : ∀ a, 0 ≤ α a)
+    (hα_mass : 0 < ∑ a, α a) :
+    (∑ a, α a * finiteDirectionalDirichletForm w (f a)) =
+      (∑ a, α a) *
+          finiteDirectionalDirichletForm w
+            (fun i => (∑ a, α a * f a i) / (∑ a, α a)) +
+        ∑ a, α a *
+          finiteDirectionalDirichletForm w
+            (fun i =>
+              f a i - (∑ b, α b * f b i) / (∑ b, α b)) := by
+  classical
+  let mass : ℝ := ∑ a, α a
+  let mean : Fin n → ℝ := fun i =>
+    (∑ a, α a * f a i) / mass
+  have hmass : mass = ∑ a, α a := rfl
+  have hmass_pos : 0 < mass := by
+    simpa [mass] using hα_mass
+  have hmean_diff (i j : Fin n) :
+      mean i - mean j =
+        (∑ a, α a * (f a i - f a j)) / mass := by
+    dsimp [mean]
+    field_simp [ne_of_gt hmass_pos]
+    rw [← Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl
+    intro a ha
+    ring
+  have hcenter (i j : Fin n) :
+      (∑ a, α a * ((f a i - f a j) - (mean i - mean j))) = 0 := by
+    calc
+      (∑ a, α a * ((f a i - f a j) - (mean i - mean j))) =
+          (∑ a, α a * (f a i - f a j)) -
+            (∑ a, α a) * (mean i - mean j) := by
+              simp_rw [mul_sub]
+              rw [Finset.sum_sub_distrib, ← Finset.sum_mul]
+      _ = 0 := by
+            rw [← hmass, hmean_diff]
+            field_simp [ne_of_gt hmass_pos]
+  have hedge (i j : Fin n) :
+      (∑ a, α a * (f a i - f a j) ^ 2) =
+        mass * (mean i - mean j) ^ 2 +
+          ∑ a, α a *
+            ((f a i - f a j) - (mean i - mean j)) ^ 2 := by
+    let d : ℝ := mean i - mean j
+    have hcross :
+        (∑ a, α a * (2 * ((f a i - f a j) - d) * d)) =
+          2 * d *
+            (∑ a, α a * ((f a i - f a j) - d)) := by
+      calc
+        (∑ a, α a * (2 * ((f a i - f a j) - d) * d)) =
+            ∑ a, (2 * d) * (α a * ((f a i - f a j) - d)) := by
+              apply Finset.sum_congr rfl
+              intro a ha
+              ring
+        _ = 2 * d *
+            (∑ a, α a * ((f a i - f a j) - d)) := by
+              rw [Finset.mul_sum]
+    have hconstant :
+        (∑ a, α a * d ^ 2) = d ^ 2 * mass := by
+      calc
+        (∑ a, α a * d ^ 2) =
+            ∑ a, d ^ 2 * α a := by
+              apply Finset.sum_congr rfl
+              intro a ha
+              ring
+        _ = d ^ 2 * mass := by
+              rw [hmass, Finset.mul_sum]
+    calc
+      (∑ a, α a * (f a i - f a j) ^ 2) =
+          ∑ a, α a * (((f a i - f a j) - d) + d) ^ 2 := by
+            apply Finset.sum_congr rfl
+            intro a ha
+            congr 1
+            ring
+      _ = ∑ a,
+          (α a * ((f a i - f a j) - d) ^ 2 +
+            α a * (2 * ((f a i - f a j) - d) * d) +
+            α a * d ^ 2) := by
+              apply Finset.sum_congr rfl
+              intro a ha
+              ring
+      _ = (∑ a, α a * ((f a i - f a j) - d) ^ 2) +
+          2 * d *
+            (∑ a, α a * ((f a i - f a j) - d)) +
+          d ^ 2 * mass := by
+            simp only [Finset.sum_add_distrib]
+            rw [hcross, hconstant]
+      _ = mass * d ^ 2 +
+          ∑ a, α a * ((f a i - f a j) - d) ^ 2 := by
+            have hc := hcenter i j
+            dsimp [d] at *
+            rw [hc]
+            ring
+  unfold finiteDirectionalDirichletForm
+  simp_rw [Finset.mul_sum]
+  rw [Finset.sum_comm
+    (s := (Finset.univ : Finset (Fin k)))
+    (t := (Finset.univ : Finset (Fin n)))]
+  simp_rw [Finset.sum_comm
+    (s := (Finset.univ : Finset (Fin k)))
+    (t := (Finset.univ : Finset (Fin n)))]
+  rw [← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro i hi
+  rw [← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro j hj
+  have hedge' := hedge i j
+  have hfactor :
+      (∑ a, α a * (w i j * (f a i - f a j) ^ 2)) =
+        w i j * (∑ a, α a * (f a i - f a j) ^ 2) := by
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro a ha
+    ring
+  rw [hfactor, hedge', mul_add, Finset.mul_sum]
+  congr 1
+  apply Finset.sum_congr rfl
+  intro a ha
+  ring
+
 end CRPCRD.Omnidirectional
