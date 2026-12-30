@@ -586,4 +586,29 @@ theorem finiteCovariantCirculationFrom_perturbation_response_eq_sum_local_defect
 
 end
 
+
+/-- If every edgewise perturbation defect is nonpositive on a finite
+interval, the perturbed covariant circulation cannot exceed its
+unperturbed value. The local sign condition therefore gives a
+finite-interval monotonicity criterion, rather than only a global
+endpoint cancellation criterion.
+
+**Assumptions:** arbitrary real constants and phase, connection, and
+perturbation profiles, with a nonpositive local defect on each edge
+of the selected finite interval. No nonzero-mass or periodicity
+assumption is required. -/
+theorem finiteCovariantCirculationFrom_perturbation_response_nonincreasing_of_local_nonpositive_defect
+    (hbar mass : ℝ) (θ A δ B : ℕ → ℝ)
+    (start length : ℕ)
+    (hlocal : ∀ i ∈ Finset.range length,
+      (hbar / mass) *
+        (δ (start + i + 1) - δ (start + i)) - B (start + i) ≤ 0) :
+    finiteCovariantCirculationFrom hbar mass
+        (fun i => θ i + δ i)
+        (fun i => A i + B i) start length ≤
+      finiteCovariantCirculationFrom hbar mass θ A start length := by
+  rw [finiteCovariantCirculationFrom_perturbation_response_eq_sum_local_defect]
+  exact Finset.sum_nonpos hlocal
+
+
 end CRPCRD
