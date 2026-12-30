@@ -590,6 +590,51 @@ theorem finiteCurvatureEnergy_explicitEuler_varying_step_exact_iterated_balance
 
 
 
+/-- Exact finite-horizon energy ledger when the explicit-Euler step,
+damping, and source coupling all vary independently with time. Each
+step contributes its own signed codifferential dissipation, source
+correlation, and quadratic update correction.
+
+**Assumptions:** real inner-product spaces with the specified
+curvature/codifferential adjunction; arbitrary finite sequences of
+real step sizes, damping parameters, and source couplings; and a
+curvature trajectory and source sequence satisfying the corresponding
+time-dependent explicit-Euler recurrence. No sign, spectral-gap,
+small-step, or constancy assumption is imposed. -/
+theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_exact_iterated_balance
+    {A F : Type*}
+    [NormedAddCommGroup A] [InnerProductSpace ℝ A]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    (D : FiniteCurvatureAdjunction A F)
+    (N : ℕ) (τ η coupling : ℕ → ℝ)
+    (curvature : ℕ → F) (source : ℕ → A)
+    (hupdate : ∀ k,
+      curvature (k + 1) =
+        curvature k + τ k •
+          D.d (finiteConnectionVelocity D (η k) (coupling k)
+            (curvature k) (source k))) :
+    ‖curvature N‖ ^ 2 =
+      ‖curvature 0‖ ^ 2 +
+        ∑ k in Finset.range N,
+          (2 * τ k *
+              (-(η k) * ‖D.codifferential (curvature k)‖ ^ 2 +
+                coupling k *
+                  (inner (D.codifferential (curvature k)) (source k) : ℝ)) +
+            (τ k) ^ 2 *
+              ‖D.d (finiteConnectionVelocity D (η k) (coupling k)
+                (curvature k) (source k))‖ ^ 2) := by
+  induction N with
+  | zero =>
+      simp
+  | succ N ih =>
+      rw [Finset.sum_range_succ]
+      have hlocal :=
+        finiteCurvatureEnergy_explicitEuler_exact_dissipation_balance
+          D (τ N) (η N) (coupling N) (curvature N) (source N)
+      rw [← hupdate N] at hlocal
+      nlinarith [ih, hlocal]
+
+
 /-- Prefixwise monotonicity of a forced explicit-Euler curvature
 trajectory is equivalent to nonpositivity of the cumulative signed
 energy ledger at every finite prefix. Unlike a one-time terminal
