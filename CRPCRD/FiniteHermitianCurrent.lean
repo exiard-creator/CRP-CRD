@@ -237,6 +237,50 @@ theorem finiteQuantumTotalDensityDerivative_zero_iff_imaginary_quadratic_form
 
 
 
+
+/-- Universal conservation of the total finite density forces every
+diagonal coupling coefficient to be real. Testing the universal
+conservation hypothesis on a state supported at a single vertex
+isolates the corresponding diagonal matrix entry.
+
+**Assumptions:** a finite vertex type, an arbitrary complex coupling
+matrix, and vanishing total density derivative for every complex
+amplitude. No Hermiticity assumption is made. -/
+theorem finiteQuantumTotalDensityDerivative_universal_zero_implies_real_diagonal
+    {n : ℕ} (H : Fin n → Fin n → ℂ)
+    (hzero : ∀ ψ : Fin n → ℂ,
+      (∑ k, finiteQuantumDensityDerivative H ψ k) = 0)
+    (i : Fin n) :
+    (H i i).im = 0 := by
+  let e : Fin n → ℂ := fun k => if k = i then 1 else 0
+  have htotal := hzero e
+  have hquad :=
+    (finiteQuantumTotalDensityDerivative_zero_iff_imaginary_quadratic_form
+      H e).mp htotal
+  have hinner (k : Fin n) :
+      (∑ j,
+        (star (e k) * (H k j * e j)).im) =
+        (if k = i then (H i i).im else 0) := by
+    by_cases hk : k = i
+    · subst k
+      simp [e]
+    · simp [e, hk]
+  have hsum :
+      (∑ k, ∑ j,
+        (star (e k) * (H k j * e j)).im) = (H i i).im := by
+    calc
+      (∑ k, ∑ j,
+          (star (e k) * (H k j * e j)).im) =
+          ∑ k, (if k = i then (H i i).im else 0) := by
+            apply Finset.sum_congr rfl
+            intro k hk
+            exact hinner k
+      _ = (H i i).im := by simp
+  rw [hsum] at hquad
+  exact hquad
+
+
+
 /-- In a finite region, the Hermitian quantum density rate equals
 the negative outward flux of the induced edge current. This is the
 finite-graph control-volume form of the local continuity equation. -/
