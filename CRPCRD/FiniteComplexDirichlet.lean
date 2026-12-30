@@ -665,7 +665,7 @@ theorem finiteComplexRelationalDirichlet_real_polarization_identity
     (ψ φ : Fin n → ℂ) :
     finiteComplexRelationalDirichlet γ W (fun i => ψ i + φ i) -
       finiteComplexRelationalDirichlet γ W (fun i => ψ i - φ i) =
-    γ * ∑ i, ∑ j, W i j *
+    2 * γ * ∑ i, ∑ j, W i j *
       ((ψ i - ψ j) * star (φ i - φ j)).re := by
   have hplus :=
     finiteComplexRelationalDirichlet_cross_term_expansion γ W ψ φ
@@ -679,15 +679,23 @@ theorem finiteComplexRelationalDirichlet_real_polarization_identity
             (Complex.normSq (ψ i - ψ j) +
               Complex.normSq (φ i - φ j) -
               2 * ((ψ i - ψ j) * star (φ i - φ j)).re) := by
-    simpa [sub_eq_add_neg, Complex.normSq_neg, star_neg,
-      neg_mul, mul_neg] using hminus
-  rw [hplus, hminus']
-  simp only [sub_eq_add_neg]
-  rw [← Finset.sum_sub_distrib]
-  congr 1
+    have hfun : (fun i => ψ i - φ i) = (fun i => ψ i + -φ i) :=
+      funext fun i => by ring
+    rw [hfun, hminus]
+    congr 1
+    apply Finset.sum_congr rfl
+    intro i hi
+    apply Finset.sum_congr rfl
+    intro j hj
+    have hneg : (-φ i - -φ j) = -(φ i - φ j) := by ring
+    rw [hneg, Complex.normSq_neg, star_neg]
+    simp only [mul_neg, Complex.neg_re]
+    ring
+  rw [hplus, hminus', ← mul_sub, ← Finset.sum_sub_distrib,
+    Finset.mul_sum, Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro i hi
-  rw [← Finset.sum_sub_distrib]
+  rw [← Finset.sum_sub_distrib, Finset.mul_sum, Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro j hj
   ring
