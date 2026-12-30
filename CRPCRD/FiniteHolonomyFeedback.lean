@@ -690,5 +690,92 @@ theorem finiteHolonomyFeedback_heterogeneous_channel_product
               ring
 
 
+/-- Product law for a finite family of closed-loop feedback channels
+whose time step, damping coefficient, source coupling, damping
+cochain, and returned-source cochain all vary independently by
+channel. The total phase is the sum of each channel's own time-scaled
+damping and source circulation, while the common initial holonomy is
+raised to the number of channels.
+
+**Assumptions:** a finite index set, a common finite closed path,
+a common initial connection and temporal-gauge potential, and
+arbitrary real channel parameters and edge cochains. -/
+theorem finiteHolonomyFeedback_fullyVarying_channel_product
+    {V ι : Type*} [DecidableEq ι]
+    (A₀ : DiscreteConnection V)
+    (damping returned : ι → DiscreteConnection V)
+    (Φ : DiscreteGaugeParameter V)
+    (start : V) (vertices : List V)
+    (τ η coupling : ι → ℝ)
+    (s : Finset ι)
+    (hclosed : discretePathEndpoint start vertices = start) :
+    (∏ k ∈ s,
+      discretePathHolonomy
+        (finiteAffineConnection A₀
+          (finiteHolonomyFeedbackVelocity (η k) (coupling k)
+            (damping k) (returned k) Φ) (τ k))
+        start vertices) =
+      Complex.exp
+        (Complex.I *
+          (((∑ k ∈ s,
+            τ k *
+              (-η k * discretePathIntegral (damping k) start vertices +
+                coupling k * discretePathIntegral (returned k) start vertices)) : ℝ) : ℂ)) *
+        (discretePathHolonomy A₀ start vertices) ^ s.card := by
+  classical
+  induction s using Finset.induction_on with
+  | empty =>
+      simp
+  | @insert a s ha ih =>
+      rw [Finset.prod_insert ha, Finset.sum_insert ha,
+        Finset.card_insert_of_not_mem ha, ih]
+      have hnew := finiteHolonomyFeedback_closed_holonomy_evolution
+        A₀ (damping a) (returned a) Φ start vertices
+          (τ a) (η a) (coupling a) hclosed
+      calc
+        (discretePathHolonomy
+            (finiteAffineConnection A₀
+              (finiteHolonomyFeedbackVelocity (η a) (coupling a)
+                (damping a) (returned a) Φ) (τ a))
+            start vertices) *
+          (Complex.exp
+              (Complex.I *
+                (((∑ k ∈ s,
+                  τ k *
+                    (-η k * discretePathIntegral (damping k) start vertices +
+                      coupling k * discretePathIntegral (returned k) start vertices)) : ℝ) : ℂ)) *
+            (discretePathHolonomy A₀ start vertices) ^ s.card) =
+          (Complex.exp
+              (Complex.I *
+                (((τ a *
+                  (-η a * discretePathIntegral (damping a) start vertices +
+                    coupling a * discretePathIntegral (returned a) start vertices)) : ℝ) : ℂ)) *
+            Complex.exp
+              (Complex.I *
+                (((∑ k ∈ s,
+                  τ k *
+                    (-η k * discretePathIntegral (damping k) start vertices +
+                      coupling k * discretePathIntegral (returned k) start vertices)) : ℝ) : ℂ))) *
+            (discretePathHolonomy A₀ start vertices *
+              (discretePathHolonomy A₀ start vertices) ^ s.card) := by
+                rw [hnew]
+                ring
+        _ =
+          Complex.exp
+            (Complex.I *
+              (((τ a *
+                  (-η a * discretePathIntegral (damping a) start vertices +
+                    coupling a * discretePathIntegral (returned a) start vertices) +
+                ∑ k ∈ s,
+                  τ k *
+                    (-η k * discretePathIntegral (damping k) start vertices +
+                      coupling k * discretePathIntegral (returned k) start vertices)) : ℝ) : ℂ)) *
+            (discretePathHolonomy A₀ start vertices) ^ (s.card + 1) := by
+              rw [← Complex.exp_add, ← pow_succ']
+              congr 1
+              push_cast
+              ring
+
+
 
 end CRPCRD.Omnidirectional
