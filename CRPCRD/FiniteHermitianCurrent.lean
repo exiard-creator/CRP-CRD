@@ -887,4 +887,26 @@ theorem finiteQuantumDensityDerivative_region_constant_shift_invariant_iff_zero_
             rw [hzero]
             simp
 
+
+/-- In a finite Hermitian system, invariance of every regional weak
+density-rate pairing under constant shifts is equivalent to vanishing
+of the net outward boundary current. This identifies the removable
+constant test mode exactly with the control-volume conservation
+condition.
+
+**Assumptions:** a finite vertex type, a Hermitian complex coupling
+matrix, an arbitrary complex amplitude, and a finite vertex region. -/
+theorem finiteQuantumDensityDerivative_region_constant_shift_invariant_iff_boundary_flux_zero
+    {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ)
+    (hH : ∀ i j, H j i = star (H i j))
+    (S : Finset (Fin n)) :
+    (∀ (φ : Fin n → ℝ) (c : ℝ),
+      (∑ i ∈ S,
+        (φ i + c) * finiteQuantumDensityDerivative H ψ i) =
+        ∑ i ∈ S, φ i * finiteQuantumDensityDerivative H ψ i) ↔
+      finiteCutFlux (finiteHermitianEdgeCurrent H ψ) S = 0 := by
+  rw [finiteQuantumDensityDerivative_region_constant_shift_invariant_iff_zero_total,
+    finiteQuantumDensityRate_eq_neg_boundaryFlux H ψ hH S]
+  simp
+
 end CRPCRD
