@@ -257,6 +257,36 @@ theorem finiteModeHeatEvolution_damping_add
       congr 1
       ring
 
+/-- Successive finite diagonal heat evolutions with independently
+chosen damping coefficients and time intervals combine through the sum
+of their damping-time exposures. This extends the equal-time and
+equal-damping semigroup laws to arbitrary pairs of evolution intervals.
+
+**Assumptions:** a finite coordinate type, arbitrary real spectral
+values, two arbitrary real damping coefficients, two arbitrary real
+times, and an arbitrary initial profile. No sign, ordering, or
+normalization assumptions are required. -/
+theorem finiteModeHeatEvolution_compose_exposure
+    {n : ℕ} (κ₁ κ₂ t₁ t₂ : ℝ)
+    (eigenvalue f : Fin n → ℝ) :
+    finiteModeHeatEvolution κ₁ t₁ eigenvalue
+        (finiteModeHeatEvolution κ₂ t₂ eigenvalue f) =
+      finiteModeHeatEvolution (κ₁ * t₁ + κ₂ * t₂) 1 eigenvalue f := by
+  funext i
+  simp only [finiteModeHeatEvolution]
+  calc
+    Real.exp (-κ₁ * t₁ * eigenvalue i) *
+        (Real.exp (-κ₂ * t₂ * eigenvalue i) * f i) =
+      (Real.exp (-κ₁ * t₁ * eigenvalue i) *
+        Real.exp (-κ₂ * t₂ * eigenvalue i)) * f i := by ring
+    _ = Real.exp ((-κ₁ * t₁ * eigenvalue i) +
+        (-κ₂ * t₂ * eigenvalue i)) * f i := by
+      rw [← Real.exp_add]
+    _ = Real.exp (-(κ₁ * t₁ + κ₂ * t₂) * 1 * eigenvalue i) * f i := by
+      congr 1
+      ring
+
+
 /--
 The finite diagonal heat-evolution map is bijective for every real
 time, including negative time. Its inverse is the evolution at the
