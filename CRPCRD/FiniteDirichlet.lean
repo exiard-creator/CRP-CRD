@@ -807,7 +807,10 @@ theorem finiteDirectionalDirichletForm_edgewise_weighted_variance_decomposition
   let m : ℝ := (∑ a, α a * f a i) - (∑ a, α a * f a j)
   have hm : m = ∑ a, α a * x a := by
     dsimp [m, x]
-    rw [Finset.sum_sub_distrib]
+    rw [← Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl
+    intro a ha
+    ring
   have hcenter : ∑ a, α a * (x a - m) = 0 := by
     calc
       (∑ a, α a * (x a - m)) =
