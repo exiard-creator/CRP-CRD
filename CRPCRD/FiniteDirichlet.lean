@@ -649,3 +649,42 @@ theorem finiteDirectionalDirichletForm_affine_mixture_identity
 
 
 end CRPCRD.Omnidirectional
+
+/-- Strict convexity of the finite directional Dirichlet energy along
+a genuine affine interpolation. With strictly positive directed edge
+weights on the complete finite graph, two profiles whose difference
+is nonconstant have a strictly positive difference energy, so every
+interior interpolation parameter gives a strict energy gap.
+
+**Assumptions:** a finite vertex type, strictly positive real directed
+edge weights, two real profiles whose difference is nonconstant, and
+an interpolation parameter strictly between zero and one. -/
+theorem finiteDirectionalDirichletForm_affine_mixture_strict
+    {n : ℕ} (w : Fin n → Fin n → ℝ)
+    (f g : Fin n → ℝ)
+    (hw : ∀ i j, 0 < w i j)
+    (hnonconst : ∃ i j, f i - g i ≠ f j - g j)
+    (ht₀ : 0 < t) (ht₁ : t < 1) :
+    finiteDirectionalDirichletForm w
+        (fun i => t * f i + (1 - t) * g i) <
+      t * finiteDirectionalDirichletForm w f +
+        (1 - t) * finiteDirectionalDirichletForm w g := by
+  have hdiff_nonneg :=
+    finiteDirectionalDirichletForm_nonneg w
+      (fun i => f i - g i) (fun i j => le_of_lt (hw i j))
+  have hdiff_ne :
+      finiteDirectionalDirichletForm w (fun i => f i - g i) ≠ 0 := by
+    intro hzero
+    have hconst :=
+      (finiteDirectionalDirichletForm_eq_zero_iff_constant_of_positive_weights
+        w (fun i => f i - g i) hw).mp hzero
+    rcases hnonconst with ⟨i, j, hnot⟩
+    exact hnot (hconst i j)
+  have hdiff_pos :
+      0 < finiteDirectionalDirichletForm w (fun i => f i - g i) :=
+    lt_of_le_of_ne hdiff_nonneg (Ne.symm hdiff_ne)
+  have htpos : 0 < t * (1 - t) :=
+    mul_pos ht₀ (by linarith)
+  have hidentity :=
+    finiteDirectionalDirichletForm_affine_mixture_identity w f g t
+  nlinarith
