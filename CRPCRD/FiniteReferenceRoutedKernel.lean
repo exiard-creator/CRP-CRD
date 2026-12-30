@@ -95,6 +95,38 @@ theorem finiteReferenceRoutedKernel_path_change {N M : ℕ}
           (τ j * φ j k))) * ρ j := by
           rw [Finset.mul_sum]
 
+/-- Two successive endpoint route changes compose to the single
+route change given by the pointwise product of their factors. This is
+the finite gauge-action composition law for the reference-routed
+kernel; no unit-modulus assumption is needed.
+
+**Assumptions:** finite endpoint and feature sets, arbitrary complex
+feature values, an initial route factor, and two arbitrary complex
+endpoint gauge factors. -/
+theorem finiteReferenceRoutedKernel_path_change_comp {N M : ℕ}
+    (φ : Fin N → Fin M → ℂ) (τ ρ σ : Fin N → ℂ)
+    (i j : Fin N) :
+    finiteReferenceRoutedKernel φ
+        (fun a => σ a * (ρ a * τ a)) i j =
+      star (σ i * ρ i) *
+        finiteReferenceRoutedKernel φ τ i j * (σ j * ρ j) := by
+  calc
+    finiteReferenceRoutedKernel φ
+        (fun a => σ a * (ρ a * τ a)) i j =
+      star (σ i) *
+        finiteReferenceRoutedKernel φ (fun a => ρ a * τ a) i j *
+          σ j := by
+            exact finiteReferenceRoutedKernel_path_change
+              φ (fun a => ρ a * τ a) σ i j
+    _ = star (σ i) *
+        (star (ρ i) * finiteReferenceRoutedKernel φ τ i j * ρ j) *
+          σ j := by
+            rw [finiteReferenceRoutedKernel_path_change φ τ ρ i j]
+    _ = star (σ i * ρ i) *
+        finiteReferenceRoutedKernel φ τ i j * (σ j * ρ j) := by
+            simp only [star_mul]
+            ring
+
 /-- A unit-modulus route change leaves the diagonal population
 unchanged. -/
 theorem finiteReferenceRoutedKernel_diagonal_path_invariant
