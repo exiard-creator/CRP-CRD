@@ -1111,6 +1111,68 @@ theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_global_constant_iff_eac
     exact hledger
 
 
+/-- A fully time-varying forced explicit-Euler curvature trajectory
+has nonincreasing energy at every pair of times if and only if each
+individual update has a nonpositive exact energy-ledger contribution.
+This gives a global monotonicity criterion without requiring fixed
+step size, damping, or source coupling.
+
+**Assumptions:** real inner-product spaces with the specified
+curvature/codifferential adjunction; arbitrary time-dependent real
+step sizes, damping parameters, and source couplings; and a trajectory
+satisfying the explicit-Euler recurrence. No positivity, spectral-gap,
+or small-step assumption is imposed. -/
+theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_global_nonincreasing_iff_each_step_balance_nonpositive
+    {A F : Type*}
+    [NormedAddCommGroup A] [InnerProductSpace ℝ A]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    (D : FiniteCurvatureAdjunction A F)
+    (τ η coupling : ℕ → ℝ)
+    (curvature : ℕ → F) (source : ℕ → A)
+    (hupdate : ∀ k,
+      curvature (k + 1) =
+        curvature k + τ k •
+          D.d (finiteConnectionVelocity D (η k) (coupling k)
+            (curvature k) (source k))) :
+    (∀ m n, m ≤ n → ‖curvature n‖ ^ 2 ≤ ‖curvature m‖ ^ 2) ↔
+      (∀ k,
+        2 * τ k *
+            (-(η k) * ‖D.codifferential (curvature k)‖ ^ 2 +
+              coupling k *
+                (inner (D.codifferential (curvature k)) (source k) : ℝ)) +
+          (τ k) ^ 2 *
+            ‖D.d (finiteConnectionVelocity D (η k) (coupling k)
+              (curvature k) (source k))‖ ^ 2 ≤ 0) := by
+  let balance : ℕ → ℝ := fun k =>
+    2 * τ k *
+        (-(η k) * ‖D.codifferential (curvature k)‖ ^ 2 +
+          coupling k *
+            (inner (D.codifferential (curvature k)) (source k) : ℝ)) +
+      (τ k) ^ 2 *
+        ‖D.d (finiteConnectionVelocity D (η k) (coupling k)
+          (curvature k) (source k))‖ ^ 2
+  constructor
+  · intro hglobal k
+    have hstep := hglobal k (k + 1) (Nat.le_succ k)
+    have hlocal :=
+      finiteCurvatureEnergy_explicitEuler_exact_dissipation_balance
+        D (τ k) (η k) (coupling k) (curvature k) (source k)
+    rw [hupdate k] at hlocal
+    dsimp [balance]
+    linarith
+  · intro hlocal m n hmn
+    have hledger :=
+      finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_exact_balance
+        D m n τ η coupling curvature source hupdate hmn
+    have hsum :
+        (∑ j in Finset.range (n - m), balance (m + j)) ≤ 0 := by
+      apply Finset.sum_nonpos
+      intro j hj
+      exact hlocal (m + j)
+    rw [hledger]
+    linarith
+
+
 
 /-- On an interval where every local energy-ledger contribution is
 nonpositive, equality of the endpoint energies is equivalent to
