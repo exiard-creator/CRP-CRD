@@ -1329,7 +1329,7 @@ edge weights, and a real-valued offset profile. No symmetry,
 connectivity, or completeness assumption is required.
 -/
 theorem finiteDirectionalDirichletForm_translation_invariant_forall_iff_positive_support_agreement
-    {n : ℕ} (w z : Fin n → Fin n → ℝ)
+    {n : ℕ} (w : Fin n → Fin n → ℝ) (z : Fin n → ℝ)
     (hw : ∀ i j, 0 ≤ w i j) :
     (∀ f : Fin n → ℝ,
       finiteDirectionalDirichletForm w (fun i => f i + z i) =
