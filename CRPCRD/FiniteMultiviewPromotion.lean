@@ -735,4 +735,34 @@ theorem finiteMultiview_operator_pairwise_two_sided_bounds
   · simpa [map_sub] using hupper
 
 
+/-- A two-sided residual certificate for the finite multiview objective
+gap: coercivity bounds the objective gap from above by the squared
+normal-equation residual, while the squared operator bound and
+coercivity together bound it from below.
+
+**Assumptions:** the finite three-dimensional real coordinate space,
+a self-adjoint linear information operator, constants m > 0 and L > 0,
+the coercivity inequality m‖e‖² ≤ ⟨He,e⟩, the squared operator bound
+‖He‖² ≤ L‖e‖² for every error vector, and a normal-equation solution
+H xstar = b. No spectral decomposition is required. -/
+theorem finiteMultiviewObjective_two_sided_residual_certificate
+    (H : Vec3 →ₗ[ℝ] Vec3) (b xstar x : Vec3)
+    (m L : ℝ) (hm : 0 < m) (hL : 0 < L)
+    (hself : ∀ u v, dot3 (H u) v = dot3 u (H v))
+    (hcoercive : ∀ e, m * normSq3 e ≤ dot3 (H e) e)
+    (hoperator : ∀ e, normSq3 (H e) ≤ L * normSq3 e)
+    (hnormal : H xstar = b) :
+    m * normSq3 (H (x - xstar)) ≤
+        L * (finiteMultiviewObjective H b x -
+          finiteMultiviewObjective H b xstar) ∧
+      finiteMultiviewObjective H b x -
+          finiteMultiviewObjective H b xstar ≤
+        normSq3 (H (x - xstar)) / m := by
+  exact
+    ⟨finiteMultiviewObjective_residual_lower_bound_from_operator_bound
+        H b xstar x m L hm hL hself hcoercive hoperator hnormal,
+      finiteMultiviewObjective_gap_le_residual_normSq_div_coercivity
+        H b xstar x m hm hself hcoercive hnormal⟩
+
+
 end CRPCRD.Omnidirectional
