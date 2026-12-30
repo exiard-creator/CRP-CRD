@@ -89,4 +89,24 @@ theorem finiteCross3_two_parameter_increment
     simp [cross3, finiteCross3FirstVariation, Pi.smul_apply] <;>
     ring
 
+/-- The centered second finite difference of the transverse
+cross-product state isolates its exact quadratic response. In
+particular, the first-order variation cancels between opposite
+increments, leaving twice the squared step size times the cross
+product of the two perturbations.
+
+**Assumptions:** arbitrary real three-vectors and an arbitrary real
+increment parameter; no nonzero-step or regularity assumption is
+needed. -/
+theorem finiteCross3_second_difference_eq_quadratic_remainder
+    (gradρ dGradρ phase dPhase : Vec3) (t : ℝ) :
+    cross3 (gradρ + t • dGradρ) (phase + t • dPhase) +
+      cross3 (gradρ - t • dGradρ) (phase - t • dPhase) -
+        2 • cross3 gradρ phase =
+      (2 * t ^ 2) • cross3 dGradρ dPhase := by
+  ext i
+  fin_cases i <;>
+    simp [cross3, Pi.smul_apply] <;>
+    ring
+
 end CRPCRD.SpatialClosure
