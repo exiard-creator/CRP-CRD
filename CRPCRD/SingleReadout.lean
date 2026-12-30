@@ -422,4 +422,70 @@ theorem realScalarLinearMap_kernelProjection_fixed_iff
     simp [realScalarLinearMap_kernelProjection, hv]
 
 
+
+
+/-- The complementary visible component selected by a nonzero
+scalar readout and a fixed visible direction. -/
+noncomputable def realScalarLinearMap_visibleProjection
+    {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (B : V →ₗ[ℝ] ℝ) (x : V) (hx : B x ≠ 0) : V → V :=
+  fun v => (B v / B x) • x
+
+/--
+The canonical invisible-kernel projection and its complementary
+visible-direction projection form a pair of complementary
+idempotents: they sum to the identity, each is idempotent, and their
+two mixed compositions vanish. This upgrades the statewise kernel
+decomposition to an operator-level direct-sum splitting.
+
+**Assumptions:** a real-linear scalar readout and a chosen vector
+whose readout is nonzero. No finite-dimensionality or inner product
+is required.
+-/
+theorem realScalarLinearMap_kernel_visible_projections_complementary
+    {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (B : V →ₗ[ℝ] ℝ) (x : V) (hx : B x ≠ 0) (v : V) :
+    realScalarLinearMap_kernelProjection B x hx v +
+        realScalarLinearMap_visibleProjection B x hx v = v ∧
+      realScalarLinearMap_kernelProjection B x hx
+          (realScalarLinearMap_kernelProjection B x hx v) =
+        realScalarLinearMap_kernelProjection B x hx v ∧
+      realScalarLinearMap_visibleProjection B x hx
+          (realScalarLinearMap_visibleProjection B x hx v) =
+        realScalarLinearMap_visibleProjection B x hx v ∧
+      realScalarLinearMap_kernelProjection B x hx
+          (realScalarLinearMap_visibleProjection B x hx v) = 0 ∧
+      realScalarLinearMap_visibleProjection B x hx
+          (realScalarLinearMap_kernelProjection B x hx v) = 0 := by
+  have hkernel :
+      B (realScalarLinearMap_kernelProjection B x hx v) = 0 :=
+    (realScalarLinearMap_kernelProjection_properties B x hx v).1
+  have hvisible :
+      B (realScalarLinearMap_visibleProjection B x hx v) = B v := by
+    simp only [realScalarLinearMap_visibleProjection, map_smul,
+      smul_eq_mul]
+    exact div_mul_cancel₀ (B v) hx
+  have hsum :
+      realScalarLinearMap_kernelProjection B x hx v +
+        realScalarLinearMap_visibleProjection B x hx v = v := by
+    simp [realScalarLinearMap_kernelProjection,
+      realScalarLinearMap_visibleProjection]
+  have hP2 :=
+    (realScalarLinearMap_kernelProjection_properties B x hx v).2.2
+  have hPQ :
+      realScalarLinearMap_kernelProjection B x hx
+          (realScalarLinearMap_visibleProjection B x hx v) = 0 := by
+    simp [realScalarLinearMap_kernelProjection,
+      realScalarLinearMap_visibleProjection, hvisible]
+  have hQP :
+      realScalarLinearMap_visibleProjection B x hx
+          (realScalarLinearMap_kernelProjection B x hx v) = 0 := by
+    simp [realScalarLinearMap_visibleProjection, hkernel]
+  have hQ2 :
+      realScalarLinearMap_visibleProjection B x hx
+          (realScalarLinearMap_visibleProjection B x hx v) =
+        realScalarLinearMap_visibleProjection B x hx v := by
+    simp [realScalarLinearMap_visibleProjection, hvisible]
+  exact ⟨hsum, hP2, hQ2, hPQ, hQP⟩
+
 end CRPCRD.Omnidirectional
