@@ -1111,4 +1111,85 @@ theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_global_constant_iff_eac
     exact hledger
 
 
+
+/-- On an interval where every local energy-ledger contribution is
+nonpositive, equality of the endpoint energies is equivalent to
+vanishing of every individual step contribution. This rules out
+hidden cancellation between dissipative and source-driven steps:
+under the sign condition, interval conservation is pointwise
+conservation at each update.
+
+**Assumptions:** a real inner-product curvature system with the
+specified adjunction, an explicit-Euler trajectory with independently
+varying step size, damping and source coupling, ordered interval
+endpoints, and nonpositive exact energy-ledger contribution at every
+step in that interval. -/
+theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_energy_eq_iff_each_step_balance_zero_of_nonpos
+    {A F : Type*}
+    [NormedAddCommGroup A] [InnerProductSpace ℝ A]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    (D : FiniteCurvatureAdjunction A F)
+    (m n : ℕ) (τ η coupling : ℕ → ℝ)
+    (curvature : ℕ → F) (source : ℕ → A)
+    (hupdate : ∀ k,
+      curvature (k + 1) =
+        curvature k + τ k •
+          D.d (finiteConnectionVelocity D (η k) (coupling k)
+            (curvature k) (source k)))
+    (hmn : m ≤ n)
+    (hstep_nonpos : ∀ k, m ≤ k → k < n,
+      2 * τ k *
+          (-(η k) * ‖D.codifferential (curvature k)‖ ^ 2 +
+            coupling k *
+              (inner (D.codifferential (curvature k)) (source k) : ℝ)) +
+        (τ k) ^ 2 *
+          ‖D.d (finiteConnectionVelocity D (η k) (coupling k)
+            (curvature k) (source k))‖ ^ 2 ≤ 0) :
+    ‖curvature n‖ ^ 2 = ‖curvature m‖ ^ 2 ↔
+      ∀ k, m ≤ k → k < n →
+        2 * τ k *
+            (-(η k) * ‖D.codifferential (curvature k)‖ ^ 2 +
+              coupling k *
+                (inner (D.codifferential (curvature k)) (source k) : ℝ)) +
+          (τ k) ^ 2 *
+            ‖D.d (finiteConnectionVelocity D (η k) (coupling k)
+              (curvature k) (source k))‖ ^ 2 = 0 := by
+  let balance : ℕ → ℝ := fun k =>
+    2 * τ k *
+        (-(η k) * ‖D.codifferential (curvature k)‖ ^ 2 +
+          coupling k *
+            (inner (D.codifferential (curvature k)) (source k) : ℝ)) +
+      (τ k) ^ 2 *
+        ‖D.d (finiteConnectionVelocity D (η k) (coupling k)
+          (curvature k) (source k))‖ ^ 2
+  have hsum :=
+    (finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_energy_eq_iff_balance_zero
+      D m n τ η coupling curvature source hupdate hmn)
+  constructor
+  · intro heq
+    have hz : ∑ j in Finset.range (n - m), balance (m + j) = 0 := by
+      apply hsum.mp
+      exact heq
+    have hnonpos : ∀ j ∈ Finset.range (n - m), balance (m + j) ≤ 0 := by
+      intro j hj
+      have hjlt : j < n - m := Finset.mem_range.mp hj
+      have hjmn : m + j < n := by omega
+      exact hstep_nonpos (m + j) (Nat.le_add_right _ _) hjmn
+    have hallzero :
+        ∀ j ∈ Finset.range (n - m), balance (m + j) = 0 := by
+      exact (Finset.sum_eq_zero_iff_of_nonpos hnonpos).mp hz
+    intro k hmk hkn
+    have hklt : k - m < n - m := by omega
+    have hmem : k - m ∈ Finset.range (n - m) := Finset.mem_range.mpr hklt
+    have hkval := hallzero (k - m) hmem
+    have hindex : m + (k - m) = k := Nat.add_sub_of_le hmk
+    simpa [balance, hindex] using hkval
+  · intro hall
+    apply hsum.mpr
+    apply Finset.sum_eq_zero
+    intro j hj
+    have hjlt : j < n - m := Finset.mem_range.mp hj
+    have hzero := hall (m + j) (Nat.le_add_right _ _) (by omega)
+    simpa [balance] using hzero
+
 end CRPCRD
