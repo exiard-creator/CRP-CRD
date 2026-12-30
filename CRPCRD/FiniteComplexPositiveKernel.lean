@@ -378,6 +378,31 @@ theorem finiteWeightedSampleKernel_two_step_quadratic_eq {N : ℕ}
 
 
 
+/-- Two successive nonnegative diagonal samplings are exactly
+equivalent, at the kernel level, to one sampling by the pointwise
+product of their weights. In particular, the order of the two
+diagonal samplings does not affect the resulting kernel.
+
+**Assumptions:** a finite Hermitian positive-semidefinite kernel and
+two coordinatewise nonnegative sampling profiles. Zero weights are
+allowed. -/
+theorem finiteWeightedSampleKernel_compose {N : ℕ}
+    (K : FiniteComplexPositiveKernel N)
+    (w v : FiniteNonnegativeWeights N) :
+    finiteWeightedSampleKernel
+        (finiteWeightedSampleKernel K.kernel w) v =
+      finiteWeightedSampleKernel K.kernel
+        ({ value := fun i => w.value i * v.value i
+           nonneg := fun i => mul_nonneg (w.nonneg i) (v.nonneg i) } :
+          FiniteNonnegativeWeights N) := by
+  funext i j
+  simp only [finiteWeightedSampleKernel]
+  rw [Real.sqrt_mul (w.nonneg i) (v.nonneg i),
+      Real.sqrt_mul (w.nonneg j) (v.nonneg j)]
+  push_cast
+  ring
+
+
 /-- Three successive nonnegative diagonal samplings compose at the
 Hermitian quadratic-form level. The coefficient vector is rescaled
 by the three square-root weight profiles in reverse application
