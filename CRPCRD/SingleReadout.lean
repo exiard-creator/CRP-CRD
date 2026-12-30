@@ -118,4 +118,41 @@ theorem scalarLinearMap_not_injective_of_finrank_gt_one
   have hEq : B x = B 0 := by simpa using hzero
   exact hxne (hinj hEq)
 
+
+/--
+A nonzero scalar linear readout on a finite-dimensional real vector
+space has a kernel of codimension exactly one. Thus the dimension of
+the invisible subspace is not merely positive: it is determined
+exactly by the state-space dimension.
+
+**Assumptions:** a finite-dimensional real vector space and a
+nonzero real-linear scalar readout. No inner product or choice of
+coordinates is required.
+-/
+theorem realScalarLinearMap_kernel_finrank
+    {V : Type*} [AddCommGroup V] [Module ℝ V]
+    [FiniteDimensional ℝ V]
+    (B : V →ₗ[ℝ] ℝ) (hB : B ≠ 0) :
+    Module.finrank ℝ (LinearMap.ker B) + 1 =
+      Module.finrank ℝ V := by
+  have hnonzero : ∃ x : V, B x ≠ 0 := by
+    by_contra h
+    apply hB
+    ext x
+    exact not_ne_iff.mp (not_exists.mp h x)
+  obtain ⟨x, hx⟩ := hnonzero
+  have hrange_ne : LinearMap.range B ≠ ⊥ := by
+    intro hrange
+    have hmem : B x ∈ LinearMap.range B := ⟨x, rfl⟩
+    rw [hrange] at hmem
+    exact hx (Submodule.mem_bot.mp hmem)
+  have hrange_lower :
+      1 ≤ Module.finrank ℝ (LinearMap.range B) :=
+    (Submodule.one_le_finrank_iff).mpr hrange_ne
+  have hrange_upper :
+      Module.finrank ℝ (LinearMap.range B) ≤ 1 := by
+    simpa using (LinearMap.range B).finrank_le
+  have hrank := LinearMap.finrank_range_add_finrank_ker B
+  omega
+
 end CRPCRD.Omnidirectional
