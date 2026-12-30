@@ -364,6 +364,40 @@ theorem finiteQuantumDensityRate_region_union_intersection
   exact Finset.sum_union_inter
 
 
+/-- The weak continuity pairing is insensitive to adding a global
+constant to the real test function. The constant mode is annihilated
+by total probability conservation, so the weighted density-rate
+functional depends only on differences of the test function.
+
+**Assumptions:** a finite vertex set, a Hermitian coupling matrix,
+an arbitrary complex amplitude, a real test function, and a real
+constant shift. -/
+theorem finiteQuantumDensityRate_weighted_test_function_constant_shift_invariant
+    {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ)
+    (hH : ∀ i j, H j i = star (H i j))
+    (φ : Fin n → ℝ) (c : ℝ) :
+    (∑ i, (φ i + c) * finiteQuantumDensityDerivative H ψ i) =
+      ∑ i, φ i * finiteQuantumDensityDerivative H ψ i := by
+  calc
+    (∑ i, (φ i + c) * finiteQuantumDensityDerivative H ψ i) =
+        (∑ i, φ i * finiteQuantumDensityDerivative H ψ i) +
+          c * (∑ i, finiteQuantumDensityDerivative H ψ i) := by
+            calc
+              (∑ i, (φ i + c) * finiteQuantumDensityDerivative H ψ i) =
+                  ∑ i, (φ i * finiteQuantumDensityDerivative H ψ i +
+                    c * finiteQuantumDensityDerivative H ψ i) := by
+                      apply Finset.sum_congr rfl
+                      intro i hi
+                      ring
+              _ = (∑ i, φ i * finiteQuantumDensityDerivative H ψ i) +
+                    ∑ i, c * finiteQuantumDensityDerivative H ψ i :=
+                      Finset.sum_add_distrib
+              _ = _ := by rw [← Finset.mul_sum]
+    _ = ∑ i, φ i * finiteQuantumDensityDerivative H ψ i := by
+          rw [finiteQuantumTotalDensityDerivative_zero H ψ hH]
+          ring
+
+
 end
 
 end CRPCRD
