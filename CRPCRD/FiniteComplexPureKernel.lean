@@ -794,7 +794,7 @@ theorem finiteWeightedSampleComplexPureKernel_trace_lt_upper_bound_iff_active_be
       by_cases hψ : ψ i = 0
       · simp [hψ]
       · have hle : B ≤ w.value i :=
-          le_of_not_gt (fun hlt => hactive i ⟨hlt, hψ⟩)
+          le_of_not_gt (fun hlt => hψ (hactive i hlt))
         have heq : w.value i = B := le_antisymm (hweight i) hle
         simp [heq]
     have hsumzero := hzero.mpr hallzero
