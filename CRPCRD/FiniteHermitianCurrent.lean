@@ -680,6 +680,33 @@ theorem finiteHermitianEdgeCurrent_localPhaseGauge_invariant
   exact congrArg (fun z : ℂ => (-2 : ℝ) * z.im) hterm
 
 
+/-- The total current crossing any finite region boundary is
+unchanged by a simultaneous vertexwise unit-phase transformation of
+the coupling matrix and the state. Thus the gauge invariance of each
+edge current descends to every finite control-volume flux.
+
+**Assumptions:** a finite vertex type, an arbitrary complex coupling
+matrix and state, a unit-modulus complex factor at each vertex, and
+an arbitrary finite region. -/
+theorem finiteHermitianCurrent_cutFlux_localPhaseGauge_invariant
+    {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ g : Fin n → ℂ)
+    (hg : ∀ i, star (g i) * g i = 1)
+    (S : Finset (Fin n)) :
+    finiteCutFlux
+        (finiteHermitianEdgeCurrent
+          (fun i j => g i * H i j * star (g j))
+          (fun i => g i * ψ i)) S =
+      finiteCutFlux (finiteHermitianEdgeCurrent H ψ) S := by
+  classical
+  unfold finiteCutFlux
+  apply Finset.sum_congr rfl
+  intro i hi
+  apply Finset.sum_congr rfl
+  intro j hj
+  exact finiteHermitianEdgeCurrent_localPhaseGauge_invariant
+    H ψ g hg i j
+
+
 /-- A vertex-dependent complex diagonal congruence preserves
 Hermiticity of a finite coupling matrix. Unlike invariance of the
 edge-current observable, this structural preservation law does not
