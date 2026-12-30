@@ -198,19 +198,20 @@ theorem finiteTensorCompositionExtension_surjective_iff_pure_span
           f p.1 p.2)) = ⊤ := by
   constructor
   · intro hsurj
-    apply top_le_iff.mpr
+    rw [eq_top_iff]
     intro y hy
     obtain ⟨ψ, hψ⟩ := hsurj y
     rw [← hψ, finiteTensorBasis_expansion ψ]
     simp only [map_sum, map_smul]
-    apply Finset.sum_mem
+    apply Submodule.sum_mem
     intro i hi
-    apply Finset.sum_mem
+    apply Submodule.sum_mem
     intro j hj
     apply Submodule.smul_mem
     apply Submodule.subset_span
     refine ⟨(finiteAmplitudeBasis i, finiteAmplitudeBasis j), ?_⟩
     rw [finiteTensorCompositionExtension_basis]
+    rfl
   · intro hspan
     exact finiteTensorCompositionExtension_surjective_of_pure_span f hspan
 
