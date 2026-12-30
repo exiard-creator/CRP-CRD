@@ -101,4 +101,29 @@ theorem groupTransportedKernel_closed_gauge_invariant
   exact groupTransportedKernel_gauge_invariant
     h g ψ start vertices
 
+/-- Inserting an edge and its inverse at the endpoint of a finite
+path leaves the transported relational kernel unchanged.
+
+**Assumptions:** an arbitrary group-valued finite edge transport with
+inverse-oriented reverse edges, a group-valued vertex field, and a
+finite path with one additional out-and-back endpoint spur. -/
+theorem groupTransportedKernel_cancel_endpoint_spur
+    (g : V → V → G)
+    (hinv : ∀ i j, g j i = (g i j)⁻¹)
+    (ψ : V → G) (start : V) (vertices : List V) (next : V) :
+    groupTransportedKernel g ψ start
+      (vertices ++ [next, (pathTransport g start vertices).2]) =
+    groupTransportedKernel g ψ start vertices := by
+  have hpath :
+      pathTransport g start
+        (vertices ++ [next, (pathTransport g start vertices).2]) =
+      pathTransport g start vertices := by
+    rw [pathTransport_append]
+    dsimp
+    rw [pathTransport_edge_roundtrip g hinv
+      (pathTransport g start vertices).2 next]
+    simp
+  unfold groupTransportedKernel
+  rw [hpath]
+
 end CRPCRD.Omnidirectional
