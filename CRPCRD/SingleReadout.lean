@@ -331,4 +331,41 @@ theorem realScalarLinearMap_kernel_complement_decomposition_unique
     · abel
 
 
+/--
+Canonical projection of a state onto the invisible kernel along a
+chosen visible direction. The accompanying theorem establishes that
+this map lands in the kernel, fixes every kernel vector, and is
+idempotent.
+
+**Assumptions:** a real-linear scalar readout and a vector with
+nonzero readout. No finite-dimensionality or inner product is needed.
+-/
+noncomputable def realScalarLinearMap_kernelProjection
+    {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (B : V →ₗ[ℝ] ℝ) (x : V) (hx : B x ≠ 0) : V → V :=
+  fun v => v - (B v / B x) • x
+
+/-- The canonical invisible-component projection is a retraction
+onto the readout kernel, hence an idempotent projection. -/
+theorem realScalarLinearMap_kernelProjection_properties
+    {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (B : V →ₗ[ℝ] ℝ) (x : V) (hx : B x ≠ 0) (v : V) :
+    B (realScalarLinearMap_kernelProjection B x hx v) = 0 ∧
+      (∀ k : V, B k = 0 →
+        realScalarLinearMap_kernelProjection B x hx k = k) ∧
+      realScalarLinearMap_kernelProjection B x hx
+        (realScalarLinearMap_kernelProjection B x hx v) =
+          realScalarLinearMap_kernelProjection B x hx v := by
+  have hproj :
+      B (realScalarLinearMap_kernelProjection B x hx v) = 0 := by
+    simp only [realScalarLinearMap_kernelProjection, map_sub, map_smul,
+      smul_eq_mul]
+    rw [div_mul_cancel₀ (B v) hx]
+    simp
+  refine ⟨hproj, ?_, ?_⟩
+  · intro k hk
+    simp [realScalarLinearMap_kernelProjection, hk]
+  · simp [realScalarLinearMap_kernelProjection, hproj]
+
+
 end CRPCRD.Omnidirectional
