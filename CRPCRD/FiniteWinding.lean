@@ -557,6 +557,33 @@ theorem finiteCovariantCirculationFrom_perturbation_invariant_all_intervals_iff_
           rw [hsum]
           ring
 
+
+/-- The perturbation response of finite covariant circulation is the
+sum of its local edgewise imbalance contributions. This refines the
+endpoint-minus-path formula into a discrete local balance ledger,
+without requiring the perturbations to balance on individual edges.
+
+**Assumptions:** arbitrary real constants and phase, connection, and
+perturbation profiles, and an arbitrary finite interval. No
+nonzero-mass, sign, periodicity, or balance assumption is required. -/
+theorem finiteCovariantCirculationFrom_perturbation_response_eq_sum_local_defect
+    (hbar mass : ℝ) (θ A δ B : ℕ → ℝ)
+    (start length : ℕ) :
+    finiteCovariantCirculationFrom hbar mass
+        (fun i => θ i + δ i)
+        (fun i => A i + B i) start length -
+      finiteCovariantCirculationFrom hbar mass θ A start length =
+    ∑ i ∈ Finset.range length,
+      ((hbar / mass) *
+          (δ (start + i + 1) - δ (start + i)) - B (start + i)) := by
+  rw [finiteCovariantCirculationFrom_perturbation_response]
+  unfold finiteConnectionIncrementSumFrom
+  rw [← Finset.mul_sum]
+  rw [← Finset.sum_sub_distrib]
+  congr 1
+  rw [finitePhaseIncrementSumFrom_eq_endpoint_difference]
+
+
 end
 
 end CRPCRD
