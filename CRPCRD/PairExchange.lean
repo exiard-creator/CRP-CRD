@@ -528,6 +528,44 @@ theorem pairExchangeFlow_finite_phase_schedule_inverse
   exact hcancel
 
 
+/-- The inverse finite phase schedule also cancels the original schedule
+when applied first. Together with
+`pairExchangeFlow_finite_phase_schedule_inverse`, this gives a genuine
+two-sided inverse law for every finite schedule.
+
+**Assumptions:** an arbitrary finite list of real phases and an
+arbitrary initial vector in the real pair plane. No restrictions on
+phase values or list length are imposed.
+-/
+theorem pairExchangeFlow_finite_phase_schedule_inverse_right
+    (phases : List ℝ) (x : RealPair) :
+    phases.foldr
+        (fun θ state => pairExchangeFlow 1 θ state)
+        ((phases.reverse.map (fun θ => -θ)).foldr
+          (fun θ state => pairExchangeFlow 1 θ state) x) = x := by
+  rw [pairExchangeFlow_finite_phase_schedule,
+    pairExchangeFlow_finite_phase_schedule]
+  have hsum : (phases.reverse.map (fun θ => -θ)).sum =
+      -phases.sum := by
+    have hneg : (phases.map (fun θ => -θ)).sum = -phases.sum := by
+      induction phases with
+      | nil => simp
+      | cons θ rest ih =>
+          simp only [List.map_cons, List.sum_cons, ih]
+          ring
+    rw [List.map_reverse, List.sum_reverse]
+    exact hneg
+  rw [hsum]
+  have hcancel :
+      pairExchangeFlow 1 phases.sum
+          (pairExchangeFlow 1 (-phases.sum) x) = x := by
+    have h := pairExchangeFlow_compose_as_single_phase
+      1 1 phases.sum (-phases.sum) x
+    rw [show 1 * phases.sum + 1 * (-phases.sum) = 0 by ring] at h
+    simpa [pairExchangeFlow, pairRotation] using h
+  exact hcancel
+
+
  
 /--
 Every finite schedule of pair-exchange phases preserves the oriented
