@@ -1143,4 +1143,46 @@ theorem finiteQuantumDensityRate_region_nonHermitian_symmetry_defect
     ring
   simpa [φS] using hgoal
 
+
+/-- Hermiticity of a finite complex coupling is equivalent to
+antisymmetry of its induced edge current for every complex amplitude.
+The forward direction is the usual pair-current cancellation; in the
+reverse direction, universal current antisymmetry forces zero total
+density rate, and the universal density-conservation criterion
+recovers the full Hermitian matrix relation, including its diagonal.
+
+**Assumptions:** a finite vertex type, an arbitrary complex coupling
+matrix, and universally quantified complex amplitudes and vertex
+pairs. -/
+theorem finiteHermitianEdgeCurrent_universal_antisymmetric_iff_hermitian
+    {n : ℕ} (H : Fin n → Fin n → ℂ) :
+    (∀ ψ : Fin n → ℂ, ∀ i j,
+      finiteHermitianEdgeCurrent H ψ j i =
+        -finiteHermitianEdgeCurrent H ψ i j) ↔
+      ∀ i j, H j i = star (H i j) := by
+  constructor
+  · intro hcurrent
+    apply (finiteQuantumTotalDensityDerivative_universal_zero_iff_hermitian
+      H).mp
+    intro ψ
+    have hanti : ∀ i j,
+        finiteHermitianEdgeCurrent H ψ j i =
+          -finiteHermitianEdgeCurrent H ψ i j := by
+      intro i j
+      exact hcurrent ψ i j
+    have hdiv :
+        ∑ i, finiteHermitianCurrentDivergence H ψ i = 0 := by
+      exact finiteDivergence_total_zero
+        (finiteHermitianEdgeCurrent H ψ) hanti
+    have hlocal :
+        ∑ i, (finiteQuantumDensityDerivative H ψ i +
+          finiteHermitianCurrentDivergence H ψ i) = 0 := by
+      apply Finset.sum_eq_zero
+      intro i hi
+      exact finiteQuantumContinuityEquation H ψ i
+    rw [Finset.sum_add_distrib, hdiv] at hlocal
+    exact hlocal
+  · intro hH ψ i j
+    exact finiteHermitianEdgeCurrent_antisymmetric H ψ hH i j
+
 end CRPCRD
