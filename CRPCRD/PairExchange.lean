@@ -155,6 +155,64 @@ def pairExchangeFlow (ω t : ℝ) (x : RealPair) : RealPair :=
   pairRotation (Real.cos (ω * t)) (Real.sin (ω * t)) x
 
 /-- The trigonometric pair-exchange flow is a one-parameter group. -/
+/-- A real planar rotation is bijective exactly when its determinant
+factor is nonzero. In the degenerate case both coefficients vanish and
+the map collapses the plane; otherwise the inverse is the rotation with
+coefficients (c / (c²+s²), -s / (c²+s²)).
+
+**Assumptions:** arbitrary real coefficients and finite pair coordinates. -/
+theorem pairRotation_bijective_iff_nonzero_determinant_factor
+    (c s : ℝ) :
+    Function.Bijective (pairRotation c s) ↔
+      c ^ 2 + s ^ 2 ≠ 0 := by
+  constructor
+  · intro hbij hq
+    have hc : c = 0 := by
+      nlinarith [sq_nonneg c, sq_nonneg s]
+    have hs : s = 0 := by
+      nlinarith [sq_nonneg c, sq_nonneg s]
+    have hEq :
+        pairRotation c s (0, 0) =
+          pairRotation c s (1, 0) := by
+      simp [pairRotation, hc, hs]
+    have h := hbij.1 hEq
+    norm_num at h
+  · intro hq
+    constructor
+    · intro x y hxy
+      have hfst := congrArg Prod.fst hxy
+      have hsnd := congrArg Prod.snd hxy
+      simp [pairRotation] at hfst hsnd
+      have hdx :
+          c * (x.1 - y.1) - s * (x.2 - y.2) = 0 := by
+        linarith
+      have hdy :
+          s * (x.1 - y.1) + c * (x.2 - y.2) = 0 := by
+        linarith
+      have hx :
+          (c ^ 2 + s ^ 2) * (x.1 - y.1) = 0 := by
+        calc
+          (c ^ 2 + s ^ 2) * (x.1 - y.1) =
+              c * (c * (x.1 - y.1) - s * (x.2 - y.2)) +
+                s * (s * (x.1 - y.1) + c * (x.2 - y.2)) := by ring
+          _ = 0 := by rw [hdx, hdy]; ring
+      have hy :
+          (c ^ 2 + s ^ 2) * (x.2 - y.2) = 0 := by
+        calc
+          (c ^ 2 + s ^ 2) * (x.2 - y.2) =
+              -s * (c * (x.1 - y.1) - s * (x.2 - y.2)) +
+                c * (s * (x.1 - y.1) + c * (x.2 - y.2)) := by ring
+          _ = 0 := by rw [hdx, hdy]; ring
+      have hx0 : x.1 - y.1 = 0 :=
+        (mul_eq_zero.mp hx).resolve_left hq
+      have hy0 : x.2 - y.2 = 0 :=
+        (mul_eq_zero.mp hy).resolve_left hq
+      exact Prod.ext (sub_eq_zero.mp hx0) (sub_eq_zero.mp hy0)
+    · intro y
+      refine ⟨pairRotation (c / (c ^ 2 + s ^ 2))
+          (-s / (c ^ 2 + s ^ 2)) y, ?_⟩
+      ext <;> simp [pairRotation] <;> field_simp [hq] <;> ring
+
 theorem pairExchangeFlow_add (ω t s : ℝ) (x : RealPair) :
     pairExchangeFlow ω (t + s) x =
       pairExchangeFlow ω t (pairExchangeFlow ω s x) := by
