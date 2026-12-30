@@ -1116,14 +1116,21 @@ theorem finiteQuantumDensityRate_region_weighted_internal_edge_boundary_split
       (∑ i ∈ S, ∑ j ∈ S, (φ i - φ j) * J i j) =
           (∑ i ∈ S, ∑ j ∈ S, φ i * J i j) -
             (∑ i ∈ S, ∑ j ∈ S, φ j * J i j) := by
-              apply Finset.sum_congr rfl
-              intro i hi
-              rw [Finset.sum_sub_distrib]
-              apply Finset.sum_congr rfl
-              intro j hj
-              ring
-              -- The outer sum distributes over the inner difference.
-              rw [Finset.sum_sub_distrib]
+              calc
+                (∑ i ∈ S, ∑ j ∈ S, (φ i - φ j) * J i j) =
+                    ∑ i ∈ S,
+                      ((∑ j ∈ S, φ i * J i j) -
+                        (∑ j ∈ S, φ j * J i j)) := by
+                  apply Finset.sum_congr rfl
+                  intro i hi
+                  calc
+                    (∑ j ∈ S, (φ i - φ j) * J i j) =
+                        ∑ j ∈ S, (φ i * J i j - φ j * J i j) := by
+                          apply Finset.sum_congr rfl
+                          intro j hj
+                          ring
+                    _ = _ := Finset.sum_sub_distrib
+                _ = _ := Finset.sum_sub_distrib
       _ = (∑ i ∈ S, ∑ j ∈ S, φ i * J i j) -
             -(∑ i ∈ S, ∑ j ∈ S, φ i * J i j) := by
               rw [hswap]
@@ -1141,7 +1148,7 @@ theorem finiteQuantumDensityRate_region_weighted_internal_edge_boundary_split
   have hbase :=
     finiteQuantumDensityRate_region_weighted_internal_boundary_decomposition
       H ψ φ S
-  rw [J, hinternal] at hbase
+  rw [hinternal] at hbase
   exact hbase
 
 /-- The weak density-rate pairing localized to a finite region is
