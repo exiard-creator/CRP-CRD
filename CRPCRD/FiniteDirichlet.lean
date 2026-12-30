@@ -1316,4 +1316,35 @@ theorem finiteDirectionalDirichletForm_pairwise_ensemble_variance
   rw [hleft, hright]
   simp_rw [hedge]
 
+
+/--
+Translation invariance of the finite Dirichlet energy for every profile
+is equivalent to the added offset being constant across every
+strictly-positive directed edge. Thus the supported-edge condition is
+not only sufficient: it is exactly the full family of energy-preserving
+translations, including on disconnected and asymmetric support graphs.
+
+**Assumptions:** a finite vertex set, pointwise nonnegative directed
+edge weights, and a real-valued offset profile. No symmetry,
+connectivity, or completeness assumption is required.
+-/
+theorem finiteDirectionalDirichletForm_translation_invariant_forall_iff_positive_support_agreement
+    {n : ℕ} (w z : Fin n → Fin n → ℝ)
+    (hw : ∀ i j, 0 ≤ w i j) :
+    (∀ f : Fin n → ℝ,
+      finiteDirectionalDirichletForm w (fun i => f i + z i) =
+        finiteDirectionalDirichletForm w f) ↔
+      ∀ i j, 0 < w i j → z i = z j := by
+  constructor
+  · intro hinvariant
+    have hzero : finiteDirectionalDirichletForm w z = 0 := by
+      have h := hinvariant (fun _ => (0 : ℝ))
+      simpa [finiteDirectionalDirichletForm] using h
+    exact
+      (finiteDirectionalDirichletForm_eq_zero_iff_positive_support_agreement
+        w z hw).mp hzero
+  · intro hsupport f
+    exact finiteDirectionalDirichletForm_supportTranslation_invariant
+      w f z hw hsupport
+
 end CRPCRD.Omnidirectional
