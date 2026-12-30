@@ -616,12 +616,24 @@ theorem finiteDiagonalReduction_gramKernel_quadratic_eq_feature_energy
         (finiteDiagonalReduction (finiteComplexGramKernel φ)) c =
       (∑ i, Complex.normSq (c i) *
         (∑ k, Complex.normSq (φ i k)) : ℝ) := by
+  show finiteComplexKernelQuadratic
+        (finiteDiagonalReduction (finiteComplexGramPositiveKernel φ).kernel) c =
+      (∑ i, Complex.normSq (c i) *
+        (∑ k, Complex.normSq (φ i k)) : ℝ)
   rw [finiteDiagonalReduction_quadratic_eq_diagonal_sum
     (finiteComplexGramPositiveKernel φ) c]
   apply congrArg Complex.ofReal
   apply Finset.sum_congr rfl
   intro i hi
-  simp [finiteComplexGramPositiveKernel, finiteComplexGramKernel,
-    Complex.normSq_eq_conj_mul_self]
+  congr 1
+  show ((finiteComplexGramKernel φ) i i).re =
+    ∑ k, Complex.normSq (φ i k)
+  unfold finiteComplexGramKernel
+  change Complex.reAddGroupHom (∑ k, star (φ i k) * φ i k) =
+    ∑ k, Complex.normSq (φ i k)
+  rw [map_sum]
+  apply Finset.sum_congr rfl
+  intro k hk
+  simp [Complex.normSq, Complex.mul_re, Complex.conj_re, Complex.conj_im]
 
 end CRPCRD.Omnidirectional
