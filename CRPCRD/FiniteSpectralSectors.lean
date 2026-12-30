@@ -971,11 +971,16 @@ theorem finiteModeCoupling_implicitMidpoint_cutoff_energy_conserved_iff_zero_cro
       rw [henergy]
       ring
     rcases mul_eq_zero.mp hzero with htwo | hrest
-    · norm_num at htwo
-    · exact (mul_eq_zero.mp hrest).resolve_left hτ
+    · exact absurd
+        ((mul_eq_zero.mp htwo).resolve_left (by norm_num)) hτ
+    · exact hrest
   · intro hflux
-    rw [hexchange.1, hflux]
-    ring
+    have hdiff :
+        finiteModeRetainedEnergy eigenvalue xNext P -
+            finiteModeRetainedEnergy eigenvalue x P = 0 := by
+      rw [hexchange.1, hflux]
+      ring
+    linarith
 
 /--
 An implicit-midpoint update driven by a skew-symmetric finite
