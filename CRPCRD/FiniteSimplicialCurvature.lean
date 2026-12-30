@@ -493,4 +493,19 @@ theorem discreteFanCurvature_pullback_comp
       discreteFanCurvature_pullback q A (p anchor) (xs.map p)
 
 
+/-- Every exact real edge cochain has zero curvature on every finite
+fan. Thus a connection obtained as the endpoint difference of a
+vertex potential is flat on all fan-triangulated polygons, without
+any antisymmetry or nondegeneracy assumption.
+
+**Assumptions:** an arbitrary vertex type, a real vertex potential,
+an anchor, and a finite boundary list. -/
+theorem discreteFanCurvature_exactConnection_zero
+    {V : Type*} (χ : V → ℝ) (anchor : V) (xs : List V) :
+    discreteFanCurvature (fun x y => χ y - χ x) anchor xs = 0 := by
+  have h := discreteFanCurvature_gauge_invariant
+    (fun _ _ : V => 0) χ anchor xs
+  simpa [discreteFanCurvature, discreteTriangleCurvature] using h
+
+
 end CRPCRD.Omnidirectional
