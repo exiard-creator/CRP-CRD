@@ -286,7 +286,6 @@ theorem discreteFanCurvature_boundary_subdivision_defect
         discreteTriangleCurvature A anchor u v +
           discreteTriangleCurvature A u w v := by
     simp only [discreteTriangleCurvature]
-    rw [hA anchor w, hA u v]
     ring
   have hnew := discreteFanCurvature_concat_split
     A anchor xs u (w :: v :: ys)
@@ -320,8 +319,7 @@ theorem discreteFanCurvature_boundary_subdivision_defect
           (discreteTriangleCurvature A anchor u v +
             discreteFanCurvature A anchor (v :: ys)) +
           discreteTriangleCurvature A u w v := by
-            rw [htriangle]
-            ring
+            linarith [htriangle]
     _ = discreteFanCurvature A anchor (xs ++ [u]) +
           discreteFanCurvature A anchor (u :: v :: ys) +
           discreteTriangleCurvature A u w v := by
