@@ -614,4 +614,55 @@ theorem finiteCovariantCirculationFrom_perturbation_response_nonincreasing_of_lo
   linarith
 
 
+
+/-- Under a nonpositive local-defect condition, the perturbed
+covariant circulation is strictly smaller on a finite interval
+exactly when at least one edge has a strictly negative local defect.
+This gives a sharp strict-monotonicity criterion, strengthening the
+nonincrease estimate by identifying precisely when equality fails.
+
+**Assumptions:** arbitrary real constants and phase, connection, and
+perturbation profiles, together with a nonpositive local defect on
+every edge of the selected finite interval. No nonzero-mass,
+periodicity, or endpoint-balance assumption is required. -/
+theorem finiteCovariantCirculationFrom_perturbation_strict_iff_exists_negative_local_defect
+    (hbar mass : ℝ) (θ A δ B : ℕ → ℝ)
+    (start length : ℕ)
+    (hlocal : ∀ i ∈ Finset.range length,
+      (hbar / mass) *
+        (δ (start + i + 1) - δ (start + i)) - B (start + i) ≤ 0) :
+    finiteCovariantCirculationFrom hbar mass
+        (fun i => θ i + δ i)
+        (fun i => A i + B i) start length <
+      finiteCovariantCirculationFrom hbar mass θ A start length ↔
+    ∃ i ∈ Finset.range length,
+      (hbar / mass) *
+        (δ (start + i + 1) - δ (start + i)) - B (start + i) < 0 := by
+  have hresponse :=
+    finiteCovariantCirculationFrom_perturbation_response_eq_sum_local_defect
+      hbar mass θ A δ B start length
+  constructor
+  · intro hstrict
+    by_contra hnone
+    push_neg at hnone
+    have hnonneg :
+        0 ≤ ∑ i ∈ Finset.range length,
+          ((hbar / mass) *
+            (δ (start + i + 1) - δ (start + i)) - B (start + i)) := by
+      apply Finset.sum_nonneg
+      intro i hi
+      exact hnone i hi
+    linarith
+  · rintro ⟨j, hj, hjneg⟩
+    have hsumlt :
+        (∑ i ∈ Finset.range length,
+          ((hbar / mass) *
+            (δ (start + i + 1) - δ (start + i)) - B (start + i))) < 0 := by
+      apply Finset.sum_lt_sum
+      · intro i hi
+        exact hlocal i hi
+      · exact ⟨j, hj, hjneg⟩
+    linarith
+
+
 end CRPCRD
