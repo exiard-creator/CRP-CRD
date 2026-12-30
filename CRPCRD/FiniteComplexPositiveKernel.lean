@@ -526,6 +526,51 @@ theorem finiteWeightedSampleKernel_list_quadratic_eq
 
 
 
+/-- The coefficient vector for an arbitrary finite sampling chain is
+the original vector multiplied coordinatewise by the product of all
+stage square-root weights. Thus the list-level quadratic-form identity
+has an explicit cumulative amplitude profile, rather than a recursive
+coefficient-chain description.
+
+**Assumptions:** a finite Hermitian positive-semidefinite kernel, a
+finite list of coordinatewise nonnegative sampling profiles, and an
+arbitrary complex coefficient vector. Empty lists and zero weights
+are allowed. -/
+theorem finiteWeightedSampleKernel_list_quadratic_eq_product_coefficients
+    {N : ℕ} (K : FiniteComplexPositiveKernel N)
+    (weights : List (FiniteNonnegativeWeights N))
+    (c : Fin N → ℂ) :
+    finiteComplexKernelQuadratic
+        (finiteWeightedSamplePositiveKernelChain K weights).kernel c =
+      finiteComplexKernelQuadratic K.kernel
+        (fun i =>
+          (weights.map (fun w => (Real.sqrt (w.value i) : ℂ))).prod *
+            c i) := by
+  rw [finiteWeightedSampleKernel_list_quadratic_eq]
+  have hcoeff :
+      ∀ (ws : List (FiniteNonnegativeWeights N))
+        (v : Fin N → ℂ) (i : Fin N),
+        finiteWeightedSampleCoefficientChain ws v i =
+          (ws.map (fun w => (Real.sqrt (w.value i) : ℂ))).prod *
+            v i := by
+    intro ws
+    induction ws with
+    | nil =>
+        intro v i
+        simp [finiteWeightedSampleCoefficientChain]
+    | cons w ws ih =>
+        intro v i
+        change finiteWeightedSampleCoefficientChain ws
+            (fun j => (Real.sqrt (w.value j) : ℂ) * v j) i = _
+        rw [ih]
+        simp only [List.map_cons, List.prod_cons]
+        ring
+  congr 1
+  funext i
+  exact hcoeff weights c i
+
+
+
 
 /-- The kernel produced by any finite sequence of nonnegative
 diagonal samplings is exactly one diagonal sampling by the
