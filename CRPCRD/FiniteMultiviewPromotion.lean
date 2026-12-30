@@ -380,4 +380,43 @@ theorem finiteMultiview_normal_equation_global_minimizer_iff_positive_semidefini
     linarith
 
 
+/-- Under a positive-semidefinite self-adjoint information operator,
+the global minimizers of the finite multiview objective are exactly
+the points whose displacement from a normal-equation solution has
+zero quadratic energy. This characterizes the full minimizer set,
+including all flat directions when strict positivity fails.
+
+**Assumptions:** the finite three-dimensional real coordinate space,
+a self-adjoint linear information operator, a normal-equation solution
+H xstar = b, and positive semidefiniteness of its quadratic form.
+No positive-definiteness or coercivity assumption is required. -/
+theorem finiteMultiview_global_minimizer_iff_zero_displacement_energy
+    (H : Vec3 →ₗ[ℝ] Vec3) (b xstar : Vec3)
+    (hself : ∀ u v, dot3 (H u) v = dot3 u (H v))
+    (hnormal : H xstar = b)
+    (hpositive : ∀ e, 0 ≤ dot3 (H e) e) :
+    ∀ x : Vec3,
+      (∀ y : Vec3,
+        finiteMultiviewObjective H b x ≤
+          finiteMultiviewObjective H b y) ↔
+        dot3 (H (x - xstar)) (x - xstar) = 0 := by
+  intro x
+  constructor
+  · intro hmin
+    have hle := hmin xstar
+    have hdiff := finiteMultiviewObjective_difference
+      H b xstar x hself hnormal
+    have hpos := hpositive (x - xstar)
+    rw [hdiff] at hle
+    linarith
+  · intro hzero y
+    have hdiffx := finiteMultiviewObjective_difference
+      H b xstar x hself hnormal
+    have hdiffy := finiteMultiviewObjective_difference
+      H b xstar y hself hnormal
+    have hypos := hpositive (y - xstar)
+    rw [hzero] at hdiffx
+    linarith
+
+
 end CRPCRD.Omnidirectional
