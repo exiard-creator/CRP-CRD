@@ -1010,6 +1010,108 @@ theorem finiteModeCoupling_implicitMidpoint_weightedEnergy_balance
           ring
 
 
+
+/-- A weighted coupling has identically zero quadratic power on every
+real profile if and only if its matrix is skew with respect to the
+diagonal weighted pairing. This gives a converse to the weighted
+skew-symmetry hypothesis used in the implicit-midpoint conservation
+theorem, and remains valid for weights that vanish or have mixed signs.
+
+**Assumptions:** a finite coordinate type and arbitrary real weights
+and coupling coefficients; no positivity or nondegeneracy of the
+weights is required. -/
+theorem finiteModeCoupling_weightedPower_vanishes_iff_weighted_skew
+    {n : ℕ} (w : Fin n → ℝ) (V : Fin n → Fin n → ℝ) :
+    (∀ x : Fin n → ℝ,
+      (∑ i : Fin n, w i * x i * finiteModeCoupling V x i) = 0) ↔
+    (∀ i j, w i * V i j = -(w j * V j i)) := by
+  constructor
+  · intro h i j
+    by_cases hij : i = j
+    · subst j
+      have hs := h (Pi.single i 1)
+      have hd : w i * V i i = 0 := by
+        simpa [finiteModeCoupling] using hs
+      linarith
+    · let e : Fin n → ℝ := fun k =>
+        (Pi.single i 1) k + (Pi.single j 1) k
+      have hi := h (Pi.single i 1)
+      have hj := h (Pi.single j 1)
+      have he := h e
+      have hcross :
+          (∑ k : Fin n, w k * e k * finiteModeCoupling V e k) =
+            w i * V i i + w i * V i j +
+              (w j * V j i + w j * V j j) := by
+        simp [e, finiteModeCoupling, hij, Ne.symm hij]
+        <;> ring
+      have hdi : w i * V i i = 0 := by
+        simpa [finiteModeCoupling] using hi
+      have hdj : w j * V j j = 0 := by
+        simpa [finiteModeCoupling] using hj
+      rw [hcross] at he
+      linarith
+  · intro h x
+    classical
+    have hdouble :
+        (∑ i : Fin n, ∑ j : Fin n,
+          (w i * x i * V i j * x j +
+            w j * x j * V j i * x i)) = 0 := by
+      apply Finset.sum_eq_zero
+      intro i hi
+      apply Finset.sum_eq_zero
+      intro j hj
+      calc
+        w i * x i * V i j * x j +
+            w j * x j * V j i * x i =
+          (w i * V i j + w j * V j i) * (x i * x j) := by ring
+        _ = 0 := by rw [h i j]; ring
+    have hswap :
+        (∑ i : Fin n, ∑ j : Fin n,
+          w j * x j * V j i * x i) =
+        ∑ i : Fin n, ∑ j : Fin n,
+          w i * x i * V i j * x j := by
+      calc
+        (∑ i : Fin n, ∑ j : Fin n,
+            w j * x j * V j i * x i) =
+          ∑ j : Fin n, ∑ i : Fin n,
+            w j * x j * V j i * x i := Finset.sum_comm
+        _ = ∑ i : Fin n, ∑ j : Fin n,
+            w i * x i * V i j * x j := by
+              apply Finset.sum_congr rfl
+              intro i hi
+              apply Finset.sum_congr rfl
+              intro j hj
+              ring
+    have hsplit :
+        (∑ i : Fin n, ∑ j : Fin n,
+          (w i * x i * V i j * x j +
+            w j * x j * V j i * x i)) =
+        (∑ i : Fin n, ∑ j : Fin n,
+          w i * x i * V i j * x j) +
+        (∑ i : Fin n, ∑ j : Fin n,
+          w j * x j * V j i * x i) := by
+      simp only [Finset.sum_add_distrib]
+    rw [hsplit, hswap] at hdouble
+    have hS :
+        (∑ i : Fin n, ∑ j : Fin n,
+          w i * x i * V i j * x j) = 0 := by
+      linarith
+    have hconv :
+        (∑ i : Fin n, w i * x i *
+          finiteModeCoupling V x i) =
+        ∑ i : Fin n, ∑ j : Fin n,
+          w i * x i * V i j * x j := by
+      apply Finset.sum_congr rfl
+      intro i hi
+      dsimp only [finiteModeCoupling]
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro j hj
+      ring
+    rw [hconv]
+    exact hS
+
+
 /-- Exact finite cutoff energy exchange under a skew, spectrally
 block-diagonal implicit-midpoint coupling. The change in energy retained
 by an arbitrary selected set of modes is precisely the flux from the
