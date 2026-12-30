@@ -3607,10 +3607,12 @@ theorem finiteModeDirichletEnergy_heat_strict_iff_exists_active_nonzero_mode
 
 /-- The finite heat Dirichlet energy strictly decreases for every
 nonzero initial profile over every strictly positive time interval
-exactly when every spectral value is strictly positive.
+exactly when every spectral value is nonzero. Negative spectral
+values also give strict decrease, since their (negative) modal
+energy becomes more negative under heat evolution.
 
 **Assumptions:** a finite coordinate type, positive damping, and
-strictly ordered times. No upper or lower spectral bound is required. -/
+strictly ordered times. No sign or spectral bound is required. -/
 theorem finiteModeDirichletEnergy_heat_strict_all_nonzero_profiles_iff_positive_spectrum
     {n : ℕ} (κ s t : ℝ) (eigenvalue : Fin n → ℝ)
     (hκ : 0 < κ) (hst : s < t) :
@@ -3619,7 +3621,7 @@ theorem finiteModeDirichletEnergy_heat_strict_all_nonzero_profiles_iff_positive_
           (finiteModeHeatEvolution κ t eigenvalue f) <
         finiteModeDirichletEnergy eigenvalue
           (finiteModeHeatEvolution κ s eigenvalue f)) ↔
-      ∀ i, 0 < eigenvalue i := by
+      ∀ i, eigenvalue i ≠ 0 := by
   constructor
   · intro hall i
     let f : Fin n → ℝ := fun j => if j = i then 1 else 0
@@ -3627,17 +3629,18 @@ theorem finiteModeDirichletEnergy_heat_strict_all_nonzero_profiles_iff_positive_
       exact ⟨i, by simp [f]⟩
     have hstrict := hall f hnonzero
     have hactive :=
-      (finiteModeDirichletEnergy_heat_strict_iff_exists_active_positive_mode
+      (finiteModeDirichletEnergy_heat_strict_iff_exists_active_nonzero_mode
         κ s t eigenvalue f hκ hst).mp hstrict
-    obtain ⟨j, hjpos, hjf⟩ := hactive
+    obtain ⟨j, hjne, hjf⟩ := hactive
     have hji : j = i := by
       by_contra hne
-      exact hjf (by simp [f, Ne.symm hne])
-    simpa [hji] using hjpos
+      exact hjf (by simp [f, hne])
+    subst hji
+    exact hjne
   · intro hall f hnonzero
     obtain ⟨i, hfi⟩ := hnonzero
     exact
-      (finiteModeDirichletEnergy_heat_strict_iff_exists_active_positive_mode
+      (finiteModeDirichletEnergy_heat_strict_iff_exists_active_nonzero_mode
         κ s t eigenvalue f hκ hst).mpr
         ⟨i, hall i, hfi⟩
 
