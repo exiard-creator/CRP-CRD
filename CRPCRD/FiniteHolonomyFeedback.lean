@@ -778,4 +778,45 @@ theorem finiteHolonomyFeedback_fullyVarying_channel_product
 
 
 
+/-- The fully heterogeneous finite-channel holonomy product is
+multiplicative under a disjoint partition of the channel set. Thus
+independently varying time steps, damping cochains, returned-source
+cochains, and couplings can be assembled from two disjoint channel
+blocks without changing the total holonomy.
+
+**Assumptions:** a finite channel type, a common closed finite path,
+a common initial connection and temporal-gauge potential, arbitrary
+real channel parameters and edge cochains, and disjoint finite
+channel subsets. No positivity or nonvanishing assumption is needed. -/
+theorem finiteHolonomyFeedback_fullyVarying_channel_product_disjoint_union
+    {V ι : Type*} [DecidableEq ι]
+    (A₀ : DiscreteConnection V)
+    (damping returned : ι → DiscreteConnection V)
+    (Φ : DiscreteGaugeParameter V)
+    (start : V) (vertices : List V)
+    (τ η coupling : ι → ℝ)
+    (s t : Finset ι)
+    (hdisj : Disjoint s t)
+    (hclosed : discretePathEndpoint start vertices = start) :
+    (∏ k ∈ s ∪ t,
+      discretePathHolonomy
+        (finiteAffineConnection A₀
+          (finiteHolonomyFeedbackVelocity (η k) (coupling k)
+            (damping k) (returned k) Φ) (τ k))
+        start vertices) =
+      (∏ k ∈ s,
+        discretePathHolonomy
+          (finiteAffineConnection A₀
+            (finiteHolonomyFeedbackVelocity (η k) (coupling k)
+              (damping k) (returned k) Φ) (τ k))
+          start vertices) *
+      (∏ k ∈ t,
+        discretePathHolonomy
+          (finiteAffineConnection A₀
+            (finiteHolonomyFeedbackVelocity (η k) (coupling k)
+              (damping k) (returned k) Φ) (τ k))
+          start vertices) := by
+  exact Finset.prod_union hdisj
+
+
 end CRPCRD.Omnidirectional
