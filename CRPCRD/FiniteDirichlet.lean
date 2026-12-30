@@ -889,17 +889,28 @@ theorem finiteDirectionalDirichletForm_weighted_ensemble_variance_decomposition
   classical
   unfold finiteDirectionalDirichletForm
   simp_rw [Finset.mul_sum]
-  rw [Finset.sum_comm (s := Fin k) (t := Fin n)]
-  simp_rw [Finset.mul_sum]
-  rw [Finset.sum_comm (s := Fin k) (t := Fin n)]
+  rw [Finset.sum_comm (s := (Finset.univ : Finset (Fin k))) (t := (Finset.univ : Finset (Fin n)))]
+  simp_rw [Finset.sum_comm (s := (Finset.univ : Finset (Fin k))) (t := (Finset.univ : Finset (Fin n)))]
+  rw [← Finset.sum_add_distrib]
   apply Finset.sum_congr rfl
   intro i hi
+  rw [← Finset.sum_add_distrib]
   apply Finset.sum_congr rfl
   intro j hj
   have hedge :=
     finiteDirectionalDirichletForm_edgewise_weighted_variance_decomposition
       α f hα hα_nonneg i j
-  rw [hedge]
+  have hfactor :
+      (∑ x, α x * (w i j * (f x i - f x j) ^ 2)) =
+        w i j * ∑ a, α a * (f a i - f a j) ^ 2 := by
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro a ha
+    ring
+  rw [hfactor, hedge, mul_add, Finset.mul_sum]
+  congr 1
+  apply Finset.sum_congr rfl
+  intro a ha
   ring
 
 end CRPCRD.Omnidirectional
