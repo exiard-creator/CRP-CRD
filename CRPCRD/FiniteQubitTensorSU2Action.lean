@@ -88,6 +88,24 @@ theorem finiteQubitDiagonalSU2Matrix_mul (n : Nat)
         intro y hy
         rw [← Finset.prod_mul_distrib]
 
+/-- The character (matrix trace) of the componentwise diagonal
+SU(2) action on n qubits is the n-th power of the one-qubit
+character. This is the exact finite tensor-power character formula.
+
+**Assumptions:** an arbitrary natural number of qubits and an
+arbitrary element of the finite matrix group SU(2). -/
+theorem finiteQubitDiagonalSU2Matrix_trace_eq_pow (n : Nat)
+    (U : FiniteQubitSU2) :
+    Matrix.trace (finiteQubitDiagonalSU2Matrix n U) =
+      (Matrix.trace (U : Matrix (Fin 2) (Fin 2) ℂ)) ^ n := by
+  classical
+  simp only [Matrix.trace, finiteQubitDiagonalSU2Matrix]
+  rw [show
+      (∑ b : Fin 2, (U : Matrix (Fin 2) (Fin 2) ℂ) b b) ^ n =
+        ∏ i : Fin n,
+          ∑ b : Fin 2, (U : Matrix (Fin 2) (Fin 2) ℂ) b b by simp]
+  rw [← Finset.prod_univ_sum, Fintype.piFinset_univ]
+
 /-- The componentwise diagonal SU(2) action on any finite
 number of qubits has an explicit two-sided inverse: the action matrix
 of the group inverse. Thus the tensor-power representation is
