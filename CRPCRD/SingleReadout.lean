@@ -375,4 +375,27 @@ theorem realScalarLinearMap_kernelProjection_properties
     simp
 
 
+/--
+A state is fixed by the canonical invisible-component projection
+exactly when its scalar readout vanishes. Thus the fixed-point set of
+the projection is precisely the invisible kernel.
+
+**Assumptions:** a real-linear scalar readout and a chosen direction
+with nonzero readout. No finite-dimensionality or inner product is
+required.
+-/
+theorem realScalarLinearMap_kernelProjection_fixed_iff
+    {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (B : V →ₗ[ℝ] ℝ) (x : V) (hx : B x ≠ 0) (v : V) :
+    realScalarLinearMap_kernelProjection B x hx v = v ↔ B v = 0 := by
+  constructor
+  · intro h
+    have hzero :=
+      (realScalarLinearMap_kernelProjection_properties B x hx v).1
+    rw [h] at hzero
+    exact hzero
+  · intro hv
+    simp [realScalarLinearMap_kernelProjection, hv]
+
+
 end CRPCRD.Omnidirectional
