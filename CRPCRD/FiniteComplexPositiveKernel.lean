@@ -957,6 +957,26 @@ theorem finiteWeightedSamplePositiveKernelChain_trace_lt_original_iff_active_coo
       finiteComplexPositiveKernelTrace K ↔
     ∃ i, 0 < (K.kernel i i).re ∧
       (weights.map (fun w => w.value i)).prod < 1 := by
+  have hprod_le :
+      ∀ ws : List (FiniteNonnegativeWeights N),
+        (∀ w ∈ ws, ∀ j, w.value j ≤ 1) →
+        ∀ j, (ws.map (fun w => w.value j)).prod ≤ 1 := by
+    intro ws
+    induction ws with
+    | nil =>
+        intro h j
+        simp
+    | cons w ws ih =>
+        intro h j
+        have hw : w.value j ≤ 1 := h w (by simp) j
+        have ht : (ws.map (fun v => v.value j)).prod ≤ 1 :=
+          ih (by
+            intro v hv k
+            exact h v (by simp [hv]) k) j
+        have hw0 : 0 ≤ w.value j := w.nonneg j
+        simp only [List.map_cons, List.prod_cons]
+        nlinarith [mul_nonneg (sub_nonneg.mpr hw)
+          (sub_nonneg.mpr ht)]
   have hle :=
     finiteWeightedSamplePositiveKernelChain_trace_le_original
       K weights hweight
@@ -976,13 +996,7 @@ theorem finiteWeightedSamplePositiveKernelChain_trace_lt_original_iff_active_coo
           exact ⟨i,
             lt_of_le_of_ne (finiteComplexPositiveKernel_diagonal_nonneg K i).1
               (Ne.symm hz),
-            lt_of_le_of_ne
-              ((finiteWeightedSamplePositiveKernelChain_trace_eq_original_iff_saturation
-                K weights hweight).1
-                (by
-                  -- The product bound is established by the saturation theorem's
-                  -- hypotheses; use the explicit coordinatewise bound below.
-                  exact le_rfl)) (Ne.symm hp)⟩
+            lt_of_le_of_ne (hprod_le weights hweight i) hp⟩
     have heq :=
       (finiteWeightedSamplePositiveKernelChain_trace_eq_original_iff_saturation
         K weights hweight).2 hsat
