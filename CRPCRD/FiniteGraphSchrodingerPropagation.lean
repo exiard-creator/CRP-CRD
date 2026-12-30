@@ -6569,8 +6569,8 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_reciprocity_iff_operator_de
     rw [hpair] at hrec
     linarith
   · intro hdefect
-    rw [hpair, hdefect]
-    ring
+    rw [hpair]
+    linarith
 
 
 /-- Green reciprocity for two finite weighted-graph Schrödinger
