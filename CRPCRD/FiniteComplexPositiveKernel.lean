@@ -1225,8 +1225,8 @@ theorem finiteWeightedSamplePositiveKernelChain_trace_ge_coordinatewise_product
           intro v hv j
           exact h v (by simp [hv]) j
         simp only [List.map_cons, List.prod_cons]
-        exact mul_le_mul hw (ih htail i) (w.nonneg i)
-          (hlower_prod_nonneg ws i)
+        exact mul_le_mul hw (ih htail i) (hlower_prod_nonneg ws i)
+          (w.nonneg i)
   rw [finiteWeightedSamplePositiveKernelChain_trace_eq]
   apply Finset.sum_le_sum
   intro i hi
