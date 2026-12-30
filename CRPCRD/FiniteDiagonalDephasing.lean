@@ -394,6 +394,8 @@ theorem finiteDiagonalReduction_hilbertSchmidt_norm_eq_iff_diagonal
           ∑ b, Complex.normSq
             (K i b - finiteDiagonalReduction K i b) :=
       Finset.single_le_sum
+        (f := fun b =>
+          Complex.normSq (K i b - finiteDiagonalReduction K i b))
         (fun b hb => Complex.normSq_nonneg _) (Finset.mem_univ j)
     have houter :
         (∑ b, Complex.normSq
@@ -401,6 +403,8 @@ theorem finiteDiagonalReduction_hilbertSchmidt_norm_eq_iff_diagonal
           ∑ a, ∑ b, Complex.normSq
             (K a b - finiteDiagonalReduction K a b) :=
       Finset.single_le_sum
+        (f := fun a => ∑ b,
+          Complex.normSq (K a b - finiteDiagonalReduction K a b))
         (fun a ha => Finset.sum_nonneg fun b hb =>
           Complex.normSq_nonneg _) (Finset.mem_univ i)
     have hzero :
