@@ -589,6 +589,19 @@ theorem finiteWeightedSamplePositiveKernelChain_trace_ge_pow
           exact h v (by simp [hv]) j
         simp only [List.map_cons, List.prod_cons, List.length_cons, pow_succ']
         exact mul_le_mul hw (ih htail i) (pow_nonneg hm _) (w.nonneg i)
+  rw [finiteWeightedSamplePositiveKernelChain_trace_eq]
+  calc
+    m ^ weights.length * finiteComplexPositiveKernelTrace K =
+        ∑ i, m ^ weights.length * (K.kernel i i).re := by
+          rw [finiteComplexPositiveKernelTrace, Finset.mul_sum]
+    _ ≤ ∑ i, (weights.map (fun w => w.value i)).prod *
+          (K.kernel i i).re := by
+          apply Finset.sum_le_sum
+          intro i hi
+          exact mul_le_mul_of_nonneg_right
+            (hprod weights hweight i)
+            (finiteComplexPositiveKernel_diagonal_nonneg K i).1
+
 
 /-- The trace of a finitely sampled positive kernel vanishes exactly
 when every original diagonal population is annihilated by at least one
@@ -647,19 +660,6 @@ theorem finiteWeightedSamplePositiveKernelChain_trace_eq_zero_iff_coordinatewise
       simp
     · rw [hd]
       simp
-
-  rw [finiteWeightedSamplePositiveKernelChain_trace_eq]
-  calc
-    m ^ weights.length * finiteComplexPositiveKernelTrace K =
-        ∑ i, m ^ weights.length * (K.kernel i i).re := by
-          rw [finiteComplexPositiveKernelTrace, Finset.mul_sum]
-    _ ≤ ∑ i, (weights.map (fun w => w.value i)).prod *
-          (K.kernel i i).re := by
-          apply Finset.sum_le_sum
-          intro i hi
-          exact mul_le_mul_of_nonneg_right
-            (hprod weights hweight i)
-            (finiteComplexPositiveKernel_diagonal_nonneg K i).1
 
 
 /-- Exact trace law for a finite chain of spatially uniform samplings.
