@@ -950,4 +950,60 @@ theorem finiteQuantumDensityRate_weighted_region_complement_decomposition
 
 
 
+
+/-- The weighted density-rate balance on a finite region separates
+into the contribution of edges internal to the region and the
+outgoing interaction with its complement. This exact control-volume
+decomposition is valid even for a non-Hermitian coupling, so the two
+terms need not be related by antisymmetry.
+
+**Assumptions:** a finite vertex type, an arbitrary complex coupling
+matrix and amplitude, a real test function, and an arbitrary finite
+region. -/
+theorem finiteQuantumDensityRate_region_weighted_internal_boundary_decomposition
+    {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ)
+    (φ : Fin n → ℝ) (S : Finset (Fin n)) :
+    (∑ i ∈ S, φ i * finiteQuantumDensityDerivative H ψ i) =
+      -(∑ i ∈ S, φ i *
+          (∑ j ∈ S, finiteHermitianEdgeCurrent H ψ i j)) -
+        (∑ i ∈ S, φ i *
+          (∑ j ∈ Sᶜ, finiteHermitianEdgeCurrent H ψ i j)) := by
+  classical
+  have hsplit (i : Fin n) :
+      (∑ j, finiteHermitianEdgeCurrent H ψ i j) =
+        (∑ j ∈ S, finiteHermitianEdgeCurrent H ψ i j) +
+          (∑ j ∈ Sᶜ, finiteHermitianEdgeCurrent H ψ i j) := by
+    simpa using
+      (Finset.sum_add_sum_compl
+        (s := S) (f := fun j => finiteHermitianEdgeCurrent H ψ i j))
+  calc
+    (∑ i ∈ S, φ i * finiteQuantumDensityDerivative H ψ i) =
+        ∑ i ∈ S,
+          -(φ i * (∑ j, finiteHermitianEdgeCurrent H ψ i j)) := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            have h := finiteQuantumContinuityEquation H ψ i
+            change finiteQuantumDensityDerivative H ψ i +
+              ∑ j, finiteHermitianEdgeCurrent H ψ i j = 0 at h
+            have hr :
+                finiteQuantumDensityDerivative H ψ i =
+                  -(∑ j, finiteHermitianEdgeCurrent H ψ i j) := by
+              linarith
+            rw [hr]
+            ring
+    _ = ∑ i ∈ S,
+          -(φ i *
+            ((∑ j ∈ S, finiteHermitianEdgeCurrent H ψ i j) +
+              (∑ j ∈ Sᶜ, finiteHermitianEdgeCurrent H ψ i j))) := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            rw [hsplit i]
+    _ = -(∑ i ∈ S, φ i *
+            (∑ j ∈ S, finiteHermitianEdgeCurrent H ψ i j)) -
+          (∑ i ∈ S, φ i *
+            (∑ j ∈ Sᶜ, finiteHermitianEdgeCurrent H ψ i j)) := by
+            simp only [mul_add, Finset.sum_add_distrib]
+            ring
+
+
 end CRPCRD
