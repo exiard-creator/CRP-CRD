@@ -589,6 +589,58 @@ theorem finiteWeightedSamplePositiveKernelChain_trace_ge_pow
           exact h v (by simp [hv]) j
         simp only [List.map_cons, List.prod_cons, List.length_cons, pow_succ']
         exact mul_le_mul hw (ih htail i) (pow_nonneg hm _) (w.nonneg i)
+
+/-- The trace of a finitely sampled positive kernel vanishes exactly
+when every original diagonal population is annihilated by at least one
+sampling stage at that coordinate. This separates loss caused by the
+initial kernel from loss caused by the sampling chain.
+
+**Assumptions:** a finite Hermitian positive-semidefinite kernel and
+a finite list of coordinatewise nonnegative sampling profiles. The
+criterion includes empty chains and zero weights. -/
+theorem finiteWeightedSamplePositiveKernelChain_trace_eq_zero_iff_coordinatewise_annihilation
+    {N : ℕ} (K : FiniteComplexPositiveKernel N)
+    (weights : List (FiniteNonnegativeWeights N)) :
+    finiteComplexPositiveKernelTrace
+        (finiteWeightedSamplePositiveKernelChain K weights) = 0 ↔
+      ∀ i, (weights.map (fun w => w.value i)).prod = 0 ∨
+        (K.kernel i i).re = 0 := by
+  rw [finiteWeightedSamplePositiveKernelChain_trace_eq]
+  constructor
+  · intro htrace i
+    have hterm :
+        (weights.map (fun w => w.value i)).prod *
+            (K.kernel i i).re ≤
+          ∑ j, (weights.map (fun w => w.value j)).prod *
+            (K.kernel j j).re := by
+      exact Finset.single_le_sum
+        (fun j hj => mul_nonneg
+          (List.prod_nonneg (List.map_nonneg_iff.mpr
+            (fun w hw => w.nonneg j)))
+          (finiteComplexPositiveKernel_diagonal_nonneg K j).1)
+        (Finset.mem_univ i)
+    have hprod : 0 ≤ (weights.map (fun w => w.value i)).prod :=
+      List.prod_nonneg (List.map_nonneg_iff.mpr
+        (fun w hw => w.nonneg i))
+    have hdiag : 0 ≤ (K.kernel i i).re :=
+      (finiteComplexPositiveKernel_diagonal_nonneg K i).1
+    have hzero :
+        (weights.map (fun w => w.value i)).prod *
+            (K.kernel i i).re = 0 := by
+      rw [htrace] at hterm
+      exact le_antisymm hterm (mul_nonneg hprod hdiag)
+    rcases mul_eq_zero.mp hzero with hp | hd
+    · exact Or.inl hp
+    · exact Or.inr hd
+  · intro hcoords
+    apply Finset.sum_eq_zero
+    intro i hi
+    rcases hcoords i with hp | hd
+    · rw [hp]
+      simp
+    · rw [hd]
+      simp
+
   rw [finiteWeightedSamplePositiveKernelChain_trace_eq]
   calc
     m ^ weights.length * finiteComplexPositiveKernelTrace K =
