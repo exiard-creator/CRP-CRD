@@ -422,7 +422,7 @@ theorem finiteHermitianEdgeCurrent_localPhaseGauge_invariant
           ((g i * H i j * star (g j)) * (g j * ψ j)) =
         (star (g i) * g i) *
           (star (ψ i) * (H i j * (star (g j) * g j) * ψ j)) := by
-            simp only [map_mul]
+            simp only [star_mul]
             ring
       _ = star (ψ i) * (H i j * ψ j) := by
             rw [hg i, hg j]
