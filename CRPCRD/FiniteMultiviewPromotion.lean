@@ -407,7 +407,6 @@ theorem finiteMultiview_global_minimizer_iff_zero_displacement_energy
     have hdiff := finiteMultiviewObjective_difference
       H b xstar x hself hnormal
     have hpos := hpositive (x - xstar)
-    rw [hdiff] at hle
     linarith
   · intro hzero y
     have hdiffx := finiteMultiviewObjective_difference
