@@ -329,6 +329,39 @@ theorem finiteWeightedReferenceRoutedKernel_readout_gauge_invariant
             ring
 
 
+/-- Arbitrary invertible endpoint route changes leave the
+weighted coherent quadratic readout invariant when detector
+coefficients are transformed contragrediently by the inverse route
+factor. This extends unit-phase covariance to non-unit complex
+rescalings.
+
+**Assumptions:** finite endpoint and feature sets, arbitrary complex
+features and route factors, nonzero route factor at every endpoint,
+nonnegative sampling weights, and arbitrary detector coefficients.
+-/
+theorem finiteWeightedReferenceRoutedKernel_readout_covariant
+    {N M : ℕ} (φ : Fin N → Fin M → ℂ)
+    (τ ρ : Fin N → ℂ) (w : FiniteNonnegativeWeights N)
+    (hρ : ∀ i, ρ i ≠ 0) (c : Fin N → ℂ) :
+    finiteComplexKernelQuadratic
+      (finiteWeightedSampleKernel
+        (finiteReferenceRoutedKernel φ (fun a => ρ a * τ a)) w)
+      (fun i => c i / ρ i) =
+    finiteComplexKernelQuadratic
+      (finiteWeightedSampleKernel
+        (finiteReferenceRoutedKernel φ τ) w) c := by
+  classical
+  unfold finiteComplexKernelQuadratic
+  apply Finset.sum_congr rfl
+  intro i hi
+  apply Finset.sum_congr rfl
+  intro j hj
+  rw [finiteWeightedReferenceRoutedKernel_path_change
+    φ τ ρ w i j]
+  simp only [star_div, star_star]
+  field_simp [hρ i, hρ j]
+  <;> ring
+
 /-- Coherent reference routing and nonnegative sampling are
 compatible with rectangular isometric changes of the finite feature
 space. Thus a route-dependent reference fiber does not obstruct
