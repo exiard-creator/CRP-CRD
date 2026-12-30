@@ -475,8 +475,10 @@ theorem realScalarLinearMap_kernel_visible_projections_complementary
   have hPQ :
       realScalarLinearMap_kernelProjection B x hx
           (realScalarLinearMap_visibleProjection B x hx v) = 0 := by
+    have hcoeff : B v / B x * B x / B x = B v / B x := by
+      field_simp
     simp [realScalarLinearMap_kernelProjection,
-      realScalarLinearMap_visibleProjection, hvisible]
+      realScalarLinearMap_visibleProjection, hvisible, hcoeff]
   have hQP :
       realScalarLinearMap_visibleProjection B x hx
           (realScalarLinearMap_kernelProjection B x hx v) = 0 := by
@@ -485,7 +487,9 @@ theorem realScalarLinearMap_kernel_visible_projections_complementary
       realScalarLinearMap_visibleProjection B x hx
           (realScalarLinearMap_visibleProjection B x hx v) =
         realScalarLinearMap_visibleProjection B x hx v := by
-    simp [realScalarLinearMap_visibleProjection, hvisible]
+    have hcoeff : B v / B x * B x / B x = B v / B x := by
+      field_simp
+    simp [realScalarLinearMap_visibleProjection, hvisible, hcoeff]
   exact ⟨hsum, hP2, hQ2, hPQ, hQP⟩
 
 end CRPCRD.Omnidirectional
