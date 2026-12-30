@@ -606,4 +606,34 @@ theorem finiteWeightedReferenceRoutedKernel_trace_route_scale
           (finiteReferenceRoutedKernel φ τ) w i i := by
             rw [routedStarMul_eq_normSq]
 
+
+
+/-- The finite trace of a weighted reference-routed Gram kernel is
+the total squared feature magnitude after incorporating both the
+endpoint route factor and the square-root sampling weight. This gives
+an explicit feature-coordinate population formula, rather than only
+the endpoint rescaling law.
+
+**Assumptions:** finite endpoint and feature sets, arbitrary complex
+features and route factors, and nonnegative endpoint sampling weights.
+No normalization or unit-modulus condition is imposed. -/
+theorem finiteWeightedReferenceRoutedKernel_trace_eq_weighted_routed_feature_normSq
+    {N M : ℕ} (φ : Fin N → Fin M → ℂ)
+    (τ : Fin N → ℂ) (w : FiniteNonnegativeWeights N) :
+    (∑ i,
+      finiteWeightedSampleKernel
+        (finiteReferenceRoutedKernel φ τ) w i i) =
+    ∑ i, (Real.sqrt (w.value i) : ℂ) *
+      (∑ k, (Complex.normSq (τ i * φ i k) : ℂ)) *
+      (Real.sqrt (w.value i) : ℂ) := by
+  classical
+  apply Finset.sum_congr rfl
+  intro i hi
+  simp only [finiteWeightedSampleKernel, finiteReferenceRoutedKernel,
+    finiteComplexGramKernel, finiteReferenceRoutedFeatures]
+  rw [Finset.mul_sum, Finset.sum_mul]
+  apply Finset.sum_congr rfl
+  intro k hk
+  rw [← routedStarMul_eq_normSq]
+
 end CRPCRD.Omnidirectional
