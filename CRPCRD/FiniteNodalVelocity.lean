@@ -373,6 +373,37 @@ theorem finiteNodalVelocity_normal_projection
   simp [sub_eq_add_neg, add_assoc, add_left_comm, add_comm]
 
 
+/-- The two differentiated nodal constraints characterize the entire
+affine line of admissible velocities: every solution is the canonical
+normal velocity plus a unique scalar multiple of the nodal tangent,
+and every such tangential modification remains admissible.
+
+**Assumptions:** nonzero, linearly independent real and imaginary
+gradients in the finite three-dimensional Euclidean model. -/
+theorem finiteNodalVelocity_constraint_iff_tangential_decomposition
+    (g h v : Vec3) (dbdt dcdt : ℝ)
+    (hg : g ≠ 0)
+    (hindependent : ¬ ∃ r : ℝ, h = r • g) :
+    (dot3 g v = -dbdt ∧ dot3 h v = -dcdt) ↔
+      ∃ r : ℝ,
+        v = finiteNodalNormalVelocity g h dbdt dcdt +
+          r • cross3 g h := by
+  constructor
+  · intro hv
+    exact ⟨finiteNodalTangentialCoefficient g h v,
+      finiteNodalVelocity_decomposition g h v dbdt dcdt
+        hg hindependent hv.1 hv.2⟩
+  · rintro ⟨r, hr⟩
+    rw [hr]
+    exact finiteNodalVelocity_add_tangent_satisfies_constraints
+      g h (finiteNodalNormalVelocity g h dbdt dcdt)
+      dbdt dcdt r
+      (finiteNodalNormalVelocity_satisfies_real_constraint
+        g h dbdt dcdt hg hindependent)
+      (finiteNodalNormalVelocity_satisfies_imaginary_constraint
+        g h dbdt dcdt hg hindependent)
+
+
 end
 
 end CRPCRD.SpatialClosure
