@@ -312,6 +312,7 @@ theorem groupTransportedKernel_general_loop_factor
           ((ψ (pathTransport g start pre).2)⁻¹ * z *
             ψ (pathTransport g start pre).2) *
           groupTransportedKernel g ψ start pre := by
-            rfl
+            simp only [base]
+            group
 
 end CRPCRD.Omnidirectional
