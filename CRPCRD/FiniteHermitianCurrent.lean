@@ -281,6 +281,56 @@ theorem finiteQuantumTotalDensityDerivative_universal_zero_implies_real_diagonal
 
 
 
+/-- Universal conservation of the total finite density characterizes
+Hermiticity of the coupling matrix. The diagonal probes force real
+diagonal entries, while the two relative phases on each pair of
+distinct vertices recover both real and imaginary parts of the
+Hermitian symmetry relation.
+
+**Assumptions:** a finite vertex type, an arbitrary complex coupling
+matrix, and vanishing total density derivative for every complex
+amplitude. -/
+theorem finiteQuantumTotalDensityDerivative_universal_zero_iff_hermitian
+    {n : ℕ} (H : Fin n → Fin n → ℂ) :
+    (∀ ψ : Fin n → ℂ,
+      (∑ k, finiteQuantumDensityDerivative H ψ k) = 0) ↔
+      ∀ i j, H j i = star (H i j) := by
+  constructor
+  · intro hzero i j
+    by_cases hij : i = j
+    · subst j
+      have him := finiteQuantumTotalDensityDerivative_universal_zero_implies_real_diagonal
+        H hzero i
+      apply Complex.ext
+      · simp [Complex.star_def]
+      · simp [Complex.star_def]
+        linarith
+    · let e : Fin n → ℂ :=
+        fun k => if k = i then 1 else if k = j then 1 else 0
+      have hplus :=
+        (finiteQuantumTotalDensityDerivative_zero_iff_imaginary_quadratic_form
+          H e).mp (hzero e)
+      have hplus' :
+          (H i j).im + (H j i).im = 0 := by
+        simpa [e, hij, Ne.symm hij] using hplus
+      let f : Fin n → ℂ :=
+        fun k => if k = i then 1 else if k = j then Complex.I else 0
+      have himag :=
+        (finiteQuantumTotalDensityDerivative_zero_iff_imaginary_quadratic_form
+          H f).mp (hzero f)
+      have himag' :
+          (H i j).re - (H j i).re = 0 := by
+        simpa [f, hij, Ne.symm hij, Complex.mul_im, Complex.mul_re] using himag
+      apply Complex.ext
+      · simp [Complex.star_def]
+        linarith
+      · simp [Complex.star_def]
+        linarith
+  · intro hH ψ
+    exact finiteQuantumTotalDensityDerivative_zero H ψ hH
+
+
+
 /-- In a finite region, the Hermitian quantum density rate equals
 the negative outward flux of the induced edge current. This is the
 finite-graph control-volume form of the local continuity equation. -/
