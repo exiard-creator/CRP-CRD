@@ -146,6 +146,39 @@ theorem finiteDirectionalDirichletForm_eq_zero_iff_positive_support_agreement
 
 
 
+/-- Zero finite Dirichlet energy is equivalent to constancy along every
+directed path consisting of strictly positive-weight edges. This
+propagates the local edge-agreement criterion through arbitrary finite
+chains, without assuming that the support graph is complete, symmetric,
+or strongly connected.
+
+**Assumptions:** a finite vertex set, a real profile, and pointwise
+nonnegative directed edge weights. -/
+theorem finiteDirectionalDirichletForm_eq_zero_iff_positive_reachability_agreement
+    {n : ℕ} (w : Fin n → Fin n → ℝ) (f : Fin n → ℝ)
+    (hw : ∀ i j, 0 ≤ w i j) :
+    finiteDirectionalDirichletForm w f = 0 ↔
+      ∀ i j,
+        Relation.ReflTransGen (fun a b : Fin n => 0 < w a b) i j →
+          f i = f j := by
+  constructor
+  · intro h i j hpath
+    induction hpath with
+    | refl => rfl
+    | tail hab hbc ih =>
+        have hedge :=
+          (finiteDirectionalDirichletForm_eq_zero_iff_positive_support_agreement
+            w f hw).mp h _ _ hbc
+        exact ih.trans hedge
+  · intro h
+    apply
+      (finiteDirectionalDirichletForm_eq_zero_iff_positive_support_agreement
+        w f hw).mpr
+    intro i j hij
+    exact h i j (Relation.ReflTransGen.single hij)
+
+
+
 /-- A profile-dependent translation that is constant across every
 positive-weight directed edge leaves the finite Dirichlet energy
 unchanged. Thus independent offsets may be chosen on distinct
