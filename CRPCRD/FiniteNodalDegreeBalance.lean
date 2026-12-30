@@ -141,7 +141,8 @@ theorem quadraticNode_branch_speed_secant_response
     _ = -(1 / (2 * Real.sqrt s * Real.sqrt t *
           (Real.sqrt t + Real.sqrt s))) := by
       rw [quadraticNode_positive_branch_secant hs ht hst]
-      ring
+      field_simp [hs0, ht0,
+        ne_of_gt (add_pos (Real.sqrt_pos.2 ht) (Real.sqrt_pos.2 hs))]
 
 end
 
