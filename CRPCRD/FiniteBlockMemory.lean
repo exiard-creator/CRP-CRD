@@ -1184,4 +1184,28 @@ theorem finiteDirectionalTemporalKernelResponse_split_at_horizon
       rw [hindex, Finset.sum_range_succ, ih, Finset.sum_range_succ]
       ring
 
+
+/-- Bilinear expansion of a finite direction-time response when both
+the temporal kernel and the unresolved input are split into two
+channels. The response to the paired sums is exactly the sum of all
+four channel-pair responses, including both cross terms.
+
+**Assumptions:** a finite direction set, arbitrary real two-parameter
+kernels and input histories, and a finite time horizon. No positivity,
+separability, symmetry, stationarity, or support assumption is imposed. -/
+theorem finiteDirectionalTemporalKernelResponse_bilinear_expansion
+    {D : Type*} [DecidableEq D]
+    (directions : Finset D)
+    (K L u v : D → ℕ → ℝ) (N : ℕ) :
+    finiteDirectionalTemporalKernelResponse directions
+        (fun d k => K d k + L d k)
+        (fun d k => u d k + v d k) N =
+      finiteDirectionalTemporalKernelResponse directions K u N +
+        finiteDirectionalTemporalKernelResponse directions K v N +
+        finiteDirectionalTemporalKernelResponse directions L u N +
+        finiteDirectionalTemporalKernelResponse directions L v N := by
+  unfold finiteDirectionalTemporalKernelResponse
+  simp_rw [add_mul, mul_add, Finset.sum_add_distrib]
+  abel
+
 end CRPCRD.Omnidirectional
