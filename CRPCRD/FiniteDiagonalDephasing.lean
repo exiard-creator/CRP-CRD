@@ -284,6 +284,27 @@ theorem finiteDiagonalReduction_hilbertSchmidt_pythagorean
           exact hrow i
 
 
+/-- Complete diagonal reduction is contractive for the finite
+Hilbert--Schmidt norm: discarding off-diagonal entries cannot increase
+the sum of squared entry magnitudes.
+
+**Assumptions:** an arbitrary finite complex kernel. No positivity,
+Hermiticity, or normalization assumption is required. -/
+theorem finiteDiagonalReduction_hilbertSchmidt_contracts
+    {N : ℕ} (K : Fin N → Fin N → ℂ) :
+    (∑ i, Complex.normSq (K i i)) ≤
+      ∑ i, ∑ j, Complex.normSq (K i j) := by
+  have hpyth := finiteDiagonalReduction_hilbertSchmidt_pythagorean K
+  have hnonneg :
+      0 ≤ ∑ i, ∑ j,
+        Complex.normSq (K i j - finiteDiagonalReduction K i j) := by
+    apply Finset.sum_nonneg
+    intro i hi
+    apply Finset.sum_nonneg
+    intro j hj
+    exact Complex.normSq_nonneg _
+  linarith
+
 /-- Complete diagonal reduction preserves the finite trace of an
 arbitrary complex kernel, since it leaves every diagonal entry
 unchanged. No positivity, Hermiticity, or normalization assumption
