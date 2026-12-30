@@ -606,4 +606,88 @@ theorem finiteWeightedSampleComplexPureKernel_trace_eq_upper_bound_iff_supported
     linarith
 
 
+/-- The weighted trace is strictly above a uniform lower sampling
+bound exactly when the state occupies at least one coordinate whose
+weight is strictly above that bound.
+
+**Assumptions:** a normalized finite complex state, nonnegative
+sampling weights, and a uniform lower bound on every weight. No
+strict positivity of the weights or of the lower bound is required. -/
+theorem finiteWeightedSampleComplexPureKernel_trace_gt_lower_bound_iff_active_above_lower_bound
+    {N : ℕ} (ψ : Fin N → ℂ)
+    (w : FiniteNonnegativeWeights N) (m : ℝ)
+    (hnorm : ∑ i, Complex.normSq (ψ i) = 1)
+    (hweight : ∀ i, m ≤ w.value i) :
+    m < ∑ i, w.value i * Complex.normSq (ψ i) ↔
+      ∃ i, m < w.value i ∧ ψ i ≠ 0 := by
+  have hgap :
+      (∑ i, (w.value i - m) * Complex.normSq (ψ i)) =
+        (∑ i, w.value i * Complex.normSq (ψ i)) - m := by
+    calc
+      (∑ i, (w.value i - m) * Complex.normSq (ψ i)) =
+          (∑ i, w.value i * Complex.normSq (ψ i)) -
+            ∑ i, m * Complex.normSq (ψ i) := by
+              rw [Finset.sum_sub_distrib]
+              apply Finset.sum_congr rfl
+              intro i hi
+              ring
+      _ = (∑ i, w.value i * Complex.normSq (ψ i)) - m := by
+              rw [← Finset.mul_sum, hnorm]
+              ring
+  have hnonneg :
+      0 ≤ ∑ i, (w.value i - m) * Complex.normSq (ψ i) := by
+    apply Finset.sum_nonneg
+    intro i hi
+    exact mul_nonneg (sub_nonneg.mpr (hweight i))
+      (Complex.normSq_nonneg _)
+  have hzero :
+      (∑ i, (w.value i - m) * Complex.normSq (ψ i) = 0) ↔
+        ∀ i, (w.value i - m) * Complex.normSq (ψ i) = 0 := by
+    rw [Finset.sum_eq_zero_iff_of_nonneg]
+    · simp
+    · intro i hi
+      exact mul_nonneg (sub_nonneg.mpr (hweight i))
+        (Complex.normSq_nonneg _)
+  constructor
+  · intro h
+    have hgap_pos :
+        0 < ∑ i, (w.value i - m) * Complex.normSq (ψ i) := by
+      rw [hgap]
+      linarith
+    by_contra hactive
+    push_neg at hactive
+    have hallzero :
+        ∀ i, (w.value i - m) * Complex.normSq (ψ i) = 0 := by
+      apply hzero.mp
+      by_contra hne
+      have hpos :
+          0 < ∑ i, (w.value i - m) * Complex.normSq (ψ i) :=
+        lt_of_le_of_ne hnonneg (Ne.symm hne)
+      exact (ne_of_gt hgap_pos) (ne_of_gt hpos)
+    obtain ⟨i, hiw⟩ := hnorm.ne'
+    have hcoord : ψ i ≠ 0 := by
+      intro hz
+      simp [hz] at hiw
+    have hterm := hallzero i
+    have hnormsq : Complex.normSq (ψ i) ≠ 0 :=
+      (Complex.normSq_eq_zero).not.mpr hcoord
+    have hweight_eq : w.value i - m = 0 :=
+      (mul_eq_zero.mp hterm).resolve_right hnormsq
+    have : w.value i = m := sub_eq_zero.mp hweight_eq
+    exact (not_lt_of_ge (le_of_eq this)) (hactive i hcoord)
+  · rintro ⟨i, hiw, hψ⟩
+    have hterm :
+        0 < (w.value i - m) * Complex.normSq (ψ i) :=
+      mul_pos (sub_pos.mpr hiw)
+        (Complex.normSq_pos.mpr hψ)
+    have hsum :
+        0 < ∑ j, (w.value j - m) * Complex.normSq (ψ j) :=
+      Finset.sum_pos (fun j hj =>
+        mul_nonneg (sub_nonneg.mpr (hweight j))
+          (Complex.normSq_nonneg _)) ⟨i, Finset.mem_univ i⟩
+        (by simpa using hterm)
+    rw [hgap] at hsum
+    linarith
+
+
 end CRPCRD.Omnidirectional
