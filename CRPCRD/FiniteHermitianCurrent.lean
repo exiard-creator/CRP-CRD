@@ -1103,12 +1103,19 @@ theorem finiteQuantumDensityRate_region_weighted_internal_edge_boundary_split
         -(∑ i ∈ S, ∑ j ∈ S, φ i * J i j) := by
     calc
       (∑ i ∈ S, ∑ j ∈ S, φ j * J i j) =
-          ∑ j ∈ S, ∑ i ∈ S, φ i * J j i := by
+          ∑ j ∈ S, ∑ i ∈ S, φ j * J i j := by
             rw [Finset.sum_comm]
+      _ = ∑ j ∈ S, ∑ i ∈ S, -(φ j * J j i) := by
+            apply Finset.sum_congr rfl
+            intro j hj
+            apply Finset.sum_congr rfl
+            intro i hi
+            rw [J, finiteHermitianEdgeCurrent_antisymmetric H ψ hH j i]
+            ring
+      _ = -(∑ j ∈ S, ∑ i ∈ S, φ j * J j i) := by
+            simp only [Finset.sum_neg_distrib]
       _ = -(∑ i ∈ S, ∑ j ∈ S, φ i * J i j) := by
             rw [Finset.sum_comm]
-            simp_rw [J, finiteHermitianEdgeCurrent_antisymmetric H ψ hH]
-            simp only [mul_neg, Finset.sum_neg_distrib]
   have hdiff :
       (∑ i ∈ S, ∑ j ∈ S, (φ i - φ j) * J i j) =
         2 * (∑ i ∈ S, ∑ j ∈ S, φ i * J i j) := by
