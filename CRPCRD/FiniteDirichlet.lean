@@ -577,5 +577,32 @@ theorem finiteDirectionalDirichletCrossTerm_antisymmetric_weight_perturbation_in
           ring
 
 
+/-- On a strongly connected positive-support directed graph, zero
+finite Dirichlet energy is equivalent to global constancy of the
+profile. The edgewise zero-energy condition propagates along directed
+positive-weight paths, and strong connectivity makes every pair of
+vertices mutually reachable.
+
+**Assumptions:** a finite vertex set, nonnegative directed edge
+weights, and strong connectivity of the directed graph formed by
+strictly positive weights. -/
+theorem finiteDirectionalDirichletForm_eq_zero_iff_constant_of_stronglyConnected
+    {n : ℕ} (w : Fin n → Fin n → ℝ) (f : Fin n → ℝ)
+    (hw : ∀ i j, 0 ≤ w i j)
+    (hconn : ∀ i j,
+      Relation.ReflTransGen (fun a b : Fin n => 0 < w a b) i j) :
+    finiteDirectionalDirichletForm w f = 0 ↔ ∀ i j, f i = f j := by
+  have hreach :=
+    finiteDirectionalDirichletForm_eq_zero_iff_positive_reachability_agreement
+      w f hw
+  constructor
+  · intro h i j
+    exact hreach.mp h i j (hconn i j)
+  · intro h
+    apply hreach.mpr
+    intro i j hpath
+    exact h i j
+
+
 
 end CRPCRD.Omnidirectional
