@@ -939,13 +939,10 @@ theorem finiteHolonomyFeedback_fullyVarying_channel_product_reindex
           (τ (e.symm k)))
         start vertices) := by
   classical
-  rw [finiteHolonomyFeedback_fullyVarying_channel_product
-    A₀ damping returned Φ start vertices τ η coupling s hclosed]
-  rw [finiteHolonomyFeedback_fullyVarying_channel_product
-    A₀ (damping ∘ e.symm) (returned ∘ e.symm) Φ start vertices
-    (τ ∘ e.symm) (η ∘ e.symm) (coupling ∘ e.symm)
-    (s.map e.toEmbedding) hclosed]
-  simp [Finset.sum_map]
+  rw [Finset.prod_map]
+  apply Finset.prod_congr rfl
+  intro k hk
+  simp
 
 
 end CRPCRD.Omnidirectional
