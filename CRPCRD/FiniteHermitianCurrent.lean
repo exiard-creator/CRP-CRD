@@ -452,6 +452,22 @@ theorem finiteHermitianCoupling_localPhaseGauge_preserves_hermitian
   ring
 
 
+/-- Successive finite diagonal congruences compose by pointwise
+multiplication of their vertex factors. This gives the exact action
+composition law, without requiring either factor to be unitary.
+
+**Assumptions:** a finite vertex set, a complex coupling matrix,
+and two arbitrary complex-valued vertex factors. -/
+theorem finiteHermitianCoupling_localPhaseGauge_comp
+    {n : ℕ} (H : Fin n → Fin n → ℂ) (g h : Fin n → ℂ) :
+    (fun i j => h i * (g i * H i j * star (g j)) * star (h j)) =
+      (fun i j => (h i * g i) * H i j * star (h j * g j)) := by
+  funext i
+  funext j
+  simp only [star_mul]
+  ring
+
+
 end
 
 end CRPCRD
