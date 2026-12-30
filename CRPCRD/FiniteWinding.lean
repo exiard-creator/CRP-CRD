@@ -579,8 +579,9 @@ theorem finiteCovariantCirculationFrom_perturbation_response_eq_sum_local_defect
   rw [finiteCovariantCirculationFrom_perturbation_response]
   unfold finiteConnectionIncrementSumFrom
   rw [← finitePhaseIncrementSumFrom_eq_endpoint_difference δ start length]
-  rw [← Finset.mul_sum]
-  rw [← Finset.sum_sub_distrib]
+  unfold finitePhaseIncrementSumFrom
+  rw [Finset.mul_sum, Finset.sum_sub_distrib]
+  ring
 
 
 end
