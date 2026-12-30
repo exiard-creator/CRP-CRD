@@ -285,7 +285,5 @@ theorem pairExchangeFlow_frequency_add
   rw [pairRotation_compose]
   have hangle : ω * t + ν * t = (ω + ν) * t := by ring
   rw [← hangle, Real.cos_add, Real.sin_add]
-  simp only [pairRotation]
-  congr 1 <;> ring
 
 end CRPCRD
