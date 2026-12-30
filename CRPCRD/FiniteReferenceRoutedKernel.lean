@@ -221,6 +221,62 @@ theorem finiteReferenceRoutedKernel_diagonal_path_invariant_iff_unit
     exact finiteReferenceRoutedKernel_diagonal_path_invariant
       φ τ ρ hunit i
 
+
+/-- A reference-routed diagonal population is invariant under an
+endpoint rescaling exactly when that rescaling has unit squared
+magnitude or the original endpoint carries no population. This gives
+the support-sensitive form of the diagonal phase criterion without
+assuming every endpoint is active.
+
+**Assumptions:** finite endpoint and feature sets, arbitrary complex
+features and route factors, and one endpoint. No nonzero-population
+or unit-modulus assumption is imposed. -/
+theorem finiteReferenceRoutedKernel_diagonal_invariant_iff_unit_or_inactive
+    {N M : ℕ} (φ : Fin N → Fin M → ℂ)
+    (τ ρ : Fin N → ℂ) (i : Fin N) :
+    finiteReferenceRoutedKernel φ (fun a => ρ a * τ a) i i =
+      finiteReferenceRoutedKernel φ τ i i ↔
+    Complex.normSq (ρ i) = 1 ∨
+      finiteReferenceRoutedKernel φ τ i i = 0 := by
+  constructor
+  · intro hinv
+    have hscale :=
+      finiteReferenceRoutedKernel_diagonal_scale φ τ ρ i
+    rw [hinv] at hscale
+    have hfactor :
+        ((Complex.normSq (ρ i) : ℂ) - 1) *
+          finiteReferenceRoutedKernel φ τ i i = 0 := by
+      calc
+        ((Complex.normSq (ρ i) : ℂ) - 1) *
+            finiteReferenceRoutedKernel φ τ i i =
+          (Complex.normSq (ρ i) : ℂ) *
+              finiteReferenceRoutedKernel φ τ i i -
+            finiteReferenceRoutedKernel φ τ i i := by ring
+        _ = finiteReferenceRoutedKernel φ τ i i -
+              finiteReferenceRoutedKernel φ τ i i := by
+                rw [← hscale]
+        _ = 0 := sub_self _
+    rcases mul_eq_zero.mp hfactor with hunit | hinactive
+    · left
+      have hreal : Complex.normSq (ρ i) - 1 = 0 := by
+        exact_mod_cast hunit
+      exact sub_eq_zero.mp hreal
+    · exact Or.inr hinactive
+  · rintro (hunit | hinactive)
+    · have hscale :=
+        finiteReferenceRoutedKernel_diagonal_scale φ τ ρ i
+      calc
+        finiteReferenceRoutedKernel φ (fun a => ρ a * τ a) i i =
+            (Complex.normSq (ρ i) : ℂ) *
+              finiteReferenceRoutedKernel φ τ i i := hscale
+        _ = finiteReferenceRoutedKernel φ τ i i := by
+              rw [hunit]
+              ring
+    · have hscale :=
+        finiteReferenceRoutedKernel_diagonal_scale φ τ ρ i
+      rw [hinactive] at hscale
+      simpa [hinactive] using hscale
+
 /-- Package a reference-routed finite kernel with its Hermitian and
 positive-semidefinite proofs. -/
 def finiteReferenceRoutedPositiveKernel {N M : ℕ}
