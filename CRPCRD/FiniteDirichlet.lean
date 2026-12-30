@@ -1107,4 +1107,70 @@ theorem finiteDirectionalDirichletForm_unnormalized_weighted_ensemble_variance_d
     intro a ha
     ring
 
+
+/-- The centered ensemble variance of finite edge differences admits
+an equivalent pairwise-dispersion formula. This identifies the
+variance term in the unnormalized ensemble decomposition without
+requiring nonnegative ensemble coefficients.
+
+**Assumptions:** finite vertex and ensemble types, arbitrary real
+directed edge weights, real profiles, and strictly positive total
+ensemble coefficient mass. No sign, symmetry, or connectivity
+condition is imposed on the edge weights or ensemble coefficients. -/
+theorem finiteDirectionalDirichletForm_pairwise_ensemble_variance
+    {n k : ℕ} (w : Fin n → Fin n → ℝ)
+    (α : Fin k → ℝ) (f : Fin k → Fin n → ℝ)
+    (hα_mass : 0 < ∑ a, α a) :
+    (∑ a, α a *
+      finiteDirectionalDirichletForm w
+        (fun i => f a i -
+          (∑ b, α b * f b i) / (∑ b, α b))) =
+      (1 / (2 * (∑ a, α a))) *
+        ∑ a, ∑ b, α a * α b *
+          finiteDirectionalDirichletForm w
+            (fun i => f a i - f b i) := by
+  classical
+  let mass : ℝ := ∑ a, α a
+  have hmass_pos : 0 < mass := by simpa [mass] using hα_mass
+  have hmass_ne : mass ≠ 0 := ne_of_gt hmass_pos
+  have hmean (i j : Fin n) :
+      (∑ a, α a *
+        ((f a i - f a j) -
+          ((∑ b, α b * f b i) / mass -
+            (∑ b, α b * f b j) / mass))) = 0 := by
+    dsimp [mass]
+    rw [← Finset.sum_sub_distrib]
+    field_simp [hmass_ne]
+    ring
+  have hedge (i j : Fin n) :
+      (∑ a, α a *
+        ((f a i - f a j) -
+          ((∑ b, α b * f b i) / mass -
+            (∑ b, α b * f b j) / mass)) ^ 2) =
+      (1 / (2 * mass)) *
+        ∑ a, ∑ b, α a * α b *
+          ((f a i - f a j) - (f b i - f b j)) ^ 2 := by
+    have hmean' := hmean i j
+    have hpair :
+        (∑ a, ∑ b, α a * α b *
+          ((f a i - f a j) - (f b i - f b j)) ^ 2) =
+        2 * mass *
+          (∑ a, α a *
+            ((f a i - f a j) -
+              ((∑ b, α b * f b i) / mass -
+                (∑ b, α b * f b j) / mass)) ^ 2) := by
+      simp_rw [sub_sq]
+      simp_rw [Finset.sum_sub_distrib, Finset.sum_add_distrib]
+      simp_rw [Finset.sum_mul]
+      simp_rw [← Finset.mul_sum]
+      field_simp [hmass_ne]
+      ring
+    rw [hpair]
+    field_simp [hmass_ne]
+  unfold finiteDirectionalDirichletForm
+  simp_rw [Finset.mul_sum]
+  simp_rw [← Finset.sum_mul]
+  simp_rw [hedge]
+  ring
+
 end CRPCRD.Omnidirectional
