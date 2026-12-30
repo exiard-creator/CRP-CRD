@@ -291,4 +291,42 @@ noncomputable def realScalarLinearMap_kernel_product_equiv
   exact LinearEquiv.ofBijective F ⟨hF_inj, hF_surj⟩
 
 
+/--
+The invisible component and the visible scalar coefficient in the
+kernel-complement decomposition are both uniquely determined. In
+particular, the decomposition is a direct sum with a canonical
+coordinate, rather than merely an existence statement.
+
+**Assumptions:** a real-linear scalar readout and a vector with
+nonzero readout. No finite-dimensionality or inner product is needed.
+-/
+theorem realScalarLinearMap_kernel_complement_decomposition_unique
+    {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (B : V →ₗ[ℝ] ℝ) (x : V) (hx : B x ≠ 0)
+    (v k : V) (r : ℝ) :
+    (B k = 0 ∧ v = k + r • x) ↔
+      (k = v - (B v / B x) • x ∧ r = B v / B x) := by
+  constructor
+  · rintro ⟨hk, hv⟩
+    have hBr : B v = r * B x := by
+      rw [hv, map_add, hk, map_smul, smul_eq_mul]
+      simp
+    have hr : r = B v / B x := by
+      calc
+        r = (r * B x) / B x := by
+          field_simp [hx]
+        _ = B v / B x := by rw [← hBr]
+    constructor
+    · rw [hv, hr]
+      simp [smul_eq_mul]
+      abel
+    · exact hr
+  · rintro ⟨rfl, rfl⟩
+    constructor
+    · simp only [map_sub, map_smul, smul_eq_mul]
+      rw [div_mul_cancel₀ (B v) hx]
+      simp
+    · abel
+
+
 end CRPCRD.Omnidirectional
