@@ -163,4 +163,28 @@ theorem finiteTransitionCocycle_reference_factorization_unique_up_to_global_phas
       _ = (f i * star (f 0)) * h 0 := by rw [← heq]
       _ = f i * (star (f 0) * h 0) := by ring
 
+
+/-- Pointwise multiplication of two normalized finite transition
+cocycles is again a reference-factorized cocycle, with local frame
+factors given by the pointwise products of the original factors.
+This is the finite tensor-product composition law for overlap data.
+
+**Assumptions:** a finite nonempty patch index and two complex
+transition systems, each satisfying the triple-composition law and
+unitary normalization relative to patch 0. -/
+theorem finiteTransitionCocycle_pointwise_product_factorization
+    {N : ℕ} [NeZero N] (g h : FiniteTransitionSystem N)
+    (hgcomp : ∀ i j k, g i j * g j k = g i k)
+    (hhcomp : ∀ i j k, h i j * h j k = h i k)
+    (hgun : ∀ j, g j 0 * star (g j 0) = 1)
+    (hhun : ∀ j, h j 0 * star (h j 0) = 1) :
+    ∀ i j,
+      g i j * h i j =
+        (g i 0 * h i 0) * star (g j 0 * h j 0) := by
+  intro i j
+  rw [finiteTransitionCocycle_is_coboundary g hgcomp hgun i j,
+    finiteTransitionCocycle_is_coboundary h hhcomp hhun i j]
+  simp only [star_mul]
+  ring
+
 end CRPCRD.Omnidirectional
