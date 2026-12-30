@@ -413,4 +413,21 @@ theorem pairExchangeFlow_compose_as_single_phase
   have hangle : 1 * (ω * t + ν * s) = ω * t + ν * s := by ring
   rw [hangle, Real.cos_add, Real.sin_add]
 
+/-- The continuous pair-exchange flow preserves the oriented area
+of every ordered pair of balance--contrast vectors. Together with
+norm preservation, this identifies the finite flow as an
+orientation-preserving orthogonal action on the pair plane.
+
+**Assumptions:** arbitrary real angular rate and elapsed time, and
+two arbitrary real vectors in the finite pair plane. -/
+theorem pairExchangeFlow_orientedArea_invariant
+    (ω t : ℝ) (x y : RealPair) :
+    (pairExchangeFlow ω t x).1 * (pairExchangeFlow ω t y).2 -
+        (pairExchangeFlow ω t x).2 * (pairExchangeFlow ω t y).1 =
+      x.1 * y.2 - x.2 * y.1 := by
+  unfold pairExchangeFlow
+  rw [pairRotation_determinant_scaling]
+  nlinarith [Real.sin_sq_add_cos_sq (ω * t)]
+
+
 end CRPCRD
