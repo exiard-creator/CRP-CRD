@@ -3223,4 +3223,87 @@ theorem finiteModeDirichletEnergy_heat_interval_loss_factorization
   ring
 
 
+/-- Characterizes when the signed finite spectral energy is nonincreasing
+for every initial profile and every forward time interval. Either the
+damping is nonnegative, or the entire spectrum is zero (the latter makes
+the energy identically zero). No sign restriction on individual spectral
+values is needed.
+
+**Assumptions:** a finite coordinate type and an arbitrary real damping
+coefficient and real spectral-value map. -/
+theorem finiteModeDirichletEnergy_heat_monotone_all_profiles_iff
+    {n : ℕ} (κ : ℝ) (eigenvalue : Fin n → ℝ) :
+    (∀ (f : Fin n → ℝ) (s t : ℝ), s ≤ t →
+      finiteModeDirichletEnergy eigenvalue
+          (finiteModeHeatEvolution κ t eigenvalue f) ≤
+        finiteModeDirichletEnergy eigenvalue
+          (finiteModeHeatEvolution κ s eigenvalue f)) ↔
+      0 ≤ κ ∨ ∀ i, eigenvalue i = 0 := by
+  constructor
+  · intro hmono
+    by_cases hκ : 0 ≤ κ
+    · exact Or.inl hκ
+    · right
+      intro i
+      by_contra hne
+      have hκneg : κ < 0 := lt_of_not_ge hκ
+      let g : Fin n → ℝ := fun j => if j = i then 1 else 0
+      have hzero :
+          finiteModeDirichletEnergy eigenvalue
+              (finiteModeHeatEvolution κ 0 eigenvalue g) =
+            eigenvalue i := by
+        simp [finiteModeDirichletEnergy, finiteModeHeatEvolution, g]
+      have hone :
+          finiteModeDirichletEnergy eigenvalue
+              (finiteModeHeatEvolution κ 1 eigenvalue g) =
+            eigenvalue i * (Real.exp (-κ * eigenvalue i)) ^ 2 := by
+        simp [finiteModeDirichletEnergy, finiteModeHeatEvolution, g]
+      have hbad := hmono g 0 1 (by norm_num)
+      rw [hzero, hone] at hbad
+      by_cases hλpos : 0 < eigenvalue i
+      · have harg : 0 < -κ * eigenvalue i :=
+          mul_pos (neg_pos.mpr hκneg) hλpos
+        have hexp : 1 < Real.exp (-κ * eigenvalue i) := by
+          simpa using (Real.exp_lt_exp.mpr harg)
+        have hsquare : 1 < (Real.exp (-κ * eigenvalue i)) ^ 2 := by
+          have hpos : 0 < Real.exp (-κ * eigenvalue i) :=
+            Real.exp_pos _
+          nlinarith
+        have hgain :
+            eigenvalue i <
+              eigenvalue i * (Real.exp (-κ * eigenvalue i)) ^ 2 :=
+          (mul_lt_mul_of_pos_left hsquare hλpos)
+        linarith
+      · have hλle : eigenvalue i ≤ 0 := le_of_not_gt hλpos
+        have hλneg : eigenvalue i < 0 :=
+          lt_of_le_of_ne hλle hne
+        have harg : -κ * eigenvalue i < 0 :=
+          mul_neg_of_pos_of_neg (neg_pos.mpr hκneg) hλneg
+        have hexp : Real.exp (-κ * eigenvalue i) < 1 := by
+          simpa using (Real.exp_lt_exp.mpr harg)
+        have hsquare :
+            (Real.exp (-κ * eigenvalue i)) ^ 2 < 1 := by
+          have hpos : 0 < Real.exp (-κ * eigenvalue i) :=
+            Real.exp_pos _
+          nlinarith
+        have hgain :
+            eigenvalue i <
+              eigenvalue i * (Real.exp (-κ * eigenvalue i)) ^ 2 := by
+          nlinarith [mul_lt_mul_of_neg_left hsquare hλneg]
+        linarith
+  · rintro (hκ | hzero) f s t hst
+    · exact finiteModeDirichletEnergy_heat_antitone_all_spectral_values
+        κ s t eigenvalue f hκ hst
+    · have hleft :
+          finiteModeDirichletEnergy eigenvalue
+              (finiteModeHeatEvolution κ t eigenvalue f) = 0 := by
+        simp [finiteModeDirichletEnergy, hzero]
+      have hright :
+          finiteModeDirichletEnergy eigenvalue
+              (finiteModeHeatEvolution κ s eigenvalue f) = 0 := by
+        simp [finiteModeDirichletEnergy, hzero]
+      rw [hleft, hright]
+
+
+
 end CRPCRD.Omnidirectional
