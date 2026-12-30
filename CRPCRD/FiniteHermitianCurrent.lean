@@ -1551,4 +1551,48 @@ theorem finiteQuantumDensityRate_region_weighted_nonHermitian_internal_defect_sp
   ring
 
 
+
+
+/-- Complex-test-function extension of the regional non-Hermitian
+control-volume balance. The localized weak density-rate pairing splits
+into antisymmetric internal transport, the symmetric internal-current
+defect, and weighted outward boundary transport, now for arbitrary
+complex test values.
+
+**Assumptions:** a finite vertex type, an arbitrary complex coupling
+matrix and amplitude, an arbitrary complex-valued vertex test
+function, and a finite region. No Hermiticity, positivity, or
+nonvanishing assumption is imposed. -/
+theorem finiteQuantumDensityRate_region_complex_weighted_nonHermitian_internal_defect_split
+    {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ)
+    (φ : Fin n → ℂ) (S : Finset (Fin n)) :
+    (∑ i ∈ S, φ i *
+        (finiteQuantumDensityDerivative H ψ i : ℂ)) =
+      -((1 / 2 : ℝ) : ℂ) *
+        (∑ i ∈ S, ∑ j ∈ S,
+          (φ i - φ j) *
+            (finiteHermitianEdgeCurrent H ψ i j : ℂ)) -
+      ((1 / 2 : ℝ) : ℂ) *
+        (∑ i ∈ S, ∑ j ∈ S,
+          φ i *
+            ((finiteHermitianEdgeCurrent H ψ i j +
+              finiteHermitianEdgeCurrent H ψ j i : ℝ) : ℂ)) -
+      (∑ i ∈ S, φ i *
+        (∑ j ∈ Sᶜ,
+          (finiteHermitianEdgeCurrent H ψ i j : ℂ))) := by
+  classical
+  have hre :=
+    finiteQuantumDensityRate_region_weighted_nonHermitian_internal_defect_split
+      H ψ (fun i => (φ i).re) S
+  have him :=
+    finiteQuantumDensityRate_region_weighted_nonHermitian_internal_defect_split
+      H ψ (fun i => (φ i).im) S
+  apply Complex.ext
+  · simpa [Complex.mul_re, Complex.add_re, Complex.sub_re,
+      Complex.ofReal_re, Complex.ofReal_im,
+      apply_ite Complex.re] using hre
+  · simpa [Complex.mul_im, Complex.add_im, Complex.sub_im,
+      Complex.ofReal_re, Complex.ofReal_im,
+      apply_ite Complex.im] using him
+
 end CRPCRD
