@@ -145,7 +145,7 @@ theorem realScalarLinearMap_kernel_finrank
     intro hrange
     have hmem : B x ∈ LinearMap.range B := ⟨x, rfl⟩
     rw [hrange] at hmem
-    exact hx (Submodule.mem_bot.mp hmem)
+    exact hx (by simpa using hmem)
   have hrange_lower :
       1 ≤ Module.finrank ℝ (LinearMap.range B) :=
     (Submodule.one_le_finrank_iff).mpr hrange_ne
