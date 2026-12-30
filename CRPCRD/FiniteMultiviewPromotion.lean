@@ -552,7 +552,7 @@ theorem finiteMultiview_global_minimizer_unique_iff_positive_definite
         simpa using heq
       exact he (add_left_cancel hsum)
     have hnonneg := hpositive e
-    linarith
+    exact lt_of_le_of_ne hnonneg (Ne.symm hnonzero)
   · intro hdefinite x hmin
     have hchar :=
       finiteMultiview_global_minimizer_iff_zero_displacement_energy
