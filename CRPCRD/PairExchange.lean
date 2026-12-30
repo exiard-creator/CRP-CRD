@@ -150,6 +150,26 @@ theorem pairRotation_determinant_scaling
   simp [pairRotation]
   ring
 
+/-- Two successive planar pair rotations scale every oriented
+two-vector area by the product of their determinant factors. This is
+the multiplicative composition law for area distortion and does not
+require either rotation to preserve the Euclidean norm.
+
+**Assumptions:** arbitrary real coefficients for both rotations and
+two arbitrary real balance–contrast vectors. -/
+theorem pairRotation_compose_area_scaling
+    (c₁ s₁ c₂ s₂ : ℝ) (x y : RealPair) :
+    (pairRotation c₁ s₁ (pairRotation c₂ s₂ x)).1 *
+        (pairRotation c₁ s₁ (pairRotation c₂ s₂ y)).2 -
+      (pairRotation c₁ s₁ (pairRotation c₂ s₂ x)).2 *
+        (pairRotation c₁ s₁ (pairRotation c₂ s₂ y)).1 =
+      ((c₁ ^ 2 + s₁ ^ 2) * (c₂ ^ 2 + s₂ ^ 2)) *
+        (x.1 * y.2 - x.2 * y.1) := by
+  rw [pairRotation_compose c₁ s₁ c₂ s₂ x,
+    pairRotation_compose c₁ s₁ c₂ s₂ y]
+  rw [pairRotation_determinant_scaling]
+  ring
+
 /-- Continuous-angle rotation written in balance–contrast coordinates. -/
 def pairExchangeFlow (ω t : ℝ) (x : RealPair) : RealPair :=
   pairRotation (Real.cos (ω * t)) (Real.sin (ω * t)) x
