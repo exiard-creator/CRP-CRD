@@ -377,6 +377,6 @@ theorem finiteTransitionCocycle_reference_anchor_change_global_scalar
     ∃ c : ℂ, c ≠ 0 ∧ ∀ i, g i r = g i s * c := by
   refine ⟨g s r, hrs, ?_⟩
   intro i
-  exact hcompose i s r
+  exact (hcompose i s r).symm
 
 end CRPCRD.Omnidirectional
