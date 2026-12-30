@@ -88,6 +88,26 @@ theorem finiteQubitDiagonalSU2Matrix_mul (n : Nat)
         intro y hy
         rw [← Finset.prod_mul_distrib]
 
+/-- The componentwise diagonal SU(2) action on any finite
+number of qubits has an explicit two-sided inverse: the action matrix
+of the group inverse. Thus the tensor-power representation is
+invertible at every finite register size.
+
+**Assumptions:** an arbitrary natural number of qubits and an arbitrary
+element of the finite matrix group SU(2); no state or normalization
+condition is imposed. -/
+theorem finiteQubitDiagonalSU2Matrix_inverse (n : Nat)
+    (U : FiniteQubitSU2) :
+    finiteQubitDiagonalSU2Matrix n U *
+        finiteQubitDiagonalSU2Matrix n U⁻¹ = 1 ∧
+      finiteQubitDiagonalSU2Matrix n U⁻¹ *
+        finiteQubitDiagonalSU2Matrix n U = 1 := by
+  constructor
+  · rw [← finiteQubitDiagonalSU2Matrix_mul n U U⁻¹]
+    simp [finiteQubitDiagonalSU2Matrix_one]
+  · rw [← finiteQubitDiagonalSU2Matrix_mul n U⁻¹ U]
+    simp [finiteQubitDiagonalSU2Matrix_one]
+
 /-- The unnormalized standard adjacent-pairing singlet on 2*k qubits.
 For each pair (2*j, 2*j+1), the component vanishes unless the two
 bits differ; the pair contributes +1 on |01⟩ and -1 on |10⟩.
