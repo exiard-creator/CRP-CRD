@@ -315,4 +315,24 @@ theorem finiteTwoQubitDiagonalSU2Action_swap_commutes
   simp only [Matrix.kronecker, Matrix.kroneckerMap, Matrix.of_apply]
   ring
 
+
+/-- Pythagorean norm decomposition for the finite two-qubit
+symmetric/antisymmetric splitting. The squared norm of an arbitrary
+tensor is the squared norm of its swap-symmetric component plus the
+squared norm of its singlet component.
+
+**Assumptions:** an arbitrary complex-valued function on the four
+computational basis states; no symmetry, normalization, or
+non-vanishing assumption is imposed. -/
+theorem finiteTwoQubitTensorState_symmetric_singlet_pythagorean
+    (ψ : FiniteTwoQubitTensorState) :
+    (∑ x : Fin 2 × Fin 2, Complex.normSq (ψ x)) =
+      (∑ x : Fin 2 × Fin 2,
+        Complex.normSq ((ψ x + ψ (x.2, x.1)) / 2)) +
+        2 * Complex.normSq ((ψ (0, 1) - ψ (1, 0)) / 2) := by
+  classical
+  rw [Fintype.sum_prod_type]
+  simp [Complex.normSq, Fin.sum_univ_succ]
+  <;> ring
+
 end CRPCRD
