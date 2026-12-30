@@ -3470,4 +3470,133 @@ theorem finiteModeDirichletEnergy_heat_monotone_all_profiles_iff
 
 
 
+/-- Strict decay of the signed finite spectral heat energy is
+equivalent to the presence of an initially active mode with any
+nonzero spectral value. Positive and negative spectral values both
+contribute strictly positive energy loss, although their signed
+energies evolve in opposite directions.
+
+**Assumptions:** a finite coordinate type, strictly positive damping,
+strictly ordered times, arbitrary real spectral values with no sign
+restriction, and arbitrary initial amplitudes. -/
+theorem finiteModeDirichletEnergy_heat_strict_iff_exists_active_nonzero_mode
+    {n : ℕ} (κ t₁ t₂ : ℝ) (eigenvalue f : Fin n → ℝ)
+    (hκ : 0 < κ) (ht : t₁ < t₂) :
+    finiteModeDirichletEnergy eigenvalue
+        (finiteModeHeatEvolution κ t₂ eigenvalue f) <
+      finiteModeDirichletEnergy eigenvalue
+        (finiteModeHeatEvolution κ t₁ eigenvalue f) ↔
+      ∃ i, eigenvalue i ≠ 0 ∧ f i ≠ 0 := by
+  constructor
+  · intro hdec
+    by_contra hactive
+    push_neg at hactive
+    have hzero : ∀ i, eigenvalue i = 0 ∨ f i = 0 := hactive
+    have hleft :
+        finiteModeDirichletEnergy eigenvalue
+            (finiteModeHeatEvolution κ t₂ eigenvalue f) = 0 := by
+      unfold finiteModeDirichletEnergy
+      apply Finset.sum_eq_zero
+      intro i hi
+      rcases hzero i with heig | hf
+      · simp [finiteModeHeatEvolution, heig]
+      · simp [finiteModeHeatEvolution, hf]
+    have hright :
+        finiteModeDirichletEnergy eigenvalue
+            (finiteModeHeatEvolution κ t₁ eigenvalue f) = 0 := by
+      unfold finiteModeDirichletEnergy
+      apply Finset.sum_eq_zero
+      intro i hi
+      rcases hzero i with heig | hf
+      · simp [finiteModeHeatEvolution, heig]
+      · simp [finiteModeHeatEvolution, hf]
+    exact (ne_of_lt hdec) (hleft.trans hright.symm)
+  · rintro ⟨i, heig, hf⟩
+    have hfactor_pos (j : Fin n) (hλ : eigenvalue j ≠ 0) :
+        0 < eigenvalue j *
+          ((Real.exp (-κ * t₁ * eigenvalue j)) ^ 2 -
+            (Real.exp (-κ * t₂ * eigenvalue j)) ^ 2) := by
+      have ha : 0 < Real.exp (-κ * t₁ * eigenvalue j) :=
+        Real.exp_pos _
+      have hb : 0 < Real.exp (-κ * t₂ * eigenvalue j) :=
+        Real.exp_pos _
+      by_cases hpos : 0 < eigenvalue j
+      · have hcoeff : 0 < κ * eigenvalue j :=
+          mul_pos hκ hpos
+        have hprod :
+            κ * eigenvalue j * t₁ <
+              κ * eigenvalue j * t₂ :=
+          mul_lt_mul_of_pos_left ht hcoeff
+        have hexp :
+            Real.exp (-κ * t₂ * eigenvalue j) <
+              Real.exp (-κ * t₁ * eigenvalue j) := by
+          apply Real.exp_lt_exp.mpr
+          nlinarith [hprod]
+        have hsquare :
+            (Real.exp (-κ * t₂ * eigenvalue j)) ^ 2 <
+              (Real.exp (-κ * t₁ * eigenvalue j)) ^ 2 := by
+          have hprod' :=
+            mul_pos (sub_pos.mpr hexp) (add_pos hb ha)
+          nlinarith [hprod']
+        exact mul_pos hpos (sub_pos.mpr hsquare)
+      · have hneg : eigenvalue j < 0 :=
+          lt_of_le_of_ne (le_of_not_gt hpos) hλ
+        have hcoeff : κ * eigenvalue j < 0 :=
+          mul_neg_of_pos_of_neg hκ hneg
+        have hprod :
+            κ * eigenvalue j * t₂ <
+              κ * eigenvalue j * t₁ :=
+          mul_lt_mul_of_neg_left ht hcoeff
+        have hexp :
+            Real.exp (-κ * t₁ * eigenvalue j) <
+              Real.exp (-κ * t₂ * eigenvalue j) := by
+          apply Real.exp_lt_exp.mpr
+          nlinarith [hprod]
+        have hsquare :
+            (Real.exp (-κ * t₁ * eigenvalue j)) ^ 2 <
+              (Real.exp (-κ * t₂ * eigenvalue j)) ^ 2 := by
+          have hprod' :=
+            mul_pos (sub_pos.mpr hexp) (add_pos ha hb)
+          nlinarith [hprod']
+        have hnegdiff :
+            Real.exp (-κ * t₁ * eigenvalue j) ^ 2 -
+              Real.exp (-κ * t₂ * eigenvalue j) ^ 2 < 0 :=
+          sub_neg.mpr hsquare
+        have hposprod :=
+          mul_pos (neg_pos.mpr hneg) (neg_pos.mpr hnegdiff)
+        nlinarith [hposprod]
+    have hterm_nonneg (j : Fin n) :
+        0 ≤ eigenvalue j *
+          ((Real.exp (-κ * t₁ * eigenvalue j)) ^ 2 -
+            (Real.exp (-κ * t₂ * eigenvalue j)) ^ 2) *
+          (f j) ^ 2 := by
+      by_cases hλ : eigenvalue j = 0
+      · simp [hλ]
+      · by_cases hfj : f j = 0
+        · simp [hfj]
+        · exact le_of_lt
+            (mul_pos (hfactor_pos j hλ) (sq_pos_of_ne_zero hfj))
+    have hsum :
+        0 < ∑ j : Fin n,
+          eigenvalue j *
+            ((Real.exp (-κ * t₁ * eigenvalue j)) ^ 2 -
+              (Real.exp (-κ * t₂ * eigenvalue j)) ^ 2) *
+            (f j) ^ 2 := by
+      apply Finset.sum_pos'
+      · intro j hj
+        exact hterm_nonneg j
+      · exact ⟨i, Finset.mem_univ i,
+          mul_pos (hfactor_pos i heig) (sq_pos_of_ne_zero hf)⟩
+    have hloss :
+        0 <
+          finiteModeDirichletEnergy eigenvalue
+              (finiteModeHeatEvolution κ t₁ eigenvalue f) -
+            finiteModeDirichletEnergy eigenvalue
+              (finiteModeHeatEvolution κ t₂ eigenvalue f) := by
+      rw [finiteModeDirichletEnergy_heat_loss_eq_modal_sum]
+      exact hsum
+    exact sub_pos.mp hloss
+
+
+
 end CRPCRD.Omnidirectional
