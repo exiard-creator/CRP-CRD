@@ -1075,6 +1075,75 @@ theorem finiteQuantumDensityRate_region_weighted_internal_boundary_decomposition
             ring
 
 
+/-- For a Hermitian coupling, the weighted density-rate balance
+on a finite region separates into a symmetric internal-edge term and
+a one-sided outward boundary term. The internal contribution depends
+only on differences of the test function across edges wholly inside
+the region, while boundary-crossing edges retain the interior test
+value.
+
+**Assumptions:** a finite vertex type, a Hermitian complex coupling
+matrix, an arbitrary complex amplitude, a real test function, and a
+finite vertex region. -/
+theorem finiteQuantumDensityRate_region_weighted_internal_edge_boundary_split
+    {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ)
+    (hH : ∀ i j, H j i = star (H i j))
+    (φ : Fin n → ℝ) (S : Finset (Fin n)) :
+    (∑ i ∈ S, φ i * finiteQuantumDensityDerivative H ψ i) =
+      -(1 / 2 : ℝ) *
+        (∑ i ∈ S, ∑ j ∈ S,
+          (φ i - φ j) * finiteHermitianEdgeCurrent H ψ i j) -
+      (∑ i ∈ S, φ i *
+        (∑ j ∈ Sᶜ, finiteHermitianEdgeCurrent H ψ i j)) := by
+  classical
+  let J : Fin n → Fin n → ℝ :=
+    finiteHermitianEdgeCurrent H ψ
+  have hswap :
+      (∑ i ∈ S, ∑ j ∈ S, φ j * J i j) =
+        -(∑ i ∈ S, ∑ j ∈ S, φ i * J i j) := by
+    calc
+      (∑ i ∈ S, ∑ j ∈ S, φ j * J i j) =
+          ∑ j ∈ S, ∑ i ∈ S, φ i * J j i := by
+            rw [Finset.sum_comm]
+      _ = -(∑ i ∈ S, ∑ j ∈ S, φ i * J i j) := by
+            rw [Finset.sum_comm]
+            simp_rw [J, finiteHermitianEdgeCurrent_antisymmetric H ψ hH]
+            simp only [mul_neg, Finset.sum_neg_distrib]
+  have hdiff :
+      (∑ i ∈ S, ∑ j ∈ S, (φ i - φ j) * J i j) =
+        2 * (∑ i ∈ S, ∑ j ∈ S, φ i * J i j) := by
+    calc
+      (∑ i ∈ S, ∑ j ∈ S, (φ i - φ j) * J i j) =
+          (∑ i ∈ S, ∑ j ∈ S, φ i * J i j) -
+            (∑ i ∈ S, ∑ j ∈ S, φ j * J i j) := by
+              apply Finset.sum_congr rfl
+              intro i hi
+              rw [Finset.sum_sub_distrib]
+              apply Finset.sum_congr rfl
+              intro j hj
+              ring
+              -- The outer sum distributes over the inner difference.
+              rw [Finset.sum_sub_distrib]
+      _ = (∑ i ∈ S, ∑ j ∈ S, φ i * J i j) -
+            -(∑ i ∈ S, ∑ j ∈ S, φ i * J i j) := by
+              rw [hswap]
+      _ = 2 * (∑ i ∈ S, ∑ j ∈ S, φ i * J i j) := by ring
+  have hinternal :
+      (∑ i ∈ S, φ i * (∑ j ∈ S, J i j)) =
+        (1 / 2 : ℝ) *
+          (∑ i ∈ S, ∑ j ∈ S, (φ i - φ j) * J i j) := by
+    have hmul :
+        (∑ i ∈ S, φ i * (∑ j ∈ S, J i j)) =
+          ∑ i ∈ S, ∑ j ∈ S, φ i * J i j := by
+      simp_rw [Finset.mul_sum]
+    rw [hmul, hdiff]
+    ring
+  have hbase :=
+    finiteQuantumDensityRate_region_weighted_internal_boundary_decomposition
+      H ψ φ S
+  rw [J, hinternal] at hbase
+  exact hbase
+
 /-- The weak density-rate pairing localized to a finite region is
 the edge pairing of the zero-extended test function. Edges internal
 to the region see the usual test-function difference, edges crossing
