@@ -3851,13 +3851,14 @@ theorem finiteModeRetainedEnergy_heat_interval_loss_factorization
   by_cases hP : P i
   · simp [hP]
     have hexp :
-        Real.exp (-κ * (s + t) * eigenvalue i) =
-          Real.exp (-κ * s * eigenvalue i) *
-            Real.exp (-κ * t * eigenvalue i) := by
+        Real.exp (-(κ * (s + t) * eigenvalue i)) =
+          Real.exp (-(κ * s * eigenvalue i)) *
+            Real.exp (-(κ * t * eigenvalue i)) := by
       rw [← Real.exp_add]
       congr 1
       ring
     rw [hexp]
+    left
     ring
   · simp [hP]
 
