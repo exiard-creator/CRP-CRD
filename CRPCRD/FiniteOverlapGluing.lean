@@ -361,4 +361,22 @@ theorem finiteTransitionCocycle_composition_iff_arbitrary_reference_factorizatio
         ring
       _ = g i k := by rw [← hfactor i k]
 
+
+/-- Changing the reference patch in a finite multiplicative cocycle
+rescales the entire reference column by one common nonzero scalar.
+Thus the local factors reconstructed from two anchors represent the
+same transition system and differ only by a global frame rescaling.
+
+**Assumptions:** a finite nonempty patch index, a complex transition
+system satisfying triple composition, and a nonzero transition from
+the new reference patch `s` to the old reference patch `r`. -/
+theorem finiteTransitionCocycle_reference_anchor_change_global_scalar
+    {N : ℕ} [NeZero N] (g : FiniteTransitionSystem N)
+    (hcompose : ∀ i j k, g i j * g j k = g i k)
+    (r s : Fin N) (hrs : g s r ≠ 0) :
+    ∃ c : ℂ, c ≠ 0 ∧ ∀ i, g i r = g i s * c := by
+  refine ⟨g s r, hrs, ?_⟩
+  intro i
+  exact hcompose i s r
+
 end CRPCRD.Omnidirectional
