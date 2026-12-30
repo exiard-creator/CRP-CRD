@@ -376,6 +376,44 @@ theorem finiteCovariantCirculationFrom_split_winding
   push_cast
   ring
 
+
+/-- Finite covariant circulation is invariant under a simultaneous
+phase/connection gauge shift on an arbitrary sampled interval.
+The phase is shifted by an arbitrary vertex potential, while the
+sampled connection is shifted by the corresponding scaled forward
+difference. No nonzero-mass or sign assumption is needed. -/
+theorem finiteCovariantCirculationFrom_gauge_invariant
+    (hbar mass : ℝ) (θ A δ : ℕ → ℝ)
+    (start length : ℕ) :
+    finiteCovariantCirculationFrom hbar mass
+        (fun i => θ i + δ i)
+        (fun i => A i + (hbar / mass) * (δ (i + 1) - δ i))
+        start length =
+      finiteCovariantCirculationFrom hbar mass θ A start length := by
+  have hphase :
+      finitePhaseIncrementSumFrom
+          (fun i => θ i + δ i) start length =
+        finitePhaseIncrementSumFrom θ start length +
+          finitePhaseIncrementSumFrom δ start length := by
+    rw [finitePhaseIncrementSumFrom_eq_endpoint_difference,
+      finitePhaseIncrementSumFrom_eq_endpoint_difference,
+      finitePhaseIncrementSumFrom_eq_endpoint_difference]
+    simp only [Nat.add_assoc]
+    ring
+  have hconnection :
+      finiteConnectionIncrementSumFrom
+          (fun i => A i + (hbar / mass) *
+            (δ (i + 1) - δ i)) start length =
+        finiteConnectionIncrementSumFrom A start length +
+          (hbar / mass) *
+            finitePhaseIncrementSumFrom δ start length := by
+    unfold finiteConnectionIncrementSumFrom
+    rw [Finset.sum_add_distrib, ← Finset.mul_sum]
+    rfl
+  unfold finiteCovariantCirculationFrom
+  rw [hphase, hconnection]
+  ring
+
 end
 
 end CRPCRD
