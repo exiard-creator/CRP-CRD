@@ -409,7 +409,7 @@ theorem finiteCoupledVectorKernelConnectionEvolution_phase_sum_compose_horizons
             readout initial q).2 i) +
       (∑ q ∈ Finset.range k,
         ∑ i : Fin m, h i *
-          (finiteCoupledVectorKernelConnectionEvolution h A lam
+          (finiteCoupledVectorKernelConnectionEvolution h A lam readout
             (finiteCoupledVectorKernelConnectionEvolution
               h A lam readout initial n) q).2 i) := by
   rw [Finset.sum_range_add]
