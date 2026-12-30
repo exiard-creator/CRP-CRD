@@ -147,4 +147,22 @@ theorem indexed_seven_dimensional_two_form_degree
     (q : AngularDomain) :
     indexedHodgeDegree 7 2 q = 5 := rfl
 
+
+
+/-- Applying the finite Hodge degree-complement operation twice
+recovers the original form degree. This is the degree-level involution
+law corresponding to the square of the Hodge star; it is valid for
+every angular label and every form degree not exceeding the physical
+dimension.
+
+**Assumptions:** natural physical dimension and form degree, with
+form degree bounded by physical dimension. No geometric Hodge
+operator or orientation is asserted by this degree calculation. -/
+theorem indexedHodgeDegree_double_complement
+    (n k : ℕ) (hk : k ≤ n) (q : AngularDomain) :
+    indexedHodgeDegree n
+        (indexedHodgeDegree n k q) q = k := by
+  simp [indexedHodgeDegree, physicalHodgeDegree]
+  omega
+
 end CRPCRD.Omnidirectional
