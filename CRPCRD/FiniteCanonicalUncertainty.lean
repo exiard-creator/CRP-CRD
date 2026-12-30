@@ -43,4 +43,29 @@ theorem finiteNoSimultaneousSharpness_of_commutator_scalar
   · exact hc hzero
   · exact hψ hzero
 
+
+/-- Finite complex Gram-determinant inequality, the vector-level
+Robertson--Schrödinger bound. The squared modulus of the complex
+inner product simultaneously contains its real covariance component
+and imaginary antisymmetric component; their squared sum is bounded
+by the product of the two squared norms.
+
+This supplies the finite-dimensional algebraic core of the
+Robertson--Schrödinger inequality. It makes no claim that arbitrary
+unbounded observables or continuum domains have been constructed.
+
+**Assumptions:** a finite index type and two arbitrary complex
+coordinate vectors. -/
+theorem finiteComplexGram_determinant_nonneg
+    {ι : Type*} [Fintype ι]
+    (u v : ι → ℂ) :
+    0 ≤ ‖u‖ ^ 2 * ‖v‖ ^ 2 - ‖⟪u, v⟫_ℂ‖ ^ 2 := by
+  have hcs : ‖⟪u, v⟫_ℂ‖ ≤ ‖u‖ * ‖v‖ :=
+    norm_inner_le_norm u v
+  have hu : 0 ≤ ‖u‖ := norm_nonneg _
+  have hv : 0 ≤ ‖v‖ := norm_nonneg _
+  have hi : 0 ≤ ‖⟪u, v⟫_ℂ‖ := norm_nonneg _
+  nlinarith
+
+
 end CRPCRD
