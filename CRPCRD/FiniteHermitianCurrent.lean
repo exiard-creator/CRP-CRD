@@ -1046,7 +1046,7 @@ theorem finiteQuantumDensityRate_region_zeroExtended_test_function_pairing
             apply Finset.sum_congr rfl
             intro i hi
             simp [φS, hi]
-  rw [← hleft] at hglobal
+  rw [hleft] at hglobal
   simpa [φS] using hglobal
 
 
