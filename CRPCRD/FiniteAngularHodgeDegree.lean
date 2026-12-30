@@ -97,7 +97,6 @@ theorem indexedHodgeDegree_eq_target_iff_dimension_eq_degree_sum
     omega
   · intro hn q
     simp [indexedHodgeDegree, physicalHodgeDegree, hn]
-    omega
 
 /-- The same-type return criterion is unchanged if the angular
 domain is the circle. -/
