@@ -254,4 +254,44 @@ theorem finiteTwoQubitTensorState_symmetric_singlet_decomposition_unique
   · exact ht_eq
   · exact hd
 
+
+/-- The diagonal two-qubit action preserves the swap-symmetric sector.
+This holds for every SU(2) element and every symmetric tensor; it is
+the complementary invariant-sector statement to singlet invariance.
+
+**Assumptions:** an arbitrary element of the finite matrix group SU(2)
+and an arbitrary complex two-qubit tensor symmetric under factor swap.
+No normalization or non-vanishing condition is required. -/
+theorem finiteTwoQubitDiagonalSU2Action_preserves_swap_symmetric
+    (U : FiniteQubitSU2) (ψ : FiniteTwoQubitTensorState)
+    (hsymm : ∀ a b : Fin 2, ψ (a, b) = ψ (b, a)) :
+    ∀ i j : Fin 2,
+      finiteTwoQubitDiagonalSU2Action U ψ (i, j) =
+        finiteTwoQubitDiagonalSU2Action U ψ (j, i) := by
+  classical
+  intro i j
+  simp only [finiteTwoQubitDiagonalSU2Action, Matrix.mulVec, dotProduct,
+    Matrix.kroneckerMap_apply, Fintype.sum_prod_type]
+  have hsum :
+      (∑ a : Fin 2, ∑ b : Fin 2,
+        (U : Matrix (Fin 2) (Fin 2) ℂ) j a *
+          (U : Matrix (Fin 2) (Fin 2) ℂ) i b * ψ (a, b)) =
+      (∑ a : Fin 2, ∑ b : Fin 2,
+        (U : Matrix (Fin 2) (Fin 2) ℂ) i a *
+          (U : Matrix (Fin 2) (Fin 2) ℂ) j b * ψ (a, b)) := by
+    rw [← Fintype.sum_prod_type, ← Fintype.sum_prod_type]
+    exact Fintype.sum_equiv (Equiv.prodComm (Fin 2) (Fin 2))
+      (fun x : Fin 2 × Fin 2 =>
+        (U : Matrix (Fin 2) (Fin 2) ℂ) j x.1 *
+          (U : Matrix (Fin 2) (Fin 2) ℂ) i x.2 * ψ (x.1, x.2))
+      (fun x : Fin 2 × Fin 2 =>
+        (U : Matrix (Fin 2) (Fin 2) ℂ) i x.1 *
+          (U : Matrix (Fin 2) (Fin 2) ℂ) j x.2 * ψ (x.1, x.2))
+      (by
+        intro x
+        rcases x with ⟨a, b⟩
+        rw [hsymm b a]
+        ring)
+  exact hsum.symm
+
 end CRPCRD
