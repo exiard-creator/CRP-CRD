@@ -347,6 +347,23 @@ theorem finiteQuantumDensityRate_region_weighted_test_function_integration_by_pa
     H ψ hH (fun i => if i ∈ S then φ i else 0)
   simpa [Finset.sum_ite_mem] using h
 
+/-- The quantum density-rate balance is modular on arbitrary finite
+regions: the rate on a union plus the rate on the overlap equals the
+sum of the rates on the two regions. This is the regional
+inclusion-exclusion law, valid even when the regions overlap.
+
+**Assumptions:** a finite vertex type, an arbitrary complex coupling
+matrix and amplitude, and two arbitrary finite regions. -/
+theorem finiteQuantumDensityRate_region_union_intersection
+    {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ)
+    (S T : Finset (Fin n)) :
+    (∑ i ∈ S ∪ T, finiteQuantumDensityDerivative H ψ i) +
+      (∑ i ∈ S ∩ T, finiteQuantumDensityDerivative H ψ i) =
+        (∑ i ∈ S, finiteQuantumDensityDerivative H ψ i) +
+          (∑ i ∈ T, finiteQuantumDensityDerivative H ψ i) := by
+  exact Finset.sum_union_inter (fun i => finiteQuantumDensityDerivative H ψ i) S T
+
+
 end
 
 end CRPCRD
