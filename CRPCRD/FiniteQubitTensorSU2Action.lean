@@ -98,16 +98,35 @@ element of the finite matrix group SU(2); no state or normalization
 condition is imposed. -/
 theorem finiteQubitDiagonalSU2Matrix_inverse (n : Nat)
     (U : FiniteQubitSU2) :
-    finiteQubitDiagonalSU2Matrix n U *
-        finiteQubitDiagonalSU2Matrix n U⁻¹ = 1 ∧
-      finiteQubitDiagonalSU2Matrix n U⁻¹ *
-        finiteQubitDiagonalSU2Matrix n U = 1 := by
-  constructor
-  · rw [← finiteQubitDiagonalSU2Matrix_mul n U U⁻¹]
-    simp [finiteQubitDiagonalSU2Matrix_one]
-  · rw [← finiteQubitDiagonalSU2Matrix_mul n U⁻¹ U]
-    simp [finiteQubitDiagonalSU2Matrix_one]
-
+    ∃ V : FiniteQubitSU2,
+      finiteQubitDiagonalSU2Matrix n U *
+          finiteQubitDiagonalSU2Matrix n V = 1 ∧
+        finiteQubitDiagonalSU2Matrix n V *
+          finiteQubitDiagonalSU2Matrix n U = 1 := by
+  have hU := (Matrix.mem_specialUnitaryGroup_iff.mp U.property).1
+  have hdet := (Matrix.mem_specialUnitaryGroup_iff.mp U.property).2
+  have hmul : (U : Matrix (Fin 2) (Fin 2) ℂ) *
+      star (U : Matrix (Fin 2) (Fin 2) ℂ) = 1 :=
+    Matrix.mem_unitaryGroup_iff.mp hU
+  have hmul' : star (U : Matrix (Fin 2) (Fin 2) ℂ) *
+      (U : Matrix (Fin 2) (Fin 2) ℂ) = 1 :=
+    Matrix.mem_unitaryGroup_iff'.mp hU
+  let V : FiniteQubitSU2 :=
+    ⟨star (U : Matrix (Fin 2) (Fin 2) ℂ),
+      Matrix.mem_specialUnitaryGroup_iff.mpr
+        ⟨Matrix.mem_unitaryGroup_iff.mpr (by simpa using hmul'),
+          by show ((U : Matrix (Fin 2) (Fin 2) ℂ)ᴴ).det = 1; rw [Matrix.det_conjTranspose, hdet]; simp⟩⟩
+  have hUV : U * V = 1 := by
+    apply Subtype.ext
+    simpa [V] using hmul
+  have hVU : V * U = 1 := by
+    apply Subtype.ext
+    simpa [V] using hmul'
+  refine ⟨V, ?_, ?_⟩
+  · rw [← finiteQubitDiagonalSU2Matrix_mul n U V, hUV]
+    exact finiteQubitDiagonalSU2Matrix_one n
+  · rw [← finiteQubitDiagonalSU2Matrix_mul n V U, hVU]
+    exact finiteQubitDiagonalSU2Matrix_one n
 /-- The unnormalized standard adjacent-pairing singlet on 2*k qubits.
 For each pair (2*j, 2*j+1), the component vanishes unless the two
 bits differ; the pair contributes +1 on |01⟩ and -1 on |10⟩.
