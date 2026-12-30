@@ -818,6 +818,31 @@ theorem finiteQuantumAmplitudeDensity_localPhaseGauge_invariant
           ring
 
 
+/-- The weighted density-rate pairing on any finite region is
+invariant under a simultaneous vertexwise unit-phase transformation
+of the coupling and the state. This lifts pointwise gauge invariance
+to every finite regional weak observable.
+
+**Assumptions:** a finite vertex type, an arbitrary complex coupling
+matrix and state, a unit-modulus complex factor at each vertex, a
+real-valued vertex test function, and an arbitrary finite region. -/
+theorem finiteQuantumDensityRate_weighted_region_localPhaseGauge_invariant
+    {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ g : Fin n → ℂ)
+    (hg : ∀ i, star (g i) * g i = 1)
+    (φ : Fin n → ℝ) (S : Finset (Fin n)) :
+    (∑ i ∈ S,
+      φ i *
+        finiteQuantumDensityDerivative
+          (fun i j => g i * H i j * star (g j))
+          (fun i => g i * ψ i) i) =
+      ∑ i ∈ S, φ i * finiteQuantumDensityDerivative H ψ i := by
+  classical
+  apply Finset.sum_congr rfl
+  intro i hi
+  rw [finiteQuantumDensityDerivative_localPhaseGauge_invariant
+    H ψ g hg i]
+
+
 end
 
 
