@@ -431,6 +431,27 @@ theorem finiteHermitianEdgeCurrent_localPhaseGauge_invariant
   exact congrArg (fun z : ℂ => (-2 : ℝ) * z.im) hterm
 
 
+/-- A vertex-dependent complex diagonal congruence preserves
+Hermiticity of a finite coupling matrix. Unlike invariance of the
+edge-current observable, this structural preservation law does not
+require the vertex factors to have unit modulus.
+
+**Assumptions:** a finite vertex set, a Hermitian complex coupling
+matrix, and an arbitrary complex factor at each vertex. -/
+theorem finiteHermitianCoupling_localPhaseGauge_preserves_hermitian
+    {n : ℕ} (H : Fin n → Fin n → ℂ) (g : Fin n → ℂ)
+    (hH : ∀ i j, H j i = star (H i j)) :
+    ∀ i j,
+      (fun i j => g i * H i j * star (g j)) j i =
+        star ((fun i j => g i * H i j * star (g j)) i j) := by
+  intro i j
+  change g j * H j i * star (g i) =
+    star (g i * H i j * star (g j))
+  rw [hH j i]
+  simp only [star_mul, star_star]
+  ring
+
+
 end
 
 end CRPCRD
