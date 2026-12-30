@@ -109,4 +109,26 @@ theorem finiteCross3_second_difference_eq_quadratic_remainder
     simp [cross3, Pi.smul_apply] <;>
     ring
 
+
+/-- The mixed finite difference of two independent perturbations
+isolates their bilinear interaction, cancelling both single-
+parameter responses and the unperturbed shear state.
+
+**Assumptions:** arbitrary real three-vectors and arbitrary real
+increments; no nonzero-step or regularity assumption is required. -/
+theorem finiteCross3_mixed_finite_difference_eq_interaction
+    (gradρ dGradρ₁ dGradρ₂ phase dPhase₁ dPhase₂ : Vec3)
+    (s t : ℝ) :
+    cross3 (gradρ + s • dGradρ₁ + t • dGradρ₂)
+        (phase + s • dPhase₁ + t • dPhase₂)
+      - cross3 (gradρ + s • dGradρ₁) (phase + s • dPhase₁)
+      - cross3 (gradρ + t • dGradρ₂) (phase + t • dPhase₂)
+      + cross3 gradρ phase =
+    (s * t) •
+      (cross3 dGradρ₁ dPhase₂ + cross3 dGradρ₂ dPhase₁) := by
+  ext i
+  fin_cases i <;>
+    simp [cross3, Pi.smul_apply] <;>
+    ring
+
 end CRPCRD.SpatialClosure
