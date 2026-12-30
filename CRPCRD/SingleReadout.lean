@@ -492,4 +492,33 @@ theorem realScalarLinearMap_kernel_visible_projections_complementary
     simp [realScalarLinearMap_visibleProjection, hvisible, hcoeff]
   exact ⟨hsum, hP2, hQ2, hPQ, hQP⟩
 
+
+/-- The canonical projection onto the invisible kernel is a real-linear
+operator. Thus its pointwise decomposition properties are compatible
+with addition and scalar superposition, allowing the invisible
+component to be treated as a genuine linear observable complement.
+
+**Assumptions:** a real-linear scalar readout and a chosen vector with
+nonzero readout. No finite-dimensionality or inner product is required. -/
+theorem realScalarLinearMap_kernelProjection_linear
+    {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (B : V →ₗ[ℝ] ℝ) (x : V) (hx : B x ≠ 0) :
+    (∀ u v : V,
+      realScalarLinearMap_kernelProjection B x hx (u + v) =
+        realScalarLinearMap_kernelProjection B x hx u +
+          realScalarLinearMap_kernelProjection B x hx v) ∧
+    (∀ c : ℝ, ∀ v : V,
+      realScalarLinearMap_kernelProjection B x hx (c • v) =
+        c • realScalarLinearMap_kernelProjection B x hx v) := by
+  constructor
+  · intro u v
+    simp only [realScalarLinearMap_kernelProjection, map_add,
+      add_div, add_smul]
+    abel
+  · intro c v
+    simp only [realScalarLinearMap_kernelProjection, map_smul,
+      smul_sub, smul_smul, smul_eq_mul]
+    congr 1
+    field_simp
+
 end CRPCRD.Omnidirectional
