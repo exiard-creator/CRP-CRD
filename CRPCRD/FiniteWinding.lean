@@ -447,6 +447,23 @@ theorem finiteCovariantCirculationFrom_perturbation_response
   rw [hphase, hconnection]
   ring
 
+
+/-- Independent phase and connection perturbations leave the finite
+covariant circulation unchanged exactly when their endpoint and path
+contributions balance. This criterion allows arbitrary real
+perturbations and requires no nonzero-mass or sign assumption. -/
+theorem finiteCovariantCirculationFrom_perturbation_invariant_iff_balance
+    (hbar mass : ℝ) (θ A δ B : ℕ → ℝ)
+    (start length : ℕ) :
+    finiteCovariantCirculationFrom hbar mass
+        (fun i => θ i + δ i)
+        (fun i => A i + B i) start length =
+      finiteCovariantCirculationFrom hbar mass θ A start length ↔
+      (hbar / mass) * (δ (start + length) - δ start) =
+        finiteConnectionIncrementSumFrom B start length := by
+  rw [finiteCovariantCirculationFrom_perturbation_response]
+  constructor <;> intro h <;> linarith
+
 end
 
 end CRPCRD
