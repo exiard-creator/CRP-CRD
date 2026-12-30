@@ -864,4 +864,42 @@ theorem finiteDirectionalDirichletForm_edgewise_weighted_variance_decomposition
           rw [hcenter, hα]
           ring
 
+
+/-- Summing the edgewise weighted-variance identity over a finite
+directed graph gives an exact Dirichlet-energy decomposition for a
+finite ensemble of profiles. The ensemble-averaged edge dissipation
+splits into the dissipation of the barycentric profile and the
+weighted sum of the dissipation of each profile's centered deviation.
+
+**Assumptions:** finite vertex and ensemble types, arbitrary real
+directed edge weights, real profiles, nonnegative ensemble weights
+whose total is one. No symmetry, connectivity, or positivity of edge
+weights is required. -/
+theorem finiteDirectionalDirichletForm_weighted_ensemble_variance_decomposition
+    {n k : ℕ} (w : Fin n → Fin n → ℝ)
+    (α : Fin k → ℝ) (f : Fin k → Fin n → ℝ)
+    (hα : ∑ a, α a = 1)
+    (hα_nonneg : ∀ a, 0 ≤ α a) :
+    (∑ a, α a * finiteDirectionalDirichletForm w (f a)) =
+      finiteDirectionalDirichletForm w
+          (fun i => ∑ a, α a * f a i) +
+        ∑ a, α a *
+          finiteDirectionalDirichletForm w
+            (fun i => f a i - (∑ b, α b * f b i)) := by
+  classical
+  unfold finiteDirectionalDirichletForm
+  simp_rw [Finset.mul_sum]
+  rw [Finset.sum_comm (s := Fin k) (t := Fin n)]
+  simp_rw [Finset.mul_sum]
+  rw [Finset.sum_comm (s := Fin k) (t := Fin n)]
+  apply Finset.sum_congr rfl
+  intro i hi
+  apply Finset.sum_congr rfl
+  intro j hj
+  have hedge :=
+    finiteDirectionalDirichletForm_edgewise_weighted_variance_decomposition
+      α f hα hα_nonneg i j
+  rw [hedge]
+  ring
+
 end CRPCRD.Omnidirectional
