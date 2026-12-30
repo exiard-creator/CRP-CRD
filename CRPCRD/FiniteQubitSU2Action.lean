@@ -288,4 +288,30 @@ theorem finiteTwoQubitDiagonalSU2Action_preserves_swap_symmetric
     ring
   exact hsum.symm
 
+
+/-- The simultaneous two-qubit SU(2) action commutes with exchange
+of the two tensor factors. This operator identity holds for every
+two-qubit tensor, without a symmetry, normalization, or nonzero
+assumption.
+
+**Assumptions:** an arbitrary element of the finite matrix group SU(2)
+and an arbitrary complex-valued tensor on the two computational
+factors. -/
+theorem finiteTwoQubitDiagonalSU2Action_swap_commutes
+    (U : FiniteQubitSU2) (ψ : FiniteTwoQubitTensorState) :
+    finiteTwoQubitDiagonalSU2Action U
+        (fun x => ψ (x.2, x.1)) =
+      (fun x => finiteTwoQubitDiagonalSU2Action U ψ (x.2, x.1)) := by
+  classical
+  funext x
+  rcases x with ⟨i, j⟩
+  simp only [finiteTwoQubitDiagonalSU2Action, Matrix.mulVec, dotProduct,
+    Matrix.kroneckerMap_apply, Fintype.sum_prod_type]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro a _
+  apply Finset.sum_congr rfl
+  intro b _
+  ring
+
 end CRPCRD
