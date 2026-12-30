@@ -264,4 +264,72 @@ theorem discreteFanCurvature_pullback
             discretePullbackConnection, ih]
 
 
+/-- Subdividing one boundary edge of a finite fan changes its fan
+curvature by exactly the curvature of the inserted triangle. This is
+the finite subdivision-defect formula: all fan triangles away from the
+subdivided edge cancel, leaving only the new local triangle.
+
+**Assumptions:** an arbitrary vertex type, a real edge connection with
+antisymmetric orientation, an anchor, a finite prefix and suffix, and
+three boundary vertices. No injectivity or geometric nondegeneracy is
+required. -/
+theorem discreteFanCurvature_boundary_subdivision_defect
+    {V : Type*} (A : DiscreteConnection V)
+    (hA : ∀ x y, A y x = -A x y)
+    (anchor : V) (xs : List V) (u w v : V) (ys : List V) :
+    discreteFanCurvature A anchor (xs ++ [u, w, v] ++ ys) =
+      discreteFanCurvature A anchor (xs ++ [u, v] ++ ys) +
+        discreteTriangleCurvature A u w v := by
+  have htriangle :
+      discreteTriangleCurvature A anchor u w +
+          discreteTriangleCurvature A anchor w v =
+        discreteTriangleCurvature A anchor u v +
+          discreteTriangleCurvature A u w v := by
+    simp only [discreteTriangleCurvature]
+    rw [hA anchor w, hA u v]
+    ring
+  have hnew := discreteFanCurvature_concat_split
+    A anchor (xs ++ [u]) w (v :: ys)
+  have hold := discreteFanCurvature_concat_split
+    A anchor (xs ++ [u]) u (v :: ys)
+  have hnewTail :
+      discreteFanCurvature A anchor (w :: v :: ys) =
+        discreteTriangleCurvature A anchor w v +
+          discreteFanCurvature A anchor (v :: ys) := by
+    simp [discreteFanCurvature]
+  have hOldTail :
+      discreteFanCurvature A anchor (u :: v :: ys) =
+        discreteTriangleCurvature A anchor u v +
+          discreteFanCurvature A anchor (v :: ys) := by
+    simp [discreteFanCurvature]
+  calc
+    discreteFanCurvature A anchor (xs ++ [u, w, v] ++ ys) =
+        discreteFanCurvature A anchor (xs ++ [u]) +
+          discreteFanCurvature A anchor (u :: w :: v :: ys) := by
+            simpa [List.append_assoc] using hnew
+    _ = discreteFanCurvature A anchor (xs ++ [u]) +
+          (discreteTriangleCurvature A anchor u w +
+            discreteFanCurvature A anchor (w :: v :: ys)) := by
+            simp only [discreteFanCurvature]
+    _ = discreteFanCurvature A anchor (xs ++ [u]) +
+          (discreteTriangleCurvature A anchor u w +
+            (discreteTriangleCurvature A anchor w v +
+              discreteFanCurvature A anchor (v :: ys))) := by
+            rw [hnewTail]
+    _ = discreteFanCurvature A anchor (xs ++ [u]) +
+          (discreteTriangleCurvature A anchor u v +
+            discreteFanCurvature A anchor (v :: ys)) +
+          discreteTriangleCurvature A u w v := by
+            rw [htriangle]
+            ring
+    _ = discreteFanCurvature A anchor (xs ++ [u]) +
+          discreteFanCurvature A anchor (u :: v :: ys) +
+          discreteTriangleCurvature A u w v := by
+            rw [← hOldTail]
+    _ = discreteFanCurvature A anchor (xs ++ [u, v] ++ ys) +
+          discreteTriangleCurvature A u w v := by
+            rw [← hold]
+            simpa [List.append_assoc] 
+
+
 end CRPCRD.Omnidirectional
