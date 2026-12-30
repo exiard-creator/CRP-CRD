@@ -196,4 +196,65 @@ theorem groupTransportedKernel_cancel_null_loop
   rw [hend, hmiddle, one_mul]
   rw [← groupTransportedKernel_append]
 
+
+/-- Inserting a closed finite loop whose holonomy is central multiplies
+the transported relational kernel by that central holonomy. The
+identity-holonomy cancellation theorem is the special case where the
+central element is one.
+
+**Assumptions:** a group-valued edge transport and vertex field; a
+finite prefix, loop, and suffix; the inserted loop returns to the
+prefix endpoint with transport equal to a specified central group
+element. No inverse-edge law or positivity assumption is required. -/
+theorem groupTransportedKernel_central_loop_factor
+    (g : V → V → G) (ψ : V → G)
+    (start : V) (pre loop suffix : List V)
+    (z : G)
+    (hloop :
+      pathTransport g (pathTransport g start pre).2 loop =
+        (z, (pathTransport g start pre).2))
+    (hz : ∀ x : G, z * x = x * z) :
+    groupTransportedKernel g ψ start
+      ((pre ++ loop) ++ suffix) =
+    z * groupTransportedKernel g ψ start (pre ++ suffix) := by
+  let base := (pathTransport g start pre).2
+  have hbase :
+      (pathTransport g start (pre ++ loop)).2 = base := by
+    rw [pathTransport_append]
+    simp [base, hloop]
+  have hloopRel :
+      groupTransportedKernel g ψ base loop = z := by
+    unfold groupTransportedKernel
+    rw [hloop]
+    dsimp [base]
+    calc
+      (ψ base)⁻¹ * z * ψ base =
+          (ψ base)⁻¹ * ψ base * z := by rw [hz]; group
+      _ = z := by group
+  calc
+    groupTransportedKernel g ψ start ((pre ++ loop) ++ suffix) =
+        groupTransportedKernel g ψ
+          (pathTransport g start (pre ++ loop)).2 suffix *
+        groupTransportedKernel g ψ start (pre ++ loop) := by
+          rw [groupTransportedKernel_append]
+    _ = groupTransportedKernel g ψ base suffix *
+        (groupTransportedKernel g ψ base loop *
+          groupTransportedKernel g ψ start pre) := by
+          rw [hbase, groupTransportedKernel_append]
+    _ = z * (groupTransportedKernel g ψ base suffix *
+          groupTransportedKernel g ψ start pre) := by
+          rw [hloopRel]
+          calc
+            groupTransportedKernel g ψ base suffix *
+                (z * groupTransportedKernel g ψ start pre) =
+              (groupTransportedKernel g ψ base suffix * z) *
+                groupTransportedKernel g ψ start pre := by rw [mul_assoc]
+            _ = (z * groupTransportedKernel g ψ base suffix) *
+                groupTransportedKernel g ψ start pre := by
+                  rw [hz]
+            _ = z * (groupTransportedKernel g ψ base suffix *
+                groupTransportedKernel g ψ start pre) := by rw [mul_assoc]
+    _ = z * groupTransportedKernel g ψ start (pre ++ suffix) := by
+          rw [← groupTransportedKernel_append]
+
 end CRPCRD.Omnidirectional
