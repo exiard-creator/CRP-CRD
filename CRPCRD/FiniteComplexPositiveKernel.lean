@@ -1188,8 +1188,9 @@ theorem finiteWeightedSamplePositiveKernelChain_trace_lt_original_iff_some_stage
             exact htail_iff.mp htail_lt
         · rintro (⟨hv_mem, hvl⟩ | hvs)
           · have hmul : v.value j *
-                (vs.map (fun u => u.value j)).prod ≤ v.value j :=
-              mul_le_of_le_one_right hv0 htail_le
+                (vs.map (fun u => u.value j)).prod ≤ v.value j := by
+              nlinarith [mul_nonneg hv0
+                (1 - (vs.map (fun u => u.value j)).prod)]
             exact lt_of_le_of_lt hmul hvl
           · have htail_lt :=
               htail_iff.mpr hvs
