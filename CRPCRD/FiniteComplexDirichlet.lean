@@ -375,6 +375,37 @@ theorem finiteComplexRelationalDirichlet_commonTranslation_invariant
   ring
 
 
+
+/-- The finite complex relational Dirichlet energy is invariant
+under vertex-dependent translations that are constant across every
+edge carrying a nonzero weight. Thus each connected component of the
+nonzero-weight support may be translated independently, even for
+signed or directed weights.
+
+**Assumptions:** a finite vertex type, arbitrary real coupling and
+directed edge weights, a complex amplitude field, and a complex
+vertex-offset field whose endpoint values agree whenever the
+corresponding edge weight is nonzero. -/
+theorem finiteComplexRelationalDirichlet_supportTranslation_invariant
+    {n : ℕ} (γ : ℝ) (W : Fin n → Fin n → ℝ)
+    (ψ z : Fin n → ℂ)
+    (hz : ∀ i j, W i j ≠ 0 → z i = z j) :
+    finiteComplexRelationalDirichlet γ W
+        (fun i => ψ i + z i) =
+      finiteComplexRelationalDirichlet γ W ψ := by
+  unfold finiteComplexRelationalDirichlet
+  congr 1
+  apply Finset.sum_congr rfl
+  intro i hi
+  apply Finset.sum_congr rfl
+  intro j hj
+  by_cases hW : W i j = 0
+  · simp [hW]
+  · rw [show (ψ i + z i) - (ψ j + z j) = ψ i - ψ j by
+      rw [hz i j hW]
+      ring]
+
+
 /-- A common complex affine transformation of the amplitude field
 scales its finite relational Dirichlet energy by the squared modulus
 of the linear coefficient. The common offset cancels from every edge
