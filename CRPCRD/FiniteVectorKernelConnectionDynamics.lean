@@ -419,4 +419,37 @@ theorem finiteCoupledVectorKernelConnectionEvolution_phase_sum_compose_horizons
   rw [finiteCoupledVectorKernelConnectionEvolution_compose_horizons
     h A lam readout initial n q]
 
+/-- Restart form of the finite phase law: after n updates, the
+next k density updates are obtained by conjugating the density at time
+n by the phase accumulated along the restarted trajectory. This
+isolates the phase generated during the second time interval instead
+of referring to the original initial state.
+
+**Assumptions:** fixed finite phase coefficients, an arbitrary real
+coupling matrix, feedback gain, readout map, and initial
+density/connection state. No symmetry, positivity, contraction, or
+bounded-readout hypothesis is required. -/
+theorem finiteCoupledVectorKernelConnectionEvolution_density_restart_phase
+    {m : ℕ} (h : Fin m → ℝ) (A : Fin m → Fin m → ℝ)
+    (lam : ℝ) (readout : FiniteHermitianDensity2 → Fin m → ℝ)
+    (initial : FiniteHermitianDensity2 × (Fin m → ℝ))
+    (n k : ℕ) :
+    (finiteCoupledVectorKernelConnectionEvolution h A lam readout
+      initial (n + k)).1 =
+      finiteUnitaryPhaseConjugation
+        (∑ q ∈ Finset.range k,
+          ∑ i : Fin m, h i *
+            (finiteCoupledVectorKernelConnectionEvolution h A lam readout
+              (finiteCoupledVectorKernelConnectionEvolution
+                h A lam readout initial n) q).2 i)
+        (finiteCoupledVectorKernelConnectionEvolution
+          h A lam readout initial n).1 := by
+  rw [finiteCoupledVectorKernelConnectionEvolution_compose_horizons
+    h A lam readout initial n k]
+  exact finiteCoupledVectorKernelConnectionEvolution_density_phase_sum
+    h A lam readout
+    (finiteCoupledVectorKernelConnectionEvolution
+      h A lam readout initial n) k
+
+
 end CRPCRD.Omnidirectional
