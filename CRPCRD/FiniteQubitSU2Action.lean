@@ -239,7 +239,7 @@ theorem finiteTwoQubitTensorState_symmetric_singlet_decomposition_unique
     have hsym := ht 0 1
     simp [finiteTwoQubitSU2Singlet] at h01 h10
     dsimp [c]
-    linear_combination h01 - h10
+    linear_combination h01 - h10 + hsym
   have ht_eq : t = s := by
     funext x
     have hq := congrFun hqdecomp x
