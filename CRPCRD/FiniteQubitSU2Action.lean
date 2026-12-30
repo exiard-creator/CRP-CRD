@@ -312,6 +312,7 @@ theorem finiteTwoQubitDiagonalSU2Action_swap_commutes
   intro a _
   apply Finset.sum_congr rfl
   intro b _
+  simp only [Matrix.kronecker, Matrix.kroneckerMap, Matrix.of_apply]
   ring
 
 end CRPCRD
