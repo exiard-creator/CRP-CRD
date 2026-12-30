@@ -228,4 +228,54 @@ theorem finiteTransitionCocycle_same_factorization_iff_global_phase
             simp only [star_mul]
             ring
       _ = h i * star (h j) := by rw [← hrel i, ← hrel j]
+
+/-- Two finite complex reference-frame factorizations with nonzero
+local factors describe the same transition system exactly when they
+differ by one common nonzero complex scalar. Unlike the unitary
+uniqueness criterion above, this result does not normalize the factors
+to unit modulus.
+
+**Assumptions:** a finite nonempty patch index, a complex transition
+system, two everywhere-nonzero complex frame families, and exact
+inverse-factorization of every transition by each family. -/
+theorem finiteTransitionCocycle_same_factorization_iff_nonzero_global_scalar
+    {N : ℕ} [NeZero N] (g : FiniteTransitionSystem N)
+    (f h : Fin N → ℂ)
+    (hf : ∀ i j, g i j = f i * (f j)⁻¹)
+    (hh : ∀ i j, g i j = h i * (h j)⁻¹)
+    (hf0 : ∀ i, f i ≠ 0) (hh0 : ∀ i, h i ≠ 0) :
+    (∀ i j, f i * (f j)⁻¹ = h i * (h j)⁻¹) ↔
+      ∃ c : ℂ, c ≠ 0 ∧ ∀ i, h i = f i * c := by
+  constructor
+  · intro hsame
+    let c : ℂ := h 0 * (f 0)⁻¹
+    have hc : c ≠ 0 := by
+      dsimp [c]
+      exact mul_ne_zero (hh0 0) (inv_ne_zero (hf0 0))
+    refine ⟨c, hc, ?_⟩
+    intro i
+    have hratio := hsame i 0
+    have hcross : f i * h 0 = h i * f 0 := by
+      dsimp at hratio ⊢
+      field_simp [hf0 0, hh0 0] at hratio ⊢
+      nlinarith [hratio]
+    dsimp [c]
+    calc
+      h i = h i * (f 0 * (f 0)⁻¹) := by
+        rw [mul_inv_cancel₀ (hf0 0)]
+        ring
+      _ = (h i * f 0) * (f 0)⁻¹ := by ring
+      _ = (f i * h 0) * (f 0)⁻¹ := by rw [← hcross]
+      _ = f i * (h 0 * (f 0)⁻¹) := by ring
+  · rintro ⟨c, hc, hfactor⟩ i j
+    rw [hfactor i, hfactor j]
+    have hfc : f j * c ≠ 0 := mul_ne_zero (hf0 j) hc
+    calc
+      (f i * c) * (f j * c)⁻¹ =
+          (f i * c) * ((f j)⁻¹ * c⁻¹) := by
+            rw [mul_inv_rev]
+      _ = f i * (f j)⁻¹ := by
+            rw [mul_assoc, mul_assoc, mul_inv_cancel₀ hc]
+            ring
+
 end CRPCRD.Omnidirectional
