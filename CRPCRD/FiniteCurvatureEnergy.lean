@@ -1020,7 +1020,6 @@ theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_balance_additi
   have hright :=
     finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_exact_balance
       D k n τ η coupling curvature source hupdate hkn
-  dsimp [ledger] at *
   linarith
 
 
