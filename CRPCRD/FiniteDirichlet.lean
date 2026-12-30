@@ -648,8 +648,6 @@ theorem finiteDirectionalDirichletForm_affine_mixture_identity
           ← Finset.mul_sum]
 
 
-end CRPCRD.Omnidirectional
-
 /-- Strict convexity of the finite directional Dirichlet energy along
 a genuine affine interpolation. With strictly positive directed edge
 weights on the complete finite graph, two profiles whose difference
@@ -688,3 +686,6 @@ theorem finiteDirectionalDirichletForm_affine_mixture_strict
   have hidentity :=
     finiteDirectionalDirichletForm_affine_mixture_identity w f g t
   nlinarith
+
+
+end CRPCRD.Omnidirectional
