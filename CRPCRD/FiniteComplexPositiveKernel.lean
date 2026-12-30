@@ -638,6 +638,57 @@ theorem finiteWeightedSamplePositiveKernelChain_kernel_eq_product_sample
               FiniteNonnegativeWeights N) i j
       rw [finiteWeightedSampleKernel_compose]
 
+/--
+An entry of a finitely sampled positive kernel survives exactly when
+the original entry is nonzero and the cumulative sampling weight is
+strictly positive at both endpoint coordinates. Thus the finite chain
+has an exact support criterion, not merely a trace-level criterion.
+
+**Assumptions:** a finite Hermitian positive-semidefinite kernel and
+a finite list of coordinatewise nonnegative sampling profiles. The
+list may be empty and individual weights may vanish.
+-/
+theorem finiteWeightedSamplePositiveKernelChain_entry_ne_zero_iff
+    {N : ℕ} (K : FiniteComplexPositiveKernel N)
+    (weights : List (FiniteNonnegativeWeights N))
+    (i j : Fin N) :
+    (finiteWeightedSamplePositiveKernelChain K weights).kernel i j ≠ 0 ↔
+      K.kernel i j ≠ 0 ∧
+        0 < (weights.map (fun w => w.value i)).prod ∧
+        0 < (weights.map (fun w => w.value j)).prod := by
+  rw [finiteWeightedSamplePositiveKernelChain_kernel_eq_product_sample]
+  simp only [finiteWeightedSampleKernel]
+  have hprod_nonneg (x : Fin N) :
+      0 ≤ (weights.map (fun w => w.value x)).prod := by
+    induction weights with
+    | nil => simp
+    | cons w ws ih =>
+        simp only [List.map_cons, List.prod_cons]
+        exact mul_nonneg (w.nonneg x) ih
+  constructor
+  · intro h
+    have hpi : (weights.map (fun w => w.value i)).prod ≠ 0 := by
+      intro hz
+      apply h
+      simp [hz]
+    have hpj : (weights.map (fun w => w.value j)).prod ≠ 0 := by
+      intro hz
+      apply h
+      simp [hz]
+    have hK : K.kernel i j ≠ 0 := by
+      intro hzero
+      apply h
+      simp [hzero]
+    exact ⟨hK,
+      lt_of_le_of_ne (hprod_nonneg i) (Ne.symm hpi),
+      lt_of_le_of_ne (hprod_nonneg j) (Ne.symm hpj)⟩
+  · rintro ⟨hK, hpi, hpj⟩
+    have hi : (Real.sqrt ((weights.map (fun w => w.value i)).prod) : ℂ) ≠ 0 := by
+      exact_mod_cast (ne_of_gt (Real.sqrt_pos.2 hpi))
+    have hj : (Real.sqrt ((weights.map (fun w => w.value j)).prod) : ℂ) ≠ 0 := by
+      exact_mod_cast (ne_of_gt (Real.sqrt_pos.2 hpj))
+    exact mul_ne_zero (mul_ne_zero hi hK) hj
+
 /-- The trace after any finite sequence of nonnegative diagonal
 samplings is the original diagonal trace weighted by the coordinatewise
 product of all sampling profiles.
