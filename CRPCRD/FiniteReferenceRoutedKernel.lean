@@ -570,4 +570,40 @@ theorem finiteTransportedRelationalAmplitude_gauge_invariant
 
 end
 
+
+/-- The total diagonal population (finite trace) of a weighted
+reference-routed kernel transforms by the endpoint-wise squared
+magnitudes of arbitrary route rescalings. This aggregates the local
+diagonal scaling law into an exact global population balance.
+
+**Assumptions:** finite endpoint and feature sets, arbitrary complex
+features and route factors, and nonnegative sampling weights. No
+normalization or unit-modulus condition is imposed on the route
+factors. -/
+theorem finiteWeightedReferenceRoutedKernel_trace_route_scale
+    {N M : ℕ} (φ : Fin N → Fin M → ℂ)
+    (τ ρ : Fin N → ℂ) (w : FiniteNonnegativeWeights N) :
+    (∑ i,
+      finiteWeightedSampleKernel
+        (finiteReferenceRoutedKernel φ (fun k => ρ k * τ k)) w i i) =
+    ∑ i, (Complex.normSq (ρ i) : ℂ) *
+      finiteWeightedSampleKernel
+        (finiteReferenceRoutedKernel φ τ) w i i := by
+  classical
+  apply Finset.sum_congr rfl
+  intro i hi
+  rw [finiteWeightedReferenceRoutedKernel_path_change
+    φ τ ρ w i i]
+  calc
+    star (ρ i) *
+        finiteWeightedSampleKernel
+          (finiteReferenceRoutedKernel φ τ) w i i * ρ i =
+      (star (ρ i) * ρ i) *
+        finiteWeightedSampleKernel
+          (finiteReferenceRoutedKernel φ τ) w i i := by ring
+    _ = (Complex.normSq (ρ i) : ℂ) *
+        finiteWeightedSampleKernel
+          (finiteReferenceRoutedKernel φ τ) w i i := by
+            rw [routedStarMul_eq_normSq]
+
 end CRPCRD.Omnidirectional
