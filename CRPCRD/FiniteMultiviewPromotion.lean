@@ -115,6 +115,33 @@ theorem finiteMultiviewObjective_simultaneous_translation_invariant_gap
     abel
   rw [herror]
 
+
+/-- Under a self-adjoint information operator and the translated
+normal equation, simultaneous translation of the candidate and
+right-hand side changes the objective by an explicit constant
+independent of the candidate. This is the exact affine covariance
+law underlying translation invariance of objective gaps.
+
+**Assumptions:** a self-adjoint finite-dimensional information
+operator, a normal-equation solution H x₀ = b, and an arbitrary
+translation c. No positivity or coercivity is required. -/
+theorem finiteMultiviewObjective_simultaneous_translation_exact
+    (H : Vec3 →ₗ[ℝ] Vec3) (b x₀ x c : Vec3)
+    (hself : ∀ u v, dot3 (H u) v = dot3 u (H v))
+    (hnormal : H x₀ = b) :
+    finiteMultiviewObjective H (b + H c) (x + c) =
+      finiteMultiviewObjective H b x -
+        dot3 (H c) c - 2 * dot3 b c := by
+  have hcross : dot3 (H x) c = dot3 (H c) x := by
+    calc
+      dot3 (H x) c = dot3 x (H c) := hself x c
+      _ = dot3 (H c) x := multiview_dot3_comm x (H c)
+  unfold finiteMultiviewObjective
+  rw [map_add]
+  simp only [multiview_dot3_add_left, multiview_dot3_add_right]
+  rw [hcross]
+  ring
+
 /-- Positive definiteness of H makes the normal-equation solution
 the unique minimizer of the finite multiview quadratic objective. -/
 theorem finiteMultiview_normal_equation_unique_minimizer
