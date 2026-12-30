@@ -1066,4 +1066,45 @@ theorem finiteWeightedSamplePositiveKernelChain_trace_le_pow
           ring
 
 
+/-- The order of finitely many nonnegative diagonal samplings does
+not affect the resulting positive kernel. This follows from the
+commutativity of coordinatewise multiplication, and holds even when
+some sampling weights vanish.
+
+**Assumptions:** a finite Hermitian positive-semidefinite kernel,
+two finite lists of nonnegative sampling profiles, and a permutation
+equivalence between the lists. -/
+theorem finiteWeightedSamplePositiveKernelChain_kernel_permutation_invariant
+    {N : ℕ} (K : FiniteComplexPositiveKernel N)
+    (weights weights' : List (FiniteNonnegativeWeights N))
+    (hperm : weights.Perm weights') :
+    (finiteWeightedSamplePositiveKernelChain K weights).kernel =
+      (finiteWeightedSamplePositiveKernelChain K weights').kernel := by
+  have hprofile :
+      ({ value := fun i => (weights.map (fun w => w.value i)).prod
+         nonneg := by
+           intro i
+           induction weights with
+           | nil => simp
+           | cons w ws ih =>
+               simp only [List.map_cons, List.prod_cons]
+               exact mul_nonneg (w.nonneg i) ih } :
+        FiniteNonnegativeWeights N) =
+      ({ value := fun i => (weights'.map (fun w => w.value i)).prod
+         nonneg := by
+           intro i
+           induction weights' with
+           | nil => simp
+           | cons w ws ih =>
+               simp only [List.map_cons, List.prod_cons]
+               exact mul_nonneg (w.nonneg i) ih } :
+        FiniteNonnegativeWeights N) := by
+    apply FiniteNonnegativeWeights.ext
+    funext i
+    exact (hperm.map (fun w => w.value i)).prod_eq
+  rw [finiteWeightedSamplePositiveKernelChain_kernel_eq_product_sample,
+    finiteWeightedSamplePositiveKernelChain_kernel_eq_product_sample,
+    hprofile]
+
+
 end CRPCRD.Omnidirectional
