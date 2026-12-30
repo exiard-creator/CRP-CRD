@@ -1017,7 +1017,7 @@ integration-by-parts identity.
 **Assumptions:** a finite vertex type, a Hermitian complex coupling
 matrix, an arbitrary complex amplitude, a real test function, and a
 finite vertex region. -/
-theorem finiteQuantumDensityRate_region_weighted_test_function_integration_by_parts
+theorem finiteQuantumDensityRate_region_zeroExtended_test_function_pairing
     {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ)
     (hH : ∀ i j, H j i = star (H i j))
     (φ : Fin n → ℝ) (S : Finset (Fin n)) :
