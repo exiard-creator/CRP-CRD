@@ -1064,4 +1064,51 @@ theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_energy_eq_iff_
   constructor <;> intro h <;> linarith [hledger]
 
 
+/-- A fully time-varying forced explicit-Euler curvature trajectory
+conserves its energy at every pair of times if and only if the exact
+local energy ledger vanishes at every update. The criterion separates
+global conservation from cancellations that could otherwise occur
+only after summing several steps.
+
+**Assumptions:** real inner-product spaces with the specified
+curvature/codifferential adjunction; arbitrary time-dependent real
+step sizes, damping parameters, and source couplings; and an
+explicit-Euler trajectory. No sign, spectral-gap, or small-step
+assumption is imposed. -/
+theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_global_constant_iff_each_step_balance_zero
+    {A F : Type*}
+    [NormedAddCommGroup A] [InnerProductSpace ℝ A]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    (D : FiniteCurvatureAdjunction A F)
+    (τ η coupling : ℕ → ℝ)
+    (curvature : ℕ → F) (source : ℕ → A)
+    (hupdate : ∀ k,
+      curvature (k + 1) =
+        curvature k + τ k •
+          D.d (finiteConnectionVelocity D (η k) (coupling k)
+            (curvature k) (source k))) :
+    (∀ m n, m ≤ n → ‖curvature n‖ ^ 2 = ‖curvature m‖ ^ 2) ↔
+      (∀ k,
+        2 * τ k *
+            (-(η k) * ‖D.codifferential (curvature k)‖ ^ 2 +
+              coupling k *
+                (inner (D.codifferential (curvature k)) (source k) : ℝ)) +
+          (τ k) ^ 2 *
+            ‖D.d (finiteConnectionVelocity D (η k) (coupling k)
+              (curvature k) (source k))‖ ^ 2 = 0) := by
+  constructor
+  · intro hglobal k
+    have hstep :=
+      (finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_energy_eq_iff_balance_zero
+        D k (k + 1) τ η coupling curvature source hupdate
+        (Nat.le_succ k)).mp (hglobal k (k + 1) (Nat.le_succ k))
+    simpa [Nat.add_sub_cancel_left] using hstep
+  · intro hlocal m n hmn
+    have hledger :=
+      (finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_energy_eq_iff_balance_zero
+        D m n τ η coupling curvature source hupdate hmn).mpr
+        (Finset.sum_eq_zero fun j hj => hlocal (m + j))
+    exact hledger
+
+
 end CRPCRD
