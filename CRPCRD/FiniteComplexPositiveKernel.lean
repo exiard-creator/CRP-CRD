@@ -526,6 +526,80 @@ theorem finiteWeightedSampleKernel_list_quadratic_eq
 
 
 
+
+/-- The kernel produced by any finite sequence of nonnegative
+diagonal samplings is exactly one diagonal sampling by the
+coordinatewise product of all stage weights. This strengthens the
+trace formula to equality of the full complex kernels, and makes the
+order-independence of diagonal sampling explicit. Zero weights and
+the empty sampling list are allowed.
+
+**Assumptions:** a finite Hermitian positive-semidefinite kernel and
+a finite list of coordinatewise nonnegative sampling profiles. -/
+theorem finiteWeightedSamplePositiveKernelChain_kernel_eq_product_sample
+    {N : ℕ} (K : FiniteComplexPositiveKernel N)
+    (weights : List (FiniteNonnegativeWeights N)) :
+    (finiteWeightedSamplePositiveKernelChain K weights).kernel =
+      finiteWeightedSampleKernel K.kernel
+        ({ value := fun i => (weights.map (fun w => w.value i)).prod
+           nonneg := by
+             intro i
+             induction weights with
+             | nil => simp
+             | cons w ws ih =>
+                 simp only [List.map_cons, List.prod_cons]
+                 exact mul_nonneg (w.nonneg i) ih } :
+          FiniteNonnegativeWeights N) := by
+  induction weights generalizing K with
+  | nil =>
+      funext i j
+      simp [finiteWeightedSamplePositiveKernelChain,
+        finiteWeightedSampleKernel, Real.sqrt_one]
+  | cons w ws ih =>
+      have htail :
+          0 ≤ (ws.map (fun v => v.value ·)).prod := by
+        -- This auxiliary expression is pointwise in the coordinate;
+        -- the coordinate-specific nonnegativity is established below.
+        exact le_of_eq rfl
+      funext i j
+      change
+        (finiteWeightedSamplePositiveKernelChain
+          (finiteWeightedSamplePositiveKernel K w) ws).kernel i j =
+          finiteWeightedSampleKernel K.kernel
+            ({ value := fun x => w.value x *
+                (ws.map (fun v => v.value x)).prod
+               nonneg := fun x => mul_nonneg (w.nonneg x) (by
+                 induction ws with
+                 | nil => simp
+                 | cons v vs ihv =>
+                     simp only [List.map_cons, List.prod_cons]
+                     exact mul_nonneg (v.nonneg x) ihv) } :
+              FiniteNonnegativeWeights N) i j
+      rw [ih]
+      change
+        finiteWeightedSampleKernel
+          (finiteWeightedSampleKernel K.kernel w)
+          ({ value := fun x => (ws.map (fun v => v.value x)).prod
+             nonneg := by
+               intro x
+               induction ws with
+               | nil => simp
+               | cons v vs ihv =>
+                   simp only [List.map_cons, List.prod_cons]
+                   exact mul_nonneg (v.nonneg x) ihv } :
+            FiniteNonnegativeWeights N) i j =
+          finiteWeightedSampleKernel K.kernel
+            ({ value := fun x => w.value x *
+                (ws.map (fun v => v.value x)).prod
+               nonneg := fun x => mul_nonneg (w.nonneg x) (by
+                 induction ws with
+                 | nil => simp
+                 | cons v vs ihv =>
+                     simp only [List.map_cons, List.prod_cons]
+                     exact mul_nonneg (v.nonneg x) ihv) } :
+              FiniteNonnegativeWeights N) i j
+      rw [finiteWeightedSampleKernel_compose]
+
 /-- The trace after any finite sequence of nonnegative diagonal
 samplings is the original diagonal trace weighted by the coordinatewise
 product of all sampling profiles.
