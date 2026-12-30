@@ -618,4 +618,37 @@ theorem finiteMultiview_global_minimizer_unique_iff_positive_definite
       linarith
 
 
+/-- A zero normal-equation residual identifies the exact finite
+multiview reconstruction whenever the information operator is
+coercive. This gives a converse to the forward fact that the exact
+solution has zero residual.
+
+**Assumptions:** a finite three-dimensional real coordinate space,
+a coercivity constant m > 0 satisfying
+m‖e‖² ≤ ⟨He,e⟩ for every error vector, and a reference solution
+H xstar = b. Self-adjointness is not needed for this residual
+identifiability statement. -/
+theorem finiteMultiview_normal_equation_residual_zero_iff_exact_reconstruction
+    (H : Vec3 →ₗ[ℝ] Vec3) (b xstar x : Vec3)
+    (m : ℝ) (hm : 0 < m)
+    (hcoercive : ∀ e, m * normSq3 e ≤ dot3 (H e) e)
+    (hnormal : H xstar = b) :
+    H x = b ↔ x = xstar := by
+  constructor
+  · intro hres
+    have hbound :=
+      finiteMultiview_error_bound_squared
+        H b xstar x m hm hcoercive hnormal
+    have hreszero : normSq3 (H x - b) = 0 := by
+      rw [hres]
+      simp [normSq3, dot3]
+    have herrnonneg := multiview_normSq3_nonneg (x - xstar)
+    have herrzero : normSq3 (x - xstar) = 0 := by
+      nlinarith [sq_pos_of_pos hm]
+    have hdiffzero := (normSq3_eq_zero_iff (x - xstar)).mp herrzero
+    exact sub_eq_zero.mp hdiffzero
+  · intro hx
+    simpa [hx] using hnormal
+
+
 end CRPCRD.Omnidirectional
