@@ -3715,12 +3715,22 @@ theorem finiteModeRetainedEnergy_heat_monotone_all_profiles_iff
           finiteModeRetainedEnergy eigenvalue
               (finiteModeHeatEvolution κ 0 eigenvalue g) P =
             eigenvalue i := by
-        simp [finiteModeRetainedEnergy, finiteModeHeatEvolution, g, hPi]
+        simp only [finiteModeRetainedEnergy, finiteModeHeatEvolution, g]
+        rw [Finset.sum_eq_single i]
+        · simp [hPi]
+        · intro b _ hb
+          simp [hb]
+        · simp
       have hone :
           finiteModeRetainedEnergy eigenvalue
               (finiteModeHeatEvolution κ 1 eigenvalue g) P =
             eigenvalue i * (Real.exp (-κ * eigenvalue i)) ^ 2 := by
-        simp [finiteModeRetainedEnergy, finiteModeHeatEvolution, g, hPi]
+        simp only [finiteModeRetainedEnergy, finiteModeHeatEvolution, g]
+        rw [Finset.sum_eq_single i]
+        · simp [hPi]
+        · intro b _ hb
+          simp [hb]
+        · simp
       have hbad := hmono g 0 1 (by norm_num)
       rw [hzero, hone] at hbad
       by_cases heigpos : 0 < eigenvalue i
