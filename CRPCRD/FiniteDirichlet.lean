@@ -359,7 +359,6 @@ theorem finiteDirectionalDirichletForm_polarization_identity
         2 * (∑ i, ∑ j,
           w i j * (f i - f j) * (g i - g j)) := by
             simp only [Finset.sum_add_distrib, Finset.mul_sum]
-            ring
 
 
 
