@@ -668,4 +668,41 @@ theorem finiteCovariantCirculationFrom_perturbation_strict_iff_exists_negative_l
     linarith
 
 
+/-- Global monotonicity of the perturbed finite covariant circulation
+on every sampled interval is equivalent to nonpositivity of each
+edgewise phase/connection imbalance. The forward implication uses
+one-edge intervals; the reverse implication sums the local defects
+over an arbitrary interval.
+
+**Assumptions:** arbitrary real constants and phase, connection,
+and perturbation profiles on the natural-number path. No nonzero-mass,
+sign, periodicity, or endpoint-balance assumption is required. -/
+theorem finiteCovariantCirculationFrom_perturbation_nonincreasing_all_intervals_iff_pointwise_nonpositive
+    (hbar mass : ℝ) (θ A δ B : ℕ → ℝ) :
+    (∀ start length,
+      finiteCovariantCirculationFrom hbar mass
+          (fun i => θ i + δ i)
+          (fun i => A i + B i) start length ≤
+        finiteCovariantCirculationFrom hbar mass θ A start length) ↔
+      (∀ i, (hbar / mass) *
+        (δ (i + 1) - δ i) - B i ≤ 0) := by
+  constructor
+  · intro hglobal i
+    have hstep := hglobal i 1
+    rw [finiteCovariantCirculationFrom_perturbation_response_eq_sum_local_defect]
+      at hstep
+    simpa using hstep
+  · intro hpoint start length
+    rw [finiteCovariantCirculationFrom_perturbation_response_eq_sum_local_defect]
+    have hsum :
+        (∑ i ∈ Finset.range length,
+          ((hbar / mass) *
+            (δ (start + i + 1) - δ (start + i)) -
+              B (start + i))) ≤ 0 := by
+      apply Finset.sum_nonpos
+      intro i hi
+      exact hpoint (start + i)
+    linarith
+
+
 end CRPCRD
