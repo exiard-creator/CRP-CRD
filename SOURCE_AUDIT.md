@@ -108,7 +108,7 @@
 | 三次元閉包 19.2 | PurePowerClosureAndFermatBoundary.lean / fermat_alone_no_spatial_dimension_upper_bound | 一般 | Fermat方程式の記述と次元パラメータの独立性 | 証明済み | 論理的な非含意の形式化 |
 | 三次元閉包 20.2 | FiniteProposition20_2SevenDimensional.lean, FiniteHodgeDegree.lean, Minimality.lean / finiteProposition20_2_seven_dimensional_conditional_exclusion, minimal_hodge_return_excludes_seven | 有限版＋一般次数計算 | 最小プリミティブ条件、n≥2、Hodge補次数 | 一部 | 条件付き次数排除。自然性分類の完全証明ではない |
 | 三次元閉包 20.4 | — / — | 未形式化 | — | 未着手 | 対応するLean定理なし |
-| 三次元閉包 22.2 | FiniteTransverseShear.lean, FiniteOneCoordinateShear.lean / finiteTransverseShear_log_current, finiteOneCoordinateShear_eq_zero | 有限版 | 有限3次元ベクトル、密度・位相勾配 | 一部 | 勾配候補の有限座標代数のみ |
+| 三次元閉包 22.2 | FiniteTransverseShear.lean, FiniteOneCoordinateShear.lean / finiteTransverseShear_log_current, finiteTransverseShear_normSq_lagrange（未検証）, finiteOneCoordinateShear_eq_zero | 有限版 | 有限3次元ベクトル、密度・位相勾配 | 一部 | 勾配候補の有限座標代数のみ |
 | 三次元閉包 22.4 | FiniteGaugeCovariantDerivative.lean, FiniteTransverseShear.lean / finiteCovariantDifference_gauge_covariant, finiteTransverseShear_log_current | 有限版 | 有限リンク接続、同時ゲージ変換 | 一部 | 有限差分のゲージ共変性。連続1形式の極座標分解は未形式化 |
 | 三次元閉包 22.5 | FiniteGaugeCovariantDerivative.lean / finiteCovariantFieldDerivativeWedge_gauge_invariant, finiteCovariantDifference_gauge_covariant | 有限版 | 有限リンク接続、複素場、単位位相ゲージ変換 | 一部 | 離散リンク変数モデル。多様体上のHodge出力は未構成 |
 | 三次元閉包 22.6 | FiniteTransverseShear.lean / finiteTransverseShear_zero_iff_parallel, finiteTransverseShear_degenerate_iff_cs_equality | 有限版 | ℝ³、係数非零、密度・位相勾配 | 証明済み | 有限ベクトル外積の退化条件 |
