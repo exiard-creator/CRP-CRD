@@ -394,7 +394,7 @@ theorem finiteWeightedReferenceRoutedKernel_bilinear_readout_covariant
   intro j hj
   rw [finiteWeightedReferenceRoutedKernel_path_change
     φ τ ρ w i j]
-  simp only [star_div, star_star]
+
   field_simp [hρ i, hρ j]
   <;> ring
 
