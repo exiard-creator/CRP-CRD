@@ -978,6 +978,7 @@ theorem finiteComplexRelationalDirichlet_real_imag_decomposition
   have hnorm (z : ℂ) :
       Complex.normSq z = z.re ^ 2 + z.im ^ 2 := by
     simp [Complex.normSq]
+    ring
   have hsum :
       (∑ i, ∑ j,
         W i j * Complex.normSq (ψ i - ψ j)) =
@@ -997,6 +998,7 @@ theorem finiteComplexRelationalDirichlet_real_imag_decomposition
               intro j hj
               rw [hnorm]
               simp only [Complex.sub_re, Complex.sub_im]
+              ring
       _ = (∑ i, ∑ j,
             W i j * ((ψ i).re - (ψ j).re) ^ 2) +
           (∑ i, ∑ j,
