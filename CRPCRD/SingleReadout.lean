@@ -246,4 +246,50 @@ theorem realScalarLinearMap_kernel_complement_decomposition
   · abel
 
 
+/--
+The state space is linearly equivalent to the product of the invisible
+kernel and one real observable coordinate. Thus the kernel decomposition
+is a genuine direct-product splitting, not only an existential
+representation of each state.
+
+**Assumptions:** a real vector space, a real-linear scalar readout, and
+one vector whose readout is nonzero. No finite-dimensionality or inner
+product assumption is required.
+-/
+noncomputable def realScalarLinearMap_kernel_product_equiv
+    {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (B : V →ₗ[ℝ] ℝ) (x : V) (hx : B x ≠ 0) :
+    (LinearMap.ker B × ℝ) ≃ₗ[ℝ] V := by
+  let F : (LinearMap.ker B × ℝ) →ₗ[ℝ] V :=
+    { toFun := fun p => (p.1 : V) + p.2 • x
+      map_add' := by
+        intro a b
+        simp only [Prod.fst_add, Prod.snd_add, Subtype.coe_add, add_smul]
+        abel
+      map_smul' := by
+        intro c a
+        simp only [Prod.fst_smul, Prod.snd_smul, Subtype.coe_smul,
+          smul_add, mul_smul] }
+  have hF_inj : Function.Injective F := by
+    intro a b hab
+    have hmul : a.2 * B x = b.2 * B x := by
+      simpa [F, map_add, map_smul, smul_eq_mul,
+        a.1.property, b.1.property] using congrArg B hab
+    have hscalar : a.2 = b.2 := mul_right_cancel₀ hx hmul
+    have hkernel : (a.1 : V) = (b.1 : V) := by
+      have h := hab
+      change (a.1 : V) + a.2 • x = (b.1 : V) + b.2 • x at h
+      rw [hscalar] at h
+      exact add_right_cancel h
+    exact Prod.ext (Subtype.ext hkernel) hscalar
+  have hF_surj : Function.Surjective F := by
+    intro v
+    obtain ⟨k, hk, r, hr⟩ :=
+      realScalarLinearMap_kernel_complement_decomposition B x hx v
+    refine ⟨⟨⟨k, hk⟩, r⟩, ?_⟩
+    change (k : V) + r • x = v
+    exact hr.symm
+  exact LinearEquiv.ofBijective F ⟨hF_inj, hF_surj⟩
+
+
 end CRPCRD.Omnidirectional
