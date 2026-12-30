@@ -310,4 +310,108 @@ theorem finiteCutFlux_union_intersection
     ← finiteDivergence_sum_eq_cutFlux J hanti T]
   exact Finset.sum_union_inter
 
+
+/-- A weighted regional density-rate balance for any antisymmetric
+finite real edge current splits into a symmetric internal-edge
+difference pairing and the outward flux to the complement. This is
+the graph-theoretic identity underlying the Hermitian quantum
+specialization, but it requires only antisymmetry of the current.
+
+**Assumptions:** a finite vertex type, an arbitrary real edge current
+satisfying pairwise antisymmetry, a real vertex test function, and a
+finite vertex region. -/
+theorem finiteWeightedDensityDerivative_region_internal_edge_boundary_split
+    {n : ℕ} (J : Fin n → Fin n → ℝ)
+    (hanti : ∀ i j, J j i = -J i j)
+    (φ : Fin n → ℝ) (S : Finset (Fin n)) :
+    (∑ i ∈ S, φ i * finiteDensityDerivative J i) =
+      -(1 / 2 : ℝ) *
+        (∑ i ∈ S, ∑ j ∈ S, (φ i - φ j) * J i j) -
+      (∑ i ∈ S, φ i * (∑ j ∈ Sᶜ, J i j)) := by
+  classical
+  have hswap :
+      (∑ i ∈ S, ∑ j ∈ S, φ j * J i j) =
+        -(∑ i ∈ S, ∑ j ∈ S, φ i * J i j) := by
+    calc
+      (∑ i ∈ S, ∑ j ∈ S, φ j * J i j) =
+          ∑ j ∈ S, ∑ i ∈ S, φ j * J i j := by
+            rw [Finset.sum_comm]
+      _ = ∑ j ∈ S, ∑ i ∈ S, -(φ j * J j i) := by
+            apply Finset.sum_congr rfl
+            intro j hj
+            apply Finset.sum_congr rfl
+            intro i hi
+            rw [hanti j i]
+            ring
+      _ = -(∑ j ∈ S, ∑ i ∈ S, φ j * J j i) := by
+            simp only [Finset.sum_neg_distrib]
+      _ = -(∑ i ∈ S, ∑ j ∈ S, φ i * J i j) := by
+            rw [Finset.sum_comm]
+  have hdiff :
+      (∑ i ∈ S, ∑ j ∈ S, (φ i - φ j) * J i j) =
+        2 * (∑ i ∈ S, ∑ j ∈ S, φ i * J i j) := by
+    calc
+      (∑ i ∈ S, ∑ j ∈ S, (φ i - φ j) * J i j) =
+          (∑ i ∈ S, ∑ j ∈ S, φ i * J i j) -
+            (∑ i ∈ S, ∑ j ∈ S, φ j * J i j) := by
+              calc
+                (∑ i ∈ S, ∑ j ∈ S, (φ i - φ j) * J i j) =
+                    ∑ i ∈ S,
+                      ((∑ j ∈ S, φ i * J i j) -
+                        (∑ j ∈ S, φ j * J i j)) := by
+                  apply Finset.sum_congr rfl
+                  intro i hi
+                  calc
+                    (∑ j ∈ S, (φ i - φ j) * J i j) =
+                        ∑ j ∈ S, (φ i * J i j - φ j * J i j) := by
+                          apply Finset.sum_congr rfl
+                          intro j hj
+                          ring
+                    _ = _ := Finset.sum_sub_distrib
+                _ = _ := Finset.sum_sub_distrib
+      _ = (∑ i ∈ S, ∑ j ∈ S, φ i * J i j) -
+            -(∑ i ∈ S, ∑ j ∈ S, φ i * J i j) := by
+              rw [hswap]
+      _ = 2 * (∑ i ∈ S, ∑ j ∈ S, φ i * J i j) := by ring
+  have hinternal :
+      (∑ i ∈ S, φ i * (∑ j ∈ S, J i j)) =
+        (1 / 2 : ℝ) *
+          (∑ i ∈ S, ∑ j ∈ S, (φ i - φ j) * J i j) := by
+    have hmul :
+        (∑ i ∈ S, φ i * (∑ j ∈ S, J i j)) =
+          ∑ i ∈ S, ∑ j ∈ S, φ i * J i j := by
+      simp_rw [Finset.mul_sum]
+    rw [hmul, hdiff]
+    ring
+  have hsplit (i : Fin n) :
+      (∑ j, J i j) =
+        (∑ j ∈ S, J i j) + (∑ j ∈ Sᶜ, J i j) := by
+    simpa using
+      (Finset.sum_add_sum_compl
+        (s := S) (f := fun j => J i j)).symm
+  have hbase :
+      (∑ i ∈ S, φ i * finiteDensityDerivative J i) =
+        -(∑ i ∈ S, φ i * (∑ j ∈ S, J i j)) -
+          (∑ i ∈ S, φ i * (∑ j ∈ Sᶜ, J i j)) := by
+    calc
+      (∑ i ∈ S, φ i * finiteDensityDerivative J i) =
+          ∑ i ∈ S, -(φ i * (∑ j, J i j)) := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            simp [finiteDensityDerivative, finiteDivergence]
+            ring
+      _ = ∑ i ∈ S,
+            -(φ i *
+              ((∑ j ∈ S, J i j) + (∑ j ∈ Sᶜ, J i j))) := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            rw [hsplit i]
+      _ = -(∑ i ∈ S, φ i * (∑ j ∈ S, J i j)) -
+            (∑ i ∈ S, φ i * (∑ j ∈ Sᶜ, J i j)) := by
+            simp only [mul_add, neg_add, Finset.sum_add_distrib,
+              Finset.sum_neg_distrib]
+            ring
+  rw [hinternal] at hbase
+  simpa [neg_mul] using hbase
+
 end CRPCRD
