@@ -3491,7 +3491,11 @@ theorem finiteModeDirichletEnergy_heat_strict_iff_exists_active_nonzero_mode
   · intro hdec
     by_contra hactive
     push_neg at hactive
-    have hzero : ∀ i, eigenvalue i = 0 ∨ f i = 0 := hactive
+    have hzero : ∀ i, eigenvalue i = 0 ∨ f i = 0 := by
+      intro i
+      by_cases heigi : eigenvalue i = 0
+      · exact Or.inl heigi
+      · exact Or.inr (hactive i heigi)
     have hleft :
         finiteModeDirichletEnergy eigenvalue
             (finiteModeHeatEvolution κ t₂ eigenvalue f) = 0 := by
