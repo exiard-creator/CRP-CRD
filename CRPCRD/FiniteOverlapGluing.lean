@@ -291,6 +291,5 @@ theorem finiteTransitionCocycle_pointwise_product_factorization
         (f i * k i) * ((f j)⁻¹ * (k j)⁻¹) := by ring
     _ = (f i * k i) * ((f j * k j)⁻¹) := by
       field_simp [hf0 j, hk0 j]
-      ring
 
 end CRPCRD.Omnidirectional
