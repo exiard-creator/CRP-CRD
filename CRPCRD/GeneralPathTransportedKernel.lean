@@ -141,25 +141,22 @@ theorem groupTransportedKernel_cancel_internal_spur
     (g : V → V → G)
     (hinv : ∀ i j, g j i = (g i j)⁻¹)
     (ψ : V → G) (start : V)
-    (prefix suffix : List V) (next : V) :
+    (pre suffix : List V) (next : V) :
     groupTransportedKernel g ψ start
-      ((prefix ++ [next, (pathTransport g start prefix).2]) ++ suffix) =
-    groupTransportedKernel g ψ start (prefix ++ suffix) := by
-  let p := pathTransport g start prefix
-  have hspur :
-      pathTransport g p.2 [next, p.2] = (1, p.2) := by
-    apply Prod.ext
-    · exact pathTransport_edge_roundtrip g hinv p.2 next
-    · rfl
-  have hprefix :
-      pathTransport g start (prefix ++ [next, p.2]) = p := by
-    rw [pathTransport_append, hspur]
-    simp [p]
-  have hpath :
-      pathTransport g start ((prefix ++ [next, p.2]) ++ suffix) =
-        pathTransport g start (prefix ++ suffix) := by
-    rw [pathTransport_append, pathTransport_append, hprefix]
-  unfold groupTransportedKernel
-  rw [hpath]
+      ((pre ++ [next, (pathTransport g start pre).2]) ++ suffix) =
+    groupTransportedKernel g ψ start (pre ++ suffix) := by
+  have hpre :
+      pathTransport g start
+          (pre ++ [next, (pathTransport g start pre).2]) =
+        pathTransport g start pre := by
+    rw [pathTransport_append]
+    dsimp
+    rw [pathTransport_edge_roundtrip g hinv
+      (pathTransport g start pre).2 next]
+    simp only [one_mul]
+    rfl
+  rw [groupTransportedKernel_append, hpre,
+    groupTransportedKernel_cancel_endpoint_spur g hinv ψ start pre next,
+    ← groupTransportedKernel_append]
 
 end CRPCRD.Omnidirectional
