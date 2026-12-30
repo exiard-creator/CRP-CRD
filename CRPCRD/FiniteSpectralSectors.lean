@@ -2816,4 +2816,29 @@ theorem finiteModeDirichletEnergy_heat_loss_eq_modal_sum
   simp only [finiteModeHeatEvolution, mul_pow]
   ring
 
+
+/-- Additive cocycle law for finite spectral heat-energy dissipation.
+For any three times, the energy lost between the first and last time
+is exactly the sum of the losses on the two adjacent intervals. The
+identity does not require the times to be ordered or the damping and
+spectral values to have a particular sign.
+
+**Assumptions:** a finite coordinate type and arbitrary real damping,
+three real times, spectral values, and initial amplitudes. -/
+theorem finiteModeDirichletEnergy_heat_loss_cocycle
+    {n : ℕ} (κ s t u : ℝ) (eigenvalue f : Fin n → ℝ) :
+    (finiteModeDirichletEnergy eigenvalue
+        (finiteModeHeatEvolution κ s eigenvalue f) -
+      finiteModeDirichletEnergy eigenvalue
+        (finiteModeHeatEvolution κ u eigenvalue f)) =
+      (finiteModeDirichletEnergy eigenvalue
+          (finiteModeHeatEvolution κ s eigenvalue f) -
+        finiteModeDirichletEnergy eigenvalue
+          (finiteModeHeatEvolution κ t eigenvalue f)) +
+      (finiteModeDirichletEnergy eigenvalue
+          (finiteModeHeatEvolution κ t eigenvalue f) -
+        finiteModeDirichletEnergy eigenvalue
+          (finiteModeHeatEvolution κ u eigenvalue f)) := by
+  ring
+
 end CRPCRD.Omnidirectional
