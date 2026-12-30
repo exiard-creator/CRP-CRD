@@ -921,8 +921,8 @@ mass. Thus the identity does not require the ensemble coefficients
 themselves to sum to one.
 
 **Assumptions:** finite vertex and ensemble types, arbitrary real
-directed edge weights and real profiles, nonnegative ensemble
-coefficients, and strictly positive total coefficient mass. No
+directed edge weights, real profiles, and arbitrary real ensemble
+coefficients with strictly positive total coefficient mass. No
 symmetry, connectivity, or sign condition on the edge weights is
 required. -/
 theorem finiteDirectionalDirichletForm_unnormalized_weighted_ensemble_variance_decomposition
