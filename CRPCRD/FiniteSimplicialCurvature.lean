@@ -139,4 +139,25 @@ theorem discreteFanCurvature_gauge_invariant
           ring
 
 
+/-- Appending one boundary edge to a finite fan adds exactly the
+triangle swept out by that edge and the fan anchor. This is the
+finite subdivision/concatenation law for oriented fan curvature. -/
+theorem discreteFanCurvature_append_triangle
+    {V : Type*} (A : DiscreteConnection V) (anchor : V)
+    (xs : List V) (u v : V) :
+    discreteFanCurvature A anchor (xs ++ [u, v]) =
+      discreteFanCurvature A anchor (xs ++ [u]) +
+        discreteTriangleCurvature A anchor u v := by
+  induction xs with
+  | nil =>
+      simp [discreteFanCurvature]
+  | cons x xs ih =>
+      cases xs with
+      | nil =>
+          simp [discreteFanCurvature]
+      | cons y rest =>
+          simp only [List.cons_append, discreteFanCurvature]
+          rw [ih]
+
+
 end CRPCRD.Omnidirectional
