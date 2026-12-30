@@ -1286,7 +1286,7 @@ theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_energy_strict_
       exact (ne_of_lt (by simpa [balance] using hkneg)) hkzero
     have hsumlt : (∑ j in Finset.range (n - m), balance (m + j)) < 0 := by
       have hsumle := Finset.sum_nonpos hnonpos
-      exact lt_of_le_of_ne hsumle (Ne.symm hsum_ne)
+      exact lt_of_le_of_ne hsumle hsum_ne
     rw [hledger]
     linarith
 
