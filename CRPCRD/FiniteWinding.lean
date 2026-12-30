@@ -494,6 +494,69 @@ theorem finiteCovariantCirculationFrom_perturbation_response_split
   simp only [Nat.add_assoc]
   ring
 
+
+/-- Independent phase and connection perturbations preserve covariant
+circulation on every finite interval if and only if their local
+increments balance at every edge. Thus the interval response identity
+has a pointwise converse: invariance on all intervals is equivalent
+to cancellation of the phase-gradient perturbation by the connection
+perturbation edge by edge.
+
+**Assumptions:** arbitrary real constants and phase, connection, and
+perturbation profiles on the natural-number path. No nonzero-mass,
+sign, periodicity, or endpoint-balance assumption is required. -/
+theorem finiteCovariantCirculationFrom_perturbation_invariant_all_intervals_iff_pointwise_balance
+    (hbar mass : ℝ) (θ A δ B : ℕ → ℝ) :
+    (∀ start length,
+      finiteCovariantCirculationFrom hbar mass
+          (fun i => θ i + δ i)
+          (fun i => A i + B i) start length =
+        finiteCovariantCirculationFrom hbar mass θ A start length) ↔
+      (∀ i, B i =
+        (hbar / mass) * (δ (i + 1) - δ i)) := by
+  constructor
+  · intro hinvariant i
+    have hresponse :=
+      finiteCovariantCirculationFrom_perturbation_response
+        hbar mass θ A δ B i 1
+    have hlocal := hinvariant i 1
+    rw [hlocal] at hresponse
+    simp [finiteConnectionIncrementSumFrom] at hresponse
+    linarith
+  · intro hpoint start length
+    have hsum :
+        finiteConnectionIncrementSumFrom B start length =
+          (hbar / mass) *
+            (δ (start + length) - δ start) := by
+      calc
+        finiteConnectionIncrementSumFrom B start length =
+            ∑ i ∈ Finset.range length,
+              ((hbar / mass) *
+                (δ (start + i + 1) - δ (start + i))) := by
+          unfold finiteConnectionIncrementSumFrom
+          apply Finset.sum_congr rfl
+          intro i hi
+          simpa [Nat.add_assoc] using hpoint (start + i)
+        _ = (hbar / mass) *
+              finitePhaseIncrementSumFrom δ start length := by
+          simp only [finitePhaseIncrementSumFrom]
+          rw [← Finset.mul_sum]
+        _ = (hbar / mass) *
+              (δ (start + length) - δ start) := by
+          rw [finitePhaseIncrementSumFrom_eq_endpoint_difference]
+    calc
+      finiteCovariantCirculationFrom hbar mass
+          (fun i => θ i + δ i)
+          (fun i => A i + B i) start length =
+        finiteCovariantCirculationFrom hbar mass θ A start length +
+          (hbar / mass) * (δ (start + length) - δ start) -
+            finiteConnectionIncrementSumFrom B start length := by
+          exact finiteCovariantCirculationFrom_perturbation_response
+            hbar mass θ A δ B start length
+      _ = finiteCovariantCirculationFrom hbar mass θ A start length := by
+          rw [hsum]
+          ring
+
 end
 
 end CRPCRD
