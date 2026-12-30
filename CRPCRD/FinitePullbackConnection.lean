@@ -1313,4 +1313,35 @@ theorem discretePullbackConnection_comp_gauge
     discretePullbackConnection_comp, discretePullbackScalar_comp]
   rw [discretePullbackConnection_gauge]
 
+
+/-- Transporting a based closed loop to another vertex along an
+arbitrary finite path and returning along the reversed path preserves
+its U(1) holonomy. This is the finite abelian-holonomy form of
+basepoint-change invariance.
+
+**Assumptions:** an arbitrary vertex type, an antisymmetric real
+discrete connection, a finite path, and a loop closed at the endpoint
+of that path. -/
+theorem discretePathHolonomy_conjugate_loop_eq
+    {V : Type*} (A : DiscreteConnection V)
+    (hA : ∀ x y, A y x = -A x y)
+    (start : V) (path loop : List V)
+    (hloop :
+      discretePathEndpoint (discretePathEndpoint start path) loop =
+        discretePathEndpoint start path) :
+    discretePathHolonomy A start
+        (path ++ (loop ++ discretePathReverseVertices start path)) =
+      discretePathHolonomy A
+        (discretePathEndpoint start path) loop := by
+  rw [discretePathHolonomy_append, discretePathHolonomy_append, hloop]
+  rw [discretePathHolonomy_reverse_eq_inv A hA start path]
+  let p := discretePathHolonomy A start path
+  let l := discretePathHolonomy A
+    (discretePathEndpoint start path) loop
+  change p * (l * p⁻¹) = l
+  calc
+    p * (l * p⁻¹) = p * (p⁻¹ * l) := by rw [mul_comm l p⁻¹]
+    _ = (p * p⁻¹) * l := by rw [← mul_assoc]
+    _ = l := by rw [mul_inv_cancel, one_mul]
+
 end CRPCRD.Omnidirectional
