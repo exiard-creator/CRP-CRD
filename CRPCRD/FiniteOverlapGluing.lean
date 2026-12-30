@@ -184,7 +184,7 @@ theorem finiteTransitionCocycle_pointwise_product_factorization
   intro i j
   rw [finiteTransitionCocycle_is_coboundary g hgcomp hgun i j,
     finiteTransitionCocycle_is_coboundary h hhcomp hhun i j]
-  simp only [star_mul]
+  simp only [finiteReferenceFrameFactor, star_mul]
   ring
 
 end CRPCRD.Omnidirectional
