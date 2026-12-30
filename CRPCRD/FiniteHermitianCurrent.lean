@@ -404,8 +404,6 @@ theorem finiteQuantumDensityRate_eq_neg_boundaryFlux
         (finiteHermitianEdgeCurrent_antisymmetric H ψ hH) S
 
 
-/-- The Hermitian edge current crossing a region boundary changes
-sign when the region and its complement are exchanged. -/
 /-- A Hermitian finite region is pointwise stationary exactly when
 every subregion has zero boundary flux. The forward direction sums
 the vanishing density rates and applies the finite continuity balance;
@@ -445,6 +443,8 @@ theorem finiteQuantumDensityDerivative_region_pointwise_zero_iff_all_subregion_f
     linarith
 
 
+/-- The Hermitian edge current crossing a region boundary changes
+sign when the region and its complement are exchanged. -/
 theorem finiteHermitianCurrent_cutFlux_complement
     {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ)
     (hH : ∀ i j, H j i = star (H i j))
