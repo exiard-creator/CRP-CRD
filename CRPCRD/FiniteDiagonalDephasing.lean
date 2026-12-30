@@ -533,7 +533,8 @@ theorem finiteDiagonalReduction_pairwise_hilbertSchmidt_distance_eq_iff_offDiago
           Complex.normSq
             ((K a b - finiteDiagonalReduction K a b) -
               (L a b - finiteDiagonalReduction L a b))) = 0 := by
-      rw [← hpyth, ← hdiag]
+      have hbalance := hpyth
+      rw [← heq, hdiag] at hbalance
       linarith
     have hinner :
         Complex.normSq
@@ -596,7 +597,7 @@ theorem finiteDiagonalReduction_pairwise_hilbertSchmidt_distance_eq_iff_offDiago
           ∑ i, Complex.normSq (K i i - L i i) := hdiag
       _ = (∑ i, Complex.normSq (K i i - L i i)) + 0 := by simp
       _ = ∑ i, ∑ j, Complex.normSq (K i j - L i j) := by
-          rw [← hpyth, htail]
+          rw [hpyth, htail]
           ring
 
 end CRPCRD.Omnidirectional
