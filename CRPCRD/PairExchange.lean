@@ -469,4 +469,27 @@ theorem pairExchangeFlow_innerProduct_invariant
   nlinarith
 
 
+/-- Any finite schedule of pair-exchange phases is exactly equivalent
+to one exchange flow whose phase is the sum of the scheduled phases.
+This is a finite-composition law for an arbitrary list, rather than
+only a two-flow identity.
+
+**Assumptions:** an arbitrary finite list of real phases and an
+arbitrary initial vector in the real balance--contrast plane. -/
+theorem pairExchangeFlow_finite_phase_schedule
+    (phases : List ℝ) (x : RealPair) :
+    phases.foldr
+        (fun θ state => pairExchangeFlow 1 θ state) x =
+      pairExchangeFlow 1 phases.sum x := by
+  induction phases generalizing x with
+  | nil =>
+      simp [pairExchangeFlow, pairRotation]
+  | cons θ rest ih =>
+      simp only [List.foldr_cons, List.sum_cons]
+      rw [ih]
+      simpa using
+        (pairExchangeFlow_compose_as_single_phase
+          1 1 θ rest.sum x)
+
+
 end CRPCRD
