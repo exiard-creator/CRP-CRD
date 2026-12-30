@@ -108,11 +108,11 @@
 | 三次元閉包 19.2 | PurePowerClosureAndFermatBoundary.lean / fermat_alone_no_spatial_dimension_upper_bound | 一般 | Fermat方程式の記述と次元パラメータの独立性 | 証明済み | 論理的な非含意の形式化 |
 | 三次元閉包 20.2 | FiniteProposition20_2SevenDimensional.lean, FiniteHodgeDegree.lean, Minimality.lean / finiteProposition20_2_seven_dimensional_conditional_exclusion, minimal_hodge_return_excludes_seven | 有限版＋一般次数計算 | 最小プリミティブ条件、n≥2、Hodge補次数 | 一部 | 条件付き次数排除。自然性分類の完全証明ではない |
 | 三次元閉包 20.4 | — / — | 未形式化 | — | 未着手 | 対応するLean定理なし |
-| 三次元閉包 22.2 | FiniteTransverseShear.lean, FiniteOneCoordinateShear.lean / finiteTransverseShear_log_current, finiteTransverseShear_normSq_lagrange（修正後・未検証）, finiteOneCoordinateShear_eq_zero | 有限版 | 有限3次元ベクトル、密度・位相勾配 | 一部 | 有限3次元ベクトルの点ごとの方向代数に加え、横せん断ベクトルの二乗ノルムが密度勾配・位相速度のGram行列式に物理係数の二乗を掛けた値となる厳密なLagrange恒等式を形式化（新定理は未検証） |
+| 三次元閉包 22.2 | FiniteTransverseShear.lean, FiniteOneCoordinateShear.lean / finiteTransverseShear_log_current, finiteTransverseShear_normSq_lagrange（検証済み）, finiteOneCoordinateShear_eq_zero | 有限版 | 有限3次元ベクトル、密度・位相勾配 | 一部 | 有限3次元ベクトルの点ごとの方向代数に加え、横せん断ベクトルの二乗ノルムが密度勾配・位相速度のGram行列式に物理係数の二乗を掛けた値となる厳密なLagrange恒等式を形式化（新定理は全体ビルド検証済み） |
 | 三次元閉包 22.4 | FiniteGaugeCovariantDerivative.lean, FiniteTransverseShear.lean / finiteCovariantDifference_gauge_covariant, finiteTransverseShear_log_current | 有限版 | 有限リンク接続、同時ゲージ変換 | 一部 | 有限差分のゲージ共変性。連続1形式の極座標分解は未形式化 |
 | 三次元閉包 22.5 | FiniteGaugeCovariantDerivative.lean / finiteCovariantFieldDerivativeWedge_gauge_invariant, finiteCovariantDifference_gauge_covariant | 有限版 | 有限リンク接続、複素場、単位位相ゲージ変換 | 一部 | 離散リンク変数モデル。多様体上のHodge出力は未構成 |
 | 三次元閉包 22.6 | FiniteTransverseShear.lean / finiteTransverseShear_zero_iff_parallel, finiteTransverseShear_degenerate_iff_cs_equality | 有限版 | ℝ³、係数非零、密度・位相勾配 | 証明済み | 有限ベクトル外積の退化条件 |
-| 三次元閉包 22.7 | FiniteTransverseShearEvolution.lean / finiteCross3_exact_increment, finiteCross3_firstVariation_split | 有限版 | 有限ベクトル、密度・位相入力の有限変分 | 一部 | 一次変分・二次残差の有限恒等式 |
+| 三次元閉包 22.7 | FiniteTransverseShearEvolution.lean / finiteCross3_exact_increment, finiteCross3_firstVariation_split, finiteCross3_two_parameter_increment（未検証） | 有限版 | 有限ベクトル、密度・位相入力の有限変分 | 一部 | 一次変分・二次残差の有限恒等式に加え、密度勾配と位相入力の独立な二つの有限摂動に対する厳密二パラメータ展開、および両摂動の順序を反映する混合二次項の公式を形式化（新定理は未検証） |
 | 三次元閉包 22.8 | FiniteOneCoordinateShear.lean / finiteOneCoordinateShear_persist, finiteOneCoordinateShear_eq_zero | 有限版 | 2勾配が同一方向に比例する条件 | 証明済み | 有限座標の一方向クラス |
 | 三次元閉包 22.9 | FiniteTransverseShearEvolution.lean / finiteCross3_zero_state_source_criterion, finiteCross3_firstVariation_split | 有限版 | 初期shear零、有限変分入力 | 一部 | 有限座標変分展開。PDE時間発展は未形式化 |
 | 三次元閉包 22.10 | FiniteOneCoordinateShear.lean / regularNode_direction_properties, regularNode_direction_ne_zero | 有限版 | 実部・虚部勾配の一次独立性 | 一部 | 点ごとの方向代数のみ。正則零点集合の滑らかな部分多様体定理は未形式化 |
