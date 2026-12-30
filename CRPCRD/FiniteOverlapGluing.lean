@@ -292,4 +292,38 @@ theorem finiteTransitionCocycle_pointwise_product_factorization
     _ = (f i * k i) * ((f j * k j)⁻¹) := by
       field_simp [hf0 j, hk0 j]
 
+
+/-- Without unitary normalization, the multiplicative cocycle law and
+nonzero reference transitions still force identity diagonal
+transitions and mutual inversion of oppositely oriented transitions.
+These are the finite groupoid normalization laws for a complex
+nonvanishing transition system.
+
+**Assumptions:** a finite nonempty patch index, a complex transition
+system satisfying triple composition, and nonzero transitions to the
+reference patch 0. -/
+theorem finiteTransitionCocycle_nonzero_groupoid_normalization
+    {N : ℕ} [NeZero N] (g : FiniteTransitionSystem N)
+    (hcompose : ∀ i j k, g i j * g j k = g i k)
+    (hnonzero : ∀ j, g j 0 ≠ 0) :
+    (∀ i, g i i = 1) ∧
+      (∀ i j, g i j * g j i = 1) := by
+  have hfactor :=
+    (finiteTransitionCocycle_composition_iff_nonzero_reference_factorization
+      g hnonzero).mp hcompose
+  constructor
+  · intro i
+    rw [hfactor i i]
+    exact mul_inv_cancel₀ (hnonzero i)
+  · intro i j
+    rw [hfactor i j, hfactor j i]
+    calc
+      (g i 0 * (g j 0)⁻¹) *
+          (g j 0 * (g i 0)⁻¹) =
+        g i 0 * ((g j 0)⁻¹ * g j 0) *
+          (g i 0)⁻¹ := by ring
+      _ = 1 := by
+        rw [inv_mul_cancel₀ (hnonzero j)]
+        exact mul_inv_cancel₀ (hnonzero i)
+
 end CRPCRD.Omnidirectional
