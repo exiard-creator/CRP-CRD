@@ -4096,6 +4096,14 @@ theorem finiteModeHeatEvolution_compose_distinct_spectra_iff_exposure_eq
       have h := hexposure i
       nlinarith
     simp only [finiteModeHeatEvolution]
-    rw [← Real.exp_add, harg]
+    calc
+      Real.exp (-κ₁ * t₁ * eigenvalue₁ i) *
+          (Real.exp (-κ₂ * t₂ * eigenvalue₂ i) * f i) =
+        (Real.exp (-κ₁ * t₁ * eigenvalue₁ i) *
+          Real.exp (-κ₂ * t₂ * eigenvalue₂ i)) * f i := by ring
+      _ = Real.exp ((-κ₁ * t₁ * eigenvalue₁ i) +
+          (-κ₂ * t₂ * eigenvalue₂ i)) * f i := by
+        rw [← Real.exp_add]
+      _ = Real.exp (-κ₃ * t₃ * eigenvalue₃ i) * f i := by rw [harg]
 
 end CRPCRD.Omnidirectional
