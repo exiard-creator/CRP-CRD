@@ -503,9 +503,22 @@ an anchor, and a finite boundary list. -/
 theorem discreteFanCurvature_exactConnection_zero
     {V : Type*} (χ : V → ℝ) (anchor : V) (xs : List V) :
     discreteFanCurvature (fun x y => χ y - χ x) anchor xs = 0 := by
+  have hzero :
+      discreteFanCurvature (fun _ _ : V => 0) anchor xs = 0 := by
+    induction xs with
+    | nil =>
+        simp [discreteFanCurvature]
+    | cons x xs ih =>
+        cases xs with
+        | nil =>
+            simp [discreteFanCurvature]
+        | cons y rest =>
+            simp only [discreteFanCurvature, discreteTriangleCurvature]
+            rw [ih]
+            ring
   have h := discreteFanCurvature_gauge_invariant
     (fun _ _ : V => 0) χ anchor xs
-  simpa [discreteFanCurvature, discreteTriangleCurvature] using h
+  simpa [hzero] using h
 
 
 end CRPCRD.Omnidirectional
