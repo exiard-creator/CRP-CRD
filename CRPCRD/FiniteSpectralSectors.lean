@@ -3789,6 +3789,59 @@ theorem finiteModeRetainedEnergy_heat_monotone_all_profiles_iff
 
 
 
+/-- Characterizes monotonicity of the discarded spectral-tail heat
+energy for every initial profile and every forward time interval.
+Either the damping coefficient is nonnegative, or every discarded
+spectral value is zero (so the tail energy vanishes identically).
+Retained spectral values are unrestricted.
+
+**Assumptions:** a finite coordinate type, a decidable retained-mode
+predicate, and arbitrary real damping and spectral values. -/
+theorem finiteModeDiscardedTailEnergy_heat_monotone_all_profiles_iff
+    {n : ℕ} (κ : ℝ) (eigenvalue : Fin n → ℝ)
+    (P : Fin n → Prop) [DecidablePred P] :
+    (∀ (f : Fin n → ℝ) (s t : ℝ), s ≤ t →
+      finiteModeDiscardedTailEnergy eigenvalue
+          (finiteModeHeatEvolution κ t eigenvalue f) P ≤
+        finiteModeDiscardedTailEnergy eigenvalue
+          (finiteModeHeatEvolution κ s eigenvalue f) P) ↔
+      0 ≤ κ ∨ ∀ i, ¬ P i → eigenvalue i = 0 := by
+  have htail (u : ℝ) :
+      finiteModeDiscardedTailEnergy eigenvalue
+          (finiteModeHeatEvolution κ u eigenvalue f) P =
+        finiteModeRetainedEnergy eigenvalue
+          (finiteModeHeatEvolution κ u eigenvalue f) (fun i => ¬ P i) := by
+    unfold finiteModeDiscardedTailEnergy finiteModeRetainedEnergy
+    apply Finset.sum_congr rfl
+    intro i hi
+    by_cases hP : P i <;> simp [hP]
+  constructor
+  · intro hmono
+    have hret :
+        ∀ (f : Fin n → ℝ) (s t : ℝ), s ≤ t →
+          finiteModeRetainedEnergy eigenvalue
+              (finiteModeHeatEvolution κ t eigenvalue f) (fun i => ¬ P i) ≤
+            finiteModeRetainedEnergy eigenvalue
+              (finiteModeHeatEvolution κ s eigenvalue f) (fun i => ¬ P i) := by
+      intro f s t hst
+      rw [← htail t, ← htail s]
+      exact hmono f s t hst
+    exact
+      (finiteModeRetainedEnergy_heat_monotone_all_profiles_iff
+        κ eigenvalue (fun i => ¬ P i)).mp hret
+  · rintro (hκ | hzero) f s t hst
+    · have hret :=
+        (finiteModeRetainedEnergy_heat_monotone_all_profiles_iff
+          κ eigenvalue (fun i => ¬ P i)).mpr (Or.inl hκ)
+      rw [htail t, htail s]
+      exact hret f s t hst
+    · have hret :=
+        (finiteModeRetainedEnergy_heat_monotone_all_profiles_iff
+          κ eigenvalue (fun i => ¬ P i)).mpr (Or.inr hzero)
+      rw [htail t, htail s]
+      exact hret f s t hst
+
+
 /-- Exact modal decomposition of heat-energy loss restricted to an
 arbitrary selected spectral sector. Each retained mode contributes
 its signed eigenvalue times the squared exponential multiplier
