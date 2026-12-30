@@ -534,8 +534,12 @@ theorem finiteQuantumAmplitudeDensity_localPhaseGauge_invariant
     star (g i * ψ i) * (g i * ψ i) =
       star (ψ i) * ψ i := by
   simp only [star_mul]
-  rw [hg i]
-  ring
+  calc
+    star (ψ i) * star (g i) * (g i * ψ i) =
+        (star (g i) * g i) * (star (ψ i) * ψ i) := by ring
+    _ = star (ψ i) * ψ i := by
+          rw [hg i]
+          ring
 
 
 end
