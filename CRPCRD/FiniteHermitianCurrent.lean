@@ -1050,11 +1050,12 @@ theorem finiteQuantumDensityRate_region_zeroExtended_test_function_pairing
   simpa [φS] using hglobal
 
 
-/-- For an arbitrary (not necessarily Hermitian) complex coupling, the
-regional weak density-rate pairing splits into an antisymmetric
-difference pairing and a symmetric-current defect. The defect is
-exactly the obstruction to the Hermitian integration-by-parts formula;
-no positivity or symmetry assumption is imposed on the coupling.
+/-- For an arbitrary complex coupling, the regional weak density-rate
+pairing is expressed by a global edge identity using the test function
+extended by zero outside the region. The antisymmetric difference
+pairing and the symmetric-current defect are both evaluated over all
+vertices, so the identity applies to every finite region without a
+Hermiticity assumption.
 
 **Assumptions:** a finite vertex type, arbitrary complex coupling and
 amplitude, a real test function, and a finite vertex region. -/
@@ -1063,12 +1064,16 @@ theorem finiteQuantumDensityRate_region_nonHermitian_symmetry_defect
     (φ : Fin n → ℝ) (S : Finset (Fin n)) :
     (∑ i ∈ S, φ i * finiteQuantumDensityDerivative H ψ i) =
       -(1 / 2 : ℝ) *
-        (∑ i ∈ S, ∑ j,
-          (φ i - φ j) * finiteHermitianEdgeCurrent H ψ i j +
-         ∑ i ∈ S, ∑ j,
-          φ i * (finiteHermitianEdgeCurrent H ψ i j +
-            finiteHermitianEdgeCurrent H ψ j i)) := by
+        (∑ i, ∑ j,
+          ((if i ∈ S then φ i else 0) -
+            (if j ∈ S then φ j else 0)) *
+              finiteHermitianEdgeCurrent H ψ i j +
+         ∑ i, ∑ j,
+          (if i ∈ S then φ i else 0) *
+            (finiteHermitianEdgeCurrent H ψ i j +
+              finiteHermitianEdgeCurrent H ψ j i)) := by
   classical
+  let φS : Fin n → ℝ := fun i => if i ∈ S then φ i else 0
   have hdiv (i : Fin n) :
       finiteQuantumDensityDerivative H ψ i =
         -(∑ j, finiteHermitianEdgeCurrent H ψ i j) := by
@@ -1077,31 +1082,65 @@ theorem finiteQuantumDensityRate_region_nonHermitian_symmetry_defect
       ∑ j, finiteHermitianEdgeCurrent H ψ i j = 0 at h
     linarith
   have hcross :
-      (∑ i ∈ S, ∑ j,
-        φ j * finiteHermitianEdgeCurrent H ψ i j) =
-      ∑ i ∈ S, ∑ j,
-        φ i * finiteHermitianEdgeCurrent H ψ j i := by
-    simp_rw [Finset.sum_comm]
-  calc
-    (∑ i ∈ S, φ i * finiteQuantumDensityDerivative H ψ i) =
-        -(∑ i ∈ S, ∑ j,
-          φ i * finiteHermitianEdgeCurrent H ψ i j) := by
+      (∑ i, ∑ j, φS j * finiteHermitianEdgeCurrent H ψ i j) =
+        ∑ i, ∑ j, φS i * finiteHermitianEdgeCurrent H ψ j i := by
+    rw [Finset.sum_comm]
+  have hleft :
+      (∑ i ∈ S, φ i * finiteQuantumDensityDerivative H ψ i) =
+        -(∑ i, ∑ j, φS i * finiteHermitianEdgeCurrent H ψ i j) := by
+    have hregion :
+        (∑ i, φS i * finiteQuantumDensityDerivative H ψ i) =
+          ∑ i ∈ S, φ i * finiteQuantumDensityDerivative H ψ i := by
+      calc
+        (∑ i, φS i * finiteQuantumDensityDerivative H ψ i) =
+            ∑ i ∈ S, φS i * finiteQuantumDensityDerivative H ψ i := by
+              symm
+              apply Finset.sum_subset (Finset.subset_univ S)
+              intro i hi hnot
+              simp [φS, hnot]
+        _ = ∑ i ∈ S, φ i * finiteQuantumDensityDerivative H ψ i := by
+              apply Finset.sum_congr rfl
+              intro i hi
+              simp [φS, hi]
+    calc
+      (∑ i ∈ S, φ i * finiteQuantumDensityDerivative H ψ i) =
+          ∑ i, φS i * finiteQuantumDensityDerivative H ψ i :=
+            hregion.symm
+      _ = -(∑ i, ∑ j, φS i * finiteHermitianEdgeCurrent H ψ i j) := by
+            rw [← Finset.sum_neg_distrib]
             apply Finset.sum_congr rfl
             intro i hi
-            rw [hdiv]
+            rw [hdiv i]
             simp [Finset.mul_sum]
-    _ = -(1 / 2 : ℝ) *
-        (∑ i ∈ S, ∑ j,
-          (φ i - φ j) * finiteHermitianEdgeCurrent H ψ i j +
-         ∑ i ∈ S, ∑ j,
-          φ i * (finiteHermitianEdgeCurrent H ψ i j +
-            finiteHermitianEdgeCurrent H ψ j i)) := by
-          rw [Finset.sum_add_distrib, Finset.sum_sub_distrib,
-            Finset.sum_add_distrib, Finset.sum_add_distrib]
-          rw [← Finset.mul_sum]
-          rw [← Finset.mul_sum]
-          rw [hcross]
-          ring
-
+  rw [hleft]
+  have hexpand :
+      (∑ i, ∑ j, (φS i - φS j) * finiteHermitianEdgeCurrent H ψ i j) +
+          (∑ i, ∑ j, φS i * (finiteHermitianEdgeCurrent H ψ i j +
+            finiteHermitianEdgeCurrent H ψ j i)) =
+        2 * ∑ i, ∑ j, φS i * finiteHermitianEdgeCurrent H ψ i j := by
+    have hfirst :
+        (∑ i, ∑ j, (φS i - φS j) *
+            finiteHermitianEdgeCurrent H ψ i j) =
+          (∑ i, ∑ j, φS i * finiteHermitianEdgeCurrent H ψ i j) -
+            ∑ i, ∑ j, φS j * finiteHermitianEdgeCurrent H ψ i j := by
+      simp only [sub_mul, Finset.sum_sub_distrib]
+    have hsecond :
+        (∑ i, ∑ j, φS i * (finiteHermitianEdgeCurrent H ψ i j +
+            finiteHermitianEdgeCurrent H ψ j i)) =
+          (∑ i, ∑ j, φS i * finiteHermitianEdgeCurrent H ψ i j) +
+            ∑ i, ∑ j, φS i * finiteHermitianEdgeCurrent H ψ j i := by
+      simp only [mul_add, Finset.sum_add_distrib]
+    rw [hfirst, hsecond, hcross]
+    ring
+  have hgoal :
+      -(∑ i, ∑ j, φS i * finiteHermitianEdgeCurrent H ψ i j) =
+        -(1 / 2 : ℝ) *
+          ((∑ i, ∑ j, (φS i - φS j) *
+              finiteHermitianEdgeCurrent H ψ i j) +
+            ∑ i, ∑ j, φS i * (finiteHermitianEdgeCurrent H ψ i j +
+              finiteHermitianEdgeCurrent H ψ j i)) := by
+    rw [hexpand]
+    ring
+  simpa [φS] using hgoal
 
 end CRPCRD
