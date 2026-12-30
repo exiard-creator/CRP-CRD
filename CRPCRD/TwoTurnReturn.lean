@@ -130,6 +130,38 @@ theorem halfAngleLift_four_pi (J : SpinorComplexStructure)
   have harg : (4 * Real.pi) / 2 = 2 * Real.pi := by ring
   simp [halfAngleLift, harg]
 
+/-- The half-angle spinor action is globally anti-periodic under
+a physical 2π shift and periodic under a physical 4π shift, at every
+starting angle. Thus the sign change is not restricted to the
+zero-angle initial condition.
+
+**Assumptions:** a real-linear complex structure on the finite
+two-component spinor space, with square equal to minus the identity,
+and arbitrary real angle and spinor. -/
+theorem halfAngleLift_shift_periodicity
+    (J : SpinorComplexStructure) (θ : ℝ) (ψ : Spinor2) :
+    halfAngleLift J (θ + 2 * Real.pi) ψ =
+        -halfAngleLift J θ ψ ∧
+      halfAngleLift J (θ + 4 * Real.pi) ψ =
+        halfAngleLift J θ ψ := by
+  constructor
+  · calc
+      halfAngleLift J (θ + 2 * Real.pi) ψ =
+          halfAngleLift J θ
+            (halfAngleLift J (2 * Real.pi) ψ) := by
+              rw [halfAngleLift_add]
+      _ = halfAngleLift J θ (-ψ) := by
+            rw [halfAngleLift_two_pi]
+      _ = -halfAngleLift J θ ψ := by
+            simp [halfAngleLift]
+  · calc
+      halfAngleLift J (θ + 4 * Real.pi) ψ =
+          halfAngleLift J θ
+            (halfAngleLift J (4 * Real.pi) ψ) := by
+              rw [halfAngleLift_add]
+      _ = halfAngleLift J θ ψ := by
+            rw [halfAngleLift_four_pi]
+
 /--
 The ordinary complex-exchange action uses the parameter itself,
 rather than the physical-frame half-angle.
