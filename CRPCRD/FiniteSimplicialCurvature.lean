@@ -115,4 +115,28 @@ theorem discreteFanCurvature_eq_boundary
           ring
 
 
+/-- A vertex-potential gauge transformation leaves the curvature sum
+of every finite fan triangulation unchanged. This is the finite
+polygonal gauge-invariance law: the exact edge increments cancel on
+each triangle, without requiring edge antisymmetry or geometric
+nondegeneracy. -/
+theorem discreteFanCurvature_gauge_invariant
+    {V : Type*} (A : DiscreteConnection V) (χ : V → ℝ)
+    (anchor : V) (xs : List V) :
+    discreteFanCurvature
+        (fun x y => A x y + χ y - χ x) anchor xs =
+      discreteFanCurvature A anchor xs := by
+  induction xs with
+  | nil =>
+      simp [discreteFanCurvature]
+  | cons x xs ih =>
+      cases xs with
+      | nil =>
+          simp [discreteFanCurvature]
+      | cons y rest =>
+          simp only [discreteFanCurvature, discreteTriangleCurvature]
+          rw [ih]
+          ring
+
+
 end CRPCRD.Omnidirectional
