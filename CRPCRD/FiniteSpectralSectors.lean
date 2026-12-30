@@ -3863,4 +3863,42 @@ theorem finiteModeRetainedEnergy_heat_interval_loss_factorization
   · simp [hP]
 
 
+/-- Exact interval factorization of the heat-energy loss in the
+discarded spectral tail. Each discarded mode contributes its energy
+at the interval's initial time multiplied by the relative
+dissipation over the interval; retained modes contribute zero. This
+complements the corresponding retained-sector factorization.
+
+**Assumptions:** a finite coordinate type, a decidable mode-selection
+predicate, and arbitrary real damping, initial time, interval length,
+spectral values, and initial amplitudes. No sign or time-order
+condition is required. -/
+theorem finiteModeDiscardedTailEnergy_heat_interval_loss_factorization
+    {n : ℕ} (κ s t : ℝ) (eigenvalue f : Fin n → ℝ)
+    (P : Fin n → Prop) [DecidablePred P] :
+    finiteModeDiscardedTailEnergy eigenvalue
+        (finiteModeHeatEvolution κ s eigenvalue f) P -
+      finiteModeDiscardedTailEnergy eigenvalue
+        (finiteModeHeatEvolution κ (s + t) eigenvalue f) P =
+      ∑ i, if P i then 0 else
+        eigenvalue i *
+          (Real.exp (-κ * s * eigenvalue i)) ^ 2 *
+          (1 - (Real.exp (-κ * t * eigenvalue i)) ^ 2) *
+          (f i) ^ 2 := by
+  have htail (u : ℝ) :
+      finiteModeDiscardedTailEnergy eigenvalue
+          (finiteModeHeatEvolution κ u eigenvalue f) P =
+        finiteModeRetainedEnergy eigenvalue
+          (finiteModeHeatEvolution κ u eigenvalue f) (fun i => ¬ P i) := by
+    unfold finiteModeDiscardedTailEnergy finiteModeRetainedEnergy
+    apply Finset.sum_congr rfl
+    intro i hi
+    by_cases hP : P i <;> simp [hP]
+  rw [htail s, htail (s + t),
+    finiteModeRetainedEnergy_heat_interval_loss_factorization]
+  apply Finset.sum_congr rfl
+  intro i hi
+  by_cases hP : P i <;> simp [hP]
+
+
 end CRPCRD.Omnidirectional
