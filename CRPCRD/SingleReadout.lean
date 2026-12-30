@@ -576,6 +576,6 @@ theorem realScalarLinearMap_visibleProjection_range
   · rintro ⟨r, rfl⟩
     refine ⟨r • x, ?_⟩
     simp [realScalarLinearMap_visibleProjection, map_smul,
-      smul_eq_mul, div_mul_cancel₀ r hx]
+      smul_eq_mul, mul_div_cancel_right₀ r hx]
 
 end CRPCRD.Omnidirectional
