@@ -1158,7 +1158,6 @@ theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_global_nonincreasing_if
       finiteCurvatureEnergy_explicitEuler_exact_dissipation_balance
         D (τ k) (η k) (coupling k) (curvature k) (source k)
     rw [← hupdate k] at hlocal
-    dsimp [balance]
     linarith
   · intro hlocal m n hmn
     have hledger :=
