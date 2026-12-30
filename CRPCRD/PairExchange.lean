@@ -134,6 +134,22 @@ theorem pairRotation_compose
         (s₁ * c₂ + c₁ * s₂) x := by
   ext <;> simp [pairRotation] <;> ring
 
+/-- A planar pair rotation scales every oriented two-vector area
+by the determinant factor c²+s². In particular, the unit-circle
+coefficients of the exchange flow preserve oriented area, not only
+individual vector norms.
+
+**Assumptions:** arbitrary real rotation coefficients and two real
+balance–contrast vectors; no unit-norm condition is needed for the
+scaling identity. -/
+theorem pairRotation_determinant_scaling
+    (c s : ℝ) (x y : RealPair) :
+    (pairRotation c s x).1 * (pairRotation c s y).2 -
+        (pairRotation c s x).2 * (pairRotation c s y).1 =
+      (c ^ 2 + s ^ 2) * (x.1 * y.2 - x.2 * y.1) := by
+  simp [pairRotation]
+  ring
+
 /-- Continuous-angle rotation written in balance–contrast coordinates. -/
 def pairExchangeFlow (ω t : ℝ) (x : RealPair) : RealPair :=
   pairRotation (Real.cos (ω * t)) (Real.sin (ω * t)) x
