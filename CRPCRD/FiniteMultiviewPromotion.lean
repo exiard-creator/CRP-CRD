@@ -683,4 +683,29 @@ theorem finiteMultiview_normal_equation_residual_zero_iff_exact_reconstruction
     simpa [hx] using hnormal
 
 
+/--
+A coercive finite information operator separates every pair of
+reconstructions quantitatively: the squared distance between two
+states is bounded by the squared distance between their observations.
+This is a pairwise stability estimate and does not require either
+state to solve a prescribed normal equation.
+
+**Assumptions:** the finite three-dimensional real coordinate space,
+a linear information operator H, and a uniform coercivity constant
+m > 0 satisfying m‖e‖² ≤ ⟨He,e⟩ for every error vector.
+No self-adjointness, surjectivity, or choice of a reference solution
+is required.
+-/
+theorem finiteMultiview_operator_pairwise_lower_bound
+    (H : Vec3 →ₗ[ℝ] Vec3) (x y : Vec3)
+    (m : ℝ) (hm : 0 < m)
+    (hcoercive : ∀ e, m * normSq3 e ≤ dot3 (H e) e) :
+    m ^ 2 * normSq3 (x - y) ≤
+      normSq3 (H x - H y) := by
+  have hbound :=
+    finiteMultiview_error_bound_squared
+      H (H y) y x m hm hcoercive rfl
+  simpa [map_sub] using hbound
+
+
 end CRPCRD.Omnidirectional
