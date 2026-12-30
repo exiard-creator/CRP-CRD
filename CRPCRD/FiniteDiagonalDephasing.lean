@@ -369,4 +369,59 @@ theorem finiteDiagonalReduction_positive
       (finiteComplexPositiveKernel_diagonal_nonneg K i).1
   · simp
 
+
+/-- Complete diagonal dephasing preserves the Hilbert--Schmidt norm
+exactly when the original finite kernel is already diagonal. Thus
+equality in the dephasing contraction has a coordinatewise
+characterization, with no positivity or Hermiticity assumption.
+
+**Assumptions:** an arbitrary finite complex kernel. -/
+theorem finiteDiagonalReduction_hilbertSchmidt_norm_eq_iff_diagonal
+    {N : ℕ} (K : Fin N → Fin N → ℂ) :
+    (∑ i, ∑ j, Complex.normSq (K i j)) =
+        ∑ i, Complex.normSq (K i i) ↔
+      ∀ i j, i ≠ j → K i j = 0 := by
+  constructor
+  · intro hnorm i j hij
+    have hpyth :=
+      finiteDiagonalReduction_hilbertSchmidt_pythagorean K
+    have htail :
+        (∑ a, ∑ b,
+          Complex.normSq (K a b - finiteDiagonalReduction K a b)) = 0 := by
+      linarith
+    have hinner :
+        Complex.normSq (K i j - finiteDiagonalReduction K i j) ≤
+          ∑ b, Complex.normSq
+            (K i b - finiteDiagonalReduction K i b) :=
+      Finset.single_le_sum
+        (fun b hb => Complex.normSq_nonneg _) (Finset.mem_univ j)
+    have houter :
+        (∑ b, Complex.normSq
+          (K i b - finiteDiagonalReduction K i b)) ≤
+          ∑ a, ∑ b, Complex.normSq
+            (K a b - finiteDiagonalReduction K a b) :=
+      Finset.single_le_sum
+        (fun a ha => Finset.sum_nonneg fun b hb =>
+          Complex.normSq_nonneg _) (Finset.mem_univ i)
+    have hzero :
+        Complex.normSq (K i j - finiteDiagonalReduction K i j) = 0 :=
+      le_antisymm (by linarith) (Complex.normSq_nonneg _)
+    have hentry : K i j - finiteDiagonalReduction K i j = 0 :=
+      Complex.normSq_eq_zero.mp hzero
+    simpa [finiteDiagonalReduction, hij] using hentry
+  · intro hdiag
+    have htail :
+        (∑ i, ∑ j,
+          Complex.normSq (K i j - finiteDiagonalReduction K i j)) = 0 := by
+      apply Finset.sum_eq_zero
+      intro i hi
+      apply Finset.sum_eq_zero
+      intro j hj
+      by_cases hij : i = j
+      · subst j
+        simp [finiteDiagonalReduction]
+      · simp [finiteDiagonalReduction, hij, hdiag i j hij]
+    rw [finiteDiagonalReduction_hilbertSchmidt_pythagorean K, htail]
+    ring
+
 end CRPCRD.Omnidirectional
