@@ -264,12 +264,11 @@ noncomputable def realScalarLinearMap_kernel_product_equiv
     { toFun := fun p => (p.1 : V) + p.2 • x
       map_add' := by
         intro a b
-        simp only [Prod.fst_add, Prod.snd_add, Subtype.coe_add, add_smul]
+        simp [add_smul]
         abel
       map_smul' := by
         intro c a
-        simp only [Prod.fst_smul, Prod.snd_smul, Subtype.coe_smul,
-          smul_add, mul_smul] }
+        simp [smul_add, mul_smul] }
   have hF_inj : Function.Injective F := by
     intro a b hab
     have hmul : a.2 * B x = b.2 * B x := by
