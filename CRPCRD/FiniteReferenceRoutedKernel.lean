@@ -176,6 +176,49 @@ theorem finiteReferenceRoutedKernel_diagonal_scale {N M : ℕ}
           finiteReferenceRoutedKernel φ τ i i := by
             rw [routedStarMul_eq_normSq]
 
+
+/-- For a reference-routed Gram kernel with nonzero diagonal
+population at every endpoint, invariance of every diagonal population
+under a route rescaling is equivalent to unit squared magnitude of
+every endpoint rescaling factor.
+
+**Assumptions:** finite endpoint and feature sets, arbitrary complex
+features and route factors, and nonzero original diagonal kernel
+entries at all endpoints. -/
+theorem finiteReferenceRoutedKernel_diagonal_path_invariant_iff_unit
+    {N M : ℕ} (φ : Fin N → Fin M → ℂ)
+    (τ ρ : Fin N → ℂ)
+    (hdiag : ∀ i,
+      finiteReferenceRoutedKernel φ τ i i ≠ 0) :
+    (∀ i,
+      finiteReferenceRoutedKernel φ (fun a => ρ a * τ a) i i =
+        finiteReferenceRoutedKernel φ τ i i) ↔
+    (∀ i, Complex.normSq (ρ i) = 1) := by
+  constructor
+  · intro hinv i
+    have hscale :=
+      finiteReferenceRoutedKernel_diagonal_scale φ τ ρ i
+    rw [hinv i] at hscale
+    have hfactor :
+        ((Complex.normSq (ρ i) : ℂ) - 1) *
+          finiteReferenceRoutedKernel φ τ i i = 0 := by
+      calc
+        ((Complex.normSq (ρ i) : ℂ) - 1) *
+            finiteReferenceRoutedKernel φ τ i i =
+          (Complex.normSq (ρ i) : ℂ) *
+              finiteReferenceRoutedKernel φ τ i i -
+            finiteReferenceRoutedKernel φ τ i i := by ring
+        _ = finiteReferenceRoutedKernel φ τ i i -
+              finiteReferenceRoutedKernel φ τ i i := by
+                rw [← hscale]
+        _ = 0 := sub_self _
+    rcases mul_eq_zero.mp hfactor with hunit | hzero
+    · exact_mod_cast hunit
+    · exact (hdiag i) hzero
+  · intro hunit i
+    exact finiteReferenceRoutedKernel_diagonal_path_invariant
+      φ τ ρ hunit i
+
 /-- Package a reference-routed finite kernel with its Hermitian and
 positive-semidefinite proofs. -/
 def finiteReferenceRoutedPositiveKernel {N M : ℕ}
