@@ -265,4 +265,31 @@ theorem finiteTransitionCocycle_same_factorization_iff_nonzero_global_scalar
     _ = (f i * h 0) * (f 0)⁻¹ := by rw [← hcross]
     _ = f i * (h 0 * (f 0)⁻¹) := by ring
 
+
+/-- Pointwise products of two finite nonvanishing transition
+factorizations are again a finite transition factorization, with the
+local frame factors multiplied pointwise. This is the closure law
+under tensor-product composition of rank-one transition data.
+
+**Assumptions:** a finite nonempty patch index, two complex transition
+systems, two everywhere-nonzero complex frame families, and exact
+inverse-factorizations for both systems. -/
+theorem finiteTransitionCocycle_pointwise_product_factorization
+    {N : ℕ} [NeZero N]
+    (g h : FiniteTransitionSystem N)
+    (f k : Fin N → ℂ)
+    (hf : ∀ i j, g i j = f i * (f j)⁻¹)
+    (hh : ∀ i j, h i j = k i * (k j)⁻¹)
+    (hf0 : ∀ i, f i ≠ 0) (hk0 : ∀ i, k i ≠ 0) :
+    ∀ i j,
+      g i j * h i j =
+        (f i * k i) * ((f j * k j)⁻¹) := by
+  intro i j
+  rw [hf i j, hh i j]
+  calc
+    (f i * (f j)⁻¹) * (k i * (k j)⁻¹) =
+        (f i * k i) * ((f j)⁻¹ * (k j)⁻¹) := by ring
+    _ = (f i * k i) * ((f j * k j)⁻¹) := by
+      rw [← mul_inv]
+
 end CRPCRD.Omnidirectional
