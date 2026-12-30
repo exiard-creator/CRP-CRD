@@ -181,6 +181,7 @@ theorem discreteFanCurvature_concat_split
           simp [discreteFanCurvature]
       | cons z rest =>
           simp only [List.cons_append, discreteFanCurvature]
+          simp only [List.cons_append] at ih
           rw [ih]
           ring
 
