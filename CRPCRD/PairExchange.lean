@@ -492,4 +492,35 @@ theorem pairExchangeFlow_finite_phase_schedule
           1 1 θ rest.sum x)
 
 
+/--
+Every finite phase schedule has an explicit inverse schedule: reversing
+the phase list and negating each phase cancels the original schedule
+exactly, for every initial balance--contrast vector.
+
+**Assumptions:** an arbitrary finite list of real phases and an
+arbitrary initial vector in the real pair plane. No restrictions on
+phase values or list length are imposed.
+-/
+theorem pairExchangeFlow_finite_phase_schedule_inverse
+    (phases : List ℝ) (x : RealPair) :
+    (phases.reverse.map (fun θ => -θ)).foldr
+        (fun θ state => pairExchangeFlow 1 θ state)
+        (phases.foldr
+          (fun θ state => pairExchangeFlow 1 θ state) x) = x := by
+  rw [pairExchangeFlow_finite_phase_schedule,
+    pairExchangeFlow_finite_phase_schedule]
+  have hsum : (phases.reverse.map (fun θ => -θ)).sum =
+      -phases.sum := by
+    simp
+  rw [hsum]
+  have hcancel :
+      pairExchangeFlow 1 (-phases.sum)
+          (pairExchangeFlow 1 phases.sum x) = x := by
+    have h := pairExchangeFlow_compose_as_single_phase
+      1 1 (-phases.sum) phases.sum x
+    rw [show 1 * (-phases.sum) + 1 * phases.sum = 0 by ring] at h
+    simpa [pairExchangeFlow, pairRotation] using h
+  exact hcancel
+
+
 end CRPCRD
