@@ -330,4 +330,68 @@ theorem discreteFanCurvature_boundary_subdivision_defect
             simpa [List.append_assoc] 
 
 
+/-- Reanchoring a finite fan at its first boundary vertex leaves its
+total oriented curvature unchanged, provided the edge cochain is
+antisymmetric. The two fans triangulate the same closed polygonal
+cycle with different base vertices; this is a discrete basepoint
+independence law, not merely a change of triangulation diagonal.
+
+**Assumptions:** an arbitrary vertex type, an antisymmetric real edge
+cochain, an anchor, a first boundary vertex, and a finite remaining
+boundary list. No injectivity or geometric nondegeneracy is required. -/
+theorem discreteFanCurvature_reanchor_invariant
+    {V : Type*} (A : DiscreteConnection V)
+    (hA : ∀ x y, A y x = -A x y)
+    (anchor first : V) (rest : List V) :
+    discreteFanCurvature A anchor (first :: rest) =
+      discreteFanCurvature A first (rest ++ [anchor]) := by
+  have hboundary (a b : V) (ys : List V) :
+      discreteFanBoundaryCirculation A a (b :: ys) =
+        discretePathIntegral A a ((b :: ys) ++ [a]) := by
+    induction ys generalizing a b with
+    | nil =>
+        simp [discreteFanBoundaryCirculation, discretePathIntegral]
+    | cons c tail ih =>
+        simp [discreteFanBoundaryCirculation, discretePathIntegral,
+          List.cons_append, ih]
+        ring
+  have hendpoint :
+      discretePathEndpoint first (rest ++ [anchor]) = anchor := by
+    rw [discretePathEndpoint_append]
+    simp [discretePathEndpoint]
+  have hcycle :
+      discretePathIntegral A anchor ((first :: rest) ++ [anchor]) =
+        discretePathIntegral A first ((rest ++ [anchor]) ++ [first]) := by
+    calc
+      discretePathIntegral A anchor ((first :: rest) ++ [anchor]) =
+          discretePathIntegral A anchor
+            ([first] ++ (rest ++ [anchor])) := by
+              simp [List.cons_append]
+      _ = discretePathIntegral A anchor [first] +
+            discretePathIntegral A first (rest ++ [anchor]) := by
+              exact discretePathIntegral_append A anchor [first]
+                (rest ++ [anchor])
+      _ = discretePathIntegral A first (rest ++ [anchor]) +
+            discretePathIntegral A anchor [first] := by ring
+      _ = discretePathIntegral A first
+            ((rest ++ [anchor]) ++ [first]) := by
+              rw [discretePathIntegral_append, hendpoint]
+              simp [discretePathIntegral, add_comm]
+  calc
+    discreteFanCurvature A anchor (first :: rest) =
+        discreteFanBoundaryCirculation A anchor (first :: rest) :=
+      discreteFanCurvature_eq_boundary A hA anchor (first :: rest)
+    _ = discretePathIntegral A anchor
+          ((first :: rest) ++ [anchor]) :=
+      hboundary anchor first rest
+    _ = discretePathIntegral A first ((rest ++ [anchor]) ++ [first]) :=
+      hcycle
+    _ = discreteFanBoundaryCirculation A first (rest ++ [anchor]) :=
+      (hboundary first (List.getLast? (rest ++ [anchor]) |>.getD anchor)
+        ((rest ++ [anchor]).dropLast)).symm
+    _ = discreteFanCurvature A first (rest ++ [anchor]) :=
+      (discreteFanCurvature_eq_boundary A hA first
+        (rest ++ [anchor])).symm
+
+
 end CRPCRD.Omnidirectional
