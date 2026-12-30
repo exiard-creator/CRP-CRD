@@ -3682,4 +3682,100 @@ theorem finiteModeDirichletEnergy_heat_strict_all_nonzero_profiles_iff_positive_
         κ s t eigenvalue f hκ hst).mpr
         ⟨i, hall i, hfi⟩
 
+
+/-- Characterizes monotonicity of the retained signed spectral heat
+energy for every initial profile and every forward time interval.
+Either the damping coefficient is nonnegative, or every retained
+spectral value is zero (so the retained energy vanishes identically).
+No sign restriction is imposed on discarded modes or on retained
+spectral values in the nonnegative-damping case.
+
+**Assumptions:** a finite coordinate type, a decidable retained-mode
+predicate, and arbitrary real damping and spectral values. -/
+theorem finiteModeRetainedEnergy_heat_monotone_all_profiles_iff
+    {n : ℕ} (κ : ℝ) (eigenvalue : Fin n → ℝ)
+    (P : Fin n → Prop) [DecidablePred P] :
+    (∀ (f : Fin n → ℝ) (s t : ℝ), s ≤ t →
+      finiteModeRetainedEnergy eigenvalue
+          (finiteModeHeatEvolution κ t eigenvalue f) P ≤
+        finiteModeRetainedEnergy eigenvalue
+          (finiteModeHeatEvolution κ s eigenvalue f) P) ↔
+      0 ≤ κ ∨ ∀ i, P i → eigenvalue i = 0 := by
+  classical
+  constructor
+  · intro hmono
+    by_cases hκ : 0 ≤ κ
+    · exact Or.inl hκ
+    · right
+      intro i hPi
+      by_contra hne
+      have hκneg : κ < 0 := lt_of_not_ge hκ
+      let g : Fin n → ℝ := fun j => if j = i then 1 else 0
+      have hzero :
+          finiteModeRetainedEnergy eigenvalue
+              (finiteModeHeatEvolution κ 0 eigenvalue g) P =
+            eigenvalue i := by
+        simp [finiteModeRetainedEnergy, finiteModeHeatEvolution, g, hPi]
+      have hone :
+          finiteModeRetainedEnergy eigenvalue
+              (finiteModeHeatEvolution κ 1 eigenvalue g) P =
+            eigenvalue i * (Real.exp (-κ * eigenvalue i)) ^ 2 := by
+        simp [finiteModeRetainedEnergy, finiteModeHeatEvolution, g, hPi]
+      have hbad := hmono g 0 1 (by norm_num)
+      rw [hzero, hone] at hbad
+      by_cases heigpos : 0 < eigenvalue i
+      · have harg : 0 < -κ * eigenvalue i :=
+          mul_pos (neg_pos.mpr hκneg) heigpos
+        have hexp : 1 < Real.exp (-κ * eigenvalue i) := by
+          exact (Real.lt_exp_iff).2 harg
+        have hsquare : 1 < (Real.exp (-κ * eigenvalue i)) ^ 2 := by
+          have hpos : 0 < Real.exp (-κ * eigenvalue i) := Real.exp_pos _
+          nlinarith
+        have hgain :
+            eigenvalue i <
+              eigenvalue i * (Real.exp (-κ * eigenvalue i)) ^ 2 := by
+          exact (mul_lt_mul_of_pos_left hsquare heigpos)
+        linarith
+      · have heigle : eigenvalue i ≤ 0 := le_of_not_gt heigpos
+        have heigneg : eigenvalue i < 0 :=
+          lt_of_le_of_ne heigle hne
+        have harg : -κ * eigenvalue i < 0 :=
+          mul_neg_of_pos_of_neg (neg_pos.mpr hκneg) heigneg
+        have hexp : Real.exp (-κ * eigenvalue i) < 1 := by
+          exact (Real.exp_lt_one_iff).2 harg
+        have hsquare :
+            (Real.exp (-κ * eigenvalue i)) ^ 2 < 1 := by
+          have hpos : 0 < Real.exp (-κ * eigenvalue i) := Real.exp_pos _
+          nlinarith
+        have hgain :
+            eigenvalue i <
+              eigenvalue i * (Real.exp (-κ * eigenvalue i)) ^ 2 := by
+          nlinarith [mul_lt_mul_of_neg_left hsquare heigneg]
+        linarith
+  · rintro (hκ | hzero) f s t hst
+    · let g : Fin n → ℝ := fun i => if P i then f i else 0
+      have hret (u : ℝ) :
+          finiteModeRetainedEnergy eigenvalue
+              (finiteModeHeatEvolution κ u eigenvalue f) P =
+            finiteModeDirichletEnergy eigenvalue
+              (finiteModeHeatEvolution κ u eigenvalue g) := by
+        unfold finiteModeRetainedEnergy finiteModeDirichletEnergy
+        apply Finset.sum_congr rfl
+        intro i hi
+        by_cases hPi : P i <;> simp [finiteModeHeatEvolution, g, hPi]
+      rw [hret t, hret s]
+      exact finiteModeDirichletEnergy_heat_antitone_all_spectral_values
+        κ s t eigenvalue g hκ hst
+    · have hzero_at (u : ℝ) :
+          finiteModeRetainedEnergy eigenvalue
+              (finiteModeHeatEvolution κ u eigenvalue f) P = 0 := by
+        unfold finiteModeRetainedEnergy
+        apply Finset.sum_eq_zero
+        intro i hi
+        by_cases hPi : P i
+        · simp [hPi, hzero i hPi]
+        · simp [hPi]
+      rw [hzero_at t, hzero_at s]
+
+
 end CRPCRD.Omnidirectional
