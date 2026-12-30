@@ -1110,7 +1110,9 @@ theorem finiteQuantumDensityRate_region_weighted_internal_edge_boundary_split
             intro j hj
             apply Finset.sum_congr rfl
             intro i hi
-            rw [J, finiteHermitianEdgeCurrent_antisymmetric H ψ hH j i]
+            have hanti : J j i = -J i j :=
+              finiteHermitianEdgeCurrent_antisymmetric H ψ hH i j
+            rw [hanti]
             ring
       _ = -(∑ j ∈ S, ∑ i ∈ S, φ j * J j i) := by
             simp only [Finset.sum_neg_distrib]
@@ -1156,7 +1158,7 @@ theorem finiteQuantumDensityRate_region_weighted_internal_edge_boundary_split
     finiteQuantumDensityRate_region_weighted_internal_boundary_decomposition
       H ψ φ S
   rw [hinternal] at hbase
-  exact hbase
+  simpa [J, neg_mul] using hbase
 
 /-- The weak density-rate pairing localized to a finite region is
 the edge pairing of the zero-extended test function. Edges internal
