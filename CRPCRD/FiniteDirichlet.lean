@@ -1044,8 +1044,9 @@ theorem finiteDirectionalDirichletForm_unnormalized_weighted_ensemble_variance_d
     ring
   rw [hfactor, hedge', mul_add, Finset.mul_sum]
   congr 1
-  apply Finset.sum_congr rfl
-  intro a ha
-  ring
+  · ring
+  · apply Finset.sum_congr rfl
+    intro a ha
+    ring
 
 end CRPCRD.Omnidirectional
