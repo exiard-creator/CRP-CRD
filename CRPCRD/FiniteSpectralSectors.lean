@@ -484,10 +484,10 @@ theorem finiteModeDirichletEnergy_heat_antitone_all_spectral_values
   unfold finiteModeDirichletEnergy
   apply Finset.sum_le_sum
   intro i hi
-  by_cases hλ : 0 ≤ eigenvalue i
+  by_cases heig : 0 ≤ eigenvalue i
   · have hprod :
         κ * eigenvalue i * t₁ ≤ κ * eigenvalue i * t₂ :=
-      mul_le_mul_of_nonneg_left ht (mul_nonneg hκ hλ)
+      mul_le_mul_of_nonneg_left ht (mul_nonneg hκ heig)
     have hexp :
         Real.exp (-κ * t₂ * eigenvalue i) ≤
           Real.exp (-κ * t₁ * eigenvalue i) := by
@@ -507,18 +507,18 @@ theorem finiteModeDirichletEnergy_heat_antitone_all_spectral_values
       have hsum :
           0 ≤ Real.exp (-κ * t₁ * eigenvalue i) +
             Real.exp (-κ * t₂ * eigenvalue i) :=
-        add_nonneg hnonneg₁ hnonneg₂
+        add_nonneg hnonneg₂ hnonneg₁
       nlinarith [mul_nonneg hdiff hsum]
     have hweighted :=
-      mul_le_mul_of_nonneg_left hsquare hλ
+      mul_le_mul_of_nonneg_left hsquare heig
     have hfield :=
       mul_le_mul_of_nonneg_right hweighted (sq_nonneg (f i))
     simpa [finiteModeHeatEvolution, mul_pow, mul_assoc,
       mul_left_comm, mul_comm] using hfield
-  · have hλ' : eigenvalue i ≤ 0 := le_of_lt (lt_of_not_ge hλ)
+  · have heig' : eigenvalue i ≤ 0 := le_of_lt (lt_of_not_ge heig)
     have hprod :
         κ * eigenvalue i * t₂ ≤ κ * eigenvalue i * t₁ :=
-      mul_le_mul_of_nonpos_left ht (mul_nonpos_of_nonneg_of_nonpos hκ hλ')
+      mul_le_mul_of_nonpos_left ht (mul_nonpos_of_nonneg_of_nonpos hκ heig')
     have hexp :
         Real.exp (-κ * t₁ * eigenvalue i) ≤
           Real.exp (-κ * t₂ * eigenvalue i) := by
@@ -541,7 +541,7 @@ theorem finiteModeDirichletEnergy_heat_antitone_all_spectral_values
         add_nonneg hnonneg₁ hnonneg₂
       nlinarith [mul_nonneg hdiff hsum]
     have hweighted :=
-      mul_le_mul_of_nonpos_left hsquare hλ'
+      mul_le_mul_of_nonpos_left hsquare heig'
     have hfield :=
       mul_le_mul_of_nonneg_right hweighted (sq_nonneg (f i))
     simpa [finiteModeHeatEvolution, mul_pow, mul_assoc,
