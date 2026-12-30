@@ -188,10 +188,10 @@ theorem finiteTransitionCocycle_same_factorization_iff_global_phase
   · rintro ⟨c, hc, hrel⟩ i j
     calc
       f i * star (f j) =
-          (f i * c) * star (f j * c) := by
-            rw [star_mul]
-            rw [hc]
+          (f i * c) * (star c * star (f j)) := by
             ring
+      _ = f i * (c * star c) * star (f j) := by ring
+      _ = f i * star (f j) := by rw [hc]; ring
       _ = h i * star (h j) := by rw [← hrel i, ← hrel j]
 
 
