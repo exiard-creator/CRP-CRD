@@ -203,4 +203,54 @@ theorem finiteTwoQubitSU2Singlet_orthogonal_of_swap_symmetric
   rw [Fintype.sum_prod_type]
   simp [finiteTwoQubitSU2Singlet, Fin.sum_univ_succ, hsymm]
 
+/-- Every two-qubit tensor has a unique decomposition into a
+swap-symmetric component and a scalar multiple of the antisymmetric
+SU(2) singlet. This is the direct-sum decomposition of the
+four-dimensional tensor space into its three-dimensional symmetric
+sector and one-dimensional antisymmetric sector.
+
+**Assumptions:** an arbitrary complex-valued function on the four
+computational basis states; no invariance, normalization, or
+non-vanishing assumption is required. -/
+theorem finiteTwoQubitTensorState_symmetric_singlet_decomposition_unique
+    (ψ : FiniteTwoQubitTensorState) :
+    ∃! p : FiniteTwoQubitTensorState × ℂ,
+      (∀ i j : Fin 2, p.1 (i, j) = p.1 (j, i)) ∧
+        ψ = p.1 + p.2 • finiteTwoQubitSU2Singlet := by
+  classical
+  let s : FiniteTwoQubitTensorState :=
+    fun x => (ψ x + ψ (x.2, x.1)) / 2
+  let c : ℂ := (ψ (0, 1) - ψ (1, 0)) / 2
+  have hsymmetric : ∀ i j : Fin 2, s (i, j) = s (j, i) := by
+    intro i j
+    simp [s, add_comm]
+  have hdecomp : ψ = s + c • finiteTwoQubitSU2Singlet := by
+    funext x
+    rcases x with ⟨i, j⟩
+    fin_cases i <;> fin_cases j <;>
+      simp [s, c, finiteTwoQubitSU2Singlet] <;> ring
+  refine ⟨(s, c), ⟨hsymmetric, hdecomp⟩, ?_⟩
+  intro q hq
+  rcases q with ⟨t, d⟩
+  rcases hq with ⟨ht, hqdecomp⟩
+  have hd : d = c := by
+    have h01 := congrFun hqdecomp (0, 1)
+    have h10 := congrFun hqdecomp (1, 0)
+    have hsym := ht 0 1
+    simp [finiteTwoQubitSU2Singlet] at h01 h10
+    dsimp [c]
+    linear_combination h01 - h10
+  have ht_eq : t = s := by
+    funext x
+    have hq := congrFun hqdecomp x
+    have hs := congrFun hdecomp x
+    rw [hd] at hq
+    apply add_right_cancel
+    calc
+      t x + c • finiteTwoQubitSU2Singlet x = ψ x := hq.symm
+      _ = s x + c • finiteTwoQubitSU2Singlet x := hs
+  apply Prod.ext
+  · exact ht_eq
+  · exact hd
+
 end CRPCRD
