@@ -1181,7 +1181,7 @@ theorem finiteHermitianEdgeCurrent_universal_antisymmetric_iff_hermitian
       intro i hi
       exact finiteQuantumContinuityEquation H ψ i
     rw [Finset.sum_add_distrib, hdiv] at hlocal
-    exact hlocal
+    simpa using hlocal
   · intro hH ψ i j
     exact finiteHermitianEdgeCurrent_antisymmetric H ψ hH i j
 
