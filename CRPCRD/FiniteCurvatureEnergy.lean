@@ -874,4 +874,77 @@ theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_nonincreasing_
   constructor <;> intro h <;> linarith
 
 
+/-- Exact signed energy balance between arbitrary endpoints for a
+forced explicit-Euler curvature trajectory with independently varying
+step size, damping, and source coupling. This gives the actual energy
+difference, not merely the sign criterion for that difference.
+
+**Assumptions:** real inner-product spaces with the specified
+curvature/codifferential adjunction; arbitrary time-dependent real
+step sizes, damping parameters, and source couplings; a trajectory
+satisfying the corresponding explicit-Euler recurrence; and interval
+endpoints satisfying m ≤ n. No sign, spectral-gap, or small-step
+assumption is imposed. -/
+theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_exact_balance
+    {A F : Type*}
+    [NormedAddCommGroup A] [InnerProductSpace ℝ A]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    (D : FiniteCurvatureAdjunction A F)
+    (m n : ℕ) (τ η coupling : ℕ → ℝ)
+    (curvature : ℕ → F) (source : ℕ → A)
+    (hupdate : ∀ k,
+      curvature (k + 1) =
+        curvature k + τ k •
+          D.d (finiteConnectionVelocity D (η k) (coupling k)
+            (curvature k) (source k)))
+    (hmn : m ≤ n) :
+    ‖curvature n‖ ^ 2 =
+      ‖curvature m‖ ^ 2 +
+        ∑ k in Finset.range (n - m),
+          (2 * τ (m + k) *
+              (-(η (m + k)) * ‖D.codifferential (curvature (m + k))‖ ^ 2 +
+                coupling (m + k) *
+                  (inner (D.codifferential (curvature (m + k)))
+                    (source (m + k)) : ℝ)) +
+            (τ (m + k)) ^ 2 *
+              ‖D.d (finiteConnectionVelocity D (η (m + k))
+                (coupling (m + k)) (curvature (m + k))
+                (source (m + k)))‖ ^ 2) := by
+  have hbalance : ∀ d : ℕ,
+      ‖curvature (m + d)‖ ^ 2 =
+        ‖curvature m‖ ^ 2 +
+          ∑ k in Finset.range d,
+            (2 * τ (m + k) *
+                (-(η (m + k)) * ‖D.codifferential (curvature (m + k))‖ ^ 2 +
+                  coupling (m + k) *
+                    (inner (D.codifferential (curvature (m + k)))
+                      (source (m + k)) : ℝ)) +
+              (τ (m + k)) ^ 2 *
+                ‖D.d (finiteConnectionVelocity D (η (m + k))
+                  (coupling (m + k)) (curvature (m + k))
+                  (source (m + k)))‖ ^ 2) := by
+    intro d
+    induction d with
+    | zero =>
+        simp
+    | succ d ih =>
+        rw [Finset.sum_range_succ]
+        have hlocal :=
+          finiteCurvatureEnergy_explicitEuler_exact_dissipation_balance
+            D (τ (m + d)) (η (m + d)) (coupling (m + d))
+              (curvature (m + d)) (source (m + d))
+        have hnext : curvature (m + (d + 1)) =
+            curvature (m + d) + τ (m + d) •
+              D.d (finiteConnectionVelocity D (η (m + d))
+                (coupling (m + d)) (curvature (m + d))
+                (source (m + d))) := by
+          simpa [Nat.add_assoc] using hupdate (m + d)
+        rw [hnext]
+        nlinarith [ih, hlocal]
+  have hfinal := hbalance (n - m)
+  have hindex : m + (n - m) = n := Nat.add_sub_of_le hmn
+  rw [hindex] at hfinal
+  exact hfinal
+
+
 end CRPCRD
