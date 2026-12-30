@@ -1301,6 +1301,54 @@ theorem finiteWeightedSamplePositiveKernelChain_trace_loss_append_additive
   ring
 
 
+/-- Under coordinatewise contraction at every sampling stage, a
+concatenated finite sampling schedule preserves the original trace
+if and only if each of its two consecutive segments separately
+preserves the trace of the kernel entering that segment. Thus trace
+preservation cannot be recovered by cancellation between losses in
+the two segments.
+
+**Assumptions:** a finite Hermitian positive-semidefinite kernel,
+two finite lists of coordinatewise nonnegative sampling profiles,
+and every coordinate weight in both lists is at most one. -/
+theorem finiteWeightedSamplePositiveKernelChain_trace_preserved_iff_segmentwise_preserved
+    {N : ℕ} (K : FiniteComplexPositiveKernel N)
+    (weights later : List (FiniteNonnegativeWeights N))
+    (hweights : ∀ w ∈ weights, ∀ i, w.value i ≤ 1)
+    (hlater : ∀ w ∈ later, ∀ i, w.value i ≤ 1) :
+    finiteComplexPositiveKernelTrace
+        (finiteWeightedSamplePositiveKernelChain K (weights ++ later)) =
+      finiteComplexPositiveKernelTrace K ↔
+    (finiteComplexPositiveKernelTrace
+        (finiteWeightedSamplePositiveKernelChain K weights) =
+          finiteComplexPositiveKernelTrace K ∧
+      finiteComplexPositiveKernelTrace
+        (finiteWeightedSamplePositiveKernelChain
+          (finiteWeightedSamplePositiveKernelChain K weights) later) =
+          finiteComplexPositiveKernelTrace
+            (finiteWeightedSamplePositiveKernelChain K weights)) := by
+  have hfirst :
+      finiteComplexPositiveKernelTrace
+          (finiteWeightedSamplePositiveKernelChain K weights) ≤
+        finiteComplexPositiveKernelTrace K :=
+    finiteWeightedSamplePositiveKernelChain_trace_le_original
+      K weights hweights
+  have hsecond :
+      finiteComplexPositiveKernelTrace
+          (finiteWeightedSamplePositiveKernelChain
+            (finiteWeightedSamplePositiveKernelChain K weights) later) ≤
+        finiteComplexPositiveKernelTrace
+          (finiteWeightedSamplePositiveKernelChain K weights) :=
+    finiteWeightedSamplePositiveKernelChain_trace_le_original
+      (finiteWeightedSamplePositiveKernelChain K weights) later hlater
+  rw [finiteWeightedSamplePositiveKernelChain_append]
+  constructor
+  · intro htotal
+    constructor <;> linarith
+  · rintro ⟨hfirstEq, hsecondEq⟩
+    linarith
+
+
 /-- A coordinate-dependent lower sampling profile yields a sharp
 finite trace lower bound: after any finite sampling chain, each
 original diagonal population is weighted below by the product of
