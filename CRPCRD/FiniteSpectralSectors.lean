@@ -3224,6 +3224,33 @@ theorem finiteModeHeatEnergy_interval_loss_strict_iff_exists_active_positive_mod
   simpa only [sub_pos] using hstrict
 
 
+/-- The retained spectral energy loses a strictly positive amount over
+an arbitrary positive heat interval exactly when the retained sector
+contains an initially active mode with positive spectral value. This
+interval criterion is independent of the starting time.
+
+**Assumptions:** finite coordinates, a decidable mode-selection
+predicate, positive damping and interval length, and nonnegative
+spectral values. No condition is imposed on discarded modes. -/
+theorem finiteModeRetainedEnergy_heat_interval_loss_strict_iff_exists_active_positive_mode
+    {n : ℕ} (κ s t : ℝ) (eigenvalue f : Fin n → ℝ)
+    (P : Fin n → Prop) [DecidablePred P]
+    (hκ : 0 < κ) (ht : 0 < t)
+    (heigenvalue : ∀ i, 0 ≤ eigenvalue i) :
+    0 <
+      finiteModeRetainedEnergy eigenvalue
+          (finiteModeHeatEvolution κ s eigenvalue f) P -
+        finiteModeRetainedEnergy eigenvalue
+          (finiteModeHeatEvolution κ (s + t) eigenvalue f) P ↔
+      ∃ i, P i ∧ 0 < eigenvalue i ∧ f i ≠ 0 := by
+  have hstrict :=
+    finiteModeRetainedEnergy_heat_strict_iff_exists_active_positive_mode
+      κ 0 t eigenvalue (finiteModeHeatEvolution κ s eigenvalue f) P
+      hκ (by linarith) heigenvalue
+  simpa [finiteModeHeatEvolution, Real.exp_ne_zero] using hstrict
+
+
+
 /-- A finite sequence of skew, spectrally block-diagonal
 implicit-midpoint updates preserves the energy of every cutoff that
 is a union of complete eigenspaces. This extends the one-step
