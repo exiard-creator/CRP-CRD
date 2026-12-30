@@ -12,7 +12,7 @@
 
 | 定理番号 | Leanファイル名・定理名 | 有限版／一般 | 仮定 | 状態 | 論文との差異 |
 |---|---|---|---|---|---|
-| 全方向 2.2 | FiniteAngularHodgeDegree.lean / indexed_two_form_same_type_iff_three, indexed_general_form_same_type_iff_dimension_eq_twice_degree（未検証） | 有限版 | n≥2、方向添字付き2形式、物理次元 | 一部 | Hodge作用素の構成ではなく次数計算。さらに任意のk形式について、物理次元nでHodge出力次数が入力次数kと一致することがn=2kと同値である一般有限次数判定を形式化 |
+| 全方向 2.2 | FiniteAngularHodgeDegree.lean / indexed_two_form_same_type_iff_three, indexed_general_form_same_type_iff_dimension_eq_twice_degree（未検証）, indexedHodgeDegree_eq_target_iff_dimension_eq_degree_sum（未検証） | 有限版 | n≥2、方向添字付き2形式、物理次元 | 一部 | Hodge作用素の構成ではなく次数計算。さらに任意のk形式について、物理次元nでHodge出力次数が入力次数kと一致することがn=2kと同値である一般有限次数判定、および指定した出力次数ℓに対して全角度パラメータで出力次数がℓとなることとn=k+ℓの必要十分条件を形式化 |
 | 全方向 3.1 | PairExchange.lean / pairExchange_square, pairExchange_normSq, pairRotation_compose, pairExchangeFlow_inverse（未検証）, pairRotation_determinant_scaling（未検証）, pairRotation_compose_area_scaling（未検証）, pairRotation_bijective_iff_nonzero_determinant_factor（修正後・未検証） | 有限版 | 実2成分、交換作用素、実時間パラメータ | 一部 | ℝ²の座標モデルにおける回転合成・一パラメータ発展に加え、任意の実角速度・時刻・初期値について負時間発展が正時間発展の左右両側逆写像となる有限群則を形式化。半角リフトの選択までは含まない |
 | 全方向 3.2 | TwoTurnReturn.lean / halfAngleLift_two_pi, halfAngleLift_four_pi, ordinary_and_frame_two_turn_distinction, halfAngleLift_inverse（修正後未検証）, halfAngleLift_shift_periodicity（修正後・未検証） | 有限版 | 2成分複素スピノル、半角作用、実線形複素構造 | 一部 | SU(2)→SO(3)の位相的二重被覆・束構成は未形式化。有限スピノル上では、J²＝−Iを満たす実線形複素構造のもとで、任意の実物理角に対する負角作用が正角作用の左右両側逆写像となること、および任意の開始角で2πシフトが符号反転・4πシフトが恒等となる大域的周期性を形式化 |
 | 全方向 3.3 | TwoTurnReturn.lean / halfAngleLift_four_pi | 有限版 | 2成分複素スピノル、半角作用 | 一部 | spin束からの導出・基本群の持ち上げは未形式化 |
