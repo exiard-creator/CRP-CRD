@@ -330,6 +330,32 @@ theorem discreteFanCurvature_boundary_subdivision_defect
             simpa [List.append_assoc] 
 
 
+/-- Finite fan curvature is bilinear in the edge connection:
+a real linear combination of two edge cochains induces the same
+linear combination of their total fan curvatures.
+
+**Assumptions:** an arbitrary vertex type, two real edge cochains,
+two real coefficients, an anchor, and a finite boundary list.
+No antisymmetry, injectivity, or geometric nondegeneracy is required. -/
+theorem discreteFanCurvature_linear_combination
+    {V : Type*} (A B : DiscreteConnection V)
+    (α β : ℝ) (anchor : V) (xs : List V) :
+    discreteFanCurvature
+        (fun x y => α * A x y + β * B x y) anchor xs =
+      α * discreteFanCurvature A anchor xs +
+        β * discreteFanCurvature B anchor xs := by
+  induction xs with
+  | nil =>
+      simp [discreteFanCurvature]
+  | cons x xs ih =>
+      cases xs with
+      | nil =>
+          simp [discreteFanCurvature]
+      | cons y rest =>
+          simp only [discreteFanCurvature, discreteTriangleCurvature]
+          rw [ih]
+          ring
+
 /-- Reanchoring a finite fan at its first boundary vertex leaves its
 total oriented curvature unchanged, provided the edge cochain is
 antisymmetric. The two fans triangulate the same closed polygonal
