@@ -222,4 +222,28 @@ theorem realScalarLinearMap_surjective_iff_nonzero
     rw [map_smul]
     field_simp [hx]
 
+
+/--
+Every state splits into an invisible component in the kernel of a
+nonzero scalar readout and a component along one fixed visible
+direction. The coefficient of the visible component is uniquely
+determined by the readout value.
+
+**Assumptions:** a real-linear scalar readout and one vector on which
+it is nonzero. Finite-dimensionality and an inner product are not
+required.
+-/
+theorem realScalarLinearMap_kernel_complement_decomposition
+    {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (B : V →ₗ[ℝ] ℝ) (x : V) (hx : B x ≠ 0) :
+    ∀ v : V, ∃ k : V, B k = 0 ∧
+      ∃ r : ℝ, v = k + r • x := by
+  intro v
+  refine ⟨v - (B v / B x) • x, ?_, B v / B x, ?_⟩
+  · simp only [map_sub, map_smul]
+    rw [div_mul_cancel₀ (B v) hx]
+    ring
+  · abel
+
+
 end CRPCRD.Omnidirectional
