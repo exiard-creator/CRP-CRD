@@ -928,7 +928,6 @@ required. -/
 theorem finiteDirectionalDirichletForm_unnormalized_weighted_ensemble_variance_decomposition
     {n k : ℕ} (w : Fin n → Fin n → ℝ)
     (α : Fin k → ℝ) (f : Fin k → Fin n → ℝ)
-    (hα_nonneg : ∀ a, 0 ≤ α a)
     (hα_mass : 0 < ∑ a, α a) :
     (∑ a, α a * finiteDirectionalDirichletForm w (f a)) =
       (∑ a, α a) *
