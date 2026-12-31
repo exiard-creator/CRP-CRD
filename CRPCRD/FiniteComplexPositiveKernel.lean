@@ -2387,4 +2387,39 @@ theorem finiteWeightedSamplePositiveKernelChain_minor2_zero_iff_of_positive_weig
     rw [hscale, hminor]
     simp
 
+
+/-- Under a pointwise ordering of cumulative sampling profiles and
+strict positivity of the original diagonal populations, equality of
+the sampled traces is equivalent to equality of the entire sampled
+kernels. The ordering prevents cancellation between coordinate
+contributions, while positive diagonal populations make every
+cumulative coordinate weight identifiable.
+
+**Assumptions:** a finite Hermitian positive-semidefinite kernel with
+strictly positive real diagonal at every coordinate, and two finite
+lists of coordinatewise nonnegative sampling profiles whose
+cumulative coordinate products are pointwise ordered. -/
+theorem finiteWeightedSamplePositiveKernelChain_kernel_eq_iff_trace_eq_of_ordered_profiles
+    {N : ℕ} (K : FiniteComplexPositiveKernel N)
+    (weights weights' : List (FiniteNonnegativeWeights N))
+    (hdiag : ∀ i, 0 < (K.kernel i i).re)
+    (hprofile : ∀ i,
+      (weights.map (fun w => w.value i)).prod ≤
+        (weights'.map (fun w => w.value i)).prod) :
+    (finiteWeightedSamplePositiveKernelChain K weights).kernel =
+      (finiteWeightedSamplePositiveKernelChain K weights').kernel ↔
+    finiteComplexPositiveKernelTrace
+        (finiteWeightedSamplePositiveKernelChain K weights) =
+      finiteComplexPositiveKernelTrace
+        (finiteWeightedSamplePositiveKernelChain K weights') := by
+  constructor
+  · intro hkernel
+    exact congrArg finiteComplexPositiveKernelTrace hkernel
+  · intro htrace
+    have hprofile_eq :=
+      (finiteWeightedSamplePositiveKernelChain_trace_order_eq_iff_profile_eq_on_positive_diagonal
+        K weights weights' hprofile).2.mp htrace
+    exact finiteWeightedSamplePositiveKernelChain_kernel_eq_of_cumulative_profile
+      K weights weights' hprofile_eq
+
 end CRPCRD.Omnidirectional
