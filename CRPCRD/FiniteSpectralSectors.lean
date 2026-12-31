@@ -4613,4 +4613,149 @@ theorem finiteModeCoupling_implicitMidpoint_weightedPairing_eq
   linarith
 
 
+/-- Two implicit-midpoint states may evolve under different coupling
+matrices while preserving their weighted bilinear pairing, provided
+the two matrices are negative adjoints of one another in the
+diagonal weighted pairing. This is a mixed-generator conservation
+law: neither coupling needs to be skew-adjoint by itself.
+
+**Assumptions:** a finite coordinate type, arbitrary real coordinate
+weights, two arbitrary real coupling matrices, two state transitions
+satisfying their respective implicit-midpoint equations with the same
+step size, and the cross-adjoint condition
+w_i VLeft_ij = -w_j VRight_ji. No positivity or nondegeneracy of the
+weights, nor restriction on the step size, is required. -/
+theorem finiteModeCoupling_implicitMidpoint_mixedWeightedPairing_eq
+    {n : ℕ} (w : Fin n → ℝ)
+    (x xNext y yNext : Fin n → ℝ)
+    (VLeft VRight : Fin n → Fin n → ℝ) (τ : ℝ)
+    (hcrossAdjoint : ∀ i j,
+      w i * VLeft i j = -(w j * VRight j i))
+    (hstepX : ∀ i,
+      xNext i - x i =
+        τ * finiteModeCoupling VLeft (fun j => (xNext j + x j) / 2) i)
+    (hstepY : ∀ i,
+      yNext i - y i =
+        τ * finiteModeCoupling VRight (fun j => (yNext j + y j) / 2) i) :
+    (∑ i : Fin n, w i * xNext i * yNext i) =
+      ∑ i : Fin n, w i * x i * y i := by
+  classical
+  let midX : Fin n → ℝ := fun i => (xNext i + x i) / 2
+  let midY : Fin n → ℝ := fun i => (yNext i + y i) / 2
+  have hdouble :
+      (∑ i : Fin n, ∑ j : Fin n,
+        (w i * midY i * VLeft i j * midX j +
+          w j * midX j * VRight j i * midY i)) = 0 := by
+    apply Finset.sum_eq_zero
+    intro i hi
+    apply Finset.sum_eq_zero
+    intro j hj
+    calc
+      w i * midY i * VLeft i j * midX j +
+          w j * midX j * VRight j i * midY i =
+        (w i * VLeft i j + w j * VRight j i) *
+          (midY i * midX j) := by ring
+      _ = 0 := by rw [hcrossAdjoint i j]; ring
+  have hswap :
+      (∑ i : Fin n, ∑ j : Fin n,
+        w j * midX j * VRight j i * midY i) =
+      ∑ i : Fin n, ∑ j : Fin n,
+        w i * midX i * VRight i j * midY j := by
+    calc
+      (∑ i : Fin n, ∑ j : Fin n,
+          w j * midX j * VRight j i * midY i) =
+        ∑ j : Fin n, ∑ i : Fin n,
+          w j * midX j * VRight j i * midY i := Finset.sum_comm
+      _ = ∑ i : Fin n, ∑ j : Fin n,
+          w i * midX i * VRight i j * midY j := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            apply Finset.sum_congr rfl
+            intro j hj
+            ring
+  have hsplit :
+      (∑ i : Fin n, ∑ j : Fin n,
+        (w i * midY i * VLeft i j * midX j +
+          w j * midX j * VRight j i * midY i)) =
+      (∑ i : Fin n, ∑ j : Fin n,
+        w i * midY i * VLeft i j * midX j) +
+      (∑ i : Fin n, ∑ j : Fin n,
+        w j * midX j * VRight j i * midY i) := by
+    simp only [Finset.sum_add_distrib]
+  rw [hsplit, hswap] at hdouble
+  have hleft :
+      (∑ i : Fin n, midY i * w i *
+        finiteModeCoupling VLeft midX i) =
+      ∑ i : Fin n, ∑ j : Fin n,
+        w i * midY i * VLeft i j * midX j := by
+    apply Finset.sum_congr rfl
+    intro i hi
+    dsimp only [finiteModeCoupling]
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro j hj
+    ring
+  have hright :
+      (∑ i : Fin n, midX i * w i *
+        finiteModeCoupling VRight midY i) =
+      ∑ i : Fin n, ∑ j : Fin n,
+        w i * midX i * VRight i j * midY j := by
+    apply Finset.sum_congr rfl
+    intro i hi
+    dsimp only [finiteModeCoupling]
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro j hj
+    ring
+  have hpower :
+      (∑ i : Fin n, w i * midY i *
+        finiteModeCoupling VLeft midX i) +
+      (∑ i : Fin n, w i * midX i *
+        finiteModeCoupling VRight midY i) = 0 := by
+    rw [← hleft, ← hright]
+    linarith
+  have hbalance :
+      (∑ i : Fin n, w i * xNext i * yNext i) -
+        (∑ i : Fin n, w i * x i * y i) =
+      τ *
+        ((∑ i : Fin n, w i * midY i *
+          finiteModeCoupling VLeft midX i) +
+         (∑ i : Fin n, w i * midX i *
+          finiteModeCoupling VRight midY i)) := by
+    calc
+      (∑ i : Fin n, w i * xNext i * yNext i) -
+          (∑ i : Fin n, w i * x i * y i) =
+        ∑ i : Fin n,
+          w i * ((xNext i - x i) * midY i +
+            midX i * (yNext i - y i)) := by
+              rw [← Finset.sum_sub_distrib]
+              apply Finset.sum_congr rfl
+              intro i hi
+              dsimp [midX, midY]
+              ring
+      _ = ∑ i : Fin n,
+          τ * (w i *
+            (midY i * finiteModeCoupling VLeft midX i +
+             midX i * finiteModeCoupling VRight midY i)) := by
+              apply Finset.sum_congr rfl
+              intro i hi
+              rw [hstepX i, hstepY i]
+              ring
+      _ = τ *
+          ((∑ i : Fin n, w i * midY i *
+            finiteModeCoupling VLeft midX i) +
+           (∑ i : Fin n, w i * midX i *
+            finiteModeCoupling VRight midY i)) := by
+              rw [Finset.mul_sum, ← Finset.sum_add_distrib]
+              apply Finset.sum_congr rfl
+              intro i hi
+              ring
+  have hdiff :
+      (∑ i : Fin n, w i * xNext i * yNext i) -
+        (∑ i : Fin n, w i * x i * y i) = 0 := by
+    rw [hbalance, hpower]
+    ring
+  exact sub_eq_zero.mp hdiff
+
+
 end CRPCRD.Omnidirectional
