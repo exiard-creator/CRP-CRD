@@ -1404,14 +1404,14 @@ negative, or vary independently; no normalization or
 nondegeneracy condition is imposed. -/
 theorem pairExchangeFlow_finite_rate_time_schedule_complex_pairing_invariant
     (schedule : List (ℝ × ℝ)) (x y : RealPair) :
-    Complex.conj
+    star
         (pairToComplex
           (schedule.foldr
             (fun p state => pairExchangeFlow p.1 p.2 state) x)) *
       pairToComplex
         (schedule.foldr
           (fun p state => pairExchangeFlow p.1 p.2 state) y) =
-    Complex.conj (pairToComplex x) * pairToComplex y := by
+    star (pairToComplex x) * pairToComplex y := by
   apply Complex.ext
   · simpa [pairToComplex, Complex.mul_re, Complex.mul_im] using
       pairExchangeFlow_finite_rate_time_schedule_innerProduct_invariant
