@@ -2992,8 +2992,10 @@ theorem finiteCurvatureEnergy_finite_window_excursion_bounded_by_total_variation
       (∑ j in Finset.range (t - m), |f (j + 1) - f j|) ≤
         ∑ j in Finset.range (n - m), |f (j + 1) - f j| := by
     apply Finset.sum_le_sum_of_subset_of_nonneg
-    · exact Finset.range_subset_range.mpr (by omega)
     · intro j hj
+      exact Finset.mem_range.mpr
+        (lt_of_lt_of_le (Finset.mem_range.mp hj) (by omega))
+    · intro j hj1 hj2
       exact abs_nonneg _
   calc
     |curvature t ^ 2 - curvature m ^ 2| =
