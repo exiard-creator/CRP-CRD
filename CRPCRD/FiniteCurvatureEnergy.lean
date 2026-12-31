@@ -1580,4 +1580,86 @@ theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_energy_le_iff_
   constructor <;> intro h <;> linarith
 
 
+/-- Global monotonic increase of a fully time-varying forced
+explicit-Euler curvature trajectory is equivalent to nonnegativity
+of every one-step signed energy-ledger contribution. Unlike an
+endpoint-only cumulative criterion, this identifies the exact local
+condition that guarantees energy ordering for every pair of times.
+
+**Assumptions:** real inner-product spaces with the specified
+curvature/codifferential adjunction; arbitrary time-dependent real
+step sizes, damping parameters, and source couplings; and a
+trajectory satisfying the corresponding explicit-Euler recurrence.
+No sign, positivity, spectral-gap, or small-step assumption is
+imposed on the parameters or local update terms. -/
+theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_global_nondecreasing_iff_each_step_balance_nonnegative
+    {A F : Type*}
+    [NormedAddCommGroup A] [InnerProductSpace ℝ A]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    (D : FiniteCurvatureAdjunction A F)
+    (τ η coupling : ℕ → ℝ)
+    (curvature : ℕ → F) (source : ℕ → A)
+    (hupdate : ∀ k,
+      curvature (k + 1) =
+        curvature k + τ k •
+          D.d (finiteConnectionVelocity D (η k) (coupling k)
+            (curvature k) (source k))) :
+    (∀ m n, m ≤ n → ‖curvature m‖ ^ 2 ≤ ‖curvature n‖ ^ 2) ↔
+      (∀ k,
+        0 ≤
+          2 * τ k *
+              (-(η k) * ‖D.codifferential (curvature k)‖ ^ 2 +
+                coupling k *
+                  (inner (D.codifferential (curvature k))
+                    (source k) : ℝ)) +
+            (τ k) ^ 2 *
+              ‖D.d (finiteConnectionVelocity D (η k) (coupling k)
+                (curvature k) (source k))‖ ^ 2) := by
+  constructor
+  · intro hglobal k
+    have hstep := hglobal k (k + 1) (Nat.le_succ k)
+    have hbalance :=
+      finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_exact_balance
+        D k (k + 1) τ η coupling curvature source hupdate
+        (Nat.le_succ k)
+    have hlocal :
+        0 ≤
+          ∑ j in Finset.range ((k + 1) - k),
+            (2 * τ (k + j) *
+                (-(η (k + j)) *
+                    ‖D.codifferential (curvature (k + j))‖ ^ 2 +
+                  coupling (k + j) *
+                    (inner (D.codifferential (curvature (k + j)))
+                      (source (k + j)) : ℝ)) +
+              (τ (k + j)) ^ 2 *
+                ‖D.d (finiteConnectionVelocity D (η (k + j))
+                  (coupling (k + j)) (curvature (k + j))
+                  (source (k + j)))‖ ^ 2) := by
+      rw [hbalance] at hstep
+      linarith
+    simpa using hlocal
+  · intro hlocal m n hmn
+    have hbalance :=
+      finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_exact_balance
+        D m n τ η coupling curvature source hupdate hmn
+    have hsum :
+        0 ≤
+          ∑ j in Finset.range (n - m),
+            (2 * τ (m + j) *
+                (-(η (m + j)) *
+                    ‖D.codifferential (curvature (m + j))‖ ^ 2 +
+                  coupling (m + j) *
+                    (inner (D.codifferential (curvature (m + j)))
+                      (source (m + j)) : ℝ)) +
+              (τ (m + j)) ^ 2 *
+                ‖D.d (finiteConnectionVelocity D (η (m + j))
+                  (coupling (m + j)) (curvature (m + j))
+                  (source (m + j)))‖ ^ 2) := by
+      apply Finset.sum_nonneg
+      intro j hj
+      exact hlocal (m + j)
+    rw [hbalance]
+    linarith
+
+
 end CRPCRD
