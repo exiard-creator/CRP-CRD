@@ -5501,4 +5501,87 @@ theorem finiteDiagonalSchrodingerEvolution_real_time_common_spectral_shift_cross
   ring
 
 
+
+
+/-- A common real shift of two diagonal spectra transforms an
+independently timed complex weighted cross-pairing by one global
+relative phase. The equal-time invariance law is the special case
+where this phase is one. This describes precisely how changing the
+common spectral origin affects cross-state interference when the
+two evolutions run for different durations.
+
+**Assumptions:** a finite coordinate type, two arbitrary real
+diagonal spectral profiles, two arbitrary real evolution times,
+an arbitrary real common spectral offset, and arbitrary complex
+coordinate weights and amplitudes. No support restriction,
+positivity, or normalization is required. -/
+theorem finiteDiagonalSchrodingerEvolution_real_time_common_spectral_shift_cross_pairing_phase_covariant
+    {n : ℕ} (tLeft tRight c : ℝ)
+    (eigenvalueLeft eigenvalueRight : Fin n → ℝ)
+    (weight f g : Fin n → ℂ) :
+    (∑ i : Fin n, weight i *
+      (star (finiteDiagonalSchrodingerEvolution (tLeft : ℂ)
+          (fun j => eigenvalueLeft j + c) f i) *
+        finiteDiagonalSchrodingerEvolution (tRight : ℂ)
+          (fun j => eigenvalueRight j + c) g i)) =
+    Complex.exp
+        (star ((tLeft : ℂ) * (-Complex.I * (c : ℂ))) +
+          (tRight : ℂ) * (-Complex.I * (c : ℂ))) *
+      (∑ i : Fin n, weight i *
+        (star (finiteDiagonalSchrodingerEvolution (tLeft : ℂ)
+            eigenvalueLeft f i) *
+          finiteDiagonalSchrodingerEvolution (tRight : ℂ)
+            eigenvalueRight g i)) := by
+  let shiftPhase : ℂ :=
+    Complex.exp
+      (star ((tLeft : ℂ) * (-Complex.I * (c : ℂ))) +
+        (tRight : ℂ) * (-Complex.I * (c : ℂ)))
+  have hphase (i : Fin n) :
+      Complex.exp
+          (star ((tLeft : ℂ) *
+              (-Complex.I * ((eigenvalueLeft i + c : ℝ) : ℂ))) +
+            (tRight : ℂ) *
+              (-Complex.I * ((eigenvalueRight i + c : ℝ) : ℂ))) =
+        shiftPhase *
+          Complex.exp
+            (star ((tLeft : ℂ) *
+                (-Complex.I * (eigenvalueLeft i : ℂ))) +
+              (tRight : ℂ) *
+                (-Complex.I * (eigenvalueRight i : ℂ))) := by
+    rw [← Complex.exp_add]
+    congr 1
+    simp only [Complex.ofReal_add, mul_add, star_add]
+    congr 1
+    simp only [Complex.star_def, map_mul, map_neg, Complex.conj_I,
+      Complex.conj_ofReal]
+    ring
+  calc
+    (∑ i : Fin n, weight i *
+        (star (finiteDiagonalSchrodingerEvolution (tLeft : ℂ)
+            (fun j => eigenvalueLeft j + c) f i) *
+          finiteDiagonalSchrodingerEvolution (tRight : ℂ)
+            (fun j => eigenvalueRight j + c) g i)) =
+      ∑ i : Fin n, weight i *
+        (shiftPhase *
+          (star (finiteDiagonalSchrodingerEvolution (tLeft : ℂ)
+              eigenvalueLeft f i) *
+            finiteDiagonalSchrodingerEvolution (tRight : ℂ)
+              eigenvalueRight g i)) := by
+        apply Finset.sum_congr rfl
+        intro i hi
+        rw [finiteDiagonalSchrodingerEvolution_real_time_pointwise_relative_phase_transport,
+          finiteDiagonalSchrodingerEvolution_real_time_pointwise_relative_phase_transport]
+        rw [hphase i]
+        ring
+    _ = shiftPhase *
+        (∑ i : Fin n, weight i *
+          (star (finiteDiagonalSchrodingerEvolution (tLeft : ℂ)
+              eigenvalueLeft f i) *
+            finiteDiagonalSchrodingerEvolution (tRight : ℂ)
+              eigenvalueRight g i)) := by
+        rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro i hi
+        ring
+
 end CRPCRD.Omnidirectional
