@@ -563,7 +563,7 @@ theorem finiteNodalVelocity_difference_inner_product
         simp
         ring
   rw [hdiff₁, hdiff₂]
-  simp [dot3]
+  simp [dot3, normSq3, a, b, c, d, T]
   ring
 
 end
