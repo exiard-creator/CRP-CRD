@@ -2211,4 +2211,31 @@ theorem finiteWeightedSamplePositiveKernelChain_trace_lower_bound_eq_iff_cumulat
     exact sub_eq_zero.mp hdiff
 
 
+/-- The loss of each individual diagonal population under a
+concatenated finite sampling schedule splits exactly into the loss
+during the first segment and the loss during the second segment,
+measured from the intermediate kernel. This is a coordinatewise
+conservation ledger, stronger than the scalar trace-loss identity
+obtained by summing over all coordinates.
+
+**Assumptions:** a finite Hermitian positive-semidefinite kernel,
+two finite lists of coordinatewise nonnegative sampling profiles,
+and one selected coordinate. No contraction, strict-positivity,
+or nonempty-schedule assumption is required. -/
+theorem finiteWeightedSamplePositiveKernelChain_diagonal_loss_append_additive
+    {N : ℕ} (K : FiniteComplexPositiveKernel N)
+    (weights later : List (FiniteNonnegativeWeights N))
+    (i : Fin N) :
+    (K.kernel i i).re -
+        ((finiteWeightedSamplePositiveKernelChain K
+          (weights ++ later)).kernel i i).re =
+      ((K.kernel i i).re -
+        ((finiteWeightedSamplePositiveKernelChain K weights).kernel i i).re) +
+      (((finiteWeightedSamplePositiveKernelChain K weights).kernel i i).re -
+        ((finiteWeightedSamplePositiveKernelChain
+          (finiteWeightedSamplePositiveKernelChain K weights) later).kernel i i).re) := by
+  rw [finiteWeightedSamplePositiveKernelChain_append]
+  ring
+
+
 end CRPCRD.Omnidirectional
