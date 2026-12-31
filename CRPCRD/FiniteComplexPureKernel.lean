@@ -1255,4 +1255,38 @@ theorem finiteComplexPureKernelOperator_nonzero_eigenvalue_eq_normSq_sum
   · exact False.elim (hlam ((mul_eq_zero.mp hfactor).resolve_right hi))
 
 
+/-- Every eigenvector belonging to a nonzero eigenvalue of the finite
+pure-kernel operator lies in the one-dimensional subspace generated
+by the conjugate feature vector. Thus the nonzero spectral sector has
+no directions outside the operator's rank-one range.
+
+**Assumptions:** a finite complex feature vector, a nonzero complex
+eigenvector, and a nonzero complex eigenvalue satisfying the
+eigenvector equation. No normalization or coordinatewise
+nonvanishing assumption is imposed. -/
+theorem finiteComplexPureKernelOperator_nonzero_eigenvector_mem_range_line
+    {N : ℕ} (ψ f : Fin N → ℂ) (lam : ℂ)
+    (hf : f ≠ 0) (hlam : lam ≠ 0)
+    (heigen : finiteComplexPureKernelOperator ψ f = lam • f) :
+    f ∈ Submodule.span ℂ
+      ({fun i => star (ψ i)} : Set (Fin N → ℂ)) := by
+  have hmem :
+      finiteComplexPureKernelOperator ψ f ∈
+        Submodule.span ℂ
+          ({fun i => star (ψ i)} : Set (Fin N → ℂ)) :=
+    finiteComplexPureKernelOperator_mem_span ψ f
+  have hscale :
+      f = lam⁻¹ • finiteComplexPureKernelOperator ψ f := by
+    calc
+      f = 1 • f := by simp
+      _ = (lam⁻¹ * lam) • f := by
+        rw [inv_mul_cancel₀ hlam]
+      _ = lam⁻¹ • (lam • f) := by
+        rw [smul_smul]
+      _ = lam⁻¹ • finiteComplexPureKernelOperator ψ f := by
+        rw [← heigen]
+  rw [hscale]
+  exact Submodule.smul_mem _ _ hmem
+
+
 end CRPCRD.Omnidirectional
