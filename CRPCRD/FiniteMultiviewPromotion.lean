@@ -735,6 +735,33 @@ theorem finiteMultiview_operator_pairwise_two_sided_bounds
   · simpa [map_sub] using hupper
 
 
+/-- Pairwise two-sided stability of a finite linear observation map is
+equivalent to the corresponding one-vector norm bounds. The pairwise
+form controls separation and sensitivity for every pair of states;
+the pointwise form is the same quantitative condition on every
+displacement vector.
+
+**Assumptions:** a real-linear map on the finite three-dimensional
+coordinate space and arbitrary real constants m and L. No
+self-adjointness, coercivity, positivity, or normal-equation solution
+is assumed. -/
+theorem finiteMultiview_operator_pairwise_two_sided_bounds_iff_pointwise_bounds
+    (H : Vec3 →ₗ[ℝ] Vec3) (m L : ℝ) :
+    (∀ x y : Vec3,
+      m ^ 2 * normSq3 (x - y) ≤ normSq3 (H x - H y) ∧
+        normSq3 (H x - H y) ≤ L * normSq3 (x - y)) ↔
+    (∀ e : Vec3,
+      m ^ 2 * normSq3 e ≤ normSq3 (H e) ∧
+        normSq3 (H e) ≤ L * normSq3 e) := by
+  constructor
+  · intro h e
+    have he := h e 0
+    simpa using he
+  · intro h x y
+    have he := h (x - y)
+    simpa [map_sub] using he
+
+
 /-- A two-sided residual certificate for the finite multiview objective
 gap: coercivity bounds the objective gap from above by the squared
 normal-equation residual, while the squared operator bound and
