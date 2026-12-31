@@ -1049,7 +1049,6 @@ theorem finiteComplexPureKernel_localPhase_covariant_and_diagonal_invariant
         _ = 1 := by exact_mod_cast hθ i
     unfold finiteComplexPureKernel
     simp only [star_mul]
-    rw [hunit]
-    ring
+    linear_combination (star (ψ i) * ψ i) * hunit
 
 end CRPCRD.Omnidirectional
