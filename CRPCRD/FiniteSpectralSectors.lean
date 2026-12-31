@@ -4684,7 +4684,7 @@ theorem finiteModeCoupling_implicitMidpoint_mixedWeightedPairing_eq
     simp only [Finset.sum_add_distrib]
   rw [hsplit, hswap] at hdouble
   have hleft :
-      (∑ i : Fin n, midY i * w i *
+      (∑ i : Fin n, w i * midY i *
         finiteModeCoupling VLeft midX i) =
       ∑ i : Fin n, ∑ j : Fin n,
         w i * midY i * VLeft i j * midX j := by
@@ -4696,7 +4696,7 @@ theorem finiteModeCoupling_implicitMidpoint_mixedWeightedPairing_eq
     intro j hj
     ring
   have hright :
-      (∑ i : Fin n, midX i * w i *
+      (∑ i : Fin n, w i * midX i *
         finiteModeCoupling VRight midY i) =
       ∑ i : Fin n, ∑ j : Fin n,
         w i * midX i * VRight i j * midY j := by
@@ -4712,8 +4712,8 @@ theorem finiteModeCoupling_implicitMidpoint_mixedWeightedPairing_eq
         finiteModeCoupling VLeft midX i) +
       (∑ i : Fin n, w i * midX i *
         finiteModeCoupling VRight midY i) = 0 := by
-    rw [← hleft, ← hright]
-    linarith
+    rw [hleft, hright]
+    exact hdouble
   have hbalance :
       (∑ i : Fin n, w i * xNext i * yNext i) -
         (∑ i : Fin n, w i * x i * y i) =
@@ -4746,7 +4746,8 @@ theorem finiteModeCoupling_implicitMidpoint_mixedWeightedPairing_eq
             finiteModeCoupling VLeft midX i) +
            (∑ i : Fin n, w i * midX i *
             finiteModeCoupling VRight midY i)) := by
-              rw [Finset.mul_sum, ← Finset.sum_add_distrib]
+              rw [← Finset.sum_add_distrib, ← Finset.mul_sum]
+              congr 1
               apply Finset.sum_congr rfl
               intro i hi
               ring
