@@ -2230,7 +2230,7 @@ theorem finiteWeightedSamplePositiveKernelChain_diagonal_loss_append_additive
         ((finiteWeightedSamplePositiveKernelChain K
           (weights ++ later)).kernel i i).re =
       ((K.kernel i i).re -
-        (((finiteWeightedSamplePositiveKernelChain K weights).kernel i i).re) +
+        ((finiteWeightedSamplePositiveKernelChain K weights).kernel i i).re) +
       (((finiteWeightedSamplePositiveKernelChain K weights).kernel i i).re -
         ((finiteWeightedSamplePositiveKernelChain
           (finiteWeightedSamplePositiveKernelChain K weights) later).kernel i i).re) := by
