@@ -966,4 +966,26 @@ theorem finiteCovariantCirculationFrom_perturbation_response_eq_iff_all_local_de
     intro i hi
     exact hzero i hi
 
+
+/-- The absolute change in finite covariant circulation is bounded by
+the sum of the absolute local phase/connection defects. This gives a
+quantitative stability estimate even when local defects have mixed
+signs and partially cancel.
+
+**Assumptions:** arbitrary real constants and phase, connection, and
+perturbation profiles on an arbitrary finite interval. No sign,
+nonzero-mass, periodicity, or endpoint-balance assumption is required. -/
+theorem finiteCovariantCirculationFrom_perturbation_response_abs_bound_by_local_defects
+    (hbar mass : ℝ) (θ A δ B : ℕ → ℝ)
+    (start length : ℕ) :
+    |finiteCovariantCirculationFrom hbar mass
+        (fun i => θ i + δ i)
+        (fun i => A i + B i) start length -
+      finiteCovariantCirculationFrom hbar mass θ A start length| ≤
+    ∑ i ∈ Finset.range length,
+      |(hbar / mass) *
+        (δ (start + i + 1) - δ (start + i)) - B (start + i)| := by
+  rw [finiteCovariantCirculationFrom_perturbation_response_eq_sum_local_defect]
+  exact Finset.abs_sum_le_sum_abs _ _
+
 end CRPCRD
