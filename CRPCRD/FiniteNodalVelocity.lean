@@ -1993,15 +1993,15 @@ theorem finiteWeightedCrossCovariance_affine_mixing_determinant_scaling
       (y a - (∑ b, α b * y b) / (∑ b, α b))
   let x : Fin k → ℝ := fun a => p * c a + q * d a
   let y : Fin k → ℝ := fun a => r * c a + s * d a
-  have hshift (f g : Fin k → ℝ) :
-      cov (fun a => f a + u) (fun a => g a + v) = cov f g := by
+  have hshift (f g : Fin k → ℝ) (a b : ℝ) :
+      cov (fun t => f t + a) (fun t => g t + b) = cov f g := by
     have h := finiteWeightedCrossCovariance_independent_affine_covariant
-      f g α 1 1 u v hmass
+      f g α 1 1 a b hmass
     simpa [cov] using h
-  have hxx := hshift x x
-  have hyy := hshift y y
-  have hxy := hshift x y
-  have hyx := hshift y x
+  have hxx := hshift x x u u
+  have hyy := hshift y y v v
+  have hxy := hshift x y u v
+  have hyx := hshift y x v u
   have hmix := finiteWeightedCrossCovariance_mixing_determinant_scaling
     c d α p q r s hmass
   have hmix' :
