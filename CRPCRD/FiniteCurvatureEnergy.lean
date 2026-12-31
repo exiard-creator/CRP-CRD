@@ -2928,4 +2928,35 @@ theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_total_variation_exact_b
   ring
 
 
+
+/-- The total variation of a finite curvature-energy trajectory is
+additive under concatenation of adjacent observation windows. Thus
+splitting a window at an arbitrary intermediate time loses no
+variation: excursions in the first and second segments are counted
+separately and their exact totals sum to the full-window total.
+
+**Assumptions:** an arbitrary real-valued energy trajectory on the
+natural-number time axis and ordered finite endpoints m ≤ k ≤ n.
+No monotonicity, sign, or explicit-Euler assumption is needed for
+this purely finite path-variation composition law. -/
+theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_total_variation_interval_additive
+    (curvature : ℕ → ℝ) (m k n : ℕ)
+    (hmk : m ≤ k) (hkn : k ≤ n) :
+    (∑ j in Finset.range (n - m),
+      |(curvature (m + j + 1)) ^ 2 -
+        (curvature (m + j)) ^ 2|) =
+      (∑ j in Finset.range (k - m),
+        |(curvature (m + j + 1)) ^ 2 -
+          (curvature (m + j)) ^ 2|) +
+      (∑ j in Finset.range (n - k),
+        |(curvature (k + j + 1)) ^ 2 -
+          (curvature (k + j)) ^ 2|) := by
+  have hlen : n - m = (k - m) + (n - k) := by omega
+  rw [hlen, Finset.sum_range_add]
+  congr 1
+  apply Finset.sum_congr rfl
+  intro j hj
+  congr 1
+  omega
+
 end CRPCRD
