@@ -1598,8 +1598,7 @@ theorem finiteWeightedSamplePositiveKernelChain_kernel_eq_iff_cumulative_profile
           W'.value i * (K.kernel i i).re := by
       simpa only [finiteWeightedSampleKernel_diagonal_re] using hentry
     have hcancel :=
-      mul_right_cancel₀ (ne_of_gt (hdiag i))
-        (by simpa [mul_comm] using hmul)
+      mul_right_cancel₀ (ne_of_gt (hdiag i)) hmul
     exact hcancel
   · intro hprofile
     exact finiteWeightedSamplePositiveKernelChain_kernel_eq_of_cumulative_profile
