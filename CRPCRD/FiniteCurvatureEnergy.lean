@@ -1853,4 +1853,78 @@ theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_global_strictly_decreas
     linarith
 
 
+/-- Separates the exact finite-interval energy change of a fully
+time-varying forced explicit-Euler curvature trajectory into three
+independent cumulative ledgers: curvature damping, source injection,
+and the nonnegative quadratic discretization correction. Unlike the
+combined one-step ledger, this formula exposes the total contribution
+of each physical mechanism over the same interval.
+
+**Assumptions:** real inner-product spaces with the specified
+curvature/codifferential adjunction; arbitrary time-dependent real
+step sizes, damping parameters, and source couplings; an
+explicit-Euler trajectory; and ordered endpoints m ≤ n. No sign,
+positivity, spectral-gap, or small-step assumption is imposed. -/
+theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_separated_energy_budget
+    {A F : Type*}
+    [NormedAddCommGroup A] [InnerProductSpace ℝ A]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    (D : FiniteCurvatureAdjunction A F)
+    (m n : ℕ) (τ η coupling : ℕ → ℝ)
+    (curvature : ℕ → F) (source : ℕ → A)
+    (hupdate : ∀ k,
+      curvature (k + 1) =
+        curvature k + τ k •
+          D.d (finiteConnectionVelocity D (η k) (coupling k)
+            (curvature k) (source k)))
+    (hmn : m ≤ n) :
+    ‖curvature n‖ ^ 2 =
+      ‖curvature m‖ ^ 2
+        + (∑ j in Finset.range (n - m),
+            (-2 * τ (m + j) * η (m + j)) *
+              ‖D.codifferential (curvature (m + j))‖ ^ 2)
+        + (∑ j in Finset.range (n - m),
+            (2 * τ (m + j) * coupling (m + j)) *
+              (inner (D.codifferential (curvature (m + j)))
+                (source (m + j)) : ℝ))
+        + (∑ j in Finset.range (n - m),
+            (τ (m + j)) ^ 2 *
+              ‖D.d (finiteConnectionVelocity D (η (m + j))
+                (coupling (m + j)) (curvature (m + j))
+                (source (m + j)))‖ ^ 2) := by
+  have hbalance :=
+    finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_exact_balance
+      D m n τ η coupling curvature source hupdate hmn
+  have hsplit :
+      (∑ j in Finset.range (n - m),
+        (2 * τ (m + j) *
+            (-(η (m + j)) *
+                ‖D.codifferential (curvature (m + j))‖ ^ 2 +
+              coupling (m + j) *
+                (inner (D.codifferential (curvature (m + j)))
+                  (source (m + j)) : ℝ)) +
+          (τ (m + j)) ^ 2 *
+            ‖D.d (finiteConnectionVelocity D (η (m + j))
+              (coupling (m + j)) (curvature (m + j))
+              (source (m + j)))‖ ^ 2)) =
+      (∑ j in Finset.range (n - m),
+        (-2 * τ (m + j) * η (m + j)) *
+          ‖D.codifferential (curvature (m + j))‖ ^ 2) +
+      (∑ j in Finset.range (n - m),
+        (2 * τ (m + j) * coupling (m + j)) *
+          (inner (D.codifferential (curvature (m + j)))
+            (source (m + j)) : ℝ)) +
+      (∑ j in Finset.range (n - m),
+        (τ (m + j)) ^ 2 *
+          ‖D.d (finiteConnectionVelocity D (η (m + j))
+            (coupling (m + j)) (curvature (m + j))
+            (source (m + j)))‖ ^ 2) := by
+    rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro j hj
+    ring
+  rw [hsplit] at hbalance
+  exact hbalance
+
+
 end CRPCRD
