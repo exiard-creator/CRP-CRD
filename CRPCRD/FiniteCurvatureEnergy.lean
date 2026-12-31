@@ -2000,7 +2000,7 @@ theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_separated_ener
         (τ j) ^ 2 *
           ‖D.d (finiteConnectionVelocity D (η j) (coupling j)
             (curvature j) (source j))‖ ^ 2)] at hbudget
-  exact hbudget
+  linarith [hbudget]
 
 
 end CRPCRD
