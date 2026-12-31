@@ -1027,7 +1027,7 @@ theorem finiteCovariantCirculationFrom_perturbation_response_componentwise_abs_b
       apply Finset.sum_le_sum
       intro i hi
       simpa [abs_mul] using
-        (abs_sub_le
+        (abs_sub
           ((hbar / mass) *
             (δ (start + i + 1) - δ (start + i)))
           (B (start + i)))
