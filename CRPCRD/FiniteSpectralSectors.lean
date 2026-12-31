@@ -4815,4 +4815,43 @@ theorem finiteModeCoupling_implicitMidpoint_mixedWeightedPairing_independent_ste
     w x xNext y yNext WLeft WRight 1 hskew hleft hright
 
 
+/-- Under two possibly different real diagonal Schrödinger generators
+and independent real evolution times, the coordinate cross-coherence
+is multiplied by the exact relative spectral phase. This identifies
+the local phase mismatch even when the initial cross-coherence is
+nonzero; conservation is recovered precisely when this phase factor
+acts trivially on that coherence.
+
+**Assumptions:** a finite coordinate type, two arbitrary real
+diagonal spectral profiles, two arbitrary real evolution times, two
+arbitrary complex amplitude profiles, and one selected coordinate.
+No positivity, spectral nondegeneracy, or normalization assumption
+is required. -/
+theorem finiteDiagonalSchrodingerEvolution_real_time_pointwise_relative_phase_transport
+    {n : ℕ} (tLeft tRight : ℝ)
+    (eigenvalueLeft eigenvalueRight : Fin n → ℝ)
+    (f g : Fin n → ℂ) (i : Fin n) :
+    star (finiteDiagonalSchrodingerEvolution (tLeft : ℂ)
+        eigenvalueLeft f i) *
+      finiteDiagonalSchrodingerEvolution (tRight : ℂ)
+        eigenvalueRight g i =
+    Complex.exp
+        (star ((tLeft : ℂ) *
+            (-Complex.I * (eigenvalueLeft i : ℂ))) +
+          (tRight : ℂ) *
+            (-Complex.I * (eigenvalueRight i : ℂ))) *
+      (star (f i) * g i) := by
+  simp only [finiteDiagonalSchrodingerEvolution]
+  have hexp :
+      star (Complex.exp ((tLeft : ℂ) *
+          (-Complex.I * (eigenvalueLeft i : ℂ)))) =
+        Complex.exp (star ((tLeft : ℂ) *
+          (-Complex.I * (eigenvalueLeft i : ℂ)))) := by
+    simp only [Complex.star_def]
+    exact (Complex.exp_conj _).symm
+  rw [star_mul, hexp]
+  rw [← Complex.exp_add]
+  ring
+
+
 end CRPCRD.Omnidirectional
