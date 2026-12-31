@@ -1540,5 +1540,38 @@ theorem finiteComplexDensityDerivative_partition_iterated_coarsening_invariant
       J S A R q (fun b => d (r b)) hcontained hcover hdisj
   simpa [B, Q] using hsecond.trans hfirst
 
+
+/-- For an arbitrary finite complex directed edge current, invariance
+of every regional weighted density-rate pairing under adding a
+constant complex mode to the test function is equivalent to
+vanishing of the total complex density rate inside that region.
+This isolates the exact algebraic condition for complex
+constant-mode cancellation without assuming Hermiticity or
+antisymmetry.
+
+**Assumptions:** a finite vertex type, an arbitrary complex directed
+edge current, and a finite vertex region. The complex test function
+and added complex constant are universally quantified. No
+Hermiticity, antisymmetry, sign, or nonvanishing assumption is
+imposed. -/
+theorem finiteComplexDensityDerivative_region_constant_shift_invariant_iff_zero_total
+    {n : ℕ} (J : Fin n → Fin n → ℂ) (S : Finset (Fin n)) :
+    (∀ (φ : Fin n → ℂ) (c : ℂ),
+      (∑ i ∈ S, (φ i + c) * finiteComplexDensityDerivative J i) =
+        ∑ i ∈ S, φ i * finiteComplexDensityDerivative J i) ↔
+      (∑ i ∈ S, finiteComplexDensityDerivative J i) = 0 := by
+  constructor
+  · intro hinvariant
+    have h := hinvariant (fun _ => 0) 1
+    simpa using h
+  · intro htotal φ c
+    calc
+      (∑ i ∈ S, (φ i + c) * finiteComplexDensityDerivative J i) =
+          (∑ i ∈ S, φ i * finiteComplexDensityDerivative J i) +
+            c * (∑ i ∈ S, finiteComplexDensityDerivative J i) := by
+              simp [add_mul, Finset.sum_add_distrib, Finset.mul_sum]
+      _ = ∑ i ∈ S, φ i * finiteComplexDensityDerivative J i := by
+            simp [htotal]
+
 end CRPCRD
 
