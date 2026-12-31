@@ -689,6 +689,34 @@ theorem finiteWeightedSamplePositiveKernelChain_entry_ne_zero_iff
       exact_mod_cast (ne_of_gt (Real.sqrt_pos.2 hpj))
     exact mul_ne_zero (mul_ne_zero hi hK) hj
 
+/-- A row of a finitely sampled kernel is nonzero exactly when
+its own coordinate remains active and it has at least one original
+nonzero coupling to another coordinate that also remains active.
+This identifies the surviving vertices of the finite kernel's
+support graph, including the effect of zero weights at either endpoint.
+
+**Assumptions:** a finite Hermitian positive-semidefinite kernel and
+a finite list of coordinatewise nonnegative sampling profiles. Empty
+lists and zero weights are allowed. -/
+theorem finiteWeightedSamplePositiveKernelChain_nonzero_row_iff
+    {N : ℕ} (K : FiniteComplexPositiveKernel N)
+    (weights : List (FiniteNonnegativeWeights N))
+    (i : Fin N) :
+    (∃ j, (finiteWeightedSamplePositiveKernelChain K weights).kernel i j ≠ 0) ↔
+      0 < (weights.map (fun w => w.value i)).prod ∧
+        ∃ j, K.kernel i j ≠ 0 ∧
+          0 < (weights.map (fun w => w.value j)).prod := by
+  constructor
+  · rintro ⟨j, hj⟩
+    have hentry :=
+      (finiteWeightedSamplePositiveKernelChain_entry_ne_zero_iff
+        K weights i j).mp hj
+    exact ⟨hentry.2.1, j, hentry.1, hentry.2.2⟩
+  · rintro ⟨hi, j, hK, hj⟩
+    exact ⟨j,
+      (finiteWeightedSamplePositiveKernelChain_entry_ne_zero_iff
+        K weights i j).mpr ⟨hK, hi, hj⟩⟩
+
 /-- The trace after any finite sequence of nonnegative diagonal
 samplings is the original diagonal trace weighted by the coordinatewise
 product of all sampling profiles.
