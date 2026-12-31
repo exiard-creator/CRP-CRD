@@ -715,4 +715,33 @@ theorem pairExchangeFlow_finite_rate_time_schedule
           p.1 1 p.2
           (List.map (fun q : ℝ × ℝ => q.1 * q.2) rest).sum x)
 
+
+/-- Reordering a finite schedule of independently specified angular
+rates and elapsed times does not change its pair-exchange action.
+This is stronger than permuting a list of phases: each schedule entry
+retains its own rate and time, and only the accumulated products
+determine the resulting transformation.
+
+**Assumptions:** two finite lists of real rate-time pairs related by
+list permutation, and an arbitrary initial vector in the real
+balance--contrast plane. Rates and times may be zero, negative, or
+different at every entry; repeated pairs are allowed. -/
+theorem pairExchangeFlow_finite_rate_time_schedule_permutation_invariant
+    (schedule schedule' : List (ℝ × ℝ))
+    (hperm : schedule.Perm schedule')
+    (x : RealPair) :
+    schedule.foldr
+        (fun p state => pairExchangeFlow p.1 p.2 state) x =
+      schedule'.foldr
+        (fun p state => pairExchangeFlow p.1 p.2 state) x := by
+  rw [pairExchangeFlow_finite_rate_time_schedule,
+    pairExchangeFlow_finite_rate_time_schedule]
+  have hmapped :
+      schedule.map (fun p : ℝ × ℝ => p.1 * p.2) ~
+        schedule'.map (fun p : ℝ × ℝ => p.1 * p.2) :=
+    hperm.map _
+  have hsum :=
+    hmapped.sum_eq
+  rw [hsum]
+
 end CRPCRD
