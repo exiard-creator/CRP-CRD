@@ -1604,7 +1604,7 @@ theorem finiteWeightedCrossCovariance_two_profile_mixing
       q * s *
         (∑ a, α a *
           (d a - (∑ b, α b * d b) / (∑ b, α b)) *
-          (d a - (∑ b, α b * d b) / (∑ b, α b)) := by
+          (d a - (∑ b, α b * d b) / (∑ b, α b))) := by
   classical
   let mass : ℝ := ∑ a, α a
   have hmean₁ :
@@ -1662,7 +1662,7 @@ theorem finiteWeightedCrossCovariance_two_profile_mixing
             q * ((∑ b, α b * d b) / (∑ b, α b))) ) *
         (r * c a + s * d a -
           (r * ((∑ b, α b * c b) / (∑ b, α b)) +
-            s * ((∑ b, α b * d b) / (∑ b, α b)))) =
+            s * ((∑ b, α b * d b) / (∑ b, α b))))) =
       ∑ a, (p * r *
           (α a *
             (c a - (∑ b, α b * c b) / (∑ b, α b)) *
