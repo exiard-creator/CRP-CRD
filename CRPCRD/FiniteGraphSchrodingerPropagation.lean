@@ -7522,7 +7522,7 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_vertexwise_energy_bound_str
       have hgap_pos : 0 < c + G.potential i - δ i := by
         rcases lt_or_eq_of_le hgap_nonneg with hpos | heq
         · exact hpos
-        · simp [heq] at hi
+        · rw [← heq] at hi; simp at hi
       have hx2 : 0 < (x i) ^ 2 :=
         (mul_pos_iff_of_pos_left hgap_pos).mp hi
       exact ⟨i, by linarith, (sq_pos_iff).mp hx2⟩
@@ -7548,7 +7548,7 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_vertexwise_energy_bound_str
       have hk : 0 < G.kappa i j := by
         by_contra hnot
         have hk0 : G.kappa i j = 0 :=
-          le_antisymm (le_of_not_gt hnot) (G.kappa_nonneg i j)
+          le_antisymm (not_lt.mp hnot) (G.kappa_nonneg i j)
         simp [hk0] at hj
       have hdiff : x i ≠ x j := by
         intro heq
@@ -7569,7 +7569,7 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_vertexwise_energy_bound_str
       have houter :
           0 < ∑ k, ∑ j, G.kappa k j * (x k - x j) ^ 2 :=
         lt_of_lt_of_le hinner
-          (Finset.single_le_sum houter_nonneg (Finset.mem_univ i))
+          (Finset.single_le_sum (fun k _ => houter_nonneg k) (Finset.mem_univ i))
       nlinarith
   rw [hstrict, hdiag_character, hedge_character]
 
