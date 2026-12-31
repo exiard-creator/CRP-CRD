@@ -884,6 +884,103 @@ theorem finiteWeightedSamplePositiveKernelChain_trace_difference_eq_profile_diff
   intro i hi
   ring
 
+/-- If every coordinate's cumulative sampling weight in one finite
+history is bounded by that of another history, the first history's
+trace cannot exceed the second's. Moreover, equality of the traces
+holds exactly when the two cumulative profiles agree at every
+coordinate carrying positive original diagonal population. Thus
+differences on zero-population coordinates are invisible to the trace.
+
+**Assumptions:** a finite Hermitian positive-semidefinite kernel, two
+finite lists of coordinatewise nonnegative sampling profiles, and
+pointwise order of their cumulative coordinate products. Empty lists
+and zero weights are allowed. -/
+theorem finiteWeightedSamplePositiveKernelChain_trace_order_eq_iff_profile_eq_on_positive_diagonal
+    {N : ℕ} (K : FiniteComplexPositiveKernel N)
+    (weights weights' : List (FiniteNonnegativeWeights N))
+    (hprofile : ∀ i,
+      (weights.map (fun w => w.value i)).prod ≤
+        (weights'.map (fun w => w.value i)).prod) :
+    finiteComplexPositiveKernelTrace
+        (finiteWeightedSamplePositiveKernelChain K weights) ≤
+      finiteComplexPositiveKernelTrace
+        (finiteWeightedSamplePositiveKernelChain K weights') ∧
+    (finiteComplexPositiveKernelTrace
+        (finiteWeightedSamplePositiveKernelChain K weights) =
+      finiteComplexPositiveKernelTrace
+        (finiteWeightedSamplePositiveKernelChain K weights') ↔
+      ∀ i, 0 < (K.kernel i i).re →
+        (weights.map (fun w => w.value i)).prod =
+          (weights'.map (fun w => w.value i)).prod) := by
+  have hdiff :=
+    finiteWeightedSamplePositiveKernelChain_trace_difference_eq_profile_difference
+      K weights' weights
+  have hdiag_nonneg : ∀ i : Fin N, 0 ≤ (K.kernel i i).re := by
+    intro i
+    exact (finiteComplexPositiveKernel_diagonal_nonneg K i).1
+  have hterm_nonneg : ∀ i : Fin N,
+      0 ≤
+        ((weights'.map (fun w => w.value i)).prod -
+          (weights.map (fun w => w.value i)).prod) *
+            (K.kernel i i).re := by
+    intro i
+    exact mul_nonneg (sub_nonneg.mpr (hprofile i)) (hdiag_nonneg i)
+  constructor
+  · have hnonneg :
+        0 ≤
+          finiteComplexPositiveKernelTrace
+              (finiteWeightedSamplePositiveKernelChain K weights') -
+            finiteComplexPositiveKernelTrace
+              (finiteWeightedSamplePositiveKernelChain K weights) := by
+      rw [hdiff]
+      exact Finset.sum_nonneg (fun i hi => hterm_nonneg i)
+    exact sub_nonneg.mp hnonneg
+  · constructor
+    · intro heq
+      have hzero :
+          (∑ i,
+            ((weights'.map (fun w => w.value i)).prod -
+              (weights.map (fun w => w.value i)).prod) *
+                (K.kernel i i).re) = 0 := by
+        calc
+          _ =
+              finiteComplexPositiveKernelTrace
+                  (finiteWeightedSamplePositiveKernelChain K weights') -
+                finiteComplexPositiveKernelTrace
+                  (finiteWeightedSamplePositiveKernelChain K weights) :=
+            hdiff.symm
+          _ = 0 := by rw [heq]; ring
+      have hterms :=
+        (Finset.sum_eq_zero_iff_of_nonneg
+          (fun i hi => hterm_nonneg i)).mp hzero
+      intro i hdiagpos
+      have hmulzero := hterms i (Finset.mem_univ i)
+      rcases mul_eq_zero.mp hmulzero with hgap | hdiagzero
+      · exact sub_eq_zero.mp hgap
+      · exact False.elim ((ne_of_gt hdiagpos) hdiagzero)
+    · intro hprofile_eq
+      have hzero :
+          (∑ i,
+            ((weights'.map (fun w => w.value i)).prod -
+              (weights.map (fun w => w.value i)).prod) *
+                (K.kernel i i).re) = 0 := by
+        apply Finset.sum_eq_zero
+        intro i hi
+        by_cases hdiagpos : 0 < (K.kernel i i).re
+        · rw [hprofile_eq i hdiagpos]
+          simp
+        · have hdiagzero : (K.kernel i i).re = 0 :=
+            le_antisymm (le_of_not_gt hdiagpos) (hdiag_nonneg i)
+          simp [hdiagzero]
+      have hdiffzero :
+          finiteComplexPositiveKernelTrace
+              (finiteWeightedSamplePositiveKernelChain K weights') -
+            finiteComplexPositiveKernelTrace
+              (finiteWeightedSamplePositiveKernelChain K weights) = 0 := by
+        rw [hdiff]
+        exact hzero
+      exact (sub_eq_zero.mp hdiffzero).symm
+
 /-- A uniform positive lower bound m on every coordinate weight at
 every sampling stage gives a matching lower bound m^k on the final
 trace, where k is the number of stages. This complements the existing
