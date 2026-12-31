@@ -220,4 +220,34 @@ theorem indexedHodgeDegree_bounded_involution_bijective
     apply Subtype.ext
     exact indexedHodgeDegree_double_complement n l.1 l.2 q
 
+
+/-- The finite Hodge-degree complement merely reindexes the complete
+bounded degree spectrum: summing any real- or complex-valued observable
+over all admissible input degrees gives the same result when evaluated
+at the complementary output degrees. This is a finite trace/counting
+invariance, not just the pointwise involution law.
+
+**Assumptions:** a natural physical dimension, an angular label, and
+an arbitrary function on the subtype of degrees bounded by that
+dimension. No geometric Hodge operator, positivity, or regularity
+assumption is used.
+-/
+theorem indexedHodgeDegree_bounded_finite_sum_invariant
+    (n : ℕ) (q : AngularDomain)
+    (F : {d : ℕ // d ≤ n} → ℂ) :
+    (∑ k : {d : ℕ // d ≤ n},
+      F ⟨indexedHodgeDegree n k.1 q, by
+        simp [indexedHodgeDegree, physicalHodgeDegree]⟩) =
+      ∑ k : {d : ℕ // d ≤ n}, F k := by
+  classical
+  let e : {d : ℕ // d ≤ n} ≃ {d : ℕ // d ≤ n} :=
+    Equiv.ofBijective
+      (fun k : {d : ℕ // d ≤ n} =>
+        (⟨indexedHodgeDegree n k.1 q, by
+          simp [indexedHodgeDegree, physicalHodgeDegree]⟩ :
+          {d : ℕ // d ≤ n}))
+      (indexedHodgeDegree_bounded_involution_bijective n q)
+  simpa [e] using
+    (Equiv.sum_comp e (fun k : {d : ℕ // d ≤ n} => F k))
+
 end CRPCRD.Omnidirectional
