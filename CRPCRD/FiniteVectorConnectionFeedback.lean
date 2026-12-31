@@ -1429,4 +1429,40 @@ theorem finiteCoupledConnectionForcedTrajectory_restart_shifted_forcing
       simp only [finiteCoupledConnectionForcedTrajectory]
       rw [ih]
 
+
+
+/-- Affine-shift covariance for a finite coupled connection recurrence
+with time-dependent forcing. Translating every state by a fixed vector
+e preserves the recurrence exactly when the added constant forcing c
+balances the defect e - A e.
+
+**Assumptions:** a finite real coordinate space, an arbitrary real
+coupling matrix, feedback gain, initial vector and time-dependent
+forcing, together with fixed vectors e and c satisfying
+A e + lam * c = e coordinatewise. No symmetry, positivity,
+contraction, or boundedness assumption is required. -/
+theorem finiteCoupledConnectionForcedTrajectory_affine_shift_covariant
+    {m : ℕ} (A : Fin m → Fin m → ℝ) (lam : ℝ)
+    (a₀ e c : Fin m → ℝ) (f : ℕ → Fin m → ℝ)
+    (hbalance : ∀ i,
+      (∑ j : Fin m, A i j * e j) + lam * c i = e i)
+    (n : ℕ) :
+    finiteCoupledConnectionForcedTrajectory A lam
+        (fun i => a₀ i + e i)
+        (fun k i => f k i + c i) n =
+      fun i =>
+        finiteCoupledConnectionForcedTrajectory A lam a₀ f n i + e i := by
+  induction n with
+  | zero =>
+      funext i
+      simp [finiteCoupledConnectionForcedTrajectory]
+  | succ n ih =>
+      funext i
+      simp only [finiteCoupledConnectionForcedTrajectory,
+        finiteCoupledConnectionForcedStep]
+      rw [ih]
+      simp only [mul_add, Finset.sum_add_distrib]
+      rw [hbalance i]
+      ring
+
 end CRPCRD.Omnidirectional
