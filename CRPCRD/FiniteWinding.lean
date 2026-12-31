@@ -954,18 +954,16 @@ theorem finiteCovariantCirculationFrom_perturbation_response_eq_iff_all_local_de
     have hneg :
         (hbar / mass) *
           (δ (start + i + 1) - δ (start + i)) - B (start + i) < 0 := by
-      linarith [hlocal i hi, hne]
+      exact lt_of_le_of_ne (hlocal i hi) hne
     have hlt := hstrict.mpr ⟨i, hi, hneg⟩
     linarith
   · intro hzero
-    rw [finiteCovariantCirculationFrom_perturbation_response_eq_sum_local_defect]
-    have hsum :
-        (∑ i ∈ Finset.range length,
-          ((hbar / mass) *
-            (δ (start + i + 1) - δ (start + i)) - B (start + i))) = 0 := by
-      apply Finset.sum_eq_zero
-      intro i hi
-      exact hzero i hi
-    simp [hsum]
+    have hresponse :=
+      finiteCovariantCirculationFrom_perturbation_response_eq_sum_local_defect
+        hbar mass θ A δ B start length
+    rw [← sub_eq_zero, hresponse]
+    apply Finset.sum_eq_zero
+    intro i hi
+    exact hzero i hi
 
 end CRPCRD
