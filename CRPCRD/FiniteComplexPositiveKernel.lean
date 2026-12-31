@@ -724,6 +724,33 @@ product of all sampling profiles.
 **Assumptions:** a finite Hermitian positive-semidefinite kernel and
 a finite list of nonnegative sampling weights. Zero weights and the
 empty sampling list are allowed. -/
+/-- The entire finitely sampled kernel is nonzero exactly when
+the original kernel has at least one nonzero entry whose two endpoint
+coordinates both retain strictly positive cumulative sampling weight.
+Equivalently, diagonal sampling restricts the support graph to the
+vertices that remain active, without creating new support edges.
+
+**Assumptions:** a finite Hermitian positive-semidefinite kernel and
+a finite list of coordinatewise nonnegative sampling profiles. Empty
+lists and zero weights are allowed. -/
+theorem finiteWeightedSamplePositiveKernelChain_kernel_nonzero_iff
+    {N : ℕ} (K : FiniteComplexPositiveKernel N)
+    (weights : List (FiniteNonnegativeWeights N)) :
+    (∃ i j, (finiteWeightedSamplePositiveKernelChain K weights).kernel i j ≠ 0) ↔
+      ∃ i j, K.kernel i j ≠ 0 ∧
+        0 < (weights.map (fun w => w.value i)).prod ∧
+        0 < (weights.map (fun w => w.value j)).prod := by
+  constructor
+  · rintro ⟨i, j, h⟩
+    have hentry :=
+      (finiteWeightedSamplePositiveKernelChain_entry_ne_zero_iff
+        K weights i j).mp h
+    exact ⟨i, j, hentry.1, hentry.2.1, hentry.2.2⟩
+  · rintro ⟨i, j, hK, hi, hj⟩
+    exact ⟨i, j,
+      (finiteWeightedSamplePositiveKernelChain_entry_ne_zero_iff
+        K weights i j).mpr ⟨hK, hi, hj⟩⟩
+
 theorem finiteWeightedSamplePositiveKernelChain_trace_eq
     {N : ℕ} (K : FiniteComplexPositiveKernel N)
     (weights : List (FiniteNonnegativeWeights N)) :
