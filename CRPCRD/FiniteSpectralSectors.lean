@@ -4851,9 +4851,9 @@ theorem finiteDiagonalSchrodingerEvolution_real_time_pointwise_relative_phase_tr
     exact (Complex.exp_conj _).symm
   rw [star_mul, hexp]
   calc
-    Complex.exp (star ((tLeft : ℂ) *
-        (-Complex.I * (eigenvalueLeft i : ℂ)))) *
-        star (f i) *
+    star (f i) *
+        Complex.exp (star ((tLeft : ℂ) *
+          (-Complex.I * (eigenvalueLeft i : ℂ)))) *
         (Complex.exp ((tRight : ℂ) *
           (-Complex.I * (eigenvalueRight i : ℂ))) * g i) =
       (Complex.exp (star ((tLeft : ℂ) *
