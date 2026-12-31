@@ -1384,8 +1384,8 @@ theorem finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normal
               (damping k) (returned k) Φ) (τ k))
           start vertices /
           discretePathHolonomy A₀ start vertices)) =
-    (∏ b ∈ blocks.map (Finset.map e.toEmbedding),
-      ∏ k ∈ b,
+    (∏ b ∈ blocks,
+      ∏ k ∈ b.map e.toEmbedding,
         (discretePathHolonomy
           (finiteAffineConnection A₀
             (finiteHolonomyFeedbackVelocity
@@ -1395,7 +1395,6 @@ theorem finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normal
           start vertices /
           discretePathHolonomy A₀ start vertices)) := by
   classical
-  rw [Finset.prod_map]
   apply Finset.prod_congr rfl
   intro b hb
   rw [Finset.prod_map]
