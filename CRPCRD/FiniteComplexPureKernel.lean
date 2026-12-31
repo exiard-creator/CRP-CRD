@@ -1312,7 +1312,10 @@ theorem finiteComplexPureKernelOperator_nonzero_eigenvalue_exists_iff_feature_no
     refine ⟨?_, hvalue⟩
     intro hψzero
     subst ψ
-    simp [finiteComplexPureKernelOperator, finiteComplexPureKernel] at heigen
+    have hzero : finiteComplexPureKernelOperator (0 : Fin N → ℂ) f = 0 := by
+      funext i
+      simp [finiteComplexPureKernelOperator, finiteComplexPureKernel]
+    rw [hzero] at heigen
     exact hf ((smul_eq_zero.mp heigen.symm).resolve_left hlam)
   · rintro ⟨hψ, hvalue⟩
     refine ⟨(fun i => star (ψ i)), ?_, ?_⟩
