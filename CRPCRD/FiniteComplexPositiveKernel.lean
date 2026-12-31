@@ -787,6 +787,34 @@ product of all sampling profiles.
 **Assumptions:** a finite Hermitian positive-semidefinite kernel and
 a finite list of nonnegative sampling weights. Zero weights and the
 empty sampling list are allowed. -/
+/-- Exact comparison of the traces produced by two finite
+sampling histories. Their difference depends only on the difference
+of their coordinatewise cumulative sampling profiles, weighted by
+the original diagonal populations; no ordering, length, or
+contraction relation between the histories is required.
+
+**Assumptions:** a finite Hermitian positive-semidefinite kernel and
+two finite lists of coordinatewise nonnegative sampling profiles.
+Empty lists and zero weights are allowed. -/
+theorem finiteWeightedSamplePositiveKernelChain_trace_difference_eq_profile_difference
+    {N : ℕ} (K : FiniteComplexPositiveKernel N)
+    (weights weights' : List (FiniteNonnegativeWeights N)) :
+    finiteComplexPositiveKernelTrace
+        (finiteWeightedSamplePositiveKernelChain K weights) -
+      finiteComplexPositiveKernelTrace
+        (finiteWeightedSamplePositiveKernelChain K weights') =
+      ∑ i,
+        ((weights.map (fun w => w.value i)).prod -
+          (weights'.map (fun w => w.value i)).prod) *
+            (K.kernel i i).re := by
+  rw [finiteWeightedSamplePositiveKernelChain_trace_eq,
+    finiteWeightedSamplePositiveKernelChain_trace_eq]
+  rw [← Finset.sum_sub_distrib]
+  apply Finset.sum_congr rfl
+  intro i hi
+  ring
+
+
 theorem finiteWeightedSamplePositiveKernelChain_trace_eq
     {N : ℕ} (K : FiniteComplexPositiveKernel N)
     (weights : List (FiniteNonnegativeWeights N)) :
