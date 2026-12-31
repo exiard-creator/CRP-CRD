@@ -1729,5 +1729,36 @@ theorem finiteComplexWeightedDensityDerivative_region_antisymmetric_internal_bou
   rw [hdefect]
   ring
 
+
+/-- The complex outward flux of a finite disjoint union is the sum
+of the outward fluxes of its blocks. Internal interfaces cancel
+because the directed complex edge current is antisymmetric.
+
+**Assumptions:** a finite vertex type, an arbitrary complex directed
+edge current satisfying pairwise antisymmetry, a finite block index
+type, a finite family of vertex regions, and pairwise disjointness of
+distinct indexed blocks. No Hermiticity, positivity, or
+nonvanishing assumption is required. -/
+theorem finiteComplexCutFlux_finite_partition_additive
+    {n m : ℕ} (J : Fin n → Fin n → ℂ)
+    (hanti : ∀ i j, J j i = -J i j)
+    (A : Finset (Fin m)) (R : Fin m → Finset (Fin n))
+    (hdisj : ∀ a ∈ A, ∀ b ∈ A, a ≠ b →
+      Disjoint (R a) (R b)) :
+    (∑ a ∈ A, finiteComplexCutFlux J (R a)) =
+      finiteComplexCutFlux J (A.biUnion R) := by
+  classical
+  calc
+    (∑ a ∈ A, finiteComplexCutFlux J (R a)) =
+        ∑ a ∈ A, ∑ i ∈ R a, finiteComplexDivergence J i := by
+          apply Finset.sum_congr rfl
+          intro a ha
+          rw [← finiteComplexDivergence_sum_eq_cutFlux J hanti (R a)]
+    _ = ∑ i ∈ A.biUnion R, finiteComplexDivergence J i := by
+          exact (Finset.sum_biUnion hdisj).symm
+    _ = finiteComplexCutFlux J (A.biUnion R) := by
+          rw [finiteComplexDivergence_sum_eq_cutFlux J hanti]
+
+
 end CRPCRD
 
