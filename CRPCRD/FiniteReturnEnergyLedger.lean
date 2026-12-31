@@ -338,6 +338,39 @@ theorem finiteResolvedReturnWork_weighted_family_neg_iff_unresolved_energy_chang
   rw [hledger]
   constructor <;> intro h <;> nlinarith
 
+/-- Exact weighted channel ledger identity for finite unresolved
+families. The resolved return work is the weighted total decrease of
+unresolved channel energy minus viscosity times the sum of the
+channel-specific dissipations. This exposes the aggregate balance
+underlying the sign criteria as an explicit equality.
+
+**Assumptions:** finite resolved coordinates and a finite family of
+finite-dimensional real unresolved channel states; arbitrary real
+channel weights, viscosity, resolved dissipation, and channel
+dissipations; and the stated weighted full-energy balance. No
+positivity assumption on weights or sign restriction on dissipation
+parameters is needed for this algebraic identity. -/
+theorem finiteResolvedReturnWork_weighted_family_ledger_identity
+    {n r : ℕ} (x₀ x₁ : Fin n → ℝ)
+    (w : Fin r → ℝ) (y₀ y₁ : Fin r → Fin n → ℝ)
+    (Dᵧ : Fin r → ℝ) (ν Dₓ : ℝ)
+    (hfull :
+      (1 / 2 : ℝ) *
+        (finiteLedgerNormSq x₁ +
+          finiteLedgerWeightedFamilyNormSq w y₁ -
+          finiteLedgerNormSq x₀ -
+          finiteLedgerWeightedFamilyNormSq w y₀) =
+        -ν * (Dₓ + ∑ j, Dᵧ j)) :
+    finiteResolvedReturnWork x₀ x₁ ν Dₓ =
+      (1 / 2 : ℝ) *
+        (finiteLedgerWeightedFamilyNormSq w y₀ -
+          finiteLedgerWeightedFamilyNormSq w y₁) -
+        ν * ∑ j, Dᵧ j := by
+  unfold finiteResolvedReturnWork finiteLedgerWeightedFamilyNormSq
+    finiteLedgerNormSq at *
+  nlinarith [hfull]
+
+
 
 end
 
