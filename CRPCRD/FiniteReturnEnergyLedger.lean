@@ -372,6 +372,40 @@ theorem finiteResolvedReturnWork_weighted_family_ledger_identity
 
 
 
+
+/-- Exact finite weighted-channel energy ledger with heterogeneous
+viscosity coefficients. Each unresolved channel may have its own
+viscosity, independently of the resolved-sector viscosity. The full
+balance therefore separates the unresolved energy transfer from the
+sum of channel-specific dissipative contributions.
+
+**Assumptions:** finite resolved coordinates and a finite family of
+finite-dimensional real unresolved channel states; arbitrary real
+channel weights, resolved viscosity and dissipation, channel-specific
+viscosities and dissipations; and the stated weighted full-energy
+balance. No positivity or sign assumptions are required. -/
+theorem finiteResolvedReturnWork_heterogeneous_weighted_family_ledger_identity
+    {n r : ℕ} (x₀ x₁ : Fin n → ℝ)
+    (w : Fin r → ℝ) (y₀ y₁ : Fin r → Fin n → ℝ)
+    (νᵧ Dᵧ : Fin r → ℝ) (ν Dₓ : ℝ)
+    (hfull :
+      (1 / 2 : ℝ) *
+        (finiteLedgerNormSq x₁ +
+          finiteLedgerWeightedFamilyNormSq w y₁ -
+          finiteLedgerNormSq x₀ -
+          finiteLedgerWeightedFamilyNormSq w y₀) =
+        -(ν * Dₓ + ∑ j, νᵧ j * Dᵧ j)) :
+    finiteResolvedReturnWork x₀ x₁ ν Dₓ =
+      (1 / 2 : ℝ) *
+        (finiteLedgerWeightedFamilyNormSq w y₀ -
+          finiteLedgerWeightedFamilyNormSq w y₁) -
+        ∑ j, νᵧ j * Dᵧ j := by
+  unfold finiteResolvedReturnWork finiteLedgerWeightedFamilyNormSq
+    finiteLedgerNormSq at *
+  nlinarith [hfull]
+
+
+
 end
 
 end CRPCRD.Omnidirectional
