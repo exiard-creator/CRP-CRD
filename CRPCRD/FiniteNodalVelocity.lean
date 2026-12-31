@@ -1302,4 +1302,87 @@ theorem finiteWeightedCauchySchwarz_equality_iff_constant
     rw [hdet] at hz
     exact hz
 
+
+
+/-- Cauchy--Schwarz inequality for the centered finite weighted
+cross-covariance of two independent scalar profiles. The square of
+their covariance is bounded by the product of their two weighted
+variances. This is the positive-semidefiniteness condition for the
+full two-profile covariance Gram matrix, rather than only its
+one-profile diagonal case.
+
+**Assumptions:** a finite index type, arbitrary real profiles, and
+strictly positive real weights. -/
+theorem finiteWeightedCrossCovariance_cauchy_schwarz
+    {k : ℕ} (c d : Fin k → ℝ) (α : Fin k → ℝ)
+    (hpositive : ∀ a, 0 < α a) :
+    (∑ a, α a *
+      (c a - (∑ b, α b * c b) / (∑ b, α b)) *
+      (d a - (∑ b, α b * d b) / (∑ b, α b))) ^ 2 ≤
+    (∑ a, α a *
+      (c a - (∑ b, α b * c b) / (∑ b, α b)) ^ 2) *
+    (∑ a, α a *
+      (d a - (∑ b, α b * d b) / (∑ b, α b)) ^ 2) := by
+  classical
+  let x : Fin k → ℝ :=
+    fun a => c a - (∑ b, α b * c b) / (∑ b, α b)
+  let y : Fin k → ℝ :=
+    fun a => d a - (∑ b, α b * d b) / (∑ b, α b)
+  let A : ℝ := ∑ a, α a * (x a) ^ 2
+  let B : ℝ := ∑ a, α a * x a * y a
+  let C : ℝ := ∑ a, α a * (y a) ^ 2
+  have hA : 0 ≤ A := by
+    dsimp [A]
+    apply Finset.sum_nonneg
+    intro a ha
+    exact mul_nonneg (le_of_lt (hpositive a)) (sq_nonneg (x a))
+  have hC : 0 ≤ C := by
+    dsimp [C]
+    apply Finset.sum_nonneg
+    intro a ha
+    exact mul_nonneg (le_of_lt (hpositive a)) (sq_nonneg (y a))
+  have hquad : ∀ t : ℝ, 0 ≤ A + 2 * t * B + t ^ 2 * C := by
+    intro t
+    have hsum : 0 ≤ ∑ a, α a * (x a + t * y a) ^ 2 := by
+      apply Finset.sum_nonneg
+      intro a ha
+      exact mul_nonneg (le_of_lt (hpositive a)) (sq_nonneg _)
+    have hexpand :
+        (∑ a, α a * (x a + t * y a) ^ 2) =
+          A + 2 * t * B + t ^ 2 * C := by
+      dsimp [A, B, C]
+      calc
+        (∑ a, α a * (x a + t * y a) ^ 2) =
+            ∑ a, (α a * x a ^ 2 +
+              2 * t * (α a * x a * y a) +
+              t ^ 2 * (α a * y a ^ 2)) := by
+                apply Finset.sum_congr rfl
+                intro a ha
+                ring
+        _ = (∑ a, α a * x a ^ 2) +
+              2 * t * (∑ a, α a * x a * y a) +
+              t ^ 2 * (∑ a, α a * y a ^ 2) := by
+                simp only [Finset.sum_add_distrib]
+                rw [← Finset.mul_sum, ← Finset.mul_sum]
+                ring
+    rw [hexpand] at hsum
+    exact hsum
+  have hBC : B ^ 2 ≤ A * C := by
+    by_cases hCpos : 0 < C
+    · have htest := hquad (-B / C)
+      have hCne : C ≠ 0 := ne_of_gt hCpos
+      field_simp [hCne] at htest
+      nlinarith
+    · have hCzero : C = 0 :=
+        le_antisymm (le_of_not_gt hCpos) hC
+      have hplus := hquad 1
+      have hminus := hquad (-1)
+      rw [hCzero] at hplus hminus
+      have hBzero : B = 0 := by
+        nlinarith
+      rw [hBzero]
+      simp
+  change B ^ 2 ≤ A * C
+  exact hBC
+
 end CRPCRD.SpatialClosure
