@@ -1924,7 +1924,7 @@ theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_separated_ener
     intro j hj
     ring
   rw [hsplit] at hbalance
-  exact hbalance
+  linarith [hbalance]
 
 
 end CRPCRD
