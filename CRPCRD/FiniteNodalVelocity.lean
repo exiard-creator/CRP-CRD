@@ -492,9 +492,8 @@ theorem finiteNodalVelocity_pairwise_distance_sq
     g h v₂ dbdt dcdt hg hindependent hreal₂ himaginary₂
   have hdiff : v₁ - v₂ = (a - b) • T := by
     calc
-      v₁ - v₂ = (n + a • T) - (n + b • T) := by
-        dsimp [n, a, T]
-        rw [h₁, h₂]
+      v₁ - v₂ = (n + a • T) - (n + b • T) :=
+        congrArg₂ (· - ·) h₁ h₂
       _ = (a - b) • T := by
         ext i
         simp
