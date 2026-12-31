@@ -1375,11 +1375,25 @@ theorem finiteWeightedCrossCovariance_cauchy_schwarz
       nlinarith
     · have hCzero : C = 0 :=
         le_antisymm (le_of_not_gt hCpos) hC
-      have hplus := hquad 1
-      have hminus := hquad (-1)
-      rw [hCzero] at hplus hminus
+      have hterms : ∀ a, α a * (y a) ^ 2 = 0 := by
+        have hnonneg : ∀ a ∈ (Finset.univ : Finset (Fin k)),
+            0 ≤ α a * (y a) ^ 2 := by
+          intro a ha
+          exact mul_nonneg (le_of_lt (hpositive a)) (sq_nonneg (y a))
+        have hzero :=
+          (Finset.sum_eq_zero_iff_of_nonneg hnonneg).mp hCzero
+        intro a
+        exact hzero a (Finset.mem_univ a)
+      have hyzero : ∀ a, y a = 0 := by
+        intro a
+        rcases mul_eq_zero.mp (hterms a) with ha | hsq
+        · exact False.elim ((ne_of_gt (hpositive a)) ha)
+        · exact (sq_eq_zero_iff.mp hsq)
       have hBzero : B = 0 := by
-        nlinarith
+        dsimp [B]
+        apply Finset.sum_eq_zero
+        intro a ha
+        simp [hyzero a]
       rw [hBzero]
       simp
   change B ^ 2 ≤ A * C
