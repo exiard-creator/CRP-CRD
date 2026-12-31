@@ -785,7 +785,7 @@ theorem finiteWeightedReferenceRoutedKernel_trace_preserved_iff_weighted_defect_
           finiteWeightedSampleKernel
             (finiteReferenceRoutedKernel φ τ) w i i) =
       ∑ i,
-        ((Complex.normSq (ρ i : Fin N) : ℂ) - 1) *
+        ((Complex.normSq (ρ i) : ℂ) - 1) *
           finiteWeightedSampleKernel
             (finiteReferenceRoutedKernel φ τ) w i i := by
     rw [Finset.sum_sub_distrib]
