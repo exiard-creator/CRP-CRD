@@ -1564,7 +1564,8 @@ theorem finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normal
     ext b
     simp [and_left_comm, and_assoc, and_comm]
   dsimp [phase] at hAB hABC hABCinter
-  rw [hunion, hinter] at hABC hABCinter
+  rw [hunion] at hABC
+  rw [hinter] at hABCinter
   linarith
 
 
