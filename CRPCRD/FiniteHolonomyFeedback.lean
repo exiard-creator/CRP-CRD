@@ -1243,4 +1243,54 @@ theorem finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normal
   push_cast
   rw [Finset.mul_sum]
 
+
+/-- Background-normalized holonomy aggregation is multiplicative
+under a disjoint split of the finite family of overlapping channel
+blocks. The two subfamilies may themselves contain arbitrary overlaps;
+only the block-index families must be disjoint. Their accumulated
+feedback phases add, while the common background holonomy cancels
+independently in each factor.
+
+**Assumptions:** a finite channel type with decidable equality, two
+disjoint finite families of finite channel blocks, a common closed
+finite path, a common initial connection and temporal-gauge potential,
+and arbitrary real channel parameters and edge cochains. No
+positivity or channelwise nonvanishing assumption is required. -/
+theorem finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normalized_disjoint_union
+    {V ι : Type*} [DecidableEq ι]
+    (A₀ : DiscreteConnection V)
+    (damping returned : ι → DiscreteConnection V)
+    (Φ : DiscreteGaugeParameter V)
+    (start : V) (vertices : List V)
+    (τ η coupling : ι → ℝ)
+    (left right : Finset (Finset ι))
+    (hdisj : Disjoint left right)
+    (hclosed : discretePathEndpoint start vertices = start) :
+    (∏ b ∈ left ∪ right,
+      ∏ k ∈ b,
+        (discretePathHolonomy
+          (finiteAffineConnection A₀
+            (finiteHolonomyFeedbackVelocity (η k) (coupling k)
+              (damping k) (returned k) Φ) (τ k))
+          start vertices /
+          discretePathHolonomy A₀ start vertices)) =
+      (∏ b ∈ left,
+        ∏ k ∈ b,
+          (discretePathHolonomy
+            (finiteAffineConnection A₀
+              (finiteHolonomyFeedbackVelocity (η k) (coupling k)
+                (damping k) (returned k) Φ) (τ k))
+            start vertices /
+            discretePathHolonomy A₀ start vertices)) *
+      (∏ b ∈ right,
+        ∏ k ∈ b,
+          (discretePathHolonomy
+            (finiteAffineConnection A₀
+              (finiteHolonomyFeedbackVelocity (η k) (coupling k)
+                (damping k) (returned k) Φ) (τ k))
+            start vertices /
+            discretePathHolonomy A₀ start vertices)) := by
+  classical
+  rw [Finset.prod_union hdisj]
+
 end CRPCRD.Omnidirectional
