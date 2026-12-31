@@ -770,72 +770,7 @@ theorem finiteDensityDerivative_partition_coarse_grained_balance
 
 
 
-/-- Iterated coarsening of a finite real density-rate partition agrees
-with direct coarsening by the composite label map. This gives an
-associativity law for finite aggregation: merging fine blocks by an
-intermediate label and then merging those labels produces exactly the
-same weighted pairing as assigning the composite label at once.
 
-**Assumptions:** finite vertex, fine-block, intermediate-label, and
-final-label types; an arbitrary real directed edge current; a finite
-region exactly covered by pairwise disjoint fine blocks; and an
-arbitrary real weight on final labels. No antisymmetry, positivity,
-surjectivity, or nonvanishing assumption is imposed. -/
-theorem finiteDensityDerivative_partition_iterated_coarsening_invariant
-    {n m k l : ℕ} (J : Fin n → Fin n → ℝ)
-    (S : Finset (Fin n)) (A : Finset (Fin m))
-    (R : Fin m → Finset (Fin n))
-    (q : Fin m → Fin k) (r : Fin k → Fin l)
-    (d : Fin l → ℝ)
-    (hcontained : ∀ a ∈ A, R a ⊆ S)
-    (hcover : ∀ i ∈ S, ∃ a ∈ A, i ∈ R a)
-    (hdisj : ∀ a ∈ A, ∀ b ∈ A, a ≠ b →
-      Disjoint (R a) (R b)) :
-    (∑ c ∈ (A.image q).image r,
-      d c *
-        (∑ i ∈
-          ((A.image q).filter (fun b => r b = c)).biUnion
-            (fun b => (A.filter (fun a => q a = b)).biUnion R),
-          finiteDensityDerivative J i)) =
-      ∑ a ∈ A,
-        d (r (q a)) *
-          (∑ i ∈ R a, finiteDensityDerivative J i) := by
-  classical
-  let B : Finset (Fin k) := A.image q
-  let Q : Fin k → Finset (Fin n) :=
-    fun b => (A.filter (fun a => q a = b)).biUnion R
-  have hQcontained : ∀ b ∈ B, Q b ⊆ S := by
-    intro b hb i hi
-    obtain ⟨a, ha, hia⟩ := Finset.mem_biUnion.mp hi
-    exact hcontained a (Finset.mem_filter.mp ha).1 hia
-  have hQcover : ∀ i ∈ S, ∃ b ∈ B, i ∈ Q b := by
-    intro i hi
-    obtain ⟨a, ha, hia⟩ := hcover i hi
-    refine ⟨q a, Finset.mem_image.mpr ⟨a, ha, rfl⟩, ?_⟩
-    exact Finset.mem_biUnion.mpr
-      ⟨a, Finset.mem_filter.mpr ⟨ha, rfl⟩, hia⟩
-  have hQdisj : ∀ b ∈ B, ∀ c ∈ B, b ≠ c →
-      Disjoint (Q b) (Q c) := by
-    intro b hb c hc hbc
-    apply Finset.disjoint_left.mpr
-    intro i hib hic
-    obtain ⟨a, hab, hia⟩ := Finset.mem_biUnion.mp hib
-    obtain ⟨a', hac, hia'⟩ := Finset.mem_biUnion.mp hic
-    have ha : a ∈ A := (Finset.mem_filter.mp hab).1
-    have ha' : a' ∈ A := (Finset.mem_filter.mp hac).1
-    have hqa : q a = b := (Finset.mem_filter.mp hab).2
-    have hqa' : q a' = c := (Finset.mem_filter.mp hac).2
-    by_cases haa' : a = a'
-    · subst a'
-      exact hbc (hqa.symm.trans hqa')
-    · exact (Finset.disjoint_left.mp (hdisj a ha a' ha' haa')) hia hia'
-  have hsecond :=
-    finiteDensityDerivative_partition_coarsening_invariant
-      J S B Q r d hQcontained hQcover hQdisj
-  have hfirst :=
-    finiteDensityDerivative_partition_coarsening_invariant
-      J S A R q (fun b => d (r b)) hcontained hcover hdisj
-  simpa [B, Q] using hsecond.trans hfirst
 
 end CRPCRD
 
@@ -1378,6 +1313,73 @@ theorem finiteDensityDerivative_partition_coarsening_invariant
             (fun b hb c hc hbc =>
               hfiber_disjoint b (Finset.mem_coe.mp hb) c
                 (Finset.mem_coe.mp hc) hbc)).symm
+
+/-- Iterated coarsening of a finite real density-rate partition agrees
+with direct coarsening by the composite label map. This gives an
+associativity law for finite aggregation: merging fine blocks by an
+intermediate label and then merging those labels produces exactly the
+same weighted pairing as assigning the composite label at once.
+
+**Assumptions:** finite vertex, fine-block, intermediate-label, and
+final-label types; an arbitrary real directed edge current; a finite
+region exactly covered by pairwise disjoint fine blocks; and an
+arbitrary real weight on final labels. No antisymmetry, positivity,
+surjectivity, or nonvanishing assumption is imposed. -/
+theorem finiteDensityDerivative_partition_iterated_coarsening_invariant
+    {n m k l : ℕ} (J : Fin n → Fin n → ℝ)
+    (S : Finset (Fin n)) (A : Finset (Fin m))
+    (R : Fin m → Finset (Fin n))
+    (q : Fin m → Fin k) (r : Fin k → Fin l)
+    (d : Fin l → ℝ)
+    (hcontained : ∀ a ∈ A, R a ⊆ S)
+    (hcover : ∀ i ∈ S, ∃ a ∈ A, i ∈ R a)
+    (hdisj : ∀ a ∈ A, ∀ b ∈ A, a ≠ b →
+      Disjoint (R a) (R b)) :
+    (∑ c ∈ (A.image q).image r,
+      d c *
+        (∑ i ∈
+          ((A.image q).filter (fun b => r b = c)).biUnion
+            (fun b => (A.filter (fun a => q a = b)).biUnion R),
+          finiteDensityDerivative J i)) =
+      ∑ a ∈ A,
+        d (r (q a)) *
+          (∑ i ∈ R a, finiteDensityDerivative J i) := by
+  classical
+  let B : Finset (Fin k) := A.image q
+  let Q : Fin k → Finset (Fin n) :=
+    fun b => (A.filter (fun a => q a = b)).biUnion R
+  have hQcontained : ∀ b ∈ B, Q b ⊆ S := by
+    intro b hb i hi
+    obtain ⟨a, ha, hia⟩ := Finset.mem_biUnion.mp hi
+    exact hcontained a (Finset.mem_filter.mp ha).1 hia
+  have hQcover : ∀ i ∈ S, ∃ b ∈ B, i ∈ Q b := by
+    intro i hi
+    obtain ⟨a, ha, hia⟩ := hcover i hi
+    refine ⟨q a, Finset.mem_image.mpr ⟨a, ha, rfl⟩, ?_⟩
+    exact Finset.mem_biUnion.mpr
+      ⟨a, Finset.mem_filter.mpr ⟨ha, rfl⟩, hia⟩
+  have hQdisj : ∀ b ∈ B, ∀ c ∈ B, b ≠ c →
+      Disjoint (Q b) (Q c) := by
+    intro b hb c hc hbc
+    apply Finset.disjoint_left.mpr
+    intro i hib hic
+    obtain ⟨a, hab, hia⟩ := Finset.mem_biUnion.mp hib
+    obtain ⟨a', hac, hia'⟩ := Finset.mem_biUnion.mp hic
+    have ha : a ∈ A := (Finset.mem_filter.mp hab).1
+    have ha' : a' ∈ A := (Finset.mem_filter.mp hac).1
+    have hqa : q a = b := (Finset.mem_filter.mp hab).2
+    have hqa' : q a' = c := (Finset.mem_filter.mp hac).2
+    by_cases haa' : a = a'
+    · subst a'
+      exact hbc (hqa.symm.trans hqa')
+    · exact (Finset.disjoint_left.mp (hdisj a ha a' ha' haa')) hia hia'
+  have hsecond :=
+    finiteDensityDerivative_partition_coarsening_invariant
+      J S B Q r d hQcontained hQcover hQdisj
+  have hfirst :=
+    finiteDensityDerivative_partition_coarsening_invariant
+      J S A R q (fun b => d (r b)) hcontained hcover hdisj
+  simpa [B, Q] using hsecond.trans hfirst
 
 /-- A complex-valued density-rate pairing is invariant under
 coarsening a disjoint finite partition. Fine blocks carrying the same
