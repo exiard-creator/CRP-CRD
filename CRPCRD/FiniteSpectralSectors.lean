@@ -345,11 +345,19 @@ theorem finiteModeHeatEvolution_independent_exposure_weighted_cross_pairing
   apply Finset.sum_congr rfl
   intro i hi
   simp only [finiteModeHeatEvolution]
-  rw [← Real.exp_add]
-  congr 1
-  · congr 1
-    ring
-  · ring
+  calc
+    weight i *
+        ((Real.exp (-κ₁ * t₁ * eigenvalue₁ i) * f i) *
+          (Real.exp (-κ₂ * t₂ * eigenvalue₂ i) * g i)) =
+      weight i *
+        ((Real.exp (-κ₁ * t₁ * eigenvalue₁ i) *
+          Real.exp (-κ₂ * t₂ * eigenvalue₂ i)) * (f i * g i)) := by ring
+    _ = weight i *
+        (Real.exp (-(κ₁ * t₁ * eigenvalue₁ i +
+          κ₂ * t₂ * eigenvalue₂ i)) * (f i * g i)) := by
+      rw [← Real.exp_add]
+      congr 2
+      ring
 
 /--
 The finite diagonal heat-evolution map is bijective for every real
