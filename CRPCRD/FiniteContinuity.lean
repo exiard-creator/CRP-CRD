@@ -1575,7 +1575,7 @@ theorem finiteComplexDensityDerivative_region_constant_shift_invariant_iff_zero_
 
 
 /-- Net complex current leaving a finite region of vertices. -/
-def finiteComplexCutFlux {n : ℕ}
+noncomputable def finiteComplexCutFlux {n : ℕ}
     (J : Fin n → Fin n → ℂ) (S : Finset (Fin n)) : ℂ :=
   ∑ i ∈ S, ∑ j ∈ Sᶜ, J i j
 
@@ -1624,10 +1624,7 @@ theorem finiteComplexDivergence_sum_eq_cutFlux
         _ = -I := by simp [I, Finset.sum_neg_distrib]
     have hI : I = -I := hswap.trans hneg
     have htwo : (2 : ℂ) * I = 0 := by
-      calc
-        (2 : ℂ) * I = I + I := by ring
-        _ = I + -I := by rw [hI]
-        _ = 0 := by ring
+      linear_combination hI
     change I = 0
     exact (mul_left_cancel₀ (by norm_num : (2 : ℂ) ≠ 0)
       (by simpa using htwo))
@@ -1662,33 +1659,22 @@ theorem finiteComplexDensityDerivative_region_constant_shift_invariant_iff_cutFl
       (∑ i ∈ S, (φ i + c) * finiteComplexDensityDerivative J i) =
         ∑ i ∈ S, φ i * finiteComplexDensityDerivative J i) ↔
       finiteComplexCutFlux J S = 0 := by
+  have hdiv := finiteComplexDivergence_sum_eq_cutFlux J hanti S
+  have htotal_eq :
+      (∑ i ∈ S, finiteComplexDensityDerivative J i) =
+        -finiteComplexCutFlux J S := by
+    simp only [finiteComplexDensityDerivative, Finset.sum_neg_distrib, hdiv]
   constructor
   · intro hinvariant
-    have hzero :
-        (∑ i ∈ S, finiteComplexDensityDerivative J i) = 0 := by
-      have h := hinvariant (fun _ => 0) 1
-      simpa using h
-    have hflux :
-        finiteComplexCutFlux J S = 0 := by
-      have hdiv := finiteComplexDivergence_sum_eq_cutFlux J hanti S
-      simp only [finiteComplexDensityDerivative,
-        finiteComplexDivergence] at hzero
-      change -(∑ i ∈ S, finiteComplexDivergence J i) = 0 at hzero
-      rw [hdiv] at hzero
-      exact neg_eq_zero.mp hzero
-    exact hflux
-  · intro hflux φ c
-    calc
-      (∑ i ∈ S, (φ i + c) * finiteComplexDensityDerivative J i) =
-          (∑ i ∈ S, φ i * finiteComplexDensityDerivative J i) +
-            c * (∑ i ∈ S, finiteComplexDensityDerivative J i) := by
-              simp [add_mul, Finset.sum_add_distrib, Finset.mul_sum]
-      _ = ∑ i ∈ S, φ i * finiteComplexDensityDerivative J i := by
-            have hdiv := finiteComplexDivergence_sum_eq_cutFlux J hanti S
-            simp only [finiteComplexDensityDerivative,
-              finiteComplexDivergence]
-            rw [hdiv, hflux]
-            simp
+    have hzero :=
+      (finiteComplexDensityDerivative_region_constant_shift_invariant_iff_zero_total
+        J S).mp hinvariant
+    rw [htotal_eq] at hzero
+    exact neg_eq_zero.mp hzero
+  · intro hflux
+    apply (finiteComplexDensityDerivative_region_constant_shift_invariant_iff_zero_total
+      J S).mpr
+    rw [htotal_eq, hflux, neg_zero]
 
 end CRPCRD
 
