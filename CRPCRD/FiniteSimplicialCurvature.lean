@@ -771,7 +771,7 @@ theorem discreteFanCurvature_two_vertex_subdivision_defect
         discreteTriangleCurvature A u b v := by
   have hfirst :=
     discreteFanCurvature_boundary_subdivision_defect_without_antisymmetry
-      A anchor (xs ++ [u]) u a b (v :: ys)
+      A anchor xs u a b (v :: ys)
   have hsecond :=
     discreteFanCurvature_boundary_subdivision_defect_without_antisymmetry
       A anchor xs u b v ys
