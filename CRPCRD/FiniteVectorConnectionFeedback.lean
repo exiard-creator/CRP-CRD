@@ -1692,6 +1692,38 @@ theorem finiteCoupledConnectionForcedTrajectory_affine_shift_covariant
       linear_combination hbalance i
 
 
+/-- Necessary and sufficient balance criterion for affine-shift
+covariance of a finite coupled forced recurrence. For fixed initial
+state and forcing history, translating the initial state by e and
+every forcing value by c translates the trajectory by e at every
+discrete time exactly when A e + lam * c = e coordinatewise.
+
+**Assumptions:** a finite real coordinate space, an arbitrary real
+coupling matrix, feedback gain, initial vector, forcing history, and
+translation vectors. No symmetry, positivity, contraction, or
+boundedness assumption is required. -/
+theorem finiteCoupledConnectionForcedTrajectory_affine_shift_iff_balance
+    {m : ℕ} (A : Fin m → Fin m → ℝ) (lam : ℝ)
+    (a₀ e c : Fin m → ℝ) (f : ℕ → Fin m → ℝ) :
+    (∀ n,
+      finiteCoupledConnectionForcedTrajectory A lam
+        (fun i => a₀ i + e i)
+        (fun k i => f k i + c i) n =
+      fun i =>
+        finiteCoupledConnectionForcedTrajectory A lam a₀ f n i + e i) ↔
+      ∀ i, (∑ j : Fin m, A i j * e j) + lam * c i = e i := by
+  constructor
+  · intro h i
+    have hstep := congrFun (h 1) i
+    simp only [finiteCoupledConnectionForcedTrajectory,
+      finiteCoupledConnectionForcedStep,
+      finiteCoupledConnectionLinearStep] at hstep
+    linear_combination hstep
+  · intro h n
+    exact finiteCoupledConnectionForcedTrajectory_affine_shift_covariant
+      A lam a₀ e c f h n
+
+
 
 /-- Exact equilibrium criterion for a finite coupled recurrence with
 constant forcing. The trajectory remains at a prescribed state at
