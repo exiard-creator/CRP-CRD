@@ -1993,7 +1993,7 @@ theorem finiteWeightedSamplePositiveKernelChain_trace_lower_bound_eq_iff_cumulat
             (finiteWeightedSamplePositiveKernelChain K weights) -
           ∑ i, (weights.map (fun _ => lower.value i)).prod *
             (K.kernel i i).re = 0 := by
-      rw [← hslack]
+      rw [hslack]
       exact hzero
     exact sub_eq_zero.mp hdiff
 
