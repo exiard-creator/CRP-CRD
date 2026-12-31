@@ -1032,4 +1032,54 @@ theorem finiteCovariantCirculationFrom_perturbation_response_componentwise_abs_b
             (δ (start + i + 1) - δ (start + i)))
           (B (start + i)))
 
+
+/-- The local-defect absolute-response estimate is attained exactly
+as an equality whenever all edgewise defects have one coherent sign.
+Thus cancellation is the only possible source of slack in the
+triangle-inequality bound under this sign-coherence condition.
+
+**Assumptions:** arbitrary real constants and phase, connection, and
+perturbation profiles on a finite interval; every local defect on
+that interval is nonnegative, or every local defect is nonpositive.
+No nonzero-mass or periodicity assumption is required. -/
+theorem finiteCovariantCirculationFrom_perturbation_response_abs_bound_sharp_of_uniform_local_sign
+    (hbar mass : ℝ) (θ A δ B : ℕ → ℝ)
+    (start length : ℕ)
+    (hcoherent :
+      (∀ i ∈ Finset.range length,
+        0 ≤ (hbar / mass) *
+          (δ (start + i + 1) - δ (start + i)) - B (start + i)) ∨
+      (∀ i ∈ Finset.range length,
+        (hbar / mass) *
+          (δ (start + i + 1) - δ (start + i)) - B (start + i) ≤ 0)) :
+    |finiteCovariantCirculationFrom hbar mass
+        (fun i => θ i + δ i)
+        (fun i => A i + B i) start length -
+      finiteCovariantCirculationFrom hbar mass θ A start length| =
+    ∑ i ∈ Finset.range length,
+      |(hbar / mass) *
+        (δ (start + i + 1) - δ (start + i)) - B (start + i)| := by
+  rw [finiteCovariantCirculationFrom_perturbation_response_eq_sum_local_defect]
+  rcases hcoherent with hnonneg | hnonpos
+  · have hsum :
+        0 ≤ ∑ i ∈ Finset.range length,
+          ((hbar / mass) *
+            (δ (start + i + 1) - δ (start + i)) - B (start + i)) :=
+      Finset.sum_nonneg hnonneg
+    rw [abs_of_nonneg hsum]
+    apply Finset.sum_congr rfl
+    intro i hi
+    exact abs_of_nonneg (hnonneg i hi)
+  · have hsum :
+        (∑ i ∈ Finset.range length,
+          ((hbar / mass) *
+            (δ (start + i + 1) - δ (start + i)) - B (start + i))) ≤ 0 :=
+      Finset.sum_nonpos hnonpos
+    rw [abs_of_nonpos hsum]
+    apply Finset.sum_congr rfl
+    intro i hi
+    exact abs_of_nonpos (hnonpos i hi)
+
+
+
 end CRPCRD
