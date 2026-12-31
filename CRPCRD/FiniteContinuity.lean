@@ -522,6 +522,43 @@ theorem finiteDensityDerivative_weighted_partition_additive
   rw [← hunion]
   exact Finset.sum_biUnion (fun a ha b hb hab => hdisj a (Finset.mem_coe.mp ha) b (Finset.mem_coe.mp hb) hab)
 
+
+/-- On a finite region with an antisymmetric edge current, invariance
+of every weighted density-rate pairing under addition of an arbitrary
+constant to the test function is equivalent to zero net outward
+boundary flux. The equivalence is local to the chosen region; global
+conservation alone does not force it for a proper subregion.
+
+**Assumptions:** a finite vertex type, an arbitrary real directed edge
+current satisfying pairwise antisymmetry, and a finite vertex region.
+The test function and the added real constant are universally
+quantified; no sign or nonvanishing condition is imposed. -/
+theorem finiteDensityDerivative_region_constant_shift_invariant_iff_cutFlux_zero
+    {n : ℕ} (J : Fin n → Fin n → ℝ)
+    (hanti : ∀ i j, J j i = -J i j)
+    (S : Finset (Fin n)) :
+    (∀ (φ : Fin n → ℝ) (c : ℝ),
+      (∑ i ∈ S, (φ i + c) * finiteDensityDerivative J i) =
+        ∑ i ∈ S, φ i * finiteDensityDerivative J i) ↔
+      finiteCutFlux J S = 0 := by
+  constructor
+  · intro hinvariant
+    have hzero :
+        (∑ i ∈ S, finiteDensityDerivative J i) = 0 := by
+      have h := hinvariant (fun _ => 0) 1
+      simpa using h
+    rw [finiteDensityDerivative_sum_eq_neg_cutFlux J hanti S] at hzero
+    linarith
+  · intro hflux φ c
+    calc
+      (∑ i ∈ S, (φ i + c) * finiteDensityDerivative J i) =
+          (∑ i ∈ S, φ i * finiteDensityDerivative J i) +
+            c * (∑ i ∈ S, finiteDensityDerivative J i) := by
+              simp [add_mul, Finset.sum_add_distrib, Finset.mul_sum]
+      _ = ∑ i ∈ S, φ i * finiteDensityDerivative J i := by
+            rw [finiteDensityDerivative_sum_eq_neg_cutFlux J hanti S, hflux]
+            ring
+
 end CRPCRD
 
 
