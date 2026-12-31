@@ -801,7 +801,7 @@ theorem finiteWeightedSamplePositiveKernelChain_support_iff_cumulative_active_ed
       ((0 < (weights.map (fun w => w.value i)).prod ∧
         0 < (weights.map (fun w => w.value j)).prod) ↔
        (0 < (weights'.map (fun w => w.value i)).prod ∧
-        0 < (weights'.map (fun w => w.value j)).prod)) := by
+        0 < (weights'.map (fun w => w.value j)).prod))) := by
   constructor
   · intro h i j hK
     have hentry := h i j
