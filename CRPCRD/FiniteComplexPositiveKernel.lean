@@ -819,11 +819,11 @@ theorem finiteWeightedSamplePositiveKernelChain_support_iff_cumulative_active_ed
       finiteWeightedSamplePositiveKernelChain_entry_ne_zero_iff]
     constructor
     · rintro ⟨hK, hi, hj⟩
-      exact ⟨hK, (h i j hK).mp ⟨hi, hj⟩ |>.1,
-        (h i j hK).mp ⟨hi, hj⟩ |>.2⟩
+      have hprofile := (h i j hK).mp ⟨hi, hj⟩
+      exact ⟨hK, hprofile.1, hprofile.2⟩
     · rintro ⟨hK, hi, hj⟩
-      exact ⟨hK, (h i j hK).mpr ⟨hi, hj⟩ |>.1,
-        (h i j hK).mpr ⟨hi, hj⟩ |>.2⟩
+      have hprofile := (h i j hK).mpr ⟨hi, hj⟩
+      exact ⟨hK, hprofile.1, hprofile.2⟩
 
 /-- The trace after any finite sequence of nonnegative diagonal
 samplings is the original diagonal trace weighted by the coordinatewise
