@@ -1012,18 +1012,24 @@ theorem finiteQuantumDensityRate_weighted_region_localPhaseGauge_commonScalar_co
       finiteQuantumDensityDerivative
         (fun i j => g i * H i j * star (g j))
         (fun i => c * (g i * ψ i)) i) =
-      (star c * c).re *
+      ∑ i ∈ S, (star c * c).re *
+        (φ i * finiteQuantumDensityDerivative
+          (fun i j => g i * H i j * star (g j))
+          (fun i => g i * ψ i) i) := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            rw [finiteQuantumDensityDerivative_commonScalar_scale]
+            ring
+    _ = (star c * c).re *
         (∑ i ∈ S, φ i *
           finiteQuantumDensityDerivative
             (fun i j => g i * H i j * star (g j))
             (fun i => g i * ψ i) i) := by
-              simp_rw [finiteQuantumDensityDerivative_commonScalar_scale]
               rw [Finset.mul_sum]
     _ = (star c * c).re *
         (∑ i ∈ S, φ i * finiteQuantumDensityDerivative H ψ i) := by
-          congr 1
-          exact finiteQuantumDensityRate_weighted_region_localPhaseGauge_invariant
-            H ψ g hg φ S
+          rw [finiteQuantumDensityRate_weighted_region_localPhaseGauge_invariant
+            H ψ g hg φ S]
 
 
 /-- Vanishing of the finite density-rate pairing against every real
