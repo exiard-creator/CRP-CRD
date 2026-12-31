@@ -2288,4 +2288,60 @@ theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_window_strictly_decreas
     rw [hbalance]
     linarith
 
+
+/-- On a finite observation window, curvature energy is constant
+between every pair of times in the window if and only if every
+one-step signed energy-ledger contribution in that window vanishes.
+Unlike a global conservation criterion, this imposes no condition on
+updates before or after the selected window, and it rules out
+cancellation between distinct steps inside the window.
+
+**Assumptions:** real inner-product spaces with the specified
+curvature/codifferential adjunction; arbitrary time-dependent real
+step sizes, damping parameters, and source couplings; an
+explicit-Euler trajectory; and finite window endpoints m ≤ n.
+No sign, positivity, spectral-gap, or small-step assumption is
+imposed. -/
+theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_window_constant_iff_each_step_balance_zero
+    {A F : Type*}
+    [NormedAddCommGroup A] [InnerProductSpace ℝ A]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    (D : FiniteCurvatureAdjunction A F)
+    (m n : ℕ) (τ η coupling : ℕ → ℝ)
+    (curvature : ℕ → F) (source : ℕ → A)
+    (hupdate : ∀ k,
+      curvature (k + 1) =
+        curvature k + τ k •
+          D.d (finiteConnectionVelocity D (η k) (coupling k)
+            (curvature k) (source k))) :
+    (∀ a b, m ≤ a → a ≤ b → b ≤ n →
+      ‖curvature a‖ ^ 2 = ‖curvature b‖ ^ 2) ↔
+      (∀ k, m ≤ k → k < n →
+        2 * τ k *
+            (-(η k) * ‖D.codifferential (curvature k)‖ ^ 2 +
+              coupling k *
+                (inner (D.codifferential (curvature k))
+                  (source k) : ℝ)) +
+          (τ k) ^ 2 *
+            ‖D.d (finiteConnectionVelocity D (η k) (coupling k)
+              (curvature k) (source k))‖ ^ 2 = 0) := by
+  constructor
+  · intro hwindow k hmk hkn
+    have hstep := hwindow k (k + 1) hmk (Nat.le_succ k) (by omega)
+    have hbalance :=
+      finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_energy_eq_iff_balance_zero
+        D k (k + 1) τ η coupling curvature source hupdate (Nat.le_succ k)
+    have hzero := hbalance.mp hstep
+    simpa [Nat.add_sub_cancel_left] using hzero
+  · intro hlocal a b hma hab hbn
+    have hbalance :=
+      finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_energy_eq_iff_balance_zero
+        D a b τ η coupling curvature source hupdate hab
+    apply hbalance.mpr
+    apply Finset.sum_eq_zero
+    intro j hj
+    have hjlt : j < b - a := Finset.mem_range.mp hj
+    exact hlocal (a + j) (by omega) (by omega)
+
+
 end CRPCRD
