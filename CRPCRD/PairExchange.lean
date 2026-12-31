@@ -1337,4 +1337,25 @@ theorem pairExchangeFlow_finite_rate_time_schedule_additive
   ext <;> simp [pairRotation] <;> ring
 
 
+/-- Every finite heterogeneous rate-time schedule is homogeneous under
+real scalar multiplication of its initial state. Together with
+`pairExchangeFlow_finite_rate_time_schedule_additive`, this identifies
+the schedule action as a real-linear endomorphism of the balance--contrast
+plane.
+
+**Assumptions:** an arbitrary finite list of real angular-rate/time
+pairs, a real scalar, and an arbitrary real pair state. Rates and
+elapsed times may be zero, negative, or vary independently. -/
+theorem pairExchangeFlow_finite_rate_time_schedule_smul
+    (schedule : List (ℝ × ℝ)) (r : ℝ) (x : RealPair) :
+    schedule.foldr
+        (fun p state => pairExchangeFlow p.1 p.2 state) (r • x) =
+      r • schedule.foldr
+        (fun p state => pairExchangeFlow p.1 p.2 state) x := by
+  rw [pairExchangeFlow_finite_rate_time_schedule schedule (r • x),
+    pairExchangeFlow_finite_rate_time_schedule schedule x]
+  simp only [pairExchangeFlow, one_mul]
+  ext <;> simp [pairRotation] <;> ring
+
+
 end CRPCRD
