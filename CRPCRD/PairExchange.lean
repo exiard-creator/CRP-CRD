@@ -1312,4 +1312,29 @@ theorem pairExchangeFlow_finite_rate_time_schedule_pairwise_distance_invariant
     (Real.cos_sq_add_sin_sq θ) (x - y)
 
 
+/-- Every finite heterogeneous rate-time schedule is additive in its
+initial state: evolving a sum of two states is exactly the sum of the
+separately evolved states. Thus the complete finite schedule defines
+an additive endomorphism of the real balance--contrast plane, rather
+than merely preserving norms or pairwise distances.
+
+**Assumptions:** an arbitrary finite list of real angular-rate/time
+pairs and two arbitrary real pair states. Rates and elapsed times may
+be zero, negative, or vary independently; no normalization or
+nondegeneracy condition is imposed. -/
+theorem pairExchangeFlow_finite_rate_time_schedule_additive
+    (schedule : List (ℝ × ℝ)) (x y : RealPair) :
+    schedule.foldr
+        (fun p state => pairExchangeFlow p.1 p.2 state) (x + y) =
+      schedule.foldr
+          (fun p state => pairExchangeFlow p.1 p.2 state) x +
+        schedule.foldr
+          (fun p state => pairExchangeFlow p.1 p.2 state) y := by
+  rw [pairExchangeFlow_finite_rate_time_schedule schedule (x + y),
+    pairExchangeFlow_finite_rate_time_schedule schedule x,
+    pairExchangeFlow_finite_rate_time_schedule schedule y]
+  simp only [pairExchangeFlow, one_mul]
+  ext <;> simp [pairRotation] <;> ring
+
+
 end CRPCRD
