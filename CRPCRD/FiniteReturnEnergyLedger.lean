@@ -469,6 +469,39 @@ theorem finiteResolvedReturnWork_heterogeneous_weighted_family_neg_iff_unresolve
   constructor <;> intro h <;> nlinarith
 
 
+
+/-- Exact cancellation criterion for a heterogeneous weighted finite-channel
+return ledger. The resolved return work vanishes precisely when the
+total weighted unresolved-energy decrease equals twice the sum of
+channel-specific viscosity-weighted dissipations. This identifies the
+boundary between positive and negative return work without imposing
+sign conditions on weights, viscosities, or dissipations.
+
+**Assumptions:** finite resolved coordinates and finitely many
+finite-dimensional real unresolved channel states; arbitrary real
+channel weights, channel viscosities and dissipations, resolved
+viscosity and dissipation; and the stated heterogeneous weighted
+full-energy balance. No positivity or sign assumptions are required. -/
+theorem finiteResolvedReturnWork_heterogeneous_weighted_family_eq_zero_iff_unresolved_energy_change
+    {n r : ℕ} (x₀ x₁ : Fin n → ℝ)
+    (w : Fin r → ℝ) (y₀ y₁ : Fin r → Fin n → ℝ)
+    (νᵧ Dᵧ : Fin r → ℝ) (ν Dₓ : ℝ)
+    (hfull :
+      (1 / 2 : ℝ) *
+        (finiteLedgerNormSq x₁ +
+          finiteLedgerWeightedFamilyNormSq w y₁ -
+          finiteLedgerNormSq x₀ -
+          finiteLedgerWeightedFamilyNormSq w y₀) =
+        -(ν * Dₓ + ∑ j, νᵧ j * Dᵧ j)) :
+    finiteResolvedReturnWork x₀ x₁ ν Dₓ = 0 ↔
+      finiteLedgerWeightedFamilyNormSq w y₀ -
+        finiteLedgerWeightedFamilyNormSq w y₁ =
+          2 * ∑ j, νᵧ j * Dᵧ j := by
+  rw [finiteResolvedReturnWork_heterogeneous_weighted_family_ledger_identity
+    x₀ x₁ w y₀ y₁ νᵧ Dᵧ ν Dₓ hfull]
+  constructor <;> intro h <;> nlinarith
+
+
 end
 
 end CRPCRD.Omnidirectional
