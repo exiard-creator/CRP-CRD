@@ -2870,45 +2870,11 @@ theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_energy_variati
     finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_exact_balance
       D m n τ η coupling curvature source hupdate hmn
   rw [hbalance]
-  calc
-    |(‖curvature m‖ ^ 2 +
-        ∑ k in Finset.range (n - m),
-          (2 * τ (m + k) *
-              (-(η (m + k)) *
-                  ‖D.codifferential (curvature (m + k))‖ ^ 2 +
-                coupling (m + k) *
-                  (inner (D.codifferential (curvature (m + k)))
-                    (source (m + k)) : ℝ)) +
-            (τ (m + k)) ^ 2 *
-              ‖D.d (finiteConnectionVelocity D (η (m + k))
-                (coupling (m + k)) (curvature (m + k))
-                (source (m + k)))‖ ^ 2) -
-        ‖curvature m‖ ^ 2| =
-      |∑ k in Finset.range (n - m),
-          (2 * τ (m + k) *
-              (-(η (m + k)) *
-                  ‖D.codifferential (curvature (m + k))‖ ^ 2 +
-                coupling (m + k) *
-                  (inner (D.codifferential (curvature (m + k)))
-                    (source (m + k)) : ℝ)) +
-            (τ (m + k)) ^ 2 *
-              ‖D.d (finiteConnectionVelocity D (η (m + k))
-                (coupling (m + k)) (curvature (m + k))
-                (source (m + k)))‖ ^ 2)| := by
-          congr 1
-          ring
-    _ ≤
-      ∑ k in Finset.range (n - m),
-        |(2 * τ (m + k) *
-            (-(η (m + k)) * ‖D.codifferential (curvature (m + k))‖ ^ 2 +
-              coupling (m + k) *
-                (inner (D.codifferential (curvature (m + k)))
-                  (source (m + k)) : ℝ)) +
-          (τ (m + k)) ^ 2 *
-            ‖D.d (finiteConnectionVelocity D (η (m + k))
-              (coupling (m + k)) (curvature (m + k))
-              (source (m + k)))‖ ^ 2)| := by
-          exact Finset.abs_sum_le_sum_abs _ _
-
+  have hcancel : ∀ x y : ℝ, |(x + y) - x| = |y| := by
+    intro x y
+    congr 1
+    ring
+  rw [hcancel]
+  exact Finset.abs_sum_le_sum_abs _ _
 
 end CRPCRD
