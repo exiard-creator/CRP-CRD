@@ -1571,4 +1571,127 @@ theorem finiteWeightedCrossCovariance_cauchy_schwarz_eq_iff_dependent
       rw [hBeq, hCeq]
       ring
 
+
+/-- The weighted covariance of two independently mixed finite
+profiles is the corresponding bilinear combination of the four
+entries of their covariance matrix. This is the finite two-profile
+covariance congruence law: arbitrary real mixing coefficients act on
+the covariance matrix from its two sides.
+
+**Assumptions:** a finite index type, two real profiles, arbitrary
+real weights with nonzero total mass, and four real mixing
+coefficients. -/
+theorem finiteWeightedCrossCovariance_two_profile_mixing
+    {k : ℕ} (c d : Fin k → ℝ) (α : Fin k → ℝ)
+    (p q r s : ℝ) (hmass : (∑ a, α a) ≠ 0) :
+    (∑ a, α a *
+      ((p * c a + q * d a) -
+        (∑ b, α b * (p * c b + q * d b)) / (∑ b, α b)) *
+      ((r * c a + s * d a) -
+        (∑ b, α b * (r * c b + s * d b)) / (∑ b, α b))) =
+      p * r *
+        (∑ a, α a *
+          (c a - (∑ b, α b * c b) / (∑ b, α b)) *
+          (c a - (∑ b, α b * c b) / (∑ b, α b))) +
+      p * s *
+        (∑ a, α a *
+          (c a - (∑ b, α b * c b) / (∑ b, α b)) *
+          (d a - (∑ b, α b * d b) / (∑ b, α b))) +
+      q * r *
+        (∑ a, α a *
+          (d a - (∑ b, α b * d b) / (∑ b, α b)) *
+          (c a - (∑ b, α b * c b) / (∑ b, α b))) +
+      q * s *
+        (∑ a, α a *
+          (d a - (∑ b, α b * d b) / (∑ b, α b)) *
+          (d a - (∑ b, α b * d b) / (∑ b, α b)) := by
+  classical
+  let mass : ℝ := ∑ a, α a
+  have hmean₁ :
+      (∑ a, α a * (p * c a + q * d a)) / mass =
+        p * ((∑ a, α a * c a) / mass) +
+          q * ((∑ a, α a * d a) / mass) := by
+    calc
+      (∑ a, α a * (p * c a + q * d a)) / mass =
+          (p * (∑ a, α a * c a) +
+            q * (∑ a, α a * d a)) / mass := by
+              congr 1
+              calc
+                (∑ a, α a * (p * c a + q * d a)) =
+                    ∑ a, (p * (α a * c a) + q * (α a * d a)) := by
+                      apply Finset.sum_congr rfl
+                      intro a ha
+                      ring
+                _ = p * (∑ a, α a * c a) +
+                      q * (∑ a, α a * d a) := by
+                        rw [Finset.sum_add_distrib,
+                          ← Finset.mul_sum, ← Finset.mul_sum]
+      _ = p * ((∑ a, α a * c a) / mass) +
+            q * ((∑ a, α a * d a) / mass) := by
+              field_simp [hmass]
+              <;> ring
+  have hmean₂ :
+      (∑ a, α a * (r * c a + s * d a)) / mass =
+        r * ((∑ a, α a * c a) / mass) +
+          s * ((∑ a, α a * d a) / mass) := by
+    calc
+      (∑ a, α a * (r * c a + s * d a)) / mass =
+          (r * (∑ a, α a * c a) +
+            s * (∑ a, α a * d a)) / mass := by
+              congr 1
+              calc
+                (∑ a, α a * (r * c a + s * d a)) =
+                    ∑ a, (r * (α a * c a) + s * (α a * d a)) := by
+                      apply Finset.sum_congr rfl
+                      intro a ha
+                      ring
+                _ = r * (∑ a, α a * c a) +
+                      s * (∑ a, α a * d a) := by
+                        rw [Finset.sum_add_distrib,
+                          ← Finset.mul_sum, ← Finset.mul_sum]
+      _ = r * ((∑ a, α a * c a) / mass) +
+            s * ((∑ a, α a * d a) / mass) := by
+              field_simp [hmass]
+              <;> ring
+  simp only [mass] at hmean₁ hmean₂ ⊢
+  rw [hmean₁, hmean₂]
+  calc
+    (∑ a, α a *
+        (p * c a + q * d a -
+          (p * ((∑ b, α b * c b) / (∑ b, α b)) +
+            q * ((∑ b, α b * d b) / (∑ b, α b))) ) *
+        (r * c a + s * d a -
+          (r * ((∑ b, α b * c b) / (∑ b, α b)) +
+            s * ((∑ b, α b * d b) / (∑ b, α b)))) =
+      ∑ a, α a *
+        (p * (c a - (∑ b, α b * c b) / (∑ b, α b)) +
+          q * (d a - (∑ b, α b * d b) / (∑ b, α b))) *
+        (r * (c a - (∑ b, α b * c b) / (∑ b, α b)) +
+          s * (d a - (∑ b, α b * d b) / (∑ b, α b)) := by
+            apply Finset.sum_congr rfl
+            intro a ha
+            ring
+    _ = p * r *
+          (∑ a, α a *
+            (c a - (∑ b, α b * c b) / (∑ b, α b)) *
+            (c a - (∑ b, α b * c b) / (∑ b, α b))) +
+        p * s *
+          (∑ a, α a *
+            (c a - (∑ b, α b * c b) / (∑ b, α b)) *
+            (d a - (∑ b, α b * d b) / (∑ b, α b))) +
+        q * r *
+          (∑ a, α a *
+            (d a - (∑ b, α b * d b) / (∑ b, α b)) *
+            (c a - (∑ b, α b * c b) / (∑ b, α b))) +
+        q * s *
+          (∑ a, α a *
+            (d a - (∑ b, α b * d b) / (∑ b, α b)) *
+            (d a - (∑ b, α b * d b) / (∑ b, α b)) := by
+              simp only [Finset.sum_add_distrib]
+              rw [← Finset.mul_sum, ← Finset.mul_sum,
+                ← Finset.mul_sum, ← Finset.mul_sum]
+              apply Finset.sum_congr rfl
+              intro a ha
+              ring
+
 end CRPCRD.SpatialClosure
