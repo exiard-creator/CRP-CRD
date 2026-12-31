@@ -2423,4 +2423,81 @@ theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_window_minimum_iff_inco
       linarith
 
 
+/-- A time in a finite observation window is a global maximum of
+the curvature energy exactly when every interval ending at that time
+has nonnegative signed energy balance and every interval starting
+there has nonpositive signed energy balance. Individual steps may
+have either sign; cancellations are allowed separately on incoming
+and outgoing intervals.
+
+**Assumptions:** real inner-product spaces with the specified
+curvature/codifferential adjunction; an explicit-Euler trajectory;
+arbitrary time-dependent real step sizes, damping parameters, and
+source couplings; and ordered finite-window endpoints m ≤ k ≤ n.
+No sign, positivity, spectral-gap, or small-step assumption is
+imposed on the parameters. -/
+theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_window_maximum_iff_incoming_nonnegative_outgoing_nonpositive
+    {A F : Type*}
+    [NormedAddCommGroup A] [InnerProductSpace ℝ A]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    (D : FiniteCurvatureAdjunction A F)
+    (m k n : ℕ) (τ η coupling : ℕ → ℝ)
+    (curvature : ℕ → F) (source : ℕ → A)
+    (hupdate : ∀ j,
+      curvature (j + 1) =
+        curvature j + τ j •
+          D.d (finiteConnectionVelocity D (η j) (coupling j)
+            (curvature j) (source j)))
+    (hmk : m ≤ k) (hkn : k ≤ n) :
+    (let balance (a b : ℕ) : ℝ :=
+      ∑ j in Finset.range (b - a),
+        (2 * τ (a + j) *
+            (-(η (a + j)) *
+                ‖D.codifferential (curvature (a + j))‖ ^ 2 +
+              coupling (a + j) *
+                (inner (D.codifferential (curvature (a + j)))
+                  (source (a + j)) : ℝ)) +
+          (τ (a + j)) ^ 2 *
+            ‖D.d (finiteConnectionVelocity D (η (a + j))
+              (coupling (a + j)) (curvature (a + j))
+              (source (a + j)))‖ ^ 2)
+      ; (∀ t, m ≤ t → t ≤ n →
+          ‖curvature t‖ ^ 2 ≤ ‖curvature k‖ ^ 2) ↔
+        ((∀ t, m ≤ t → t ≤ k → 0 ≤ balance t k) ∧
+          (∀ t, k ≤ t → t ≤ n → balance k t ≤ 0))) := by
+  dsimp only
+  constructor
+  · intro hmaximum
+    constructor
+    · intro t hmt htk
+      have henergy := hmaximum t hmt (le_trans htk hkn)
+      have hbalance :=
+        finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_exact_balance
+          D t k τ η coupling curvature source hupdate htk
+      rw [hbalance] at henergy
+      linarith
+    · intro t hkt htn
+      have henergy := hmaximum t (le_trans hmk hkt) htn
+      have hbalance :=
+        finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_exact_balance
+          D k t τ η coupling curvature source hupdate hkt
+      rw [hbalance] at henergy
+      linarith
+  · rintro ⟨hincoming, houtgoing⟩ t hmt htn
+    by_cases htk : t ≤ k
+    · have hbalance :=
+        finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_exact_balance
+          D t k τ η coupling curvature source hupdate htk
+      have hledger := hincoming t hmt htk
+      rw [hbalance]
+      linarith
+    · have hkt : k ≤ t := by omega
+      have hbalance :=
+        finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_exact_balance
+          D k t τ η coupling curvature source hupdate hkt
+      have hledger := houtgoing t hkt htn
+      rw [hbalance]
+      linarith
+
+
 end CRPCRD
