@@ -800,6 +800,59 @@ theorem finiteDensityDerivative_partition_coarse_grained_balance
 
 
 
+
+/-- For a finite disjoint partition, the total real symmetric-current
+defect on a region is exactly the sum of all ordered block-pair
+defects. Thus the region-level defect is reconstructed without loss
+from the complete finite matrix of block-to-block defects.
+
+**Assumptions:** finite vertex and block-index types, an arbitrary
+real directed edge current, a finite region exactly covered by
+pairwise disjoint blocks. No antisymmetry, sign, positivity,
+connectedness, or nonvanishing assumption is required. -/
+theorem finitePartitionSymmetryDefect_total_eq_block_pair_sum
+    {n m : ℕ} (J : Fin n → Fin n → ℝ)
+    (S : Finset (Fin n)) (A : Finset (Fin m))
+    (R : Fin m → Finset (Fin n))
+    (hcontained : ∀ a ∈ A, R a ⊆ S)
+    (hcover : ∀ i ∈ S, ∃ a ∈ A, i ∈ R a)
+    (hdisj : ∀ a ∈ A, ∀ b ∈ A, a ≠ b →
+      Disjoint (R a) (R b)) :
+    (∑ a ∈ A, ∑ b ∈ A, ∑ i ∈ R a, ∑ j ∈ R b,
+      (J i j + J j i)) =
+      ∑ i ∈ S, ∑ j ∈ S, (J i j + J j i) := by
+  classical
+  have hunion : A.biUnion R = S := by
+    ext i
+    simp only [Finset.mem_biUnion]
+    constructor
+    · rintro ⟨a, ha, hi⟩
+      exact hcontained a ha hi
+    · intro hi
+      obtain ⟨a, ha, hi⟩ := hcover i hi
+      exact ⟨a, ha, hi⟩
+  have hinner (i : Fin n) :
+      (∑ j ∈ A.biUnion R, (J i j + J j i)) =
+        ∑ b ∈ A, ∑ j ∈ R b, (J i j + J j i) :=
+    Finset.sum_biUnion
+      (fun b hb d hd hbd =>
+        hdisj b (Finset.mem_coe.mp hb) d
+          (Finset.mem_coe.mp hd) hbd)
+  calc
+    (∑ a ∈ A, ∑ b ∈ A, ∑ i ∈ R a, ∑ j ∈ R b,
+        (J i j + J j i)) =
+        ∑ a ∈ A, ∑ i ∈ R a, ∑ j ∈ S, (J i j + J j i) := by
+          apply Finset.sum_congr rfl
+          intro a ha
+          simp_rw [← hunion, hinner]
+          exact Finset.sum_comm
+    _ = ∑ i ∈ S, ∑ j ∈ S, (J i j + J j i) := by
+          rw [← hunion, ← Finset.sum_biUnion
+            (fun a ha b hb hab =>
+              hdisj a (Finset.mem_coe.mp ha) b
+                (Finset.mem_coe.mp hb) hab)]
+
+
 end CRPCRD
 
 
