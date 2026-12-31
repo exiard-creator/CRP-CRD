@@ -461,6 +461,48 @@ theorem finiteNodalVelocity_normSq_decomposition
           rw [hnorm_smul, hdot_smul, horth]
           ring
 
+
+/-- The squared distance between two admissible nodal velocities is
+exactly the squared difference of their tangential coefficients times
+the squared length of the nodal tangent. Thus the affine family of
+admissible velocities is isometric to a real line with this metric
+scale.
+
+**Assumptions:** nonzero, linearly independent gradients and the same
+two differentiated nodal constraints for both velocities. -/
+theorem finiteNodalVelocity_pairwise_distance_sq
+    (g h v₁ v₂ : Vec3) (dbdt dcdt : ℝ)
+    (hg : g ≠ 0)
+    (hindependent : ¬ ∃ r : ℝ, h = r • g)
+    (hreal₁ : dot3 g v₁ = -dbdt)
+    (himaginary₁ : dot3 h v₁ = -dcdt)
+    (hreal₂ : dot3 g v₂ = -dbdt)
+    (himaginary₂ : dot3 h v₂ = -dcdt) :
+    normSq3 (v₁ - v₂) =
+      (finiteNodalTangentialCoefficient g h v₁ -
+        finiteNodalTangentialCoefficient g h v₂) ^ 2 *
+          normSq3 (cross3 g h) := by
+  let n := finiteNodalNormalVelocity g h dbdt dcdt
+  let T := cross3 g h
+  let a := finiteNodalTangentialCoefficient g h v₁
+  let b := finiteNodalTangentialCoefficient g h v₂
+  have h₁ := finiteNodalVelocity_decomposition
+    g h v₁ dbdt dcdt hg hindependent hreal₁ himaginary₁
+  have h₂ := finiteNodalVelocity_decomposition
+    g h v₂ dbdt dcdt hg hindependent hreal₂ himaginary₂
+  have hdiff : v₁ - v₂ = (a - b) • T := by
+    calc
+      v₁ - v₂ = (n + a • T) - (n + b • T) := by
+        dsimp [n, a, T]
+        rw [h₁, h₂]
+      _ = (a - b) • T := by
+        ext i
+        simp
+        ring
+  rw [hdiff]
+  simp [normSq3, dot3]
+  ring
+
 end
 
 end CRPCRD.SpatialClosure
