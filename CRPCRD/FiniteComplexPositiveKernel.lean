@@ -2447,8 +2447,5 @@ theorem finiteWeightedSamplePositiveKernelChain_entry_normSq_append
           ‖(finiteWeightedSamplePositiveKernelChain K weights).kernel i j‖ ^ 2 := by
   rw [finiteWeightedSamplePositiveKernelChain_append]
   rw [finiteWeightedSamplePositiveKernelChain_entry_normSq_eq_cumulative_product]
-  rw [finiteWeightedSamplePositiveKernelChain_entry_normSq_eq_cumulative_product]
-  simp only [List.map_append, List.prod_append]
-  ring
 
 end CRPCRD.Omnidirectional
