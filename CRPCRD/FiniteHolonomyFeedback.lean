@@ -1302,8 +1302,7 @@ product agree. No disjointness of the block families, nor of channels
 inside distinct blocks, is required.
 
 **Assumptions:** a finite channel type with decidable equality, two
-arbitrary finite families of finite channel blocks, a common closed
-finite path, a common initial connection and temporal-gauge potential,
+arbitrary finite families of finite channel blocks, an arbitrary finite path, a common initial connection and temporal-gauge potential,
 and arbitrary real channel parameters and edge cochains. No positivity
 or channelwise nonvanishing assumption is required. -/
 theorem finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normalized_union_intersection
@@ -1313,8 +1312,7 @@ theorem finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normal
     (Φ : DiscreteGaugeParameter V)
     (start : V) (vertices : List V)
     (τ η coupling : ι → ℝ)
-    (left right : Finset (Finset ι))
-    (hclosed : discretePathEndpoint start vertices = start) :
+    (left right : Finset (Finset ι)) :
     (∏ b ∈ left ∪ right,
       ∏ k ∈ b,
         (discretePathHolonomy
