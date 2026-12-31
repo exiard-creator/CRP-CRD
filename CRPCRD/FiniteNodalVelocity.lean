@@ -1470,18 +1470,6 @@ theorem finiteWeightedCrossCovariance_cauchy_schwarz_eq_iff_dependent
                 rw [← Finset.mul_sum, ← Finset.mul_sum]
     rw [hexpand] at hsum
     exact hsum
-  have hdet :
-      B ^ 2 =
-        A * C := by
-    change
-      (∑ a, α a *
-        (c a - (∑ b, α b * c b) / (∑ b, α b)) *
-        (d a - (∑ b, α b * d b) / (∑ b, α b))) ^ 2 =
-      (∑ a, α a *
-        (c a - (∑ b, α b * c b) / (∑ b, α b)) ^ 2) *
-      (∑ a, α a *
-        (d a - (∑ b, α b * d b) / (∑ b, α b)) ^ 2)
-    simpa [A, B, C, x, y] using ‹_›
   constructor
   · intro heq
     have hdet' : B ^ 2 = A * C := by
@@ -1507,10 +1495,9 @@ theorem finiteWeightedCrossCovariance_cauchy_schwarz_eq_iff_dependent
       let t : ℝ := -B / A
       have hpoly : A + 2 * t * B + t ^ 2 * C = 0 := by
         dsimp [t]
-        field_simp [hAzero]
+        field_simp [ne_of_gt hApos]
         nlinarith [hdet']
       have hsumzero : ∑ a, α a * (x a + t * y a) ^ 2 = 0 := by
-        have hsum := hquad t
         have hexpand :
             (∑ a, α a * (x a + t * y a) ^ 2) =
               A + 2 * t * B + t ^ 2 * C := by
@@ -1528,9 +1515,10 @@ theorem finiteWeightedCrossCovariance_cauchy_schwarz_eq_iff_dependent
                   t ^ 2 * (∑ a, α a * y a ^ 2) := by
                     simp only [Finset.sum_add_distrib]
                     rw [← Finset.mul_sum, ← Finset.mul_sum]
-        rw [hexpand, hpoly] at hsum
-        exact le_antisymm hsum (Finset.sum_nonneg fun a ha =>
-          mul_nonneg (le_of_lt (hpositive a)) (sq_nonneg _))
+        calc
+          (∑ a, α a * (x a + t * y a) ^ 2) =
+              A + 2 * t * B + t ^ 2 * C := hexpand
+          _ = 0 := hpoly
       have hterms : ∀ a, α a * (x a + t * y a) ^ 2 = 0 := by
         have hnonneg : ∀ a ∈ (Finset.univ : Finset (Fin k)),
             0 ≤ α a * (x a + t * y a) ^ 2 := by
