@@ -4330,4 +4330,53 @@ theorem finiteDiagonalSchrodingerEvolution_real_time_preserves_weighted_pairing
       simp
     linear_combination (star (f i) * g i) * hprod
   rw [hentry]
+
+/-- A real-time weighted cross-pairing is preserved even when its two
+states evolve under different diagonal spectral generators, provided
+the weight is supported only on coordinates where the two spectral
+profiles agree. Thus the weighted readout cannot detect spectral
+differences outside its active coordinate support.
+
+**Assumptions:** a finite coordinate type, two arbitrary real
+diagonal spectral profiles, an arbitrary real coordinate weight,
+arbitrary complex initial amplitudes, and the support condition that
+every coordinate with nonzero weight has equal spectral values in
+the two generators. No positivity or normalization assumption is
+required. -/
+theorem finiteDiagonalSchrodingerEvolution_real_time_preserves_cross_spectral_weighted_pairing
+    {n : ℕ} (t : ℝ)
+    (eigenvalueLeft eigenvalueRight weight : Fin n → ℝ)
+    (f g : Fin n → ℂ)
+    (hsupport : ∀ i, weight i ≠ 0 →
+      eigenvalueLeft i = eigenvalueRight i) :
+    (∑ i : Fin n, (weight i : ℂ) *
+      (star (finiteDiagonalSchrodingerEvolution (t : ℂ)
+          eigenvalueLeft f i) *
+        finiteDiagonalSchrodingerEvolution (t : ℂ)
+          eigenvalueRight g i)) =
+    ∑ i : Fin n, (weight i : ℂ) *
+      (star (f i) * g i) := by
+  have hrewrite :
+      (∑ i : Fin n, (weight i : ℂ) *
+        (star (finiteDiagonalSchrodingerEvolution (t : ℂ)
+            eigenvalueLeft f i) *
+          finiteDiagonalSchrodingerEvolution (t : ℂ)
+            eigenvalueRight g i)) =
+      ∑ i : Fin n, (weight i : ℂ) *
+        (star (finiteDiagonalSchrodingerEvolution (t : ℂ)
+            eigenvalueLeft f i) *
+          finiteDiagonalSchrodingerEvolution (t : ℂ)
+            eigenvalueLeft g i) := by
+    apply Finset.sum_congr rfl
+    intro i hi
+    by_cases hw : weight i = 0
+    · simp [hw]
+    · have heq := hsupport i hw
+      simp only [finiteDiagonalSchrodingerEvolution]
+      rw [heq]
+  rw [hrewrite]
+  exact finiteDiagonalSchrodingerEvolution_real_time_preserves_weighted_pairing
+    t eigenvalueLeft weight f g
+
+
 end CRPCRD.Omnidirectional
