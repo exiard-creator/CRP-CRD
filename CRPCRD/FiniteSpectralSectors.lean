@@ -6381,4 +6381,96 @@ theorem finiteDiagonalSchrodingerEvolution_real_time_preserves_phase_synchronize
   rw [hmag₁, hmag₂]
 
 
+
+/--
+The phase-synchronized complex-weighted mixed-moment invariant remains
+valid when each of the two coherence-profile differences is assigned
+its own coordinate-dependent natural power. Thus synchronization of
+the induced relative phases preserves the full heterogeneous
+two-factor moment family, not only the first-power mixed moment.
+
+**Assumptions:** a finite coordinate type; two arbitrary
+coordinatewise natural exponent functions; four arbitrary real
+spectral profiles and four arbitrary real evolution times; eight
+arbitrary complex amplitude profiles; arbitrary complex coordinate
+weights; and coordinatewise equality of the induced phase factors
+within each coherence-profile difference. No positivity,
+normalization, or spectral nondegeneracy is assumed.
+-/
+theorem finiteDiagonalSchrodingerEvolution_real_time_preserves_phase_synchronized_complex_weighted_mixed_moment_coordinatewise_powers
+    {n : ℕ} (p q : Fin n → ℕ)
+    (tF tG tU tV tA tB tC tD : ℝ)
+    (eigF eigG eigU eigV eigA eigB eigC eigD : Fin n → ℝ)
+    (w : Fin n → ℂ)
+    (f g u v a b c d : Fin n → ℂ)
+    (hphase₁ : ∀ i,
+      Complex.exp
+          (star ((tF : ℂ) * (-Complex.I * (eigF i : ℂ))) +
+            (tG : ℂ) * (-Complex.I * (eigG i : ℂ))) =
+        Complex.exp
+          (star ((tU : ℂ) * (-Complex.I * (eigU i : ℂ))) +
+            (tV : ℂ) * (-Complex.I * (eigV i : ℂ))))
+    (hphase₂ : ∀ i,
+      Complex.exp
+          (star ((tA : ℂ) * (-Complex.I * (eigA i : ℂ))) +
+            (tB : ℂ) * (-Complex.I * (eigB i : ℂ))) =
+        Complex.exp
+          (star ((tC : ℂ) * (-Complex.I * (eigC i : ℂ))) +
+            (tD : ℂ) * (-Complex.I * (eigD i : ℂ)))) :
+    (∑ i : Fin n, w i *
+      ‖(star (finiteDiagonalSchrodingerEvolution (tF : ℂ) eigF f i) *
+          finiteDiagonalSchrodingerEvolution (tG : ℂ) eigG g i) -
+        (star (finiteDiagonalSchrodingerEvolution (tU : ℂ) eigU u i) *
+          finiteDiagonalSchrodingerEvolution (tV : ℂ) eigV v i)‖ ^ (p i) *
+      ‖(star (finiteDiagonalSchrodingerEvolution (tA : ℂ) eigA a i) *
+          finiteDiagonalSchrodingerEvolution (tB : ℂ) eigB b i) -
+        (star (finiteDiagonalSchrodingerEvolution (tC : ℂ) eigC c i) *
+          finiteDiagonalSchrodingerEvolution (tD : ℂ) eigD d i)‖ ^ (q i)) =
+    ∑ i : Fin n, w i *
+      ‖(star (f i) * g i) - (star (u i) * v i)‖ ^ (p i) *
+      ‖(star (a i) * b i) - (star (c i) * d i)‖ ^ (q i) := by
+  apply Finset.sum_congr rfl
+  intro i hi
+  have hnorm₁ :
+      ‖Complex.exp
+          (star ((tF : ℂ) * (-Complex.I * (eigF i : ℂ))) +
+            (tG : ℂ) * (-Complex.I * (eigG i : ℂ)))‖ = 1 := by
+    rw [Complex.norm_exp]
+    have hre :
+        (star ((tF : ℂ) * (-Complex.I * (eigF i : ℂ))) +
+          (tG : ℂ) * (-Complex.I * (eigG i : ℂ))).re = 0 := by simp
+    rw [hre]
+    norm_num
+  have hnorm₂ :
+      ‖Complex.exp
+          (star ((tA : ℂ) * (-Complex.I * (eigA i : ℂ))) +
+            (tB : ℂ) * (-Complex.I * (eigB i : ℂ)))‖ = 1 := by
+    rw [Complex.norm_exp]
+    have hre :
+        (star ((tA : ℂ) * (-Complex.I * (eigA i : ℂ))) +
+          (tB : ℂ) * (-Complex.I * (eigB i : ℂ))).re = 0 := by simp
+    rw [hre]
+    norm_num
+  have hmag₁ :
+      ‖(star (finiteDiagonalSchrodingerEvolution (tF : ℂ) eigF f i) *
+          finiteDiagonalSchrodingerEvolution (tG : ℂ) eigG g i) -
+        (star (finiteDiagonalSchrodingerEvolution (tU : ℂ) eigU u i) *
+          finiteDiagonalSchrodingerEvolution (tV : ℂ) eigV v i)‖ =
+      ‖(star (f i) * g i) - (star (u i) * v i)‖ := by
+    rw [finiteDiagonalSchrodingerEvolution_real_time_pointwise_relative_phase_transport,
+      finiteDiagonalSchrodingerEvolution_real_time_pointwise_relative_phase_transport,
+      ← hphase₁ i, ← mul_sub, norm_mul, hnorm₁]
+    simp
+  have hmag₂ :
+      ‖(star (finiteDiagonalSchrodingerEvolution (tA : ℂ) eigA a i) *
+          finiteDiagonalSchrodingerEvolution (tB : ℂ) eigB b i) -
+        (star (finiteDiagonalSchrodingerEvolution (tC : ℂ) eigC c i) *
+          finiteDiagonalSchrodingerEvolution (tD : ℂ) eigD d i)‖ =
+      ‖(star (a i) * b i) - (star (c i) * d i)‖ := by
+    rw [finiteDiagonalSchrodingerEvolution_real_time_pointwise_relative_phase_transport,
+      finiteDiagonalSchrodingerEvolution_real_time_pointwise_relative_phase_transport,
+      ← hphase₂ i, ← mul_sub, norm_mul, hnorm₂]
+    simp
+  rw [hmag₁, hmag₂]
+
 end CRPCRD.Omnidirectional
