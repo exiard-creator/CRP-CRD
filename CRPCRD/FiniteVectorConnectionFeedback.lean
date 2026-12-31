@@ -85,8 +85,8 @@ theorem finiteVectorConnectionTrajectory_finite_forcing_convolution
         rw [hexp, pow_succ]
         ring
       rw [Finset.sum_range_succ]
-      have hlast : n + 1 - 1 - n = 0 := by omega
-      rw [hlast, pow_zero, one_mul, ← hsum, pow_succ]
+      simp only [Nat.add_sub_cancel, Nat.sub_self, pow_zero, one_mul]
+      rw [← hsum, pow_succ]
       ring
 
 
