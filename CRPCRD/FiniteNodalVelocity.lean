@@ -1505,6 +1505,7 @@ theorem finiteWeightedCrossCovariance_cauchy_schwarz_eq_iff_dependent
         (sq_eq_zero_iff.mp hsquare)
       linarith
   · rintro (hxzero | ⟨r, hr⟩)
+    change B ^ 2 = A * C
     · have hBzero : B = 0 := by
         dsimp [B]
         apply Finset.sum_eq_zero
