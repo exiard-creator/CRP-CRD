@@ -2238,4 +2238,51 @@ theorem finiteWeightedSamplePositiveKernelChain_diagonal_loss_append_additive
   ring
 
 
+
+
+/-- The squared magnitude of every matrix entry after a finite
+nonnegative diagonal-sampling chain is the original squared
+coherence multiplied by the cumulative sampling weights at its two
+endpoints. Thus diagonal sampling attenuates pairwise coherence by
+the geometric mean of the two endpoint population factors.
+
+**Assumptions:** a finite Hermitian positive-semidefinite kernel and
+a finite list of coordinatewise nonnegative sampling profiles.
+Empty schedules and zero cumulative weights are allowed.
+-/
+theorem finiteWeightedSamplePositiveKernelChain_entry_normSq_eq_cumulative_product
+    {N : ℕ} (K : FiniteComplexPositiveKernel N)
+    (weights : List (FiniteNonnegativeWeights N))
+    (i j : Fin N) :
+    ‖(finiteWeightedSamplePositiveKernelChain K weights).kernel i j‖ ^ 2 =
+      (weights.map (fun w => w.value i)).prod *
+        (weights.map (fun w => w.value j)).prod *
+          ‖K.kernel i j‖ ^ 2 := by
+  rw [finiteWeightedSamplePositiveKernelChain_kernel_eq_product_sample]
+  let pi : ℝ := (weights.map (fun w => w.value i)).prod
+  let pj : ℝ := (weights.map (fun w => w.value j)).prod
+  have hpi : 0 ≤ pi := by
+    dsimp [pi]
+    induction weights with
+    | nil => simp
+    | cons w ws ih =>
+        simp only [List.map_cons, List.prod_cons]
+        exact mul_nonneg (w.nonneg i) ih
+  have hpj : 0 ≤ pj := by
+    dsimp [pj]
+    induction weights with
+    | nil => simp
+    | cons w ws ih =>
+        simp only [List.map_cons, List.prod_cons]
+        exact mul_nonneg (w.nonneg j) ih
+  have hsi : Real.sqrt pi * Real.sqrt pi = pi :=
+    Real.sq_sqrt hpi
+  have hsj : Real.sqrt pj * Real.sqrt pj = pj :=
+    Real.sq_sqrt hpj
+  simp only [finiteWeightedSampleKernel, norm_mul, Complex.norm_ofReal]
+  rw [show Real.sqrt pi * Real.sqrt pi = pi from hsi,
+      show Real.sqrt pj * Real.sqrt pj = pj from hsj]
+  dsimp [pi, pj]
+  ring
+
 end CRPCRD.Omnidirectional
