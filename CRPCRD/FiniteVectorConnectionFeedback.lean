@@ -1208,3 +1208,39 @@ theorem finiteCoupledImplicitEuler_affine_energy_quantitative_contraction_of_coe
     (fun i => x i - e i) (fun i => y i - e i) hshift
 
 end CRPCRD.Omnidirectional
+
+namespace CRPCRD.Omnidirectional
+
+/-- Exact superposition principle for a finite coupled connection
+recurrence with arbitrary time-dependent forcing. Evolving the sum
+of two initial states under the sum of their forcing sequences is
+identical to adding the two separately evolved trajectories.
+
+**Assumptions:** a finite real coordinate type, an arbitrary real
+coupling matrix and feedback gain, arbitrary initial vectors, and
+arbitrary time-dependent forcing vectors. No symmetry, positivity,
+contraction, or boundedness assumption is required. -/
+theorem finiteCoupledConnectionForcedTrajectory_superposition
+    {m : ℕ} (A : Fin m → Fin m → ℝ) (lam : ℝ)
+    (a b : Fin m → ℝ)
+    (f g : ℕ → Fin m → ℝ) (n : ℕ) :
+    finiteCoupledConnectionForcedTrajectory A lam
+        (fun i => a i + b i)
+        (fun k i => f k i + g k i) n =
+      fun i =>
+        finiteCoupledConnectionForcedTrajectory A lam a f n i +
+        finiteCoupledConnectionForcedTrajectory A lam b g n i := by
+  induction n with
+  | zero =>
+      funext i
+      simp [finiteCoupledConnectionForcedTrajectory]
+  | succ n ih =>
+      funext i
+      simp only [finiteCoupledConnectionForcedTrajectory,
+        finiteCoupledConnectionForcedStep]
+      rw [ih]
+      simp [finiteCoupledConnectionLinearStep,
+        Finset.sum_add_distrib, mul_add]
+      ring
+
+end CRPCRD.Omnidirectional
