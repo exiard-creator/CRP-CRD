@@ -1306,6 +1306,7 @@ theorem pairExchangeFlow_finite_rate_time_schedule_pairwise_distance_invariant
           pairRotation (Real.cos θ) (Real.sin θ) y =
         pairRotation (Real.cos θ) (Real.sin θ) (x - y) := by
     ext <;> simp [pairRotation] <;> ring
+  simp only [pairExchangeFlow, one_mul]
   rw [hlinear]
   exact pairRotation_normSq (Real.cos θ) (Real.sin θ)
     (Real.cos_sq_add_sin_sq θ) (x - y)
