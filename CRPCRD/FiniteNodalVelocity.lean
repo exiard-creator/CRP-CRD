@@ -1718,4 +1718,62 @@ theorem finiteWeightedCrossCovariance_two_profile_mixing
               rw [← Finset.mul_sum, ← Finset.mul_sum,
                 ← Finset.mul_sum, ← Finset.mul_sum]
 
+
+
+/-- The determinant of the two-profile weighted covariance Gram
+matrix scales by the square of the determinant of an arbitrary
+two-dimensional linear mixing. Thus invertible mixing preserves
+whether the centered profile pair is covariance-degenerate, while
+the magnitude of its Gram determinant changes by the exact area
+scaling factor.
+
+**Assumptions:** a finite index type, two real profiles, arbitrary
+real weights with nonzero total mass, and four arbitrary real mixing
+coefficients. No positivity assumption is needed. -/
+theorem finiteWeightedCrossCovariance_mixing_determinant_scaling
+    {k : ℕ} (c d : Fin k → ℝ) (α : Fin k → ℝ)
+    (p q r s : ℝ) (hmass : (∑ a, α a) ≠ 0) :
+    (let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun x y =>
+      ∑ a, α a *
+        (x a - (∑ b, α b * x b) / (∑ b, α b)) *
+        (y a - (∑ b, α b * y b))
+     cov (fun a => p * c a + q * d a) (fun a => r * c a + s * d a) *
+       cov (fun a => r * c a + s * d a) (fun a => r * c a + s * d a) -
+       cov (fun a => p * c a + q * d a) (fun a => p * c a + q * d a) *
+       cov (fun a => r * c a + s * d a) (fun a => p * c a + q * d a) =
+     (p * s - q * r) ^ 2 *
+       (cov c c * cov d d - cov c d * cov d c)) := by
+  classical
+  dsimp only
+  let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun x y =>
+    ∑ a, α a *
+      (x a - (∑ b, α b * x b) / (∑ b, α b)) *
+      (y a - (∑ b, α b * y b) / (∑ b, α b))
+  have h11 := finiteWeightedCrossCovariance_two_profile_mixing
+    c d α p q p q hmass
+  have h12 := finiteWeightedCrossCovariance_two_profile_mixing
+    c d α p q r s hmass
+  have h22 := finiteWeightedCrossCovariance_two_profile_mixing
+    c d α r s r s hmass
+  have hdc : cov d c = cov c d := by
+    dsimp [cov]
+    exact (finiteWeightedCrossCovariance_symmetric d c α hmass).symm
+  have h11' : cov (fun a => p * c a + q * d a)
+      (fun a => p * c a + q * d a) =
+      p * p * cov c c + p * q * cov c d +
+        q * p * cov d c + q * q * cov d d := by
+    simpa [cov] using h11
+  have h12' : cov (fun a => p * c a + q * d a)
+      (fun a => r * c a + s * d a) =
+      p * r * cov c c + p * s * cov c d +
+        q * r * cov d c + q * s * cov d d := by
+    simpa [cov] using h12
+  have h22' : cov (fun a => r * c a + s * d a)
+      (fun a => r * c a + s * d a) =
+      r * r * cov c c + r * s * cov c d +
+        s * r * cov d c + s * s * cov d d := by
+    simpa [cov] using h22
+  rw [h11', h12', h22', hdc]
+  ring
+
 end CRPCRD.SpatialClosure
