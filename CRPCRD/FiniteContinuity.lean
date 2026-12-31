@@ -1573,5 +1573,122 @@ theorem finiteComplexDensityDerivative_region_constant_shift_invariant_iff_zero_
       _ = ∑ i ∈ S, φ i * finiteComplexDensityDerivative J i := by
             simp [htotal]
 
+
+/-- Net complex current leaving a finite region of vertices. -/
+def finiteComplexCutFlux {n : ℕ}
+    (J : Fin n → Fin n → ℂ) (S : Finset (Fin n)) : ℂ :=
+  ∑ i ∈ S, ∑ j ∈ Sᶜ, J i j
+
+/-- For an antisymmetric finite complex edge current, the sum of
+divergences over a region is exactly its outward complex cut flux.
+All internal directed-edge contributions cancel in reverse pairs.
+
+**Assumptions:** a finite vertex type, an arbitrary complex directed
+edge current satisfying pairwise antisymmetry, and a finite vertex
+region. No Hermiticity, positivity, or nonvanishing assumption is
+required. -/
+theorem finiteComplexDivergence_sum_eq_cutFlux
+    {n : ℕ} (J : Fin n → Fin n → ℂ)
+    (hanti : ∀ i j, J j i = -J i j)
+    (S : Finset (Fin n)) :
+    ∑ i ∈ S, finiteComplexDivergence J i =
+      finiteComplexCutFlux J S := by
+  classical
+  have hdisj : Disjoint S Sᶜ := by
+    exact Finset.disjoint_left.mpr (by
+      intro a ha
+      simp [ha])
+  have hsplit (i : Fin n) :
+      (∑ j, J i j) =
+        (∑ j ∈ S, J i j) + (∑ j ∈ Sᶜ, J i j) := by
+    calc
+      (∑ j, J i j) = ∑ j ∈ S ∪ Sᶜ, J i j := by
+        rw [Finset.union_compl]
+      _ = (∑ j ∈ S, J i j) + (∑ j ∈ Sᶜ, J i j) := by
+        rw [Finset.sum_union hdisj]
+  have hinternal :
+      (∑ i ∈ S, ∑ j ∈ S, J i j) = 0 := by
+    let I : ℂ := ∑ i ∈ S, ∑ j ∈ S, J i j
+    have hswap : I = ∑ i ∈ S, ∑ j ∈ S, J j i := by
+      dsimp [I]
+      rw [Finset.sum_comm]
+    have hneg : (∑ i ∈ S, ∑ j ∈ S, J j i) = -I := by
+      calc
+        (∑ i ∈ S, ∑ j ∈ S, J j i) =
+            ∑ i ∈ S, ∑ j ∈ S, -J i j := by
+              apply Finset.sum_congr rfl
+              intro i hi
+              apply Finset.sum_congr rfl
+              intro j hj
+              exact hanti i j
+        _ = -I := by simp [I, Finset.sum_neg_distrib]
+    have hI : I = -I := hswap.trans hneg
+    have htwo : (2 : ℂ) * I = 0 := by
+      calc
+        (2 : ℂ) * I = I + I := by ring
+        _ = I + -I := by rw [hI]
+        _ = 0 := by ring
+    change I = 0
+    exact (mul_left_cancel₀ (by norm_num : (2 : ℂ) ≠ 0)
+      (by simpa using htwo))
+  unfold finiteComplexDivergence finiteComplexCutFlux
+  calc
+    (∑ i ∈ S, ∑ j, J i j) =
+        ∑ i ∈ S,
+          ((∑ j ∈ S, J i j) + (∑ j ∈ Sᶜ, J i j)) := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            exact hsplit i
+    _ = (∑ i ∈ S, ∑ j ∈ S, J i j) +
+        (∑ i ∈ S, ∑ j ∈ Sᶜ, J i j) := by
+          rw [Finset.sum_add_distrib]
+    _ = ∑ i ∈ S, ∑ j ∈ Sᶜ, J i j := by rw [hinternal]; simp
+
+/-- Under antisymmetry, invariance of every complex regional weighted
+density-rate pairing under addition of a constant complex test mode
+is equivalent to zero outward complex boundary flux. This is the
+complex finite control-volume criterion.
+
+**Assumptions:** a finite vertex type, an arbitrary complex directed
+edge current satisfying pairwise antisymmetry, and a finite vertex
+region. The complex test function and constant are universally
+quantified. No Hermiticity, positivity, or nonvanishing assumption
+is required. -/
+theorem finiteComplexDensityDerivative_region_constant_shift_invariant_iff_cutFlux_zero
+    {n : ℕ} (J : Fin n → Fin n → ℂ)
+    (hanti : ∀ i j, J j i = -J i j)
+    (S : Finset (Fin n)) :
+    (∀ (φ : Fin n → ℂ) (c : ℂ),
+      (∑ i ∈ S, (φ i + c) * finiteComplexDensityDerivative J i) =
+        ∑ i ∈ S, φ i * finiteComplexDensityDerivative J i) ↔
+      finiteComplexCutFlux J S = 0 := by
+  constructor
+  · intro hinvariant
+    have hzero :
+        (∑ i ∈ S, finiteComplexDensityDerivative J i) = 0 := by
+      have h := hinvariant (fun _ => 0) 1
+      simpa using h
+    have hflux :
+        finiteComplexCutFlux J S = 0 := by
+      have hdiv := finiteComplexDivergence_sum_eq_cutFlux J hanti S
+      simp only [finiteComplexDensityDerivative,
+        finiteComplexDivergence] at hzero
+      change -(∑ i ∈ S, finiteComplexDivergence J i) = 0 at hzero
+      rw [hdiv] at hzero
+      exact neg_eq_zero.mp hzero
+    exact hflux
+  · intro hflux φ c
+    calc
+      (∑ i ∈ S, (φ i + c) * finiteComplexDensityDerivative J i) =
+          (∑ i ∈ S, φ i * finiteComplexDensityDerivative J i) +
+            c * (∑ i ∈ S, finiteComplexDensityDerivative J i) := by
+              simp [add_mul, Finset.sum_add_distrib, Finset.mul_sum]
+      _ = ∑ i ∈ S, φ i * finiteComplexDensityDerivative J i := by
+            have hdiv := finiteComplexDivergence_sum_eq_cutFlux J hanti S
+            simp only [finiteComplexDensityDerivative,
+              finiteComplexDivergence]
+            rw [hdiv, hflux]
+            simp
+
 end CRPCRD
 
