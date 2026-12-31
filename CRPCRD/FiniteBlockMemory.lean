@@ -1435,7 +1435,8 @@ theorem finiteDirectionalTemporalKernelResponse_stability_bound
         finiteDirectionalTemporalKernelResponse directions K₂ u₂ N| ≤
       ∑ k ∈ Finset.range N, ∑ d ∈ directions, ε d k := by
   unfold finiteDirectionalTemporalKernelResponse
-  rw [← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib]
+  rw [← Finset.sum_sub_distrib]
+  simp_rw [← Finset.sum_sub_distrib]
   calc
     |∑ k ∈ Finset.range N, ∑ d ∈ directions,
         (K₁ d k * u₁ d k - K₂ d k * u₂ d k)| ≤
