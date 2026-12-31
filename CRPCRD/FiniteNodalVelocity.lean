@@ -502,6 +502,70 @@ theorem finiteNodalVelocity_pairwise_distance_sq
   simp [normSq3, dot3]
   ring
 
+
+/-- The inner product of two differences of admissible nodal
+velocities factors into the product of their tangential-coefficient
+differences and the squared nodal-tangent length. This is the
+polarized Gram law for the affine line of velocities: it determines
+the mutual angle and correlation of any two finite displacements
+without choosing their common normal component.
+
+**Assumptions:** nonzero, linearly independent real and imaginary
+gradients, and all four velocities satisfy the same two
+differentiated nodal constraints. -/
+theorem finiteNodalVelocity_difference_inner_product
+    (g h v₁ v₂ v₃ v₄ : Vec3) (dbdt dcdt : ℝ)
+    (hg : g ≠ 0)
+    (hindependent : ¬ ∃ r : ℝ, h = r • g)
+    (hreal₁ : dot3 g v₁ = -dbdt)
+    (himaginary₁ : dot3 h v₁ = -dcdt)
+    (hreal₂ : dot3 g v₂ = -dbdt)
+    (himaginary₂ : dot3 h v₂ = -dcdt)
+    (hreal₃ : dot3 g v₃ = -dbdt)
+    (himaginary₃ : dot3 h v₃ = -dcdt)
+    (hreal₄ : dot3 g v₄ = -dbdt)
+    (himaginary₄ : dot3 h v₄ = -dcdt) :
+    dot3 (v₁ - v₂) (v₃ - v₄) =
+      (finiteNodalTangentialCoefficient g h v₁ -
+        finiteNodalTangentialCoefficient g h v₂) *
+      (finiteNodalTangentialCoefficient g h v₃ -
+        finiteNodalTangentialCoefficient g h v₄) *
+        normSq3 (cross3 g h) := by
+  let T := cross3 g h
+  let a := finiteNodalTangentialCoefficient g h v₁
+  let b := finiteNodalTangentialCoefficient g h v₂
+  let c := finiteNodalTangentialCoefficient g h v₃
+  let d := finiteNodalTangentialCoefficient g h v₄
+  have h₁ := finiteNodalVelocity_decomposition
+    g h v₁ dbdt dcdt hg hindependent hreal₁ himaginary₁
+  have h₂ := finiteNodalVelocity_decomposition
+    g h v₂ dbdt dcdt hg hindependent hreal₂ himaginary₂
+  have h₃ := finiteNodalVelocity_decomposition
+    g h v₃ dbdt dcdt hg hindependent hreal₃ himaginary₃
+  have h₄ := finiteNodalVelocity_decomposition
+    g h v₄ dbdt dcdt hg hindependent hreal₄ himaginary₄
+  have hdiff₁ : v₁ - v₂ = (a - b) • T := by
+    calc
+      v₁ - v₂ = (finiteNodalNormalVelocity g h dbdt dcdt +
+          a • T) - (finiteNodalNormalVelocity g h dbdt dcdt +
+          b • T) := congrArg₂ (· - ·) h₁ h₂
+      _ = (a - b) • T := by
+        ext i
+        simp
+        ring
+  have hdiff₂ : v₃ - v₄ = (c - d) • T := by
+    calc
+      v₃ - v₄ = (finiteNodalNormalVelocity g h dbdt dcdt +
+          c • T) - (finiteNodalNormalVelocity g h dbdt dcdt +
+          d • T) := congrArg₂ (· - ·) h₃ h₄
+      _ = (c - d) • T := by
+        ext i
+        simp
+        ring
+  rw [hdiff₁, hdiff₂]
+  simp [dot3]
+  ring
+
 end
 
 end CRPCRD.SpatialClosure
