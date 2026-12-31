@@ -1202,4 +1202,53 @@ theorem pairExchangeFlow_finite_rate_time_schedule_zero_displacement_iff_zero_st
     · simp [hphase]
 
 
+/-- The finite-schedule displacement reaches the sharp upper bound
+four times the initial squared norm exactly when the initial state
+is zero or the accumulated rotation is a half-turn (cosine -1).
+Thus the bound is not merely an estimate: its equality cases are
+completely characterized for arbitrary heterogeneous schedules.
+
+**Assumptions:** an arbitrary finite list of real rate-time pairs
+and an arbitrary initial real pair. Rates and times may be zero,
+negative, or vary independently; no normalization or nonzero
+condition is required. -/
+theorem pairExchangeFlow_finite_rate_time_schedule_max_displacement_iff_zero_state_or_opposite_phase
+    (schedule : List (ℝ × ℝ)) (x : RealPair) :
+    pairNormSq
+        ((schedule.foldr
+            (fun p state => pairExchangeFlow p.1 p.2 state) x).1 - x.1,
+         (schedule.foldr
+            (fun p state => pairExchangeFlow p.1 p.2 state) x).2 - x.2) ≤
+        4 * pairNormSq x ∧
+      (pairNormSq
+          ((schedule.foldr
+              (fun p state => pairExchangeFlow p.1 p.2 state) x).1 - x.1,
+           (schedule.foldr
+              (fun p state => pairExchangeFlow p.1 p.2 state) x).2 - x.2) =
+          4 * pairNormSq x ↔
+        pairNormSq x = 0 ∨
+          Real.cos (schedule.map (fun p : ℝ × ℝ => p.1 * p.2)).sum = -1) := by
+  rw [pairExchangeFlow_finite_rate_time_schedule_displacement_normSq]
+  have hn : 0 ≤ pairNormSq x := by
+    simp [pairNormSq]
+  have hc : -1 ≤ Real.cos
+      (schedule.map (fun p : ℝ × ℝ => p.1 * p.2)).sum :=
+    Real.neg_one_le_cos _
+  constructor
+  · nlinarith
+  · constructor
+    · intro heq
+      have hprod :
+          (1 + Real.cos
+            (schedule.map (fun p : ℝ × ℝ => p.1 * p.2)).sum) *
+            pairNormSq x = 0 := by
+        nlinarith
+      rcases mul_eq_zero.mp hprod with hcos | hnorm
+      · exact Or.inr (by linarith)
+      · exact Or.inl hnorm
+    · rintro (hnorm | hcos)
+      · simp [hnorm]
+      · simp [hcos]
+
+
 end CRPCRD
