@@ -1371,11 +1371,26 @@ theorem finiteCoupledConnectionForcedTrajectory_weighted_finite_sum
                     (fun k => f p k) n j) := by
                 apply Finset.sum_congr rfl
                 intro p hp
-                rw [Finset.sum_mul]
-                congr 1
-                apply Finset.sum_congr rfl
-                intro j hj
-                ring
+                calc
+                  (∑ j : Fin m, A i j *
+                      (w p *
+                        finiteCoupledConnectionForcedTrajectory A lam (a p)
+                          (fun k => f p k) n j)) =
+                    ∑ j : Fin m,
+                      (A i j *
+                        finiteCoupledConnectionForcedTrajectory A lam (a p)
+                          (fun k => f p k) n j) * w p := by
+                          apply Finset.sum_congr rfl
+                          intro j hj
+                          ring
+                  _ = (∑ j : Fin m, A i j *
+                        finiteCoupledConnectionForcedTrajectory A lam (a p)
+                          (fun k => f p k) n j) * w p := by
+                          rw [Finset.sum_mul]
+                  _ = w p *
+                        (∑ j : Fin m, A i j *
+                          finiteCoupledConnectionForcedTrajectory A lam (a p)
+                            (fun k => f p k) n j) := by ring
       have hforce :
           lam * (∑ p : Fin ι, w p * f p n i) =
             ∑ p : Fin ι, w p * (lam * f p n i) := by
