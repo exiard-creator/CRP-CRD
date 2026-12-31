@@ -1755,6 +1755,8 @@ theorem finiteWeightedCrossCovariance_mixing_determinant_scaling
     c d α p q r s hmass
   have h22 := finiteWeightedCrossCovariance_two_profile_mixing
     c d α r s r s hmass
+  have h21 := finiteWeightedCrossCovariance_two_profile_mixing
+    c d α r s p q hmass
   have hdc : cov d c = cov c d := by
     dsimp [cov]
     exact (finiteWeightedCrossCovariance_symmetric d c α hmass).symm
@@ -1768,12 +1770,17 @@ theorem finiteWeightedCrossCovariance_mixing_determinant_scaling
       p * r * cov c c + p * s * cov c d +
         q * r * cov d c + q * s * cov d d := by
     simpa [cov] using h12
+  have h21' : cov (fun a => r * c a + s * d a)
+      (fun a => p * c a + q * d a) =
+      r * p * cov c c + r * q * cov c d +
+        s * p * cov d c + s * q * cov d d := by
+    simpa [cov] using h21
   have h22' : cov (fun a => r * c a + s * d a)
       (fun a => r * c a + s * d a) =
       r * r * cov c c + r * s * cov c d +
         s * r * cov d c + s * s * cov d d := by
     simpa [cov] using h22
-  rw [h11', h12', h22', hdc]
+  rw [h11', h12', h21', h22', hdc]
   ring
 
 end CRPCRD.SpatialClosure
