@@ -4163,4 +4163,21 @@ theorem finiteDiagonalSchrodingerEvolution_real_time_preserves_weighted_diagonal
     simp
   rw [hnorm]
 
+
+
+/-- Real-time diagonal Schrödinger evolution preserves the exact
+coordinate support of every finite complex amplitude profile. Thus
+no coordinate can be created or annihilated by the diagonal phase
+evolution, even when spectral values are degenerate or zero.
+
+**Assumptions:** a finite coordinate type, arbitrary real spectral
+values, arbitrary complex initial amplitudes, and arbitrary real time.
+-/
+theorem finiteDiagonalSchrodingerEvolution_real_time_support_iff
+    {n : ℕ} (t : ℝ) (eigenvalue : Fin n → ℝ)
+    (f : Fin n → ℂ) (i : Fin n) :
+    finiteDiagonalSchrodingerEvolution (t : ℂ) eigenvalue f i = 0 ↔
+      f i = 0 := by
+  simp [finiteDiagonalSchrodingerEvolution]
+
 end CRPCRD.Omnidirectional
