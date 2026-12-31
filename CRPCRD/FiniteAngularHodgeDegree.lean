@@ -183,4 +183,40 @@ theorem indexedHodgeDegree_order_anti_monotone_iff_degree_reverse
   simp [indexedHodgeDegree, physicalHodgeDegree]
   omega
 
+
+/-- On the finite interval of form degrees from zero through the
+physical dimension, the Hodge-degree complement is a bijection.
+Its inverse is the same complement map, so it is an order-reversing
+involution of the bounded degree set for each angular label.
+
+**Assumptions:** a natural physical dimension and an arbitrary
+angular label. The input and output degrees range over the subtype
+of natural numbers bounded by the physical dimension; no geometric
+Hodge operator or orientation is asserted. -/
+theorem indexedHodgeDegree_bounded_involution_bijective
+    (n : ℕ) (q : AngularDomain) :
+    Function.Bijective
+      (fun k : {d : ℕ // d ≤ n} =>
+        (⟨indexedHodgeDegree n k.1 q, by
+          simp [indexedHodgeDegree, physicalHodgeDegree]
+        ⟩ : {d : ℕ // d ≤ n})) := by
+  constructor
+  · intro k l h
+    apply Subtype.ext
+    have hvalue := congrArg Subtype.val h
+    calc
+      k.1 = indexedHodgeDegree n
+          (indexedHodgeDegree n k.1 q) q := by
+            symm
+            exact indexedHodgeDegree_double_complement n k.1 k.2 q
+      _ = indexedHodgeDegree n
+          (indexedHodgeDegree n l.1 q) q := by rw [hvalue]
+      _ = l.1 := indexedHodgeDegree_double_complement n l.1 l.2 q
+  · intro l
+    refine ⟨⟨indexedHodgeDegree n l.1 q, by
+      simp [indexedHodgeDegree, physicalHodgeDegree]
+    ⟩, ?_⟩
+    apply Subtype.ext
+    exact indexedHodgeDegree_double_complement n l.1 l.2 q
+
 end CRPCRD.Omnidirectional
