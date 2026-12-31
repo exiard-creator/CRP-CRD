@@ -5923,7 +5923,7 @@ theorem finiteDiagonalSchrodingerEvolution_real_time_preserves_weighted_coherenc
         ‖(star (f i) * g i) - (star (u i) * v i)‖ := by
     rw [norm_mul, hphase]
     simp
-  rw [hmag]
+  rw [← mul_sub, hmag]
 
 
 
