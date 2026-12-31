@@ -1846,8 +1846,8 @@ theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_global_strictly_decreas
             (τ (m + j)) ^ 2 *
               ‖D.d (finiteConnectionVelocity D (η (m + j))
                 (coupling (m + j)) (curvature (m + j))
-                (source (m + j)))‖ ^ 2)) := by
-      simp [Finset.sum_neg_distrib]
+                (source (m + j)))‖ ^ 2))) := by
+      exact Finset.sum_neg_distrib
     rw [hneg] at hpositive
     rw [hbalance]
     linarith
