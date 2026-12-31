@@ -1955,4 +1955,66 @@ theorem finiteWeightedCrossCovariance_mixing_preserves_nonzero_gram_iff
   · intro hdet
     exact mul_pos (sq_pos_of_ne_zero hdet) hbase'
 
+
+
+/-- The weighted covariance Gram determinant obeys the full affine
+two-profile mixing law: arbitrary linear mixing of the two profiles,
+followed by independent translations of the resulting coordinates,
+changes the determinant only by the square of the mixing determinant.
+This combines the linear mixing law with translation invariance and
+covers every affine transformation of the two-dimensional profile
+pair.
+
+**Assumptions:** a finite index type, two arbitrary real profiles,
+arbitrary real weights with nonzero total mass, four arbitrary real
+mixing coefficients, and two arbitrary translation offsets. No
+positivity assumption on the weights is required. -/
+theorem finiteWeightedCrossCovariance_affine_mixing_determinant_scaling
+    {k : ℕ} (c d : Fin k → ℝ) (α : Fin k → ℝ)
+    (p q r s u v : ℝ) (hmass : (∑ a, α a) ≠ 0) :
+    (let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun x y =>
+      ∑ a, α a *
+        (x a - (∑ b, α b * x b) / (∑ b, α b)) *
+        (y a - (∑ b, α b * y b) / (∑ b, α b))
+     cov (fun a => p * c a + q * d a + u)
+       (fun a => p * c a + q * d a + u) *
+       cov (fun a => r * c a + s * d a + v)
+       (fun a => r * c a + s * d a + v) -
+       cov (fun a => p * c a + q * d a + u)
+       (fun a => r * c a + s * d a + v) *
+       cov (fun a => r * c a + s * d a + v)
+       (fun a => p * c a + q * d a + u) =
+     (p * s - q * r) ^ 2 *
+       (cov c c * cov d d - cov c d * cov d c)) := by
+  classical
+  let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun x y =>
+    ∑ a, α a *
+      (x a - (∑ b, α b * x b) / (∑ b, α b)) *
+      (y a - (∑ b, α b * y b) / (∑ b, α b))
+  let x : Fin k → ℝ := fun a => p * c a + q * d a
+  let y : Fin k → ℝ := fun a => r * c a + s * d a
+  have hshift (f g : Fin k → ℝ) :
+      cov (fun a => f a + u) (fun a => g a + v) = cov f g := by
+    have h := finiteWeightedCrossCovariance_independent_affine_covariant
+      f g α 1 1 u v hmass
+    simpa [cov] using h
+  have hxx := hshift x x
+  have hyy := hshift y y
+  have hxy := hshift x y
+  have hyx := hshift y x
+  have hmix := finiteWeightedCrossCovariance_mixing_determinant_scaling
+    c d α p q r s hmass
+  have hmix' :
+      cov x x * cov y y - cov x y * cov y x =
+        (p * s - q * r) ^ 2 *
+          (cov c c * cov d d - cov c d * cov d c) := by
+    simpa [cov, x, y] using hmix
+  change cov (fun a => x a + u) (fun a => x a + u) *
+      cov (fun a => y a + v) (fun a => y a + v) -
+      cov (fun a => x a + u) (fun a => y a + v) *
+      cov (fun a => y a + v) (fun a => x a + u) =
+      (p * s - q * r) ^ 2 *
+        (cov c c * cov d d - cov c d * cov d c)
+  rw [hxx, hyy, hxy, hyx, hmix']
+
 end CRPCRD.SpatialClosure
