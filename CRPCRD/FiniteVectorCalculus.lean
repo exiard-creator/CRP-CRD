@@ -95,4 +95,76 @@ theorem finiteVectorDivergence_smul
     finiteVectorDivergence D (r • F) = r • finiteVectorDivergence D F := by
   simp [finiteVectorDivergence, map_smul, smul_add]
 
+
+/-- A finite triple of linear difference operators, without a
+commutativity assumption. -/
+structure FiniteLinearDifferenceTriple (V : Type*)
+    [AddCommGroup V] [Module ℝ V] where
+  dx : V →ₗ[ℝ] V
+  dy : V →ₗ[ℝ] V
+  dz : V →ₗ[ℝ] V
+
+/-- Curl formed from an arbitrary triple of finite linear
+difference operators; unlike `finiteCurl`, this does not assume
+that the operators commute. -/
+def finiteCurlGeneral {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (D : FiniteLinearDifferenceTriple V) (F : V × V × V) :
+    V × V × V :=
+  (D.dy F.2.2 - D.dz F.2.1,
+    D.dz F.1 - D.dx F.2.2,
+    D.dx F.2.1 - D.dy F.1)
+
+/-- Divergence formed from an arbitrary triple of finite linear
+difference operators. -/
+def finiteVectorDivergenceGeneral
+    {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (D : FiniteLinearDifferenceTriple V) (F : V × V × V) : V :=
+  D.dx F.1 + D.dy F.2.1 + D.dz F.2.2
+
+/--
+For an arbitrary triple of finite linear difference operators,
+the divergence of the corresponding curl vanishes for every
+three-component field if and only if the three operators commute
+pairwise. Thus the usual discrete div-curl cancellation has an exact
+converse; commutativity is not merely a sufficient hypothesis.
+
+**Assumptions:** an arbitrary real module with an additive commutative
+group structure and three real-linear endomorphisms. No dimension,
+finite-basis, injectivity, or nondegeneracy assumption is imposed.
+-/
+theorem finiteVectorDivergenceGeneral_finiteCurlGeneral_eq_zero_iff_commuting
+    {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (D : FiniteLinearDifferenceTriple V) :
+    (∀ F : V × V × V,
+      finiteVectorDivergenceGeneral D (finiteCurlGeneral D F) = 0) ↔
+    ( (∀ v, D.dx (D.dy v) = D.dy (D.dx v)) ∧
+      (∀ v, D.dx (D.dz v) = D.dz (D.dx v)) ∧
+      (∀ v, D.dy (D.dz v) = D.dz (D.dy v)) ) := by
+  constructor
+  · intro h
+    have hxy (v : V) :
+        D.dx (D.dy v) - D.dy (D.dx v) = 0 := by
+      have hv := h (0, 0, v)
+      simpa [finiteVectorDivergenceGeneral, finiteCurlGeneral] using hv
+    have hxz (v : V) :
+        D.dz (D.dx v) - D.dx (D.dz v) = 0 := by
+      have hv := h (0, v, 0)
+      simpa [finiteVectorDivergenceGeneral, finiteCurlGeneral] using hv
+    have hyz (v : V) :
+        D.dy (D.dz v) - D.dz (D.dy v) = 0 := by
+      have hv := h (v, 0, 0)
+      simpa [finiteVectorDivergenceGeneral, finiteCurlGeneral] using hv
+    refine ⟨?_, ?_, ?_⟩
+    · intro v
+      exact sub_eq_zero.mp (hxy v)
+    · intro v
+      exact (sub_eq_zero.mp (hxz v)).symm
+    · intro v
+      exact sub_eq_zero.mp (hyz v)
+  · rintro ⟨hxy, hxz, hyz⟩ F
+    simp [finiteVectorDivergenceGeneral, finiteCurlGeneral,
+      map_sub]
+    rw [hxy, hxz, hyz]
+    abel
+
 end CRPCRD
