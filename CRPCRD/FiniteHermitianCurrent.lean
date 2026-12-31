@@ -987,6 +987,45 @@ theorem finiteQuantumDensityDerivative_localPhaseGauge_commonScalar_covariant
             H ψ g hg i]
 
 
+/-- The regional weak pairing of the instantaneous density rate is
+covariant under the combined action of a vertexwise unit phase and a
+common complex amplitude rescaling. The local phases cancel at each
+vertex, and the common scalar multiplies the entire regional
+observable by its squared modulus.
+
+**Assumptions:** a finite vertex type, an arbitrary complex coupling
+matrix and amplitude, vertexwise unit-modulus complex factors, an
+arbitrary common complex scalar, a real vertex test function, and a
+finite vertex region. No Hermiticity assumption is required. -/
+theorem finiteQuantumDensityRate_weighted_region_localPhaseGauge_commonScalar_covariant
+    {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ g : Fin n → ℂ)
+    (hg : ∀ i, star (g i) * g i = 1)
+    (c : ℂ) (φ : Fin n → ℝ) (S : Finset (Fin n)) :
+    (∑ i ∈ S, φ i *
+      finiteQuantumDensityDerivative
+        (fun i j => g i * H i j * star (g j))
+        (fun i => c * (g i * ψ i)) i) =
+      (star c * c).re *
+        (∑ i ∈ S, φ i * finiteQuantumDensityDerivative H ψ i) := by
+  calc
+    (∑ i ∈ S, φ i *
+      finiteQuantumDensityDerivative
+        (fun i j => g i * H i j * star (g j))
+        (fun i => c * (g i * ψ i)) i) =
+      (star c * c).re *
+        (∑ i ∈ S, φ i *
+          finiteQuantumDensityDerivative
+            (fun i j => g i * H i j * star (g j))
+            (fun i => g i * ψ i) i) := by
+              simp_rw [finiteQuantumDensityDerivative_commonScalar_scale]
+              rw [Finset.mul_sum]
+    _ = (star c * c).re *
+        (∑ i ∈ S, φ i * finiteQuantumDensityDerivative H ψ i) := by
+          congr 1
+          exact finiteQuantumDensityRate_weighted_region_localPhaseGauge_invariant
+            H ψ g hg φ S
+
+
 /-- Vanishing of the finite density-rate pairing against every real
 test function is equivalent to pointwise vanishing of the density rate.
 This is the finite-dimensional separation principle for weak
