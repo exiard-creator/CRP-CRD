@@ -1383,14 +1383,14 @@ theorem finiteDirectionalTemporalKernelResponse_symmetric_difference_decompositi
   have hleft : left = (left \ right) ∪ (left ∩ right) := by
     ext d
     simp [and_left_comm, and_assoc]
-  have hright : right = (right \\ left) ∪ (left ∩ right) := by
+  have hright : right = (right \ left) ∪ (left ∩ right) := by
     ext d
     simp [and_left_comm, and_assoc]
   have hdisjLeft : Disjoint (left \ right) (left ∩ right) := by
     apply Finset.disjoint_left.mpr
     intro d hdl hdi
     exact hdl.2 hdi.2
-  have hdisjRight : Disjoint (right \\ left) (left ∩ right) := by
+  have hdisjRight : Disjoint (right \ left) (left ∩ right) := by
     apply Finset.disjoint_left.mpr
     intro d hdr hdi
     exact hdr.2 hdi.1
