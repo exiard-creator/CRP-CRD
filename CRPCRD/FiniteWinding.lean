@@ -809,4 +809,50 @@ theorem finiteCovariantCirculationFrom_strictly_increasing_all_nonempty_interval
     linarith
 
 
+
+/-- The perturbed finite covariant circulation is nondecreasing on
+every sampled interval if and only if each local phase/connection
+imbalance is nonnegative. The forward implication tests one-edge
+intervals, while the reverse implication sums the local defects over
+any finite interval.
+
+**Assumptions:** arbitrary real constants and phase, connection, and
+perturbation profiles on the natural-number path. No nonzero-mass,
+sign, periodicity, or endpoint-balance assumption is required. -/
+theorem finiteCovariantCirculationFrom_perturbation_nondecreasing_all_intervals_iff_pointwise_nonnegative
+    (hbar mass : ℝ) (θ A δ B : ℕ → ℝ) :
+    (∀ start length,
+      finiteCovariantCirculationFrom hbar mass
+          (fun i => θ i + δ i)
+          (fun i => A i + B i) start length ≥
+        finiteCovariantCirculationFrom hbar mass θ A start length) ↔
+      (∀ i, 0 ≤
+        (hbar / mass) * (δ (i + 1) - δ i) - B i) := by
+  constructor
+  · intro hglobal i
+    have hstep := hglobal i 1
+    have hdiff :
+        0 ≤
+          finiteCovariantCirculationFrom hbar mass
+              (fun j => θ j + δ j)
+              (fun j => A j + B j) i 1 -
+            finiteCovariantCirculationFrom hbar mass θ A i 1 :=
+      sub_nonneg.mpr hstep
+    rw [finiteCovariantCirculationFrom_perturbation_response_eq_sum_local_defect]
+      at hdiff
+    simpa using hdiff
+  · intro hpoint start length
+    have hdiff :
+        0 ≤
+          finiteCovariantCirculationFrom hbar mass
+              (fun i => θ i + δ i)
+              (fun i => A i + B i) start length -
+            finiteCovariantCirculationFrom hbar mass θ A start length := by
+      rw [finiteCovariantCirculationFrom_perturbation_response_eq_sum_local_defect]
+      apply Finset.sum_nonneg
+      intro i hi
+      exact hpoint (start + i)
+    exact sub_nonneg.mp hdiff
+
+
 end CRPCRD
