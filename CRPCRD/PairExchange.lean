@@ -1539,4 +1539,43 @@ theorem pairExchangeFlow_finite_rate_time_schedule_identity_iff_phase_identity
       simp [pairRotation, hcos, hsin]
   simpa [phase, pairExchangeFlow] using hpoint
 
+
+/--
+A finite heterogeneous rate-time schedule preserves the total
+real-weighted oriented area of an arbitrary finite directed graph
+whose vertices carry pair states. Each edge contributes the oriented
+area of its ordered endpoint states, and edge weights may be signed.
+This is a network-level conservation law: orientation-sensitive
+interaction totals are invariant, not just individual pair areas or
+squared-distance energies.
+
+**Assumptions:** arbitrary vertex and edge types, a finite edge set,
+arbitrary source and target maps, arbitrary real edge weights and
+vertex states, and an arbitrary finite schedule of real rate-time
+pairs. No positivity, normalization, or nonzero assumptions are
+required.
+-/
+theorem pairExchangeFlow_finite_rate_time_schedule_weighted_graph_oriented_area_invariant
+    {ι V : Type*}
+    (schedule : List (ℝ × ℝ)) (edges : Finset ι)
+    (weight : ι → ℝ) (source target : ι → V)
+    (state : V → RealPair) :
+    (∑ e ∈ edges, weight e *
+      ((schedule.foldr
+          (fun p x => pairExchangeFlow p.1 p.2 x) (state (source e))).1 *
+        (schedule.foldr
+          (fun p x => pairExchangeFlow p.1 p.2 x) (state (target e))).2 -
+       (schedule.foldr
+          (fun p x => pairExchangeFlow p.1 p.2 x) (state (source e))).2 *
+        (schedule.foldr
+          (fun p x => pairExchangeFlow p.1 p.2 x) (state (target e))).1)) =
+    ∑ e ∈ edges, weight e *
+      ( (state (source e)).1 * (state (target e)).2 -
+        (state (source e)).2 * (state (target e)).1) := by
+  apply Finset.sum_congr rfl
+  intro e he
+  apply Finset.sum_congr rfl
+  intro h hmem
+  rw [pairExchangeFlow_finite_rate_time_schedule_orientedArea_invariant]
+
 end CRPCRD
