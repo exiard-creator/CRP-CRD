@@ -787,6 +787,31 @@ product of all sampling profiles.
 **Assumptions:** a finite Hermitian positive-semidefinite kernel and
 a finite list of nonnegative sampling weights. Zero weights and the
 empty sampling list are allowed. -/
+theorem finiteWeightedSamplePositiveKernelChain_trace_eq
+    {N : ℕ} (K : FiniteComplexPositiveKernel N)
+    (weights : List (FiniteNonnegativeWeights N)) :
+    finiteComplexPositiveKernelTrace
+        (finiteWeightedSamplePositiveKernelChain K weights) =
+      ∑ i, (weights.map (fun w => w.value i)).prod *
+        (K.kernel i i).re := by
+  induction weights generalizing K with
+  | nil =>
+      simp [finiteWeightedSamplePositiveKernelChain,
+        finiteComplexPositiveKernelTrace]
+  | cons w ws ih =>
+      change finiteComplexPositiveKernelTrace
+        (finiteWeightedSamplePositiveKernelChain
+          (finiteWeightedSamplePositiveKernel K w) ws) = _
+      rw [ih]
+      apply Finset.sum_congr rfl
+      intro i hi
+      rw [finiteWeightedSamplePositiveKernel]
+      rw [finiteWeightedSampleKernel_diagonal_re]
+      simp only [List.map_cons, List.prod_cons]
+      ring
+
+
+
 /-- Exact comparison of the traces produced by two finite
 sampling histories. Their difference depends only on the difference
 of their coordinatewise cumulative sampling profiles, weighted by
@@ -813,31 +838,6 @@ theorem finiteWeightedSamplePositiveKernelChain_trace_difference_eq_profile_diff
   apply Finset.sum_congr rfl
   intro i hi
   ring
-
-
-theorem finiteWeightedSamplePositiveKernelChain_trace_eq
-    {N : ℕ} (K : FiniteComplexPositiveKernel N)
-    (weights : List (FiniteNonnegativeWeights N)) :
-    finiteComplexPositiveKernelTrace
-        (finiteWeightedSamplePositiveKernelChain K weights) =
-      ∑ i, (weights.map (fun w => w.value i)).prod *
-        (K.kernel i i).re := by
-  induction weights generalizing K with
-  | nil =>
-      simp [finiteWeightedSamplePositiveKernelChain,
-        finiteComplexPositiveKernelTrace]
-  | cons w ws ih =>
-      change finiteComplexPositiveKernelTrace
-        (finiteWeightedSamplePositiveKernelChain
-          (finiteWeightedSamplePositiveKernel K w) ws) = _
-      rw [ih]
-      apply Finset.sum_congr rfl
-      intro i hi
-      rw [finiteWeightedSamplePositiveKernel]
-      rw [finiteWeightedSampleKernel_diagonal_re]
-      simp only [List.map_cons, List.prod_cons]
-      ring
-
 
 /-- A uniform positive lower bound m on every coordinate weight at
 every sampling stage gives a matching lower bound m^k on the final
