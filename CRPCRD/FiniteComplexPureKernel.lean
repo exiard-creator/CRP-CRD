@@ -1180,5 +1180,79 @@ theorem finiteComplexPureKernelOperator_idempotent_iff_normalized_of_nonzero
     exact finiteComplexPureKernelOperator_idempotent_of_normalized
       ψ hnorm f
 
+/-- Every nonzero eigenvalue of a finite pure-kernel operator with a
+nonzero eigenvector equals the squared norm of its defining feature.
+
+**Assumptions:** a finite complex feature vector, a nonzero input
+eigenvector, and a nonzero complex eigenvalue satisfying the operator
+eigenvector equation. No normalization or coordinatewise
+nonvanishing assumption is imposed. -/
+theorem finiteComplexPureKernelOperator_nonzero_eigenvalue_eq_normSq_sum
+    {N : ℕ} (ψ f : Fin N → ℂ) (λ : ℂ)
+    (hf : f ≠ 0) (hλ : λ ≠ 0)
+    (heigen : finiteComplexPureKernelOperator ψ f = λ • f) :
+    λ = ((∑ i, Complex.normSq (ψ i) : ℝ) : ℂ) := by
+  have hlinear :
+      finiteComplexPureKernelOperator ψ (λ • f) =
+        λ • finiteComplexPureKernelOperator ψ f := by
+    rw [finiteComplexPureKernelOperator_factorization,
+      finiteComplexPureKernelOperator_factorization]
+    have hpair :
+        (∑ j, ψ j * (λ * f j)) =
+          λ * (∑ j, ψ j * f j) := by
+      calc
+        (∑ j, ψ j * (λ * f j)) =
+            ∑ j, λ * (ψ j * f j) := by
+              apply Finset.sum_congr rfl
+              intro j hj
+              ring
+        _ = λ * (∑ j, ψ j * f j) := by
+              rw [Finset.mul_sum]
+    ext i
+    simp only [Pi.smul_apply, smul_eq_mul]
+    rw [hpair]
+    ring
+  have hdouble :
+      finiteComplexPureKernelOperator ψ
+          (finiteComplexPureKernelOperator ψ f) =
+        λ • finiteComplexPureKernelOperator ψ f := by
+    calc
+      finiteComplexPureKernelOperator ψ
+          (finiteComplexPureKernelOperator ψ f) =
+        finiteComplexPureKernelOperator ψ (λ • f) := by
+          rw [heigen]
+      _ = λ • finiteComplexPureKernelOperator ψ f := hlinear
+  have hcomp := finiteComplexPureKernelOperator_comp_self ψ f
+  have hvector :
+      (∑ i, Complex.normSq (ψ i) : ℝ) • (λ • f) =
+        λ • (λ • f) := by
+    calc
+      (∑ i, Complex.normSq (ψ i) : ℝ) • (λ • f) =
+          (∑ i, Complex.normSq (ψ i) : ℝ) •
+            finiteComplexPureKernelOperator ψ f := by
+              rw [heigen]
+      _ = finiteComplexPureKernelOperator ψ
+            (finiteComplexPureKernelOperator ψ f) := hcomp.symm
+      _ = λ • finiteComplexPureKernelOperator ψ f := hdouble
+      _ = λ • (λ • f) := by rw [heigen]
+  obtain ⟨i, hi⟩ : ∃ i, f i ≠ 0 := by
+    by_contra hnot
+    push_neg at hnot
+    apply hf
+    funext j
+    exact hnot j
+  have hcoord := congrFun hvector i
+  have hscalar :
+      ((∑ j, Complex.normSq (ψ j) : ℝ) : ℂ) * (λ * f i) =
+        λ * (λ * f i) := by
+    simpa [Pi.smul_apply, smul_eq_mul, Complex.real_smul] using hcoord
+  have hprod :
+      (((∑ j, Complex.normSq (ψ j) : ℝ) : ℂ) - λ) *
+          (λ * f i) = 0 := by
+    linear_combination hscalar
+  rcases mul_eq_zero.mp hprod with hdiff | hfactor
+  · exact (sub_eq_zero.mp hdiff).symm
+  · exact False.elim (hλ ((mul_eq_zero.mp hfactor).resolve_right hi))
+
 
 end CRPCRD.Omnidirectional
