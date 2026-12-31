@@ -1243,4 +1243,60 @@ theorem finiteCoupledConnectionForcedTrajectory_superposition
         Finset.sum_add_distrib, mul_add]
       ring
 
+
+
+/-- Finite-ensemble superposition for a coupled connection
+recurrence. For any finite index set of independently chosen initial
+vectors and time-dependent forcing sequences, evolving their
+pointwise sums is exactly the pointwise sum of their individual
+trajectories. This gives closure under arbitrary finite aggregation,
+not only the two-channel case.
+
+**Assumptions:** a finite real coordinate space, an arbitrary real
+coupling matrix and feedback gain, a finite ensemble, and arbitrary
+initial vectors and time-dependent forcing vectors. No symmetry,
+positivity, contraction, or boundedness assumption is required. -/
+theorem finiteCoupledConnectionForcedTrajectory_finite_sum
+    {m ι : ℕ} (A : Fin m → Fin m → ℝ) (lam : ℝ)
+    (a : Fin ι → Fin m → ℝ)
+    (f : Fin ι → ℕ → Fin m → ℝ) (n : ℕ) :
+    finiteCoupledConnectionForcedTrajectory A lam
+        (fun i => ∑ p : Fin ι, a p i)
+        (fun k i => ∑ p : Fin ι, f p k i) n =
+      fun i => ∑ p : Fin ι,
+        finiteCoupledConnectionForcedTrajectory A lam (a p)
+          (fun k => f p k) n i := by
+  induction n with
+  | zero =>
+      funext i
+      simp [finiteCoupledConnectionForcedTrajectory]
+  | succ n ih =>
+      funext i
+      simp only [finiteCoupledConnectionForcedTrajectory,
+        finiteCoupledConnectionForcedStep]
+      rw [ih]
+      have hmatrix :
+          (∑ j : Fin m, A i j *
+              (∑ p : Fin ι,
+                finiteCoupledConnectionForcedTrajectory A lam (a p)
+                  (fun k => f p k) n j)) =
+            ∑ p : Fin ι,
+              ∑ j : Fin m, A i j *
+                finiteCoupledConnectionForcedTrajectory A lam (a p)
+                  (fun k => f p k) n j := by
+        rw [Finset.sum_comm]
+        apply Finset.sum_congr rfl
+        intro p hp
+        apply Finset.sum_congr rfl
+        intro j hj
+        ring
+      have hforce :
+          lam * (∑ p : Fin ι, f p n i) =
+            ∑ p : Fin ι, lam * f p n i := by
+        rw [Finset.mul_sum]
+      rw [hmatrix, hforce, Finset.sum_add_distrib]
+      apply Finset.sum_congr rfl
+      intro p hp
+      rfl
+
 end CRPCRD.Omnidirectional
