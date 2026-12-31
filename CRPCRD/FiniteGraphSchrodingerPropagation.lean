@@ -7617,7 +7617,8 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_vertexwise_energy_bound_eq_
         have hgap : 0 < c + G.potential i - δ i := by
           rcases lt_or_eq_of_le hgap_nonneg with hpos | heq
           · exact hpos
-          · apply hsat
+          · exfalso
+            apply hsat
             linarith
         have hsquare : (x i) ^ 2 ≠ 0 := pow_ne_zero 2 hx
         have hprod : (c + G.potential i - δ i) * (x i) ^ 2 ≠ 0 :=
@@ -7654,8 +7655,7 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_vertexwise_energy_bound_eq_
       exact sub_eq_zero.mp (pow_eq_zero hsqzero)
   · rintro ⟨hdiagLocal, hedgeLocal⟩
     constructor
-    · apply Finset.sum_eq_zero
-      intro i hi
+    · intro i
       rcases hdiagLocal i with hsat | hx
       · rw [hsat]
         simp
