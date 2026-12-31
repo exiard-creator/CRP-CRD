@@ -1074,4 +1074,53 @@ theorem finiteHolonomyFeedback_fullyVarying_channel_product_overlapping_block_fa
   exact finiteHolonomyFeedback_fullyVarying_channel_product
     A₀ damping returned Φ start vertices τ η coupling b hclosed
 
+
+/-- A finite family of possibly overlapping channel blocks can be
+collapsed into one aggregate holonomy expression. The accumulated
+phase is the sum over all block-channel incidences, and the initial
+holonomy is raised to the total incidence count. Thus a channel
+belonging to several blocks contributes once per occurrence, rather
+than once per element of the union.
+
+**Assumptions:** a finite channel type, an arbitrary finite family
+of finite channel blocks with no disjointness requirement, a common
+closed finite path, a common initial connection and temporal-gauge
+potential, and arbitrary real channel parameters and edge cochains.
+No positivity or nonvanishing assumption is required. -/
+theorem finiteHolonomyFeedback_fullyVarying_channel_product_overlapping_block_aggregate
+    {V ι : Type*} [DecidableEq ι]
+    (A₀ : DiscreteConnection V)
+    (damping returned : ι → DiscreteConnection V)
+    (Φ : DiscreteGaugeParameter V)
+    (start : V) (vertices : List V)
+    (τ η coupling : ι → ℝ)
+    (blocks : Finset (Finset ι))
+    (hclosed : discretePathEndpoint start vertices = start) :
+    (∏ b ∈ blocks,
+      ∏ k ∈ b,
+        discretePathHolonomy
+          (finiteAffineConnection A₀
+            (finiteHolonomyFeedbackVelocity (η k) (coupling k)
+              (damping k) (returned k) Φ) (τ k))
+          start vertices) =
+      Complex.exp
+        (Complex.I *
+          (((∑ b ∈ blocks, ∑ k ∈ b,
+              τ k *
+                (-η k * discretePathIntegral (damping k) start vertices +
+                  coupling k * discretePathIntegral (returned k) start vertices)) : ℝ) : ℂ)) *
+        (discretePathHolonomy A₀ start vertices) ^
+          (∑ b ∈ blocks, b.card) := by
+  classical
+  rw [finiteHolonomyFeedback_fullyVarying_channel_product_overlapping_block_factorization]
+  induction blocks using Finset.induction_on with
+  | empty =>
+      simp
+  | @insert b s hb ih =>
+      simp only [Finset.prod_insert hb, Finset.sum_insert hb, ih, pow_add]
+      push_cast
+      rw [← Complex.exp_add]
+      congr 1
+      ring
+
 end CRPCRD.Omnidirectional
