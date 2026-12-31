@@ -693,4 +693,94 @@ theorem finiteNodalVelocity_affine_ensemble_preserves_constraints
       g h dbdt dcdt hg hindependent)
 
 
+/-- Two finite ensembles of admissible nodal velocities obey an exact
+weighted cross-covariance law after centering at their respective
+weighted barycenters. Their centered velocity pairing is entirely
+tangential, so the covariance is the squared nodal-tangent length
+times the weighted covariance of their scalar tangential
+coefficients.
+
+**Assumptions:** a finite common index type, arbitrary real weights
+with nonzero total mass, nonzero linearly independent real and
+imaginary gradients, and the same two differentiated nodal
+constraints for every member of both ensembles. The weights need not
+be nonnegative. -/
+theorem finiteNodalVelocity_weighted_ensemble_cross_covariance
+    {k : ℕ} (g h : Vec3) (v w : Fin k → Vec3)
+    (α : Fin k → ℝ) (dbdt dcdt : ℝ)
+    (hg : g ≠ 0)
+    (hindependent : ¬ ∃ r : ℝ, h = r • g)
+    (hrealV : ∀ a, dot3 g (v a) = -dbdt)
+    (himaginaryV : ∀ a, dot3 h (v a) = -dcdt)
+    (hrealW : ∀ a, dot3 g (w a) = -dbdt)
+    (himaginaryW : ∀ a, dot3 h (w a) = -dcdt)
+    (hmass : (∑ a, α a) ≠ 0) :
+    let normal := finiteNodalNormalVelocity g h dbdt dcdt
+    let tangent := cross3 g h
+    let coeffV := fun a => finiteNodalTangentialCoefficient g h (v a)
+    let coeffW := fun a => finiteNodalTangentialCoefficient g h (w a)
+    let meanV := (∑ a, α a * coeffV a) / (∑ a, α a)
+    let meanW := (∑ a, α a * coeffW a) / (∑ a, α a)
+    (∑ a, α a *
+      dot3 (v a - (normal + meanV • tangent))
+        (w a - (normal + meanW • tangent))) =
+      normSq3 tangent *
+        ∑ a, α a * (coeffV a - meanV) * (coeffW a - meanW) := by
+  classical
+  dsimp
+  let normal := finiteNodalNormalVelocity g h dbdt dcdt
+  let tangent := cross3 g h
+  let coeffV := fun a => finiteNodalTangentialCoefficient g h (v a)
+  let coeffW := fun a => finiteNodalTangentialCoefficient g h (w a)
+  let mass := ∑ a, α a
+  let meanV := (∑ a, α a * coeffV a) / mass
+  let meanW := (∑ a, α a * coeffW a) / mass
+  have hdecompV (a : Fin k) :
+      v a = normal + coeffV a • tangent :=
+    finiteNodalVelocity_decomposition g h (v a) dbdt dcdt
+      hg hindependent (hrealV a) (himaginaryV a)
+  have hdecompW (a : Fin k) :
+      w a = normal + coeffW a • tangent :=
+    finiteNodalVelocity_decomposition g h (w a) dbdt dcdt
+      hg hindependent (hrealW a) (himaginaryW a)
+  have hcenterV (a : Fin k) :
+      v a - (normal + meanV • tangent) =
+        (coeffV a - meanV) • tangent := by
+    rw [hdecompV a]
+    ext i
+    simp [tangent]
+    ring
+  have hcenterW (a : Fin k) :
+      w a - (normal + meanW • tangent) =
+        (coeffW a - meanW) • tangent := by
+    rw [hdecompW a]
+    ext i
+    simp [tangent]
+    ring
+  have hpair (a : Fin k) :
+      dot3 (v a - (normal + meanV • tangent))
+        (w a - (normal + meanW • tangent)) =
+      (coeffV a - meanV) * (coeffW a - meanW) *
+        normSq3 tangent := by
+    rw [hcenterV a, hcenterW a]
+    simp [dot3, normSq3, Pi.smul_apply]
+    ring
+  calc
+    (∑ a, α a *
+        dot3 (v a - (normal + meanV • tangent))
+          (w a - (normal + meanW • tangent))) =
+      ∑ a, α a *
+        ((coeffV a - meanV) * (coeffW a - meanW) *
+          normSq3 tangent) := by
+            apply Finset.sum_congr rfl
+            intro a ha
+            rw [hpair a]
+    _ = normSq3 tangent *
+        ∑ a, α a * (coeffV a - meanV) * (coeffW a - meanW) := by
+          rw [Finset.mul_sum]
+          apply Finset.sum_congr rfl
+          intro a ha
+          ring
+
+
 end CRPCRD.SpatialClosure
