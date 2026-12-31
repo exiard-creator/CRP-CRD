@@ -5763,4 +5763,34 @@ theorem finiteDiagonalSchrodingerEvolution_real_time_common_spectral_shift_cross
     Complex.conj_ofReal]
   ring
 
+
+
+/-- A finite real-diagonal Schrödinger evolution preserves every
+coordinate-weighted aggregate of squared cross-coherence magnitudes,
+even when the two states evolve for different real times under
+different real spectral profiles. This is a weighted intensity
+invariant for the full finite coherence profile, not merely a
+coordinatewise statement.
+
+**Assumptions:** a finite coordinate type, arbitrary real weights,
+two arbitrary real diagonal spectral profiles, two arbitrary real
+evolution times, and arbitrary complex initial amplitudes. No
+positivity of the weights, spectral nondegeneracy, or state
+normalization is required. -/
+theorem finiteDiagonalSchrodingerEvolution_real_time_preserves_weighted_cross_coherence_intensity
+    {n : ℕ} (tLeft tRight : ℝ)
+    (eigenvalueLeft eigenvalueRight weight : Fin n → ℝ)
+    (f g : Fin n → ℂ) :
+    (∑ i : Fin n, weight i *
+      ‖star (finiteDiagonalSchrodingerEvolution (tLeft : ℂ)
+          eigenvalueLeft f i) *
+        finiteDiagonalSchrodingerEvolution (tRight : ℂ)
+          eigenvalueRight g i‖ ^ 2) =
+    ∑ i : Fin n, weight i * ‖star (f i) * g i‖ ^ 2 := by
+  apply Finset.sum_congr rfl
+  intro i hi
+  rw [finiteDiagonalSchrodingerEvolution_real_time_preserves_pointwise_coherence_magnitude]
+
+
+
 end CRPCRD.Omnidirectional
