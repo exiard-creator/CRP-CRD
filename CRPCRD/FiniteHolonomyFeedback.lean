@@ -1493,4 +1493,79 @@ theorem finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normal
   simpa [phase] using
     (Finset.sum_union_inter (s₁ := left) (s₂ := right) (f := phase))
 
+
+/-- Three-family inclusion-exclusion for the accumulated feedback phase
+over arbitrary finite families of possibly overlapping channel blocks.
+The phase of the three-way union, corrected by the three pairwise
+intersections, equals the sum of the three individual phases plus the
+three-way intersection phase. This is the valuation law needed to
+combine three independently selected block collections without
+discarding any overlap multiplicity.
+
+**Assumptions:** a finite channel type with decidable equality, three
+arbitrary finite families of finite channel blocks, a finite path,
+and arbitrary real channel parameters and edge cochains. No
+disjointness, positivity, or nonvanishing assumption is required. -/
+theorem finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normalized_phase_inclusion_exclusion_three_families
+    {V ι : Type*} [DecidableEq ι]
+    (damping returned : ι → DiscreteConnection V)
+    (start : V) (vertices : List V)
+    (τ η coupling : ι → ℝ)
+    (left middle right : Finset (Finset ι)) :
+    (∑ b ∈ left ∪ middle ∪ right, ∑ k ∈ b,
+      τ k *
+        (-η k * discretePathIntegral (damping k) start vertices +
+          coupling k * discretePathIntegral (returned k) start vertices)) +
+    (∑ b ∈ left ∩ middle, ∑ k ∈ b,
+      τ k *
+        (-η k * discretePathIntegral (damping k) start vertices +
+          coupling k * discretePathIntegral (returned k) start vertices)) +
+    (∑ b ∈ left ∩ right, ∑ k ∈ b,
+      τ k *
+        (-η k * discretePathIntegral (damping k) start vertices +
+          coupling k * discretePathIntegral (returned k) start vertices)) +
+    (∑ b ∈ middle ∩ right, ∑ k ∈ b,
+      τ k *
+        (-η k * discretePathIntegral (damping k) start vertices +
+          coupling k * discretePathIntegral (returned k) start vertices)) =
+    (∑ b ∈ left, ∑ k ∈ b,
+      τ k *
+        (-η k * discretePathIntegral (damping k) start vertices +
+          coupling k * discretePathIntegral (returned k) start vertices)) +
+    (∑ b ∈ middle, ∑ k ∈ b,
+      τ k *
+        (-η k * discretePathIntegral (damping k) start vertices +
+          coupling k * discretePathIntegral (returned k) start vertices)) +
+    (∑ b ∈ right, ∑ k ∈ b,
+      τ k *
+        (-η k * discretePathIntegral (damping k) start vertices +
+          coupling k * discretePathIntegral (returned k) start vertices)) +
+    (∑ b ∈ left ∩ middle ∩ right, ∑ k ∈ b,
+      τ k *
+        (-η k * discretePathIntegral (damping k) start vertices +
+          coupling k * discretePathIntegral (returned k) start vertices)) := by
+  classical
+  let phase : Finset ι → ℝ := fun b =>
+    ∑ k ∈ b,
+      τ k *
+        (-η k * discretePathIntegral (damping k) start vertices +
+          coupling k * discretePathIntegral (returned k) start vertices)
+  have hAB := Finset.sum_union_inter (s₁ := left) (s₂ := middle) (f := phase)
+  have hABC := Finset.sum_union_inter
+    (s₁ := left ∪ middle) (s₂ := right) (f := phase)
+  have hABCinter := Finset.sum_union_inter
+    (s₁ := left ∩ right) (s₂ := middle ∩ right) (f := phase)
+  have hunion : (left ∪ middle) ∩ right =
+      (left ∩ right) ∪ (middle ∩ right) := by
+    ext b
+    simp [and_left_comm, and_assoc]
+  have hinter : (left ∩ right) ∩ (middle ∩ right) =
+      left ∩ middle ∩ right := by
+    ext b
+    simp [and_left_comm, and_assoc, and_comm]
+  dsimp [phase] at hAB hABC hABCinter
+  rw [hunion, hinter] at hABC hABCinter
+  linarith
+
+
 end CRPCRD.Omnidirectional
