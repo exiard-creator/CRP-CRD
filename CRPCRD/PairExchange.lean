@@ -618,4 +618,24 @@ theorem pairExchangeFlow_finite_phase_schedule_innerProduct_invariant
     pairExchangeFlow_finite_phase_schedule]
   exact pairExchangeFlow_innerProduct_invariant 1 phases.sum x y
 
+
+/-- Reordering a finite schedule of pair-exchange phases does not
+change its action on any balance--contrast vector. The schedule therefore
+depends only on the multiset of phases, not on their execution order.
+
+**Assumptions:** two finite real phase lists related by list permutation
+and an arbitrary initial vector in the real pair plane. No restriction
+on phase values, repetitions, or list length is imposed. -/
+theorem pairExchangeFlow_finite_phase_schedule_permutation_invariant
+    (phases phases' : List ℝ) (hperm : phases.Perm phases')
+    (x : RealPair) :
+    phases.foldr
+        (fun θ state => pairExchangeFlow 1 θ state) x =
+      phases'.foldr
+        (fun θ state => pairExchangeFlow 1 θ state) x := by
+  rw [pairExchangeFlow_finite_phase_schedule,
+    pairExchangeFlow_finite_phase_schedule]
+  have hsum : phases.sum = phases'.sum := hperm.sum_eq
+  rw [hsum]
+
 end CRPCRD
