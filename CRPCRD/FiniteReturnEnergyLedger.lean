@@ -406,6 +406,38 @@ theorem finiteResolvedReturnWork_heterogeneous_weighted_family_ledger_identity
 
 
 
+
+/-- Exact nonpositivity criterion for a weighted finite unresolved
+family with channel-dependent viscosity coefficients. Unlike the
+common-viscosity criterion, each channel contributes its own product
+of viscosity and dissipation to the total ledger.
+
+**Assumptions:** finite resolved coordinates and finitely many
+finite-dimensional real unresolved channel states; arbitrary real
+channel weights, channel viscosities and dissipations, resolved
+viscosity and dissipation; and the heterogeneous weighted full-energy
+balance. No positivity or sign assumptions are required. -/
+theorem finiteResolvedReturnWork_heterogeneous_weighted_family_nonpos_iff_unresolved_energy_change
+    {n r : ℕ} (x₀ x₁ : Fin n → ℝ)
+    (w : Fin r → ℝ) (y₀ y₁ : Fin r → Fin n → ℝ)
+    (νᵧ Dᵧ : Fin r → ℝ) (ν Dₓ : ℝ)
+    (hfull :
+      (1 / 2 : ℝ) *
+        (finiteLedgerNormSq x₁ +
+          finiteLedgerWeightedFamilyNormSq w y₁ -
+          finiteLedgerNormSq x₀ -
+          finiteLedgerWeightedFamilyNormSq w y₀) =
+        -(ν * Dₓ + ∑ j, νᵧ j * Dᵧ j)) :
+    finiteResolvedReturnWork x₀ x₁ ν Dₓ ≤ 0 ↔
+      finiteLedgerWeightedFamilyNormSq w y₀ -
+        finiteLedgerWeightedFamilyNormSq w y₁ ≤
+          2 * ∑ j, νᵧ j * Dᵧ j := by
+  rw [finiteResolvedReturnWork_heterogeneous_weighted_family_ledger_identity
+    x₀ x₁ w y₀ y₁ νᵧ Dᵧ ν Dₓ hfull]
+  constructor <;> intro h <;> nlinarith
+
+
+
 end
 
 end CRPCRD.Omnidirectional
