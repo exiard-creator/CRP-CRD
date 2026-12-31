@@ -829,3 +829,30 @@ theorem discreteFanCurvature_subdivision_invariant_iff_triangle_flat
     simp [h u w v]
 
 end CRPCRD.Omnidirectional
+
+namespace CRPCRD.Omnidirectional
+
+/-- The finite fan-curvature/boundary-circulation Stokes identity
+holds for every anchor and every finite boundary list if and only if
+the edge connection is antisymmetric. Thus antisymmetry is not only
+sufficient for the discrete Stokes formula: it is exactly detected
+by the one-vertex closed boundary tests.
+
+**Assumptions:** an arbitrary vertex type and an arbitrary real edge
+connection. No injectivity, geometric realization, or
+nondegeneracy assumption is required. -/
+theorem discreteFanCurvature_stokes_identity_iff_antisymmetric
+    {V : Type*} (A : DiscreteConnection V) :
+    (∀ (anchor : V) (xs : List V),
+      discreteFanCurvature A anchor xs =
+        discreteFanBoundaryCirculation A anchor xs) ↔
+      (∀ x y : V, A y x = -A x y) := by
+  constructor
+  · intro h x y
+    have hxy := h x [y]
+    simpa [discreteFanCurvature, discreteFanBoundaryCirculation] using
+      (show A y x = -A x y by linarith [hxy])
+  · intro h anchor xs
+    exact discreteFanCurvature_eq_boundary A h anchor xs
+
+end CRPCRD.Omnidirectional
