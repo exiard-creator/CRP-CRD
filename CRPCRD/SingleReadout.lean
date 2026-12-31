@@ -706,7 +706,10 @@ theorem realScalarLinearMap_kernelProjection_after_finite_visible_fold
     | cons e es ih =>
         intro w
         simp only [List.foldl_cons]
-        exact ih (realScalarLinearMap_visibleProjection B e.1 e.2 w)
+        rw [ih]
+        simp only [realScalarLinearMap_visibleProjection, map_smul,
+          smul_eq_mul]
+        exact div_mul_cancel₀ (B w) e.2
   change
     List.foldl
         (fun w e =>
