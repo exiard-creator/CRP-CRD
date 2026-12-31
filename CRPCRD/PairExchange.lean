@@ -191,7 +191,7 @@ theorem pairRotation_innerProduct_iff_unit_determinant
   · intro h
     have hdiag := h (1, 0) (1, 0)
     simp [pairRotation] at hdiag
-    exact hdiag
+    nlinarith
   · intro h x y
     have hscale :
         (pairRotation c s x).1 * (pairRotation c s y).1 +
