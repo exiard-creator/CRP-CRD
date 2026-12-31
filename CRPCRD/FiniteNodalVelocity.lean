@@ -1440,39 +1440,7 @@ theorem finiteWeightedCrossCovariance_cauchy_schwarz_eq_iff_dependent
     apply Finset.sum_nonneg
     intro a ha
     exact mul_nonneg (le_of_lt (hpositive a)) (sq_nonneg (x a))
-  have hC : 0 ≤ C := by
-    dsimp [C]
-    apply Finset.sum_nonneg
-    intro a ha
-    exact mul_nonneg (le_of_lt (hpositive a)) (sq_nonneg (y a))
-  have hquad : ∀ t : ℝ, 0 ≤ A + 2 * t * B + t ^ 2 * C := by
-    intro t
-    have hsum : 0 ≤ ∑ a, α a * (x a + t * y a) ^ 2 := by
-      apply Finset.sum_nonneg
-      intro a ha
-      exact mul_nonneg (le_of_lt (hpositive a)) (sq_nonneg _)
-    have hexpand :
-        (∑ a, α a * (x a + t * y a) ^ 2) =
-          A + 2 * t * B + t ^ 2 * C := by
-      dsimp [A, B, C]
-      calc
-        (∑ a, α a * (x a + t * y a) ^ 2) =
-            ∑ a, (α a * x a ^ 2 +
-              2 * t * (α a * x a * y a) +
-              t ^ 2 * (α a * y a ^ 2)) := by
-                apply Finset.sum_congr rfl
-                intro a ha
-                ring
-        _ = (∑ a, α a * x a ^ 2) +
-              2 * t * (∑ a, α a * x a * y a) +
-              t ^ 2 * (∑ a, α a * y a ^ 2) := by
-                simp only [Finset.sum_add_distrib]
-                rw [← Finset.mul_sum, ← Finset.mul_sum]
-    rw [hexpand] at hsum
-    exact hsum
-  constructor
-  · intro heq
-    have hdet' : B ^ 2 = A * C := by
+  have hdet' : B ^ 2 = A * C := by
       simpa [A, B, C, x, y] using heq
     by_cases hAzero : A = 0
     · left
