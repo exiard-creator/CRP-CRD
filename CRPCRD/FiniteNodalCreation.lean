@@ -343,6 +343,29 @@ theorem quadraticNode_branch_separation_secant
       ring
 
 
+/-- The two regular nodal branches have a rank-one finite secant
+response: their secant slopes sum to zero, and the squared Euclidean
+size of the paired response is exactly twice the reciprocal square
+of the sum of the two square-root scales.
+
+**Assumptions:** two distinct positive control parameters in the
+finite quadratic-node normal form. -/
+theorem quadraticNode_pair_branch_secant_response_normSq
+    {s t : ℝ} (hs : 0 < s) (ht : 0 < t) (hst : s ≠ t) :
+    ((Real.sqrt t - Real.sqrt s) / (t - s) +
+        ((-Real.sqrt t) - (-Real.sqrt s)) / (t - s) = 0) ∧
+      (((Real.sqrt t - Real.sqrt s) / (t - s)) ^ 2 +
+        (((-Real.sqrt t) - (-Real.sqrt s)) / (t - s)) ^ 2 =
+          2 / (Real.sqrt t + Real.sqrt s) ^ 2) := by
+  constructor
+  · rw [quadraticNode_positive_branch_secant hs ht hst,
+      quadraticNode_negative_branch_secant hs ht hst]
+    ring
+  · rw [quadraticNode_positive_branch_secant hs ht hst,
+      quadraticNode_negative_branch_secant hs ht hst]
+    ring
+
+
 /-- The product of the absolute transverse Jacobians on the two
 regular branches equals the squared branch separation. -/
 theorem quadraticNode_abs_jacobian_product_eq_separation_sq
