@@ -4559,12 +4559,13 @@ theorem finiteModeCoupling_implicitMidpoint_weightedPairing_eq
           (fun j => ((xNext j + yNext j) + (x j + y j)) / 2) i := by
     intro i
     rw [hstepX i, hstepY i]
-    congr 1
-    unfold finiteModeCoupling
-    rw [Finset.mul_sum]
-    rw [Finset.mul_sum]
-    apply Finset.sum_congr rfl
-    intro j hj
+    have hmid :
+        (fun j => ((xNext j + yNext j) + (x j + y j)) / 2) =
+          (fun j => (xNext j + x j) / 2 + (yNext j + y j) / 2) := by
+      funext j
+      ring
+    rw [hmid]
+    simp [finiteModeCoupling, Finset.sum_add_distrib]
     ring
   have hsum :=
     finiteModeCoupling_implicitMidpoint_weightedEnergy_eq
