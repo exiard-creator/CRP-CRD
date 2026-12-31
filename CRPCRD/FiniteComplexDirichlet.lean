@@ -1206,8 +1206,7 @@ theorem finiteComplexRelationalDirichlet_affine_mixture_strict_iff_positive_edge
     have hedge : ∀ i j, 0 < W i j →
         ψ i - φ i = ψ j - φ j := by
       intro i j hij
-      by_contra hneq
-      exact hnone i j ⟨hij, hneq⟩
+      exact hnone i j hij
     have hzero :=
       (finiteComplexRelationalDirichlet_eq_zero_iff_positive_edge_agreement
         γ W (fun i => ψ i - φ i) hγ hW).2 hedge
