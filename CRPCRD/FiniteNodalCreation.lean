@@ -430,4 +430,29 @@ theorem quadraticNode_pair_jacobian_secant_response_normSq
   simp only [neg_sq, div_pow]
   ring
 
+
+/-- The squared norm of the paired signed-Jacobian secant response is
+exactly four times the squared norm of the paired branch-position
+secant response. Thus the finite change in transverse orientation
+has a parameter-independent factor-two amplitude relative to the
+finite branch-separation response.
+
+**Assumptions:** two distinct positive control parameters in the
+finite quadratic-node normal form. -/
+theorem quadraticNode_pair_jacobian_secant_normSq_eq_four_branch_secant_normSq
+    {s t : ℝ} (hs : 0 < s) (ht : 0 < t) (hst : s ≠ t) :
+    (((quadraticNodeJacobian (Real.sqrt t) -
+        quadraticNodeJacobian (Real.sqrt s)) / (t - s)) ^ 2 +
+      ((quadraticNodeJacobian (-Real.sqrt t) -
+        quadraticNodeJacobian (-Real.sqrt s)) / (t - s)) ^ 2) =
+      4 *
+        (((Real.sqrt t - Real.sqrt s) / (t - s)) ^ 2 +
+          (((-Real.sqrt t) - (-Real.sqrt s)) / (t - s)) ^ 2) := by
+  rcases quadraticNode_pair_jacobian_secant_response_normSq hs ht hst
+    with ⟨_, _, hjac⟩
+  rcases quadraticNode_pair_branch_secant_response_normSq hs ht hst
+    with ⟨_, hbranch⟩
+  rw [hjac, hbranch]
+  ring
+
 end CRPCRD.SpatialClosure
