@@ -1452,4 +1452,46 @@ theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_energy_increas
     rw [hledger]
     linarith
 
+
+/-- For a fully time-varying forced explicit-Euler curvature trajectory,
+strict energy growth across an arbitrary finite interval is equivalent
+to positivity of the *total signed energy ledger* on that interval.
+Unlike criteria requiring every local contribution to have the same
+sign, this criterion permits dissipation and source injection to
+coexist and characterizes their net effect exactly.
+
+**Assumptions:** real inner-product spaces with the specified
+curvature/codifferential adjunction; arbitrary time-dependent real
+step sizes, damping parameters, and source couplings; a trajectory
+satisfying the explicit-Euler recurrence; and ordered endpoints
+m ≤ n. No sign condition on individual ledger terms, positivity,
+spectral-gap, or small-step assumption is imposed. -/
+theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_energy_increase_iff_positive_cumulative_balance
+    {A F : Type*}
+    [NormedAddCommGroup A] [InnerProductSpace ℝ A]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    (D : FiniteCurvatureAdjunction A F)
+    (m n : ℕ) (τ η coupling : ℕ → ℝ)
+    (curvature : ℕ → F) (source : ℕ → A)
+    (hupdate : ∀ k,
+      curvature (k + 1) =
+        curvature k + τ k •
+          D.d (finiteConnectionVelocity D (η k) (coupling k)
+            (curvature k) (source k)))
+    (hmn : m ≤ n) :
+    ‖curvature m‖ ^ 2 < ‖curvature n‖ ^ 2 ↔
+      0 < ∑ k in Finset.range (n - m),
+        (2 * τ (m + k) *
+            (-(η (m + k)) * ‖D.codifferential (curvature (m + k))‖ ^ 2 +
+              coupling (m + k) *
+                (inner (D.codifferential (curvature (m + k)))
+                  (source (m + k)) : ℝ)) +
+          (τ (m + k)) ^ 2 *
+            ‖D.d (finiteConnectionVelocity D (η (m + k))
+              (coupling (m + k)) (curvature (m + k))
+              (source (m + k)))‖ ^ 2) := by
+  rw [finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_exact_balance
+    D m n τ η coupling curvature source hupdate hmn]
+  constructor <;> intro h <;> linarith
+
 end CRPCRD
