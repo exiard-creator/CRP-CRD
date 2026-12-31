@@ -138,6 +138,62 @@ theorem finiteVectorConnectionTrajectory_forcing_difference_convolution
           intro k hk
           ring
 
+/--
+Finite-horizon input robustness for a diagonally damped vector connection.
+If every mode has damping magnitude at most one and the two forcing
+histories differ by at most D in each coordinate at every step, then
+their trajectories from the same initial state differ by at most
+n * |lam| * D after n updates.
+
+**Assumptions:** finite real coordinates, modewise damping in [-1,1],
+a common arbitrary initial vector, and a uniform coordinatewise bound
+on the forcing difference. No positivity or strict contraction is
+required.
+-/
+theorem finiteVectorConnectionTrajectory_forcing_difference_bound
+    {m : ℕ} (r : Fin m → ℝ) (lam D : ℝ)
+    (a₀ : Fin m → ℝ)
+    (j₁ j₂ : ℕ → Fin m → ℝ)
+    (hr : ∀ i, |r i| ≤ 1)
+    (hD : ∀ k i, |j₁ k i - j₂ k i| ≤ D)
+    (hD_nonneg : 0 ≤ D) :
+    ∀ n i,
+      |finiteVectorConnectionTrajectory r lam a₀ j₁ n i -
+        finiteVectorConnectionTrajectory r lam a₀ j₂ n i| ≤
+      n * |lam| * D := by
+  intro n
+  induction n with
+  | zero =>
+      intro i
+      simp [finiteVectorConnectionTrajectory_zero]
+  | succ n ih =>
+      intro i
+      rw [finiteVectorConnectionTrajectory_step,
+        finiteVectorConnectionTrajectory_step]
+      let diff := finiteVectorConnectionTrajectory r lam a₀ j₁ n i -
+        finiteVectorConnectionTrajectory r lam a₀ j₂ n i
+      have hstep :
+          |r i * diff + lam * (j₁ n i - j₂ n i)| ≤
+            |r i * diff| + |lam * (j₁ n i - j₂ n i)| :=
+        abs_add _ _
+      have hfirst : |r i * diff| ≤ n * |lam| * D := by
+        rw [abs_mul]
+        calc
+          |r i| * |diff| ≤ 1 * |diff| :=
+            mul_le_mul_of_nonneg_right (hr i) (abs_nonneg diff)
+          _ = |diff| := by ring
+          _ ≤ n * |lam| * D := ih i
+      have hsecond :
+          |lam * (j₁ n i - j₂ n i)| ≤ |lam| * D := by
+        rw [abs_mul]
+        exact mul_le_mul_of_nonneg_left (hD n i) (abs_nonneg lam)
+      calc
+        |r i * diff + lam * (j₁ n i - j₂ n i)| ≤
+            |r i * diff| + |lam * (j₁ n i - j₂ n i)| := hstep
+        _ ≤ n * |lam| * D + |lam| * D :=
+          add_le_add hfirst hsecond
+        _ = (n + 1) * |lam| * D := by ring
+
 /-- Coordinatewise finite-time stability for a vector connection
 with diagonal damping and bounded modewise readout. -/
 theorem finiteVectorConnectionTrajectory_coordinate_bound
