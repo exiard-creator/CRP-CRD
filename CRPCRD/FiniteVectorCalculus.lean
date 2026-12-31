@@ -145,15 +145,18 @@ theorem finiteVectorDivergenceGeneral_finiteCurlGeneral_eq_zero_iff_commuting
     have hxy (v : V) :
         D.dx (D.dy v) - D.dy (D.dx v) = 0 := by
       have hv := h (0, 0, v)
-      simpa [finiteVectorDivergenceGeneral, finiteCurlGeneral] using hv
+      simpa [finiteVectorDivergenceGeneral, finiteCurlGeneral, sub_eq_add_neg] using hv
     have hxz (v : V) :
         D.dz (D.dx v) - D.dx (D.dz v) = 0 := by
       have hv := h (0, v, 0)
-      simpa [finiteVectorDivergenceGeneral, finiteCurlGeneral] using hv
+      simp only [finiteVectorDivergenceGeneral, finiteCurlGeneral,
+        map_sub, map_neg, map_zero, sub_zero, zero_sub, add_zero, zero_add] at hv
+      rw [sub_eq_zero]
+      exact (neg_add_eq_zero.mp hv).symm
     have hyz (v : V) :
         D.dy (D.dz v) - D.dz (D.dy v) = 0 := by
       have hv := h (v, 0, 0)
-      simpa [finiteVectorDivergenceGeneral, finiteCurlGeneral] using hv
+      simpa [finiteVectorDivergenceGeneral, finiteCurlGeneral, sub_eq_add_neg] using hv
     refine ⟨?_, ?_, ?_⟩
     · intro v
       exact sub_eq_zero.mp (hxy v)
