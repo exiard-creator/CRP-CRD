@@ -1918,6 +1918,9 @@ theorem finiteWeightedCrossCovariance_mixing_preserves_nonzero_gram_iff
       p * s - q * r ≠ 0 := by
   classical
   intro cov
+  have hbase' :
+      cov c c * cov d d - cov c d * cov d c > 0 := by
+    simpa [cov] using hbase
   have hscale := finiteWeightedCrossCovariance_mixing_determinant_scaling
     c d α p q r s hmass
   rw [hscale]
@@ -1925,6 +1928,6 @@ theorem finiteWeightedCrossCovariance_mixing_preserves_nonzero_gram_iff
   · intro h hz
     simp [hz] at h
   · intro hdet
-    exact mul_pos (sq_pos_of_ne_zero hdet) hbase
+    exact mul_pos (sq_pos_of_ne_zero hdet) hbase'
 
 end CRPCRD.SpatialClosure
