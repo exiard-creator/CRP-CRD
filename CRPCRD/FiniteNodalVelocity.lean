@@ -1737,9 +1737,9 @@ theorem finiteWeightedCrossCovariance_mixing_determinant_scaling
       ∑ a, α a *
         (x a - (∑ b, α b * x b) / (∑ b, α b)) *
         (y a - (∑ b, α b * y b))
-     cov (fun a => p * c a + q * d a) (fun a => r * c a + s * d a) *
+     cov (fun a => p * c a + q * d a) (fun a => p * c a + q * d a) *
        cov (fun a => r * c a + s * d a) (fun a => r * c a + s * d a) -
-       cov (fun a => p * c a + q * d a) (fun a => p * c a + q * d a) *
+       cov (fun a => p * c a + q * d a) (fun a => r * c a + s * d a) *
        cov (fun a => r * c a + s * d a) (fun a => p * c a + q * d a) =
      (p * s - q * r) ^ 2 *
        (cov c c * cov d d - cov c d * cov d c)) := by
