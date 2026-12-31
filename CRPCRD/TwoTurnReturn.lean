@@ -163,6 +163,38 @@ theorem halfAngleLift_shift_periodicity
       _ = halfAngleLift J θ ψ := by
             rw [halfAngleLift_four_pi]
 
+/-- Repeated physical frame turns obey an exact integer-parity law.
+An arbitrary natural number of full 2π turns multiplies the lifted
+spinor by the scalar (-1)^n, uniformly for every starting angle.
+This strengthens the one-turn sign flip and four-turn? no: the
+statement determines every finite number of turns, not only the
+first two return values.
+
+**Assumptions:** a real-linear complex structure on the finite
+two-component spinor space with square equal to minus the identity,
+a natural number of full turns, an arbitrary real starting angle,
+and an arbitrary spinor. -/
+theorem halfAngleLift_integer_turn_parity
+    (J : SpinorComplexStructure) (n : ℕ) (θ : ℝ) (ψ : Spinor2) :
+    halfAngleLift J (θ + (n : ℝ) * (2 * Real.pi)) ψ =
+      ((-1 : ℝ) ^ n) • halfAngleLift J θ ψ := by
+  induction n with
+  | zero =>
+      simp
+  | succ n ih =>
+      have hangle :
+          θ + ((n + 1 : ℕ) : ℝ) * (2 * Real.pi) =
+            (θ + (n : ℝ) * (2 * Real.pi)) + 2 * Real.pi := by
+        push_cast
+        ring
+      rw [hangle, ← halfAngleLift_add]
+      rw [halfAngleLift_two_pi]
+      have hneg (φ : ℝ) (χ : Spinor2) :
+          halfAngleLift J φ (-χ) = -halfAngleLift J φ χ := by
+        simp [halfAngleLift]
+      rw [hneg, ih, pow_succ]
+      simp [smul_smul]
+
 /--
 The ordinary complex-exchange action uses the parameter itself,
 rather than the physical-frame half-angle.
