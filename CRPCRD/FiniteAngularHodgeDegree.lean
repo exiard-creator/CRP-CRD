@@ -165,4 +165,22 @@ theorem indexedHodgeDegree_double_complement
   simp [indexedHodgeDegree, physicalHodgeDegree]
   omega
 
+
+/-- The finite Hodge-degree complement reverses the order of form
+degrees: among degrees bounded by the physical dimension, the output
+degree for k is no larger than the output degree for ℓ exactly when
+ℓ is no larger than k.
+
+**Assumptions:** natural physical dimension and input degrees k and ℓ,
+both bounded by that dimension, and an arbitrary angular label. This
+is an order statement about finite degree bookkeeping only; it does
+not assert an order relation between differential forms. -/
+theorem indexedHodgeDegree_order_anti_monotone_iff_degree_reverse
+    (n k ℓ : ℕ) (hk : k ≤ n) (hℓ : ℓ ≤ n)
+    (q : AngularDomain) :
+    indexedHodgeDegree n k q ≤ indexedHodgeDegree n ℓ q ↔
+      ℓ ≤ k := by
+  simp [indexedHodgeDegree, physicalHodgeDegree]
+  omega
+
 end CRPCRD.Omnidirectional
