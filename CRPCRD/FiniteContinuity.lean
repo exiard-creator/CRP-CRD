@@ -1579,6 +1579,34 @@ noncomputable def finiteComplexCutFlux {n : ℕ}
     (J : Fin n → Fin n → ℂ) (S : Finset (Fin n)) : ℂ :=
   ∑ i ∈ S, ∑ j ∈ Sᶜ, J i j
 
+
+/-- For an arbitrary finite complex directed edge current, the sum
+of the outward fluxes of a region and its complement is exactly the
+cross-boundary symmetric-current defect. Thus complement fluxes are
+opposites precisely when this aggregate defect vanishes; pointwise
+antisymmetry is sufficient but is not assumed here.
+
+**Assumptions:** a finite vertex type, an arbitrary complex directed
+edge current, and a finite vertex region. No antisymmetry, Hermiticity,
+positivity, or nonvanishing assumption is required. -/
+theorem finiteComplexCutFlux_complement_defect
+    {n : ℕ} (J : Fin n → Fin n → ℂ) (S : Finset (Fin n)) :
+    finiteComplexCutFlux J Sᶜ + finiteComplexCutFlux J S =
+      ∑ i ∈ S, ∑ j ∈ Sᶜ, (J i j + J j i) := by
+  classical
+  unfold finiteComplexCutFlux
+  have hcomp : (Sᶜ)ᶜ = S := by
+    ext x
+    simp
+  rw [hcomp]
+  have hswap :
+      (∑ i ∈ Sᶜ, ∑ j ∈ S, J i j) =
+        ∑ i ∈ S, ∑ j ∈ Sᶜ, J j i := by
+    rw [Finset.sum_comm]
+  rw [hswap]
+  simp_rw [Finset.sum_add_distrib]
+  rfl
+
 /-- For an antisymmetric finite complex edge current, the sum of
 divergences over a region is exactly its outward complex cut flux.
 All internal directed-edge contributions cancel in reverse pairs.
