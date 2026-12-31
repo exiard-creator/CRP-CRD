@@ -5153,4 +5153,74 @@ theorem finiteDiagonalSchrodingerEvolution_real_time_cross_pairing_exact_phase_d
   intro i hi
   ring
 
+
+/-- The weighted cross-pairing phase defect obeys an exact two-interval
+cocycle law. The defect accumulated over two successive independent
+real-time evolutions equals the first-interval defect plus the
+second-interval defect transported by the first interval's relative
+spectral phase. This retains interference information and does not
+require the two spectra or the two interval durations to agree.
+
+**Assumptions:** a finite complex amplitude space, arbitrary real
+diagonal spectra, arbitrary real interval durations, and arbitrary
+complex coordinate weights. -/
+theorem finiteDiagonalSchrodingerEvolution_real_time_cross_pairing_phase_defect_cocycle
+    {n : ℕ} (tLeft sLeft tRight sRight : ℝ)
+    (eigenvalueLeft eigenvalueRight : Fin n → ℝ)
+    (weight f g : Fin n → ℂ) :
+    let phase (a b : ℝ) (i : Fin n) :=
+      Complex.exp
+        (star ((a : ℂ) * (-Complex.I * (eigenvalueLeft i : ℂ))) +
+          (b : ℂ) * (-Complex.I * (eigenvalueRight i : ℂ)))
+    (∑ i : Fin n, weight i *
+      (star (finiteDiagonalSchrodingerEvolution
+          ((tLeft + sLeft : ℝ) : ℂ) eigenvalueLeft f i) *
+        finiteDiagonalSchrodingerEvolution
+          ((tRight + sRight : ℝ) : ℂ) eigenvalueRight g i)) -
+      (∑ i : Fin n, weight i * (star (f i) * g i)) =
+    ((∑ i : Fin n, weight i *
+      (star (finiteDiagonalSchrodingerEvolution (tLeft : ℂ)
+          eigenvalueLeft f i) *
+        finiteDiagonalSchrodingerEvolution (tRight : ℂ)
+          eigenvalueRight g i)) -
+      (∑ i : Fin n, weight i * (star (f i) * g i))) +
+    ∑ i : Fin n, weight i *
+      (phase tLeft tRight i) *
+      (phase sLeft sRight i - 1) *
+      (star (f i) * g i) := by
+  dsimp
+  have hcombined :=
+    finiteDiagonalSchrodingerEvolution_real_time_cross_pairing_exact_phase_defect_balance
+      (tLeft + sLeft) (tRight + sRight)
+      eigenvalueLeft eigenvalueRight weight f g
+  have hfirst :=
+    finiteDiagonalSchrodingerEvolution_real_time_cross_pairing_exact_phase_defect_balance
+      tLeft tRight eigenvalueLeft eigenvalueRight weight f g
+  have hphase (i : Fin n) :
+      Complex.exp
+          (star (((tLeft + sLeft : ℝ) : ℂ) *
+              (-Complex.I * (eigenvalueLeft i : ℂ))) +
+            ((tRight + sRight : ℝ) : ℂ) *
+              (-Complex.I * (eigenvalueRight i : ℂ))) =
+        Complex.exp
+            (star ((tLeft : ℂ) *
+                (-Complex.I * (eigenvalueLeft i : ℂ))) +
+              (tRight : ℂ) *
+                (-Complex.I * (eigenvalueRight i : ℂ))) *
+          Complex.exp
+            (star ((sLeft : ℂ) *
+                (-Complex.I * (eigenvalueLeft i : ℂ))) +
+              (sRight : ℂ) *
+                (-Complex.I * (eigenvalueRight i : ℂ))) := by
+    rw [← Complex.exp_add]
+    congr 1
+    simp only [Complex.ofReal_add, map_add, map_mul]
+    ring
+  rw [hcombined, hfirst]
+  rw [← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro i hi
+  rw [hphase i]
+  ring
+
 end CRPCRD.Omnidirectional
