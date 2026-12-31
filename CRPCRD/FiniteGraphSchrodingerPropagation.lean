@@ -7519,8 +7519,12 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_vertexwise_energy_bound_str
     · rintro ⟨i, hi⟩
       have hgap_nonneg : 0 ≤ c + G.potential i - δ i :=
         sub_nonneg.mpr (hdiag i)
+      have hgap_pos : 0 < c + G.potential i - δ i := by
+        rcases lt_or_eq_of_le hgap_nonneg with hpos | heq
+        · exact hpos
+        · simp [heq] at hi
       have hx2 : 0 < (x i) ^ 2 :=
-        (mul_pos_iff_of_pos_left hgap_nonneg).mp hi
+        (mul_pos_iff_of_pos_left hgap_pos).mp hi
       exact ⟨i, by linarith, (sq_pos_iff).mp hx2⟩
     · rintro ⟨i, hgap, hx⟩
       exact ⟨i, mul_pos (by linarith) (sq_pos_of_ne_zero hx)⟩
