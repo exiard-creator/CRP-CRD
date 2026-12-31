@@ -4469,4 +4469,63 @@ theorem finiteDiagonalSchrodingerEvolution_real_time_preserves_pointwise_coheren
   linear_combination (star (f i) * g i) * hprod
 
 
+
+/-- A complex-diagonal weighted cross-pairing is conserved when two
+states evolve for independent real durations under different diagonal
+spectral generators, provided their accumulated spectral phases agree
+on the support of the complex weight. This extends the real-weight
+selection rule to arbitrary complex coordinate observables.
+
+**Assumptions:** a finite coordinate type, two arbitrary real
+diagonal spectral profiles, two arbitrary real evolution times, an
+arbitrary complex coordinate weight, arbitrary complex initial
+amplitudes, and equality of the time-weighted spectral values wherever
+the complex weight is nonzero. No positivity, Hermiticity, or
+normalization assumption is required. -/
+theorem finiteDiagonalSchrodingerEvolution_real_time_preserves_cross_spectral_complex_weighted_pairing_independent_times
+    {n : ℕ} (tLeft tRight : ℝ)
+    (eigenvalueLeft eigenvalueRight : Fin n → ℝ)
+    (weight : Fin n → ℂ) (f g : Fin n → ℂ)
+    (hsupport : ∀ i, weight i ≠ 0 →
+      tLeft * eigenvalueLeft i = tRight * eigenvalueRight i) :
+    (∑ i : Fin n, weight i *
+      (star (finiteDiagonalSchrodingerEvolution (tLeft : ℂ)
+          eigenvalueLeft f i) *
+        finiteDiagonalSchrodingerEvolution (tRight : ℂ)
+          eigenvalueRight g i)) =
+    ∑ i : Fin n, weight i * (star (f i) * g i) := by
+  have hrewrite :
+      (∑ i : Fin n, weight i *
+        (star (finiteDiagonalSchrodingerEvolution (tLeft : ℂ)
+            eigenvalueLeft f i) *
+          finiteDiagonalSchrodingerEvolution (tRight : ℂ)
+            eigenvalueRight g i)) =
+      ∑ i : Fin n, weight i *
+        (star (finiteDiagonalSchrodingerEvolution (tLeft : ℂ)
+            eigenvalueLeft f i) *
+          finiteDiagonalSchrodingerEvolution (tLeft : ℂ)
+            eigenvalueLeft g i) := by
+    apply Finset.sum_congr rfl
+    intro i hi
+    by_cases hw : weight i = 0
+    · simp [hw]
+    · have heq := hsupport i hw
+      have harg :
+          (tRight : ℂ) * (-Complex.I * (eigenvalueRight i : ℂ)) =
+            (tLeft : ℂ) * (-Complex.I * (eigenvalueLeft i : ℂ)) := by
+        have heqC : ((tLeft * eigenvalueLeft i : ℝ) : ℂ) =
+            ((tRight * eigenvalueRight i : ℝ) : ℂ) := by
+          exact_mod_cast heq
+        push_cast at heqC
+        linear_combination (-Complex.I) * heqC.symm
+      simp only [finiteDiagonalSchrodingerEvolution]
+      rw [harg]
+  rw [hrewrite]
+  apply Finset.sum_congr rfl
+  intro i hi
+  exact congrArg (fun z : ℂ => weight i * z)
+    (finiteDiagonalSchrodingerEvolution_real_time_preserves_pointwise_coherence
+      tLeft eigenvalueLeft f g i)
+
+
 end CRPCRD.Omnidirectional
