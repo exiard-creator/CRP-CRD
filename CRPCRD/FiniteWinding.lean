@@ -532,6 +532,7 @@ theorem finiteCovariantCirculationFrom_perturbation_response_interval_additive
         finiteConnectionIncrementSumFrom B start
           (firstLength + secondLength) := by
             rw [finiteCovariantCirculationFrom_perturbation_response]
+            ring
     _ =
       ((hbar / mass) * (δ (start + firstLength) - δ start) -
         finiteConnectionIncrementSumFrom B start firstLength) +
@@ -552,8 +553,13 @@ theorem finiteCovariantCirculationFrom_perturbation_response_interval_additive
           (fun i => A i + B i) (start + firstLength) secondLength -
         finiteCovariantCirculationFrom hbar mass θ A
           (start + firstLength) secondLength) := by
-            rw [← finiteCovariantCirculationFrom_perturbation_response,
-              ← finiteCovariantCirculationFrom_perturbation_response]
+            have hfirst :=
+              finiteCovariantCirculationFrom_perturbation_response
+                hbar mass θ A δ B start firstLength
+            have hsecond :=
+              finiteCovariantCirculationFrom_perturbation_response
+                hbar mass θ A δ B (start + firstLength) secondLength
+            linarith [hfirst, hsecond]
 
 
 /-- Independent phase and connection perturbations preserve covariant
