@@ -4960,6 +4960,7 @@ theorem finiteDiagonalSchrodingerEvolution_real_time_pointwise_coherence_preserv
           (-Complex.I * (eigenvalueLeft i : ℂ))) +
         (tRight : ℂ) *
           (-Complex.I * (eigenvalueRight i : ℂ)))
+  rw [finiteDiagonalSchrodingerEvolution_real_time_pointwise_relative_phase_transport]
   change (phase * coherence = coherence) ↔
     (coherence = 0 ∨ phase = 1)
   constructor
