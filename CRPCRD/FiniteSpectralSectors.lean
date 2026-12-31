@@ -5188,7 +5188,8 @@ theorem finiteDiagonalSchrodingerEvolution_real_time_cross_pairing_phase_defect_
       (phase tLeft tRight i) *
       (phase sLeft sRight i - 1) *
       (star (f i) * g i) := by
-  dsimp
+  intro phase
+  dsimp only [phase]
   have hcombined :=
     finiteDiagonalSchrodingerEvolution_real_time_cross_pairing_exact_phase_defect_balance
       (tLeft + sLeft) (tRight + sRight)
@@ -5214,7 +5215,7 @@ theorem finiteDiagonalSchrodingerEvolution_real_time_cross_pairing_phase_defect_
                 (-Complex.I * (eigenvalueRight i : ℂ))) := by
     rw [← Complex.exp_add]
     congr 1
-    simp only [Complex.ofReal_add, map_add, map_mul]
+    rw [Complex.ofReal_add, Complex.ofReal_add, add_mul, add_mul, star_add]
     ring
   rw [hcombined, hfirst]
   rw [← Finset.sum_add_distrib]
