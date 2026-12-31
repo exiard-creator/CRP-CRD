@@ -858,6 +858,7 @@ theorem discreteFanCurvature_stokes_identity_iff_antisymmetric
 
 
 
+
 /-- Refining one boundary edge of a finite fan by an arbitrary finite
 vertex chain changes the total fan curvature by exactly the fan
 curvature swept out by that chain from the initial endpoint. This
@@ -875,29 +876,46 @@ theorem discreteFanCurvature_finite_boundary_refinement_defect
         (xs ++ [u] ++ ws ++ [v] ++ ys) =
       discreteFanCurvature A anchor (xs ++ [u, v] ++ ys) +
         discreteFanCurvature A u (ws ++ [v]) := by
-  have hnew := discreteFanCurvature_concat_split
-    A anchor xs u (ws ++ [v] ++ ys)
-  have hold := discreteFanCurvature_concat_split
-    A anchor xs u (v :: ys)
-  have htail := discreteFanCurvature_concat_split
-    A u ws v ys
-  have hnew' :
-      discreteFanCurvature A anchor
-          (xs ++ [u] ++ ws ++ [v] ++ ys) =
-        discreteFanCurvature A anchor (xs ++ [u]) +
-          discreteFanCurvature A u (ws ++ [v] ++ ys) := by
-    simpa [List.append_assoc] using hnew
-  have hold' :
-      discreteFanCurvature A anchor (xs ++ [u, v] ++ ys) =
-        discreteFanCurvature A anchor (xs ++ [u]) +
-          discreteFanCurvature A u (v :: ys) := by
-    simpa [List.append_assoc] using hold
-  have htail' :
-      discreteFanCurvature A u (ws ++ [v] ++ ys) =
-        discreteFanCurvature A u (ws ++ [v]) +
-          discreteFanCurvature A u (v :: ys) := by
-    simpa [List.append_assoc] using htail
-  rw [hnew', htail', hold']
-  ring
+  induction ws generalizing xs with
+  | nil =>
+      simp [discreteFanCurvature]
+  | cons w ws ih =>
+      cases ws with
+      | nil =>
+          simpa [List.append_assoc, discreteFanCurvature] using
+            (discreteFanCurvature_boundary_subdivision_defect_without_antisymmetry
+              A anchor xs u w v ys)
+      | cons z rest =>
+          have hstep :=
+            discreteFanCurvature_boundary_subdivision_defect_without_antisymmetry
+              A anchor xs u w z (rest ++ [v] ++ ys)
+          have hrec := ih xs
+          have hstep' :
+              discreteFanCurvature A anchor
+                  (xs ++ [u] ++ (w :: z :: rest) ++ [v] ++ ys) =
+                discreteFanCurvature A anchor
+                    (xs ++ [u] ++ (z :: rest) ++ [v] ++ ys) +
+                  discreteTriangleCurvature A u w z := by
+            simpa [List.append_assoc] using hstep
+          have hrec' :
+              discreteFanCurvature A anchor
+                  (xs ++ [u] ++ (z :: rest) ++ [v] ++ ys) =
+                discreteFanCurvature A anchor (xs ++ [u, v] ++ ys) +
+                  discreteFanCurvature A u (z :: rest ++ [v]) := by
+            simpa [List.append_assoc] using hrec
+          calc
+            discreteFanCurvature A anchor
+                (xs ++ [u] ++ (w :: z :: rest) ++ [v] ++ ys) =
+              discreteFanCurvature A anchor
+                  (xs ++ [u] ++ (z :: rest) ++ [v] ++ ys) +
+                discreteTriangleCurvature A u w z := hstep'
+            _ = discreteFanCurvature A anchor (xs ++ [u, v] ++ ys) +
+                  discreteFanCurvature A u (z :: rest ++ [v]) +
+                  discreteTriangleCurvature A u w z := by
+                    rw [hrec']
+            _ = discreteFanCurvature A anchor (xs ++ [u, v] ++ ys) +
+                  discreteFanCurvature A u (w :: z :: rest ++ [v]) := by
+                    simp only [discreteFanCurvature]
+                    ring
 
 end CRPCRD.Omnidirectional
