@@ -7610,7 +7610,7 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_vertexwise_energy_bound_eq_
       have hterm := hdiagZero i
       by_cases hx : x i = 0
       · exact Or.inr hx
-      · right
+      · left
         by_contra hsat
         have hgap : 0 < c + G.potential i - δ i := by
           have hle := hdiag i
