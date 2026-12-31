@@ -48,6 +48,48 @@ theorem finiteVectorConnectionTrajectory_step
         lam * j n i := by
   simp [finiteVectorConnectionTrajectory, finiteConnectionTrajectory]
 
+/--
+Exact finite convolution formula for a diagonal vector connection
+with an arbitrary time-dependent forcing history. The contribution
+of the initial state is damped by the n-th power, while each forcing
+sample at time k is propagated through the remaining n-1-k updates.
+
+**Assumptions:** a finite real coordinate type, arbitrary real
+modewise damping factors and feedback gain, an arbitrary initial
+vector, and an arbitrary time-dependent forcing vector. No
+boundedness, positivity, or stability assumption is required.
+-/
+theorem finiteVectorConnectionTrajectory_finite_forcing_convolution
+    {m : ℕ} (r : Fin m → ℝ) (lam : ℝ)
+    (a₀ : Fin m → ℝ) (j : ℕ → Fin m → ℝ)
+    (n : ℕ) (i : Fin m) :
+    finiteVectorConnectionTrajectory r lam a₀ j n i =
+      r i ^ n * a₀ i +
+        lam * (∑ k ∈ Finset.range n,
+          r i ^ (n - 1 - k) * j k i) := by
+  induction n with
+  | zero =>
+      simp [finiteVectorConnectionTrajectory, finiteConnectionTrajectory]
+  | succ n ih =>
+      rw [finiteVectorConnectionTrajectory_step, ih]
+      have hsum :
+          r i * (∑ k ∈ Finset.range n,
+            r i ^ (n - 1 - k) * j k i) =
+          ∑ k ∈ Finset.range n,
+            r i ^ (n - k) * j k i := by
+        rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro k hk
+        have hklt : k < n := Finset.mem_range.mp hk
+        have hexp : n - k = (n - 1 - k) + 1 := by omega
+        rw [hexp, pow_succ]
+        ring
+      rw [Finset.sum_range_succ]
+      have hlast : n + 1 - 1 - n = 0 := by omega
+      rw [hlast, pow_zero, one_mul, ← hsum, pow_succ]
+      ring
+
+
 /-- Coordinatewise finite-time stability for a vector connection
 with diagonal damping and bounded modewise readout. -/
 theorem finiteVectorConnectionTrajectory_coordinate_bound
