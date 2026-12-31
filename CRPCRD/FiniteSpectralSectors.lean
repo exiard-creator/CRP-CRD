@@ -5551,7 +5551,6 @@ theorem finiteDiagonalSchrodingerEvolution_real_time_common_spectral_shift_cross
     rw [← Complex.exp_add]
     congr 1
     simp only [Complex.ofReal_add, mul_add, star_add]
-    congr 1
     simp only [Complex.star_def, map_mul, map_neg, Complex.conj_I,
       Complex.conj_ofReal]
     ring
