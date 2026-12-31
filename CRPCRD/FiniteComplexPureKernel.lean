@@ -1051,4 +1051,42 @@ theorem finiteComplexPureKernel_localPhase_covariant_and_diagonal_invariant
     simp only [star_mul]
     linear_combination (star (ψ i) * ψ i) * hunit
 
+
+/-- Finite diagonal sampling commutes with independent local phase
+changes of a pure state: the sampled kernel transforms by the phase
+difference at its two endpoints, while its sampled diagonal remains
+unchanged.
+
+**Assumptions:** a finite complex feature vector, a finite family of
+nonnegative sampling weights, and an independently assigned
+unit-modulus complex phase at every coordinate. No normalization,
+nonvanishing, or strict positivity assumption is imposed. -/
+theorem finiteWeightedSampleComplexPureKernel_localPhase_covariant_and_diagonal_invariant
+    {N : ℕ} (ψ θ : Fin N → ℂ)
+    (w : FiniteNonnegativeWeights N)
+    (hθ : ∀ i, Complex.normSq (θ i) = 1) (i j : Fin N) :
+    (finiteWeightedSampleKernel
+        (finiteComplexPureKernel (fun k => θ k * ψ k)) w i j =
+      star (θ i) * θ j *
+        finiteWeightedSampleKernel (finiteComplexPureKernel ψ) w i j) ∧
+    finiteWeightedSampleKernel
+        (finiteComplexPureKernel (fun k => θ k * ψ k)) w i i =
+      finiteWeightedSampleKernel (finiteComplexPureKernel ψ) w i i := by
+  constructor
+  · unfold finiteWeightedSampleKernel finiteComplexPureKernel
+    simp only [star_mul]
+    ring
+  · unfold finiteWeightedSampleKernel finiteComplexPureKernel
+    simp only [star_mul]
+    have hunit : star (θ i) * θ i = 1 := by
+      calc
+        star (θ i) * θ i =
+            (Complex.normSq (θ i) : ℂ) :=
+          Complex.normSq_eq_conj_mul_self.symm
+        _ = 1 := by exact_mod_cast hθ i
+    linear_combination
+      ((Real.sqrt (w.value i) : ℂ) *
+        (Real.sqrt (w.value i) : ℂ) *
+        (star (ψ i) * ψ i)) * hunit
+
 end CRPCRD.Omnidirectional
