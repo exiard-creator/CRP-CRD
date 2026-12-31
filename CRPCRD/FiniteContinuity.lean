@@ -765,67 +765,6 @@ theorem finiteDensityDerivative_partition_coarse_grained_balance
   rw [hrate, hsymm]
   ring
 
-
-/-- The symmetric-current defect aggregated over a finite partition is
-invisible to every complex block weight exactly when each block has
-zero total symmetric current against the whole partition. This is the
-partition-resolved dual separation criterion; it strengthens the
-single-region criterion by identifying the block-pair aggregate.
-
-**Assumptions:** finite vertex and block-index types, an arbitrary
-complex directed edge current, a finite region exactly covered by
-pairwise disjoint blocks. No Hermiticity, antisymmetry, positivity,
-connectedness, or nonvanishing assumption is required. -/
-theorem finiteComplexPartitionSymmetryDefect_invisible_iff_each_block_zero
-    {n m : ℕ} (J : Fin n → Fin n → ℂ)
-    (S : Finset (Fin n)) (A : Finset (Fin m))
-    (R : Fin m → Finset (Fin n))
-    (hcontained : ∀ a ∈ A, R a ⊆ S)
-    (hcover : ∀ i ∈ S, ∃ a ∈ A, i ∈ R a)
-    (hdisj : ∀ a ∈ A, ∀ b ∈ A, a ≠ b →
-      Disjoint (R a) (R b)) :
-    (∀ c : Fin m → ℂ,
-      (∑ a ∈ A, c a *
-        (∑ b ∈ A, ∑ i ∈ R a, ∑ j ∈ R b,
-          (J i j + J j i))) = 0) ↔
-    ∀ a ∈ A,
-      (∑ i ∈ R a, ∑ j ∈ S, (J i j + J j i)) = 0 := by
-  classical
-  have hunion : A.biUnion R = S := by
-    ext i
-    simp only [Finset.mem_biUnion]
-    constructor
-    · rintro ⟨a, ha, hi⟩
-      exact hcontained a ha hi
-    · intro hi
-      obtain ⟨a, ha, hi⟩ := hcover i hi
-      exact ⟨a, ha, hi⟩
-  have hblock (a : Fin m) :
-      (∑ i ∈ R a, ∑ j ∈ S, (J i j + J j i)) =
-        ∑ b ∈ A, ∑ i ∈ R a, ∑ j ∈ R b,
-          (J i j + J j i) := by
-    have hinner (i : Fin n) :
-        (∑ j ∈ A.biUnion R, (J i j + J j i)) =
-          ∑ b ∈ A, ∑ j ∈ R b, (J i j + J j i) :=
-      Finset.sum_biUnion
-        (fun b hb d hd hbd =>
-          hdisj b (Finset.mem_coe.mp hb) d
-            (Finset.mem_coe.mp hd) hbd)
-    rw [← hunion]
-    simp_rw [hinner]
-    rw [Finset.sum_comm]
-  have hdual :=
-    finiteComplexCoarseGrainedSymmetryDefect_invisible_iff_each_block_zero
-      J S A R
-  constructor
-  · intro hall
-    apply hdual.mp
-    intro c
-    simpa only [hblock] using hall c
-  · intro hzero c
-    have hvanish := (hdual.mpr hzero) c
-    simpa only [hblock] using hvanish
-
 end CRPCRD
 
 
@@ -1216,6 +1155,67 @@ theorem finiteComplexCoarseGrainedSymmetryDefect_invisible_iff_each_block_zero
     apply Finset.sum_eq_zero
     intro a ha
     simp [h a ha]
+
+
+/-- The symmetric-current defect aggregated over a finite partition is
+invisible to every complex block weight exactly when each block has
+zero total symmetric current against the whole partition. This is the
+partition-resolved dual separation criterion; it strengthens the
+single-region criterion by identifying the block-pair aggregate.
+
+**Assumptions:** finite vertex and block-index types, an arbitrary
+complex directed edge current, a finite region exactly covered by
+pairwise disjoint blocks. No Hermiticity, antisymmetry, positivity,
+connectedness, or nonvanishing assumption is required. -/
+theorem finiteComplexPartitionSymmetryDefect_invisible_iff_each_block_zero
+    {n m : ℕ} (J : Fin n → Fin n → ℂ)
+    (S : Finset (Fin n)) (A : Finset (Fin m))
+    (R : Fin m → Finset (Fin n))
+    (hcontained : ∀ a ∈ A, R a ⊆ S)
+    (hcover : ∀ i ∈ S, ∃ a ∈ A, i ∈ R a)
+    (hdisj : ∀ a ∈ A, ∀ b ∈ A, a ≠ b →
+      Disjoint (R a) (R b)) :
+    (∀ c : Fin m → ℂ,
+      (∑ a ∈ A, c a *
+        (∑ b ∈ A, ∑ i ∈ R a, ∑ j ∈ R b,
+          (J i j + J j i))) = 0) ↔
+    ∀ a ∈ A,
+      (∑ i ∈ R a, ∑ j ∈ S, (J i j + J j i)) = 0 := by
+  classical
+  have hunion : A.biUnion R = S := by
+    ext i
+    simp only [Finset.mem_biUnion]
+    constructor
+    · rintro ⟨a, ha, hi⟩
+      exact hcontained a ha hi
+    · intro hi
+      obtain ⟨a, ha, hi⟩ := hcover i hi
+      exact ⟨a, ha, hi⟩
+  have hblock (a : Fin m) :
+      (∑ i ∈ R a, ∑ j ∈ S, (J i j + J j i)) =
+        ∑ b ∈ A, ∑ i ∈ R a, ∑ j ∈ R b,
+          (J i j + J j i) := by
+    have hinner (i : Fin n) :
+        (∑ j ∈ A.biUnion R, (J i j + J j i)) =
+          ∑ b ∈ A, ∑ j ∈ R b, (J i j + J j i) :=
+      Finset.sum_biUnion
+        (fun b hb d hd hbd =>
+          hdisj b (Finset.mem_coe.mp hb) d
+            (Finset.mem_coe.mp hd) hbd)
+    rw [← hunion]
+    simp_rw [hinner]
+    rw [Finset.sum_comm]
+  have hdual :=
+    finiteComplexCoarseGrainedSymmetryDefect_invisible_iff_each_block_zero
+      J S A R
+  constructor
+  · intro hall
+    apply hdual.mp
+    intro c
+    simpa only [hblock] using hall c
+  · intro hzero c
+    have hvanish := (hdual.mpr hzero) c
+    simpa only [hblock] using hvanish
 
 end CRPCRD
 
