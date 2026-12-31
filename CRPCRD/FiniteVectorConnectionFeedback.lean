@@ -548,6 +548,8 @@ theorem finiteVectorConnectionTrajectory_diagonal_damping_energy_step
 
 
 
+
+
 /--
 Finite-dimensional squared-energy estimate for simultaneous initial-state
 and forcing perturbations in a genuinely coupled connection recurrence.
