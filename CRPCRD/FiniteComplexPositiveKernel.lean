@@ -2361,11 +2361,11 @@ theorem finiteWeightedSamplePositiveKernelChain_minor2_zero_iff_of_positive_weig
         (Real.sqrt ((weights.map (fun w => w.value l)).prod) : ℂ) ≠ 0 := by
     apply mul_ne_zero
     · apply mul_ne_zero
-      · exact Complex.ofReal_ne_zero.mpr (ne_of_gt (Real.sqrt_pos.2 hi))
-      · exact Complex.ofReal_ne_zero.mpr (ne_of_gt (Real.sqrt_pos.2 hj))
-    · apply mul_ne_zero
+      · apply mul_ne_zero
+        · exact Complex.ofReal_ne_zero.mpr (ne_of_gt (Real.sqrt_pos.2 hi))
+        · exact Complex.ofReal_ne_zero.mpr (ne_of_gt (Real.sqrt_pos.2 hj))
       · exact Complex.ofReal_ne_zero.mpr (ne_of_gt (Real.sqrt_pos.2 hk))
-      · exact Complex.ofReal_ne_zero.mpr (ne_of_gt (Real.sqrt_pos.2 hl))
+    · exact Complex.ofReal_ne_zero.mpr (ne_of_gt (Real.sqrt_pos.2 hl))
   have hscale :=
     finiteWeightedSamplePositiveKernelChain_minor2_scaling
       K weights i j k l
