@@ -6570,4 +6570,88 @@ theorem finiteDiagonalSchrodingerEvolution_real_time_preserves_phase_synchronize
     simp
   rw [hmag₁, hmag₂]
 
+
+/--
+A finite product of phase-synchronized coherence-profile differences
+has an invariant complex-weighted mixed moment under independent
+real diagonal Schrödinger evolutions. Every factor may use its own
+spectra, four evolution times, and coordinatewise natural exponent.
+The synchronization hypothesis is imposed separately for each
+factor and coordinate, so the theorem composes any finite number of
+the two-profile phase-selection rules into one multiplicative
+invariant.
+
+**Assumptions:** finite factor, polynomial-term, and coordinate
+types; arbitrary coordinatewise natural exponents; arbitrary complex
+weights and amplitude profiles; four arbitrary real spectral profiles
+and four real evolution-time profiles for each factor; and equality
+of the induced relative phase factors for the two coherence pairs
+within each factor-coordinate. No positivity, normalization, or
+spectral nondegeneracy is required.
+-/
+theorem finiteDiagonalSchrodingerEvolution_real_time_preserves_phase_synchronized_complex_weighted_finite_product_mixed_moment
+    {r m n : ℕ}
+    (p : Fin m → Fin r → Fin n → ℕ)
+    (tF tG tU tV : Fin r → ℝ)
+    (eigF eigG eigU eigV : Fin r → Fin n → ℝ)
+    (weight : Fin m → Fin n → ℂ)
+    (f g u v : Fin r → Fin n → ℂ)
+    (hphase : ∀ l i,
+      Complex.exp
+          (star ((tF l : ℂ) * (-Complex.I * (eigF l i : ℂ))) +
+            (tG l : ℂ) * (-Complex.I * (eigG l i : ℂ))) =
+        Complex.exp
+          (star ((tU l : ℂ) * (-Complex.I * (eigU l i : ℂ))) +
+            (tV l : ℂ) * (-Complex.I * (eigV l i : ℂ)))) :
+    (∑ j : Fin m, ∑ i : Fin n, weight j i *
+      ∏ l : Fin r,
+        ‖(star (finiteDiagonalSchrodingerEvolution
+              (tF l : ℂ) (eigF l) (f l) i) *
+            finiteDiagonalSchrodingerEvolution
+              (tG l : ℂ) (eigG l) (g l) i) -
+          (star (finiteDiagonalSchrodingerEvolution
+              (tU l : ℂ) (eigU l) (u l) i) *
+            finiteDiagonalSchrodingerEvolution
+              (tV l : ℂ) (eigV l) (v l) i)‖ ^ (p j l i)) =
+    ∑ j : Fin m, ∑ i : Fin n, weight j i *
+      ∏ l : Fin r,
+        ‖(star (f l i) * g l i) - (star (u l i) * v l i)‖ ^ (p j l i) := by
+  apply Finset.sum_congr rfl
+  intro j hj
+  apply Finset.sum_congr rfl
+  intro i hi
+  congr 1
+  apply Finset.prod_congr rfl
+  intro l hl
+  have hnorm :
+      ‖Complex.exp
+          (star ((tF l : ℂ) *
+              (-Complex.I * (eigF l i : ℂ))) +
+            (tG l : ℂ) *
+              (-Complex.I * (eigG l i : ℂ)))‖ = 1 := by
+    rw [Complex.norm_exp]
+    have hre :
+        (star ((tF l : ℂ) *
+            (-Complex.I * (eigF l i : ℂ))) +
+          (tG l : ℂ) *
+            (-Complex.I * (eigG l i : ℂ))).re = 0 := by
+      simp
+    rw [hre]
+    norm_num
+  have hmag :
+      ‖(star (finiteDiagonalSchrodingerEvolution
+            (tF l : ℂ) (eigF l) (f l) i) *
+          finiteDiagonalSchrodingerEvolution
+            (tG l : ℂ) (eigG l) (g l) i) -
+        (star (finiteDiagonalSchrodingerEvolution
+            (tU l : ℂ) (eigU l) (u l) i) *
+          finiteDiagonalSchrodingerEvolution
+            (tV l : ℂ) (eigV l) (v l) i)‖ =
+      ‖(star (f l i) * g l i) - (star (u l i) * v l i)‖ := by
+    rw [finiteDiagonalSchrodingerEvolution_real_time_pointwise_relative_phase_transport,
+      finiteDiagonalSchrodingerEvolution_real_time_pointwise_relative_phase_transport,
+      ← hphase l i, ← mul_sub, norm_mul, hnorm]
+    simp
+  rw [hmag]
+
 end CRPCRD.Omnidirectional
