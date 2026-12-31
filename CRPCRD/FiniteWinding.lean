@@ -988,4 +988,48 @@ theorem finiteCovariantCirculationFrom_perturbation_response_abs_bound_by_local_
   rw [finiteCovariantCirculationFrom_perturbation_response_eq_sum_local_defect]
   exact Finset.abs_sum_le_sum_abs _ _
 
+
+/-- The absolute circulation response is bounded directly by the
+separate magnitudes of the phase-gradient perturbation and the
+connection perturbation on each edge. Unlike the local-defect bound,
+this estimate does not rely on cancellation between those two
+channels.
+
+**Assumptions:** arbitrary real constants and phase, connection, and
+perturbation profiles on an arbitrary finite interval. No sign,
+nonzero-mass, periodicity, or endpoint-balance assumption is required. -/
+theorem finiteCovariantCirculationFrom_perturbation_response_componentwise_abs_bound
+    (hbar mass : ℝ) (θ A δ B : ℕ → ℝ)
+    (start length : ℕ) :
+    |finiteCovariantCirculationFrom hbar mass
+        (fun i => θ i + δ i)
+        (fun i => A i + B i) start length -
+      finiteCovariantCirculationFrom hbar mass θ A start length| ≤
+    ∑ i ∈ Finset.range length,
+      (|hbar / mass| *
+          |δ (start + i + 1) - δ (start + i)| +
+        |B (start + i)|) := by
+  calc
+    |finiteCovariantCirculationFrom hbar mass
+          (fun i => θ i + δ i)
+          (fun i => A i + B i) start length -
+        finiteCovariantCirculationFrom hbar mass θ A start length| ≤
+      ∑ i ∈ Finset.range length,
+        |(hbar / mass) *
+          (δ (start + i + 1) - δ (start + i)) - B (start + i)| :=
+      finiteCovariantCirculationFrom_perturbation_response_abs_bound_by_local_defects
+        hbar mass θ A δ B start length
+    _ ≤
+      ∑ i ∈ Finset.range length,
+        (|hbar / mass| *
+            |δ (start + i + 1) - δ (start + i)| +
+          |B (start + i)|) := by
+      apply Finset.sum_le_sum
+      intro i hi
+      simpa [abs_mul] using
+        (abs_sub_le
+          ((hbar / mass) *
+            (δ (start + i + 1) - δ (start + i)))
+          (B (start + i)))
+
 end CRPCRD
