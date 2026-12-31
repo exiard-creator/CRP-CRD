@@ -1356,4 +1356,52 @@ theorem finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normal
         discretePathHolonomy A₀ start vertices)
   simpa [factor] using (Finset.prod_union_inter (s₁ := left) (s₂ := right) (f := factor))
 
+
+/-- Background-normalized holonomy aggregation over a finite family of
+possibly overlapping channel blocks is invariant under a bijective
+relabeling of the channel type, provided every block and every
+channel-dependent datum is transported along the same equivalence.
+Unlike a union-based statement, this preserves each block incidence
+and therefore retains overlap multiplicities.
+
+**Assumptions:** a finite channel type with decidable equality, an
+equivalence of channel types, an arbitrary finite family of finite
+channel blocks, a common finite path and background connection, and
+arbitrary real channel parameters and edge cochains. -/
+theorem finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normalized_reindex
+    {V ι : Type*} [DecidableEq ι]
+    (A₀ : DiscreteConnection V)
+    (damping returned : ι → DiscreteConnection V)
+    (Φ : DiscreteGaugeParameter V)
+    (start : V) (vertices : List V)
+    (τ η coupling : ι → ℝ)
+    (e : ι ≃ ι) (blocks : Finset (Finset ι)) :
+    (∏ b ∈ blocks,
+      ∏ k ∈ b,
+        (discretePathHolonomy
+          (finiteAffineConnection A₀
+            (finiteHolonomyFeedbackVelocity (η k) (coupling k)
+              (damping k) (returned k) Φ) (τ k))
+          start vertices /
+          discretePathHolonomy A₀ start vertices)) =
+    (∏ b ∈ blocks.map (Finset.map e.toEmbedding),
+      ∏ k ∈ b,
+        (discretePathHolonomy
+          (finiteAffineConnection A₀
+            (finiteHolonomyFeedbackVelocity
+              (η (e.symm k)) (coupling (e.symm k))
+              (damping (e.symm k)) (returned (e.symm k)) Φ)
+            (τ (e.symm k)))
+          start vertices /
+          discretePathHolonomy A₀ start vertices)) := by
+  classical
+  rw [Finset.prod_map]
+  apply Finset.prod_congr rfl
+  intro b hb
+  rw [Finset.prod_map]
+  apply Finset.prod_congr rfl
+  intro k hk
+  simp
+
+
 end CRPCRD.Omnidirectional
