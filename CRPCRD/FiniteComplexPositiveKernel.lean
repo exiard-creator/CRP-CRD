@@ -2259,30 +2259,26 @@ theorem finiteWeightedSamplePositiveKernelChain_entry_normSq_eq_cumulative_produ
         (weights.map (fun w => w.value j)).prod *
           ‖K.kernel i j‖ ^ 2 := by
   rw [finiteWeightedSamplePositiveKernelChain_kernel_eq_product_sample]
-  let pi : ℝ := (weights.map (fun w => w.value i)).prod
-  let pj : ℝ := (weights.map (fun w => w.value j)).prod
+  set pi : ℝ := (weights.map (fun w => w.value i)).prod with hpi_def
+  set pj : ℝ := (weights.map (fun w => w.value j)).prod with hpj_def
   have hpi : 0 ≤ pi := by
-    dsimp [pi]
-    induction weights with
-    | nil => simp
-    | cons w ws ih =>
-        simp only [List.map_cons, List.prod_cons]
-        exact mul_nonneg (w.nonneg i) ih
+    rw [hpi_def]
+    apply List.prod_nonneg
+    intro x hx
+    obtain ⟨w, -, rfl⟩ := List.mem_map.mp hx
+    exact w.nonneg i
   have hpj : 0 ≤ pj := by
-    dsimp [pj]
-    induction weights with
-    | nil => simp
-    | cons w ws ih =>
-        simp only [List.map_cons, List.prod_cons]
-        exact mul_nonneg (w.nonneg j) ih
-  have hsi : Real.sqrt pi * Real.sqrt pi = pi :=
-    Real.sq_sqrt hpi
-  have hsj : Real.sqrt pj * Real.sqrt pj = pj :=
-    Real.sq_sqrt hpj
-  simp only [finiteWeightedSampleKernel, norm_mul, Complex.norm_ofReal]
-  rw [show Real.sqrt pi * Real.sqrt pi = pi from hsi,
-      show Real.sqrt pj * Real.sqrt pj = pj from hsj]
-  dsimp [pi, pj]
-  ring
-
+    rw [hpj_def]
+    apply List.prod_nonneg
+    intro x hx
+    obtain ⟨w, -, rfl⟩ := List.mem_map.mp hx
+    exact w.nonneg j
+  simp only [finiteWeightedSampleKernel, norm_mul, Complex.norm_real, Real.norm_eq_abs,
+    abs_of_nonneg (Real.sqrt_nonneg _)]
+  rw [← hpi_def, ← hpj_def]
+  have hfactor :
+      (Real.sqrt pi * ‖K.kernel i j‖ * Real.sqrt pj) ^ 2 =
+        Real.sqrt pi ^ 2 * Real.sqrt pj ^ 2 * ‖K.kernel i j‖ ^ 2 := by
+    ring
+  rw [hfactor, Real.sq_sqrt hpi, Real.sq_sqrt hpj]
 end CRPCRD.Omnidirectional
