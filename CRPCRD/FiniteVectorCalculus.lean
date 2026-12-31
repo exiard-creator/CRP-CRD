@@ -422,6 +422,58 @@ theorem finiteVectorDivergenceGeneral_finiteCurlGeneral_field_perturbation_stabi
 
 
 /--
+The uniform two-field perturbation estimate for the finite
+divergence-curl residual is equivalent to the three separate
+operator-norm bounds on its pairwise commutators. Necessity follows
+by activating one field component at a time, so the three constants
+are sharp and cannot be replaced by a bound that hides cancellation
+between different components.
+
+**Assumptions:** a real normed vector space, three real-linear
+difference operators, and three nonnegative real constants. No
+commutativity or finite-dimensionality assumption is required.
+-/
+theorem finiteVectorDivergenceGeneral_finiteCurlGeneral_field_perturbation_stability_iff_commutator_bounds
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (D : FiniteLinearDifferenceTriple V)
+    (Cxy Cyz Czx : ℝ)
+    (hCxy : 0 ≤ Cxy) (hCyz : 0 ≤ Cyz) (hCzx : 0 ≤ Czx) :
+    (∀ F G : V × V × V,
+      ‖finiteVectorDivergenceGeneral D (finiteCurlGeneral D F) -
+        finiteVectorDivergenceGeneral D (finiteCurlGeneral D G)‖ ≤
+        Cxy * ‖F.2.2 - G.2.2‖ +
+          Cyz * ‖F.1 - G.1‖ +
+          Czx * ‖F.2.1 - G.2.1‖) ↔
+      (∀ v : V,
+        ‖D.dx (D.dy v) - D.dy (D.dx v)‖ ≤ Cxy * ‖v‖) ∧
+      (∀ v : V,
+        ‖D.dy (D.dz v) - D.dz (D.dy v)‖ ≤ Cyz * ‖v‖) ∧
+      (∀ v : V,
+        ‖D.dz (D.dx v) - D.dx (D.dz v)‖ ≤ Czx * ‖v‖) := by
+  constructor
+  · intro h
+    refine ⟨?_, ?_, ?_⟩
+    · intro v
+      have hv := h (0, 0, v) (0, 0, 0)
+      simpa [finiteVectorDivergenceGeneral_finiteCurlGeneral_commutator_defect]
+        using hv
+    · intro v
+      have hv := h (v, 0, 0) (0, 0, 0)
+      simpa [finiteVectorDivergenceGeneral_finiteCurlGeneral_commutator_defect]
+        using hv
+    · intro v
+      have hv := h (0, v, 0) (0, 0, 0)
+      simpa [finiteVectorDivergenceGeneral_finiteCurlGeneral_commutator_defect]
+        using hv
+  · rintro ⟨hxy, hyz, hzx⟩ F G
+    exact
+      finiteVectorDivergenceGeneral_finiteCurlGeneral_field_perturbation_stability
+        D Cxy Cyz Czx hCxy hCyz hCzx hxy hyz hzx F G
+
+
+
+
+/--
 The squared norm of the finite divergence-curl residual is bounded
 by three times the sum of the squared norms of the three
 componentwise commutator defects. This is a quadratic stability
