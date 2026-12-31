@@ -429,8 +429,13 @@ theorem spinorReferenceIntensityAt_integer_turn_parity_formula
       0 + (n : ℝ) * (2 * Real.pi) by ring]
   rw [halfAngleLift_integer_turn_parity]
   simp only [halfAngleLift_zero, one_smul]
-  simp [spinorNormSq, spinorRealPairing, Complex.add_re,
-    Complex.add_im, Complex.ofReal_mul] <;> ring
+  have hs : ((-1 : ℝ) ^ n) ^ 2 = 1 := by
+    rw [← pow_mul, mul_comm, pow_mul]
+    norm_num
+  simp only [spinorNormSq, spinorRealPairing, Prod.smul_fst,
+    Prod.smul_snd, Complex.real_smul, Complex.add_re, Complex.add_im,
+    Complex.mul_re, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im]
+  nlinarith [hs]
 
 
 end
