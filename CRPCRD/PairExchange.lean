@@ -1391,4 +1391,36 @@ theorem pairExchangeFlow_finite_rate_time_schedule_weighted_sum
         pairExchangeFlow_finite_rate_time_schedule_smul, ih]
 
 
+
+/-- Every finite heterogeneous rate-time schedule preserves the
+complete pairwise complex pairing data of the real pair plane: both
+the Euclidean inner product (the real component) and the oriented
+area (the imaginary component) are invariant simultaneously. Thus
+the schedule preserves the full sesquilinear pairing encoded by an
+ordered pair of real states, not only its norm or one scalar
+geometric observable.
+
+**Assumptions:** an arbitrary finite list of real rate-time pairs
+and arbitrary real pair states. Rates and elapsed times may be zero,
+negative, or vary independently; no normalization or
+nondegeneracy condition is imposed. -/
+theorem pairExchangeFlow_finite_rate_time_schedule_complex_pairing_invariant
+    (schedule : List (ℝ × ℝ)) (x y : RealPair) :
+    (let fx := schedule.foldr
+      (fun p state => pairExchangeFlow p.1 p.2 state) x
+     let fy := schedule.foldr
+      (fun p state => pairExchangeFlow p.1 p.2 state) y
+     fx.1 * fy.1 + fx.2 * fy.2 = x.1 * y.1 + x.2 * y.2) ∧
+    (let fx := schedule.foldr
+      (fun p state => pairExchangeFlow p.1 p.2 state) x
+     let fy := schedule.foldr
+      (fun p state => pairExchangeFlow p.1 p.2 state) y
+     fx.1 * fy.2 - fx.2 * fy.1 = x.1 * y.2 - x.2 * y.1) := by
+  constructor
+  · exact pairExchangeFlow_finite_rate_time_schedule_innerProduct_invariant
+      schedule x y
+  · exact pairExchangeFlow_finite_rate_time_schedule_orientedArea_invariant
+      schedule x y
+
+
 end CRPCRD
