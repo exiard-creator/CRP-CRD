@@ -1125,4 +1125,45 @@ theorem finiteHolonomyFeedback_fullyVarying_channel_product_overlapping_block_ag
       push_cast
       ring
 
+
+/-- Dividing each channel holonomy by the common background holonomy
+removes the repeated background contribution exactly: the product of
+the normalized channel factors is the exponential of the total
+feedback phase, independently of the number of channels.
+
+**Assumptions:** a finite channel type, a common closed finite path,
+a common initial connection and temporal-gauge potential, and
+arbitrary real channel parameters and edge cochains. The background
+holonomy is nonzero because it is an exponential; no positivity or
+channelwise nonvanishing assumptions are needed. -/
+theorem finiteHolonomyFeedback_fullyVarying_channel_product_background_normalized
+    {V ι : Type*} [DecidableEq ι]
+    (A₀ : DiscreteConnection V)
+    (damping returned : ι → DiscreteConnection V)
+    (Φ : DiscreteGaugeParameter V)
+    (start : V) (vertices : List V)
+    (τ η coupling : ι → ℝ)
+    (s : Finset ι)
+    (hclosed : discretePathEndpoint start vertices = start) :
+    (∏ k ∈ s,
+      (discretePathHolonomy
+        (finiteAffineConnection A₀
+          (finiteHolonomyFeedbackVelocity (η k) (coupling k)
+            (damping k) (returned k) Φ) (τ k))
+        start vertices /
+        discretePathHolonomy A₀ start vertices)) =
+      Complex.exp
+        (Complex.I *
+          (((∑ k ∈ s,
+            τ k *
+              (-η k * discretePathIntegral (damping k) start vertices +
+                coupling k * discretePathIntegral (returned k) start vertices)) : ℝ) : ℂ)) := by
+  classical
+  have hbase : discretePathHolonomy A₀ start vertices ≠ 0 := by
+    simp [discretePathHolonomy]
+  rw [Finset.prod_div_distrib, Finset.prod_const, 
+    finiteHolonomyFeedback_fullyVarying_channel_product
+      A₀ damping returned Φ start vertices τ η coupling s hclosed]
+  field_simp [hbase]
+
 end CRPCRD.Omnidirectional
