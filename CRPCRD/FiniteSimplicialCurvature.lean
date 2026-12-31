@@ -708,4 +708,48 @@ theorem discreteFanCurvature_two_stage_pullback_gauge_comp
           ((xs.map p).map q) :=
       discreteFanCurvature_pullback_comp p q A anchor xs
 
+
+/-- Boundary subdivision defects are linear under real linear
+combinations of arbitrary edge cochains. The change in fan curvature
+caused by inserting a boundary vertex is the same linear combination
+of the two inserted-triangle curvatures. This compatibility law
+combines finite fan linearity with the local subdivision identity.
+
+**Assumptions:** an arbitrary vertex type, two arbitrary real edge
+cochains, two real coefficients, an anchor, finite prefix and suffix
+lists, and three boundary vertices. No antisymmetry, injectivity,
+surjectivity, or geometric nondegeneracy assumption is required. -/
+theorem discreteFanCurvature_linear_combination_boundary_subdivision_defect
+    {V : Type*} (A B : DiscreteConnection V)
+    (α β : ℝ) (anchor : V) (xs : List V)
+    (u w v : V) (ys : List V) :
+    discreteFanCurvature
+        (fun x y => α * A x y + β * B x y)
+        anchor (xs ++ [u, w, v] ++ ys) =
+      α * discreteFanCurvature A anchor (xs ++ [u, v] ++ ys) +
+        β * discreteFanCurvature B anchor (xs ++ [u, v] ++ ys) +
+        (α * discreteTriangleCurvature A u w v +
+          β * discreteTriangleCurvature B u w v) := by
+  calc
+    discreteFanCurvature
+        (fun x y => α * A x y + β * B x y)
+        anchor (xs ++ [u, w, v] ++ ys) =
+      α * discreteFanCurvature A anchor (xs ++ [u, w, v] ++ ys) +
+        β * discreteFanCurvature B anchor (xs ++ [u, w, v] ++ ys) :=
+      discreteFanCurvature_linear_combination A B α β anchor
+        (xs ++ [u, w, v] ++ ys)
+    _ =
+      α * (discreteFanCurvature A anchor (xs ++ [u, v] ++ ys) +
+        discreteTriangleCurvature A u w v) +
+      β * (discreteFanCurvature B anchor (xs ++ [u, v] ++ ys) +
+        discreteTriangleCurvature B u w v) := by
+          rw [discreteFanCurvature_boundary_subdivision_defect_without_antisymmetry]
+          rw [discreteFanCurvature_boundary_subdivision_defect_without_antisymmetry]
+    _ =
+      α * discreteFanCurvature A anchor (xs ++ [u, v] ++ ys) +
+        β * discreteFanCurvature B anchor (xs ++ [u, v] ++ ys) +
+        (α * discreteTriangleCurvature A u w v +
+          β * discreteTriangleCurvature B u w v) := by
+          ring
+
 end CRPCRD.Omnidirectional
