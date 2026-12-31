@@ -7299,6 +7299,9 @@ theorem finiteWeightedGraphP123Laplacian_strong_minimum_principle
         finiteWeightedGraphP123LaplacianAction G (-x) v =
           -finiteWeightedGraphP123LaplacianAction G x v := by
       simp [finiteWeightedGraphP123LaplacianAction]
+      simp only [← Finset.sum_neg_distrib]
+      apply Finset.sum_congr rfl
+      intro y _
       ring
     rw [hneg, h]
     ring
@@ -7307,6 +7310,7 @@ theorem finiteWeightedGraphP123Laplacian_strong_minimum_principle
       G (-x) i hnegmax hnegharmonic
   intro j hj
   have h := hconstant j hj
+  simp only [Pi.neg_apply] at h
   linarith
 
 
