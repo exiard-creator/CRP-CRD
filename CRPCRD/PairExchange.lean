@@ -800,4 +800,64 @@ theorem pairExchangeFlow_finite_rate_time_schedule_orientedArea_invariant
     1 (schedule.map (fun p : ℝ × ℝ => p.1 * p.2)).sum x y
 
 
+
+/-- The reversed finite rate-time schedule with each elapsed time
+negated cancels the original schedule when applied first. Combined
+with the corresponding forward cancellation law, this gives an
+explicit two-sided inverse schedule even when every stage has its
+own independently chosen angular rate and elapsed time.
+
+**Assumptions:** an arbitrary finite list of real angular-rate/time
+pairs and an arbitrary initial vector in the real pair plane. Rates
+and times may be zero, negative, or vary independently; no
+normalization or nonzero condition is required. -/
+theorem pairExchangeFlow_finite_rate_time_schedule_inverse_right
+    (schedule : List (ℝ × ℝ)) (x : RealPair) :
+    schedule.foldr
+        (fun p state => pairExchangeFlow p.1 p.2 state)
+        ((schedule.reverse.map
+          (fun p : ℝ × ℝ => (p.1, -p.2))).foldr
+          (fun p state => pairExchangeFlow p.1 p.2 state) x) = x := by
+  rw [pairExchangeFlow_finite_rate_time_schedule,
+    pairExchangeFlow_finite_rate_time_schedule]
+  have hneg :
+      (schedule.map
+        (fun p : ℝ × ℝ => p.1 * (-p.2))).sum =
+        - (schedule.map
+          (fun p : ℝ × ℝ => p.1 * p.2)).sum := by
+    induction schedule with
+    | nil => simp
+    | cons p rest ih =>
+        simp only [List.map_cons, List.sum_cons]
+        rw [ih]
+        ring
+  have hsum :
+      (schedule.reverse.map
+        (fun p : ℝ × ℝ => p.1 * (-p.2))).sum =
+        - (schedule.map
+          (fun p : ℝ × ℝ => p.1 * p.2)).sum := by
+    rw [List.map_reverse, List.sum_reverse]
+    exact hneg
+  rw [hsum]
+  have hcancel :
+      pairExchangeFlow 1
+          ((schedule.map
+            (fun p : ℝ × ℝ => p.1 * p.2)).sum)
+          (pairExchangeFlow 1
+            (- (schedule.map
+              (fun p : ℝ × ℝ => p.1 * p.2)).sum) x) = x := by
+    have h := pairExchangeFlow_compose_as_single_phase
+      1 1
+      ((schedule.map
+        (fun p : ℝ × ℝ => p.1 * p.2)).sum)
+      (- (schedule.map
+        (fun p : ℝ × ℝ => p.1 * p.2)).sum) x
+    rw [show 1 *
+        (schedule.map (fun p : ℝ × ℝ => p.1 * p.2)).sum +
+        1 * (- (schedule.map
+          (fun p : ℝ × ℝ => p.1 * p.2)).sum) = 0 by ring] at h
+    simpa [pairExchangeFlow, pairRotation] using h
+  exact hcancel
+
+
 end CRPCRD
