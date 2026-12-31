@@ -249,6 +249,24 @@ theorem quadraticNode_branch_separation_sq
   rw [quadraticNode_branch_separation]
   nlinarith [Real.sq_sqrt (le_of_lt ht)]
 
+/-- The squared separation of the two regular nodal branches has
+an exact finite secant response: between any two distinct positive
+control parameters, its change per unit parameter change is exactly
+four. This makes the linear growth law independent of the chosen
+pair of parameter values.
+
+**Assumptions:** two distinct positive control parameters in the
+finite quadratic-node normal form. -/
+theorem quadraticNode_branch_separation_sq_secant_constant
+    {s t : ℝ} (hs : 0 < s) (ht : 0 < t) (hst : s ≠ t) :
+    ((Real.sqrt t - (-Real.sqrt t)) ^ 2 -
+      (Real.sqrt s - (-Real.sqrt s)) ^ 2) / (t - s) = 4 := by
+  rw [quadraticNode_branch_separation_sq t ht,
+    quadraticNode_branch_separation_sq s hs]
+  field_simp [sub_ne_zero.mpr (Ne.symm hst)]
+  <escape>ring</escape>
+
+
 /-- On either regular branch, the absolute transverse Jacobian
 equals twice the square-root scale. -/
 theorem quadraticNode_branch_jacobian_abs
