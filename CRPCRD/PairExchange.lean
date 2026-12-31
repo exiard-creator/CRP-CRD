@@ -838,7 +838,15 @@ theorem pairExchangeFlow_finite_rate_time_schedule_inverse_right
           (fun p : ℝ × ℝ => p.1 * p.2)).sum := by
     rw [List.map_reverse, List.sum_reverse]
     exact hneg
-  rw [hsum]
+  have hmap :
+      (List.map (fun p : ℝ × ℝ => p.1 * p.2)
+        (List.map (fun p : ℝ × ℝ => (p.1, -p.2))
+          schedule.reverse)).sum =
+        - (schedule.map
+          (fun p : ℝ × ℝ => p.1 * p.2)).sum := by
+    rw [List.map_map]
+    exact hsum
+  rw [hmap]
   have hcancel :
       pairExchangeFlow 1
           ((schedule.map
