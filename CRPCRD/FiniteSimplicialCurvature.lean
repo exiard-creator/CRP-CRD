@@ -586,4 +586,43 @@ theorem discreteFanCurvature_exactConnection_zero
   simpa [hzero] using h
 
 
+/-- Pullback and a pulled-back vertex gauge preserve the local
+curvature defect created by subdividing a boundary edge. Thus the
+refinement defect is computed entirely in the target connection:
+it is the curvature of the image triangle, independently of the
+source vertices or the chosen gauge potential.
+
+**Assumptions:** arbitrary source and target vertex types, a vertex
+map, a real edge connection and vertex gauge potential on the target,
+an anchor, finite prefix and suffix lists, and three boundary
+vertices. No antisymmetry, injectivity, surjectivity, or geometric
+nondegeneracy assumption is required. -/
+theorem discreteFanCurvature_subdivision_defect_pullback_gauge_covariant
+    {M Q : Type*} (q : M → Q)
+    (A : DiscreteConnection Q) (χ : Q → ℝ)
+    (anchor : M) (xs : List M) (u w v : M) (ys : List M) :
+    discreteFanCurvature
+        (fun x y =>
+          discretePullbackConnection q A x y + χ (q y) - χ (q x))
+        anchor (xs ++ [u, w, v] ++ ys) =
+      discreteFanCurvature A (q anchor)
+          (xs.map q ++ [q u, q v] ++ ys.map q) +
+        discreteTriangleCurvature A (q u) (q w) (q v) := by
+  calc
+    discreteFanCurvature
+        (fun x y =>
+          discretePullbackConnection q A x y + χ (q y) - χ (q x))
+        anchor (xs ++ [u, w, v] ++ ys) =
+      discreteFanCurvature A (q anchor)
+        ((xs ++ [u, w, v] ++ ys).map q) :=
+      discreteFanCurvature_pullback_gauge_covariant
+        q A χ anchor (xs ++ [u, w, v] ++ ys)
+    _ = discreteFanCurvature A (q anchor)
+          (xs.map q ++ [q u, q v] ++ ys.map q) +
+        discreteTriangleCurvature A (q u) (q w) (q v) := by
+      simpa only [List.map_append, List.map_cons, List.map_nil] using
+        (discreteFanCurvature_boundary_subdivision_defect_without_antisymmetry
+          A (q anchor) (xs.map q) (q u) (q w) (q v) (ys.map q))
+
+
 end CRPCRD.Omnidirectional
