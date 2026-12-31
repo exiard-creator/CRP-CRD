@@ -1252,4 +1252,31 @@ theorem pairExchangeFlow_finite_rate_time_schedule_max_displacement_iff_zero_sta
       · rw [hcos]; ring
 
 
+/-- The displacement of a state under a finite heterogeneous
+rate-time schedule has an exact bilinear decomposition against any
+probe state. Its component parallel to the initial state is governed
+by the cosine defect, while the oriented transverse component is
+governed by the sine of the accumulated phase.
+
+**Assumptions:** an arbitrary finite list of real rate-time pairs
+and arbitrary initial and probe real pairs. Rates and times may be
+zero, negative, or vary independently; no normalization or
+nondegeneracy assumption is imposed. -/
+theorem pairExchangeFlow_finite_rate_time_schedule_displacement_bilinear_decomposition
+    (schedule : List (ℝ × ℝ)) (x y : RealPair) :
+    (((schedule.foldr
+          (fun p state => pairExchangeFlow p.1 p.2 state) x).1 - x.1) * y.1 +
+      ((schedule.foldr
+          (fun p state => pairExchangeFlow p.1 p.2 state) x).2 - x.2) * y.2) =
+      (Real.cos (schedule.map
+          (fun p : ℝ × ℝ => p.1 * p.2)).sum - 1) *
+          (x.1 * y.1 + x.2 * y.2) +
+        Real.sin (schedule.map
+          (fun p : ℝ × ℝ => p.1 * p.2)).sum *
+          (x.1 * y.2 - x.2 * y.1) := by
+  rw [pairExchangeFlow_finite_rate_time_schedule]
+  simp only [pairExchangeFlow, pairRotation, one_mul]
+  ring
+
+
 end CRPCRD
