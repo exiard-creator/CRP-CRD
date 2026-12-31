@@ -919,18 +919,18 @@ theorem pairExchangeFlow_finite_rate_time_schedule_inverse
             (fun p : ℝ × ℝ => p.1 * p.2)).sum)
           (pairExchangeFlow 1
             (schedule.map
-              (fun p : ℝ × ℝ => p.1 * p.2).sum x)) = x := by
+              (fun p : ℝ × ℝ => p.1 * p.2)).sum x) = x := by
     have h := pairExchangeFlow_compose_as_single_phase
       1 1
       (- (schedule.map
         (fun p : ℝ × ℝ => p.1 * p.2)).sum)
       (schedule.map
-        (fun p : ℝ × ℝ => p.1 * p.2).sum) x
+        (fun p : ℝ × ℝ => p.1 * p.2)).sum x
     rw [show 1 *
         (- (schedule.map
           (fun p : ℝ × ℝ => p.1 * p.2)).sum) +
         1 * (schedule.map
-          (fun p : ℝ × ℝ => p.1 * p.2).sum) = 0 by ring] at h
+          (fun p : ℝ × ℝ => p.1 * p.2)).sum = 0 by ring] at h
     simpa [pairExchangeFlow, pairRotation] using h
   exact hcancel
 
