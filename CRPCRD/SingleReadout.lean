@@ -667,11 +667,12 @@ theorem realScalarLinearMap_visibleProjection_finite_fold_absorption
 
 
 /--
-Applying any finite sequence of visible-direction projections with a
-common scalar readout before a fixed invisible-kernel projection does
-not change the final invisible component. Each visible projection
-preserves the readout, so the final kernel projection removes the
-entire visible contribution independently of the preceding schedule.
+After any finite sequence of visible-direction projections with a
+common scalar readout, the invisible-kernel projection along a fixed
+direction is the folded visible output minus the component in that
+fixed direction determined by the original readout. The finite visible
+fold preserves the scalar readout, which determines exactly the
+subtracted component.
 
 **Assumptions:** a real vector space, one real-linear scalar readout,
 a finite list of directions and a final direction, each with nonzero
@@ -687,18 +688,38 @@ theorem realScalarLinearMap_kernelProjection_after_finite_visible_fold
           (fun w e =>
             realScalarLinearMap_visibleProjection B e.1 e.2 w)
           v ds) =
-      realScalarLinearMap_kernelProjection B d.1 d.2 v := by
-  have hreadout (e : {x : V // B x ≠ 0}) (w : V) :
-      B (realScalarLinearMap_visibleProjection B e.1 e.2 w) = B w := by
-    simp only [realScalarLinearMap_visibleProjection, map_smul, smul_eq_mul]
-    exact div_mul_cancel₀ (B w) e.2
-  induction ds generalizing v with
-  | nil =>
-      rfl
-  | cons e es ih =>
-      simp only [List.foldl_cons]
-      rw [ih]
-      simp [realScalarLinearMap_kernelProjection,
-        realScalarLinearMap_visibleProjection, hreadout]
+      List.foldl
+          (fun w e =>
+            realScalarLinearMap_visibleProjection B e.1 e.2 w)
+          v ds - (B v / B d.1) • d.1 := by
+  have hreadout_fold :
+      ∀ (es : List {x : V // B x ≠ 0}) (w : V),
+        B (List.foldl
+          (fun z e =>
+            realScalarLinearMap_visibleProjection B e.1 e.2 z)
+          w es) = B w := by
+    intro es
+    induction es with
+    | nil =>
+        intro w
+        rfl
+    | cons e es ih =>
+        intro w
+        simp only [List.foldl_cons]
+        exact ih (realScalarLinearMap_visibleProjection B e.1 e.2 w)
+  change
+    List.foldl
+        (fun w e =>
+          realScalarLinearMap_visibleProjection B e.1 e.2 w)
+        v ds -
+      (B (List.foldl
+        (fun w e =>
+          realScalarLinearMap_visibleProjection B e.1 e.2 w)
+        v ds) / B d.1) • d.1 =
+    List.foldl
+        (fun w e =>
+          realScalarLinearMap_visibleProjection B e.1 e.2 w)
+        v ds - (B v / B d.1) • d.1
+  rw [hreadout_fold]
 
 end CRPCRD.Omnidirectional
