@@ -408,6 +408,31 @@ theorem spinorReferenceIntensityAt_two_turn_return
   spinorReferenceIntensityAt_four_pi J r ψ
 
 
+/-- The coherent reference intensity after any finite number of
+physical 2π frame turns has an exact parity-weighted interference
+formula. The reference and signal populations remain unchanged;
+only the real cross term is multiplied by the spinor's integer-turn
+parity.
+
+**Assumptions:** a real-linear complex structure on the finite
+two-component spinor space with square equal to minus the identity,
+a natural number of physical frame turns, and arbitrary reference
+and signal spinors. No normalization or nonzero-pairing condition
+is imposed. -/
+theorem spinorReferenceIntensityAt_integer_turn_parity_formula
+    (J : SpinorComplexStructure) (n : ℕ) (r ψ : Spinor2) :
+    spinorReferenceIntensityAt J ((n : ℝ) * (2 * Real.pi)) r ψ =
+      spinorNormSq r + spinorNormSq ψ +
+        2 * ((-1 : ℝ) ^ n) * spinorRealPairing r ψ := by
+  rw [spinorReferenceIntensityAt]
+  rw [show (n : ℝ) * (2 * Real.pi) =
+      0 + (n : ℝ) * (2 * Real.pi) by ring]
+  rw [halfAngleLift_integer_turn_parity]
+  simp only [halfAngleLift_zero, one_smul]
+  simp [spinorNormSq, spinorRealPairing, Complex.add_re,
+    Complex.add_im, Complex.ofReal_mul] <;> ring
+
+
 end
 
 end CRPCRD.Omnidirectional
