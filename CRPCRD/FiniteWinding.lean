@@ -764,4 +764,49 @@ theorem finiteCovariantCirculationFrom_perturbation_strict_increase_iff_exists_p
       simpa using hlt
     linarith
 
+
+
+/-- Strict increase of the perturbed covariant circulation on every
+nonempty finite interval is equivalent to strict positivity of every
+local phase/connection imbalance. The forward implication tests
+single-edge intervals; the converse uses positivity of a finite sum.
+
+**Assumptions:** arbitrary real constants and phase, connection, and
+perturbation profiles on the natural-number path. The interval length
+is required to be positive. No nonzero-mass, sign, periodicity, or
+endpoint-balance assumption is imposed. -/
+theorem finiteCovariantCirculationFrom_strictly_increasing_all_nonempty_intervals_iff_pointwise_positive
+    (hbar mass : ℝ) (θ A δ B : ℕ → ℝ) :
+    (∀ start length, 0 < length →
+      finiteCovariantCirculationFrom hbar mass
+          (fun i => θ i + δ i)
+          (fun i => A i + B i) start length >
+        finiteCovariantCirculationFrom hbar mass θ A start length) ↔
+      (∀ i, 0 <
+        (hbar / mass) * (δ (i + 1) - δ i) - B i) := by
+  constructor
+  · intro hglobal i
+    have hstep := hglobal i 1 (by omega)
+    have hsum :
+        0 < ∑ j ∈ Finset.range 1,
+          ((hbar / mass) *
+            (δ (i + j + 1) - δ (i + j)) - B (i + j)) := by
+      rw [← finiteCovariantCirculationFrom_perturbation_response_eq_sum_local_defect]
+      exact sub_pos.mpr hstep
+    simpa using hsum
+  · intro hpoint start length hlength
+    have hsum :
+        0 < ∑ i ∈ Finset.range length,
+          ((hbar / mass) *
+            (δ (start + i + 1) - δ (start + i)) - B (start + i)) := by
+      apply Finset.sum_pos
+      · intro i hi
+        exact hpoint (start + i)
+      · exact ⟨0, Finset.mem_range.mpr hlength⟩
+    have hresponse :=
+      finiteCovariantCirculationFrom_perturbation_response_eq_sum_local_defect
+        hbar mass θ A δ B start length
+    linarith
+
+
 end CRPCRD
