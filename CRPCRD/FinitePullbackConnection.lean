@@ -1360,4 +1360,52 @@ theorem discretePathHolonomy_norm_eq_one
     ‖discretePathHolonomy A start vertices‖ = 1 := by
   simp [discretePathHolonomy, mul_comm Complex.I]
 
+
+/-- Pullback holonomy for an affine combination remains covariant
+when each component connection is independently gauge transformed.
+The two endpoint gauge phases combine with the affine coefficient:
+the phase is the endpoint difference of r * χ + ψ, while the
+ungauged affine transport is the scaled A phase times the B holonomy.
+This records the compatibility of independent gauge actions with
+affine superposition and arbitrary vertex pullback.
+
+**Assumptions:** arbitrary source and target vertex types, a vertex
+map, two real edge connections, two real vertex gauge potentials,
+a real affine coefficient, a starting vertex, and a finite path.
+No antisymmetry, closed-path, injectivity, or surjectivity assumption
+is required. -/
+theorem discretePathHolonomy_pullback_two_gauge_affine_connection
+    {M Q : Type*} (q : M → Q) (r : ℝ)
+    (A B : DiscreteConnection Q)
+    (χ ψ : DiscreteGaugeParameter Q)
+    (start : M) (vertices : List M) :
+    discretePathHolonomy
+        (discretePullbackConnection q
+          (fun x y =>
+            r * discreteGaugeTransform A χ x y +
+              discreteGaugeTransform B ψ x y))
+        start vertices =
+      Complex.exp
+        (Complex.I *
+          (((r * χ (q (discretePathEndpoint start vertices)) +
+              ψ (q (discretePathEndpoint start vertices))) : ℝ) -
+            (r * χ (q start) + ψ (q start) : ℝ) : ℂ)) *
+        (Complex.exp
+          (Complex.I *
+            ((r * discretePathIntegral A (q start) (vertices.map q) : ℝ) : ℂ)) *
+          discretePathHolonomy B (q start) (vertices.map q)) := by
+  have hconnection :
+      (fun x y =>
+        r * discreteGaugeTransform A χ x y +
+          discreteGaugeTransform B ψ x y) =
+      discreteGaugeTransform
+        (fun x y => r * A x y + B x y)
+        (fun x => r * χ x + ψ x) := by
+    funext x y
+    simp [discreteGaugeTransform, discreteGaugeDifferential]
+    ring
+  rw [hconnection]
+  exact discretePathHolonomy_pullback_gauge_affine_connection
+    q r A B (fun x => r * χ x + ψ x) start vertices
+
 end CRPCRD.Omnidirectional
