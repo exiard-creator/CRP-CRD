@@ -1218,4 +1218,83 @@ theorem finiteWeightedCauchySchwarz_of_positive_weights
   field_simp [hmass]
   <;> ring
 
+
+
+/-- Equality in the finite positive-weight Cauchy--Schwarz moment
+inequality holds exactly for constant profiles. Thus the weighted
+moment Gram determinant detects whether the ensemble has any
+variation.
+
+**Assumptions:** a finite index type, a real profile, strictly
+positive real weights, and nonzero total weight. -/
+theorem finiteWeightedCauchySchwarz_equality_iff_constant
+    {k : ℕ} (c : Fin k → ℝ) (α : Fin k → ℝ)
+    (hpositive : ∀ a, 0 < α a)
+    (hmass : (∑ a, α a) ≠ 0) :
+    (∑ a, α a) * (∑ a, α a * c a * c a) -
+        (∑ a, α a * c a) ^ 2 = 0 ↔
+      ∀ a, c a = (∑ b, α b * c b) / (∑ b, α b) := by
+  classical
+  let mass : ℝ := ∑ a, α a
+  let mean : ℝ := (∑ a, α a * c a) / mass
+  let variance : ℝ := ∑ a, α a * (c a - mean) ^ 2
+  have hmass_pos : 0 < mass := by
+    dsimp [mass]
+    apply lt_of_le_of_ne
+    · apply Finset.sum_nonneg
+      intro a ha
+      exact le_of_lt (hpositive a)
+    · exact Ne.symm hmass
+  have hvariance :
+      variance =
+        (∑ a, α a * c a * c a) -
+          (∑ a, α a * c a) * (∑ a, α a * c a) / mass := by
+    dsimp [variance, mean, mass]
+    rw [finiteWeightedCrossCovariance_centered_eq_raw_moment
+      (c := c) (d := c) (α := α) hmass]
+    ring
+  have hdet :
+      mass * variance =
+        mass * (∑ a, α a * c a * c a) -
+          (∑ a, α a * c a) ^ 2 := by
+    rw [hvariance]
+    dsimp [mass]
+    field_simp [hmass]
+    <;> ring
+  constructor
+  · intro hz
+    have hv : variance = 0 := by
+      have hm : mass * variance = 0 := by
+        rw [hdet]
+        exact hz.symm
+      exact (mul_eq_zero.mp hm).resolve_left (ne_of_gt hmass_pos)
+    have hterms :
+        ∀ a, α a * (c a - mean) ^ 2 = 0 := by
+      have hnonneg :
+          ∀ a ∈ (Finset.univ : Finset (Fin k)),
+            0 ≤ α a * (c a - mean) ^ 2 := by
+        intro a ha
+        exact mul_nonneg (le_of_lt (hpositive a)) (sq_nonneg _)
+      have hzero :=
+        (Finset.sum_eq_zero_iff_of_nonneg hnonneg).mp hv
+      intro a
+      exact hzero a (Finset.mem_univ a)
+    intro a
+    have hsq : (c a - mean) ^ 2 = 0 := by
+      rcases mul_eq_zero.mp (hterms a) with hα | hsq
+      · exact False.elim ((ne_of_gt (hpositive a)) hα)
+      · exact hsq
+    have heq : c a - mean = 0 := (sq_eq_zero_iff.mp hsq)
+    dsimp [mean, mass] at heq ⊢
+    linarith
+  · intro hall
+    have hv : variance = 0 := by
+      dsimp [variance]
+      apply Finset.sum_eq_zero
+      intro a ha
+      simp [mean, hall a]
+    have hz : mass * variance = 0 := by rw [hv, mul_zero]
+    rw [hdet] at hz
+    exact hz.symm
+
 end CRPCRD.SpatialClosure
