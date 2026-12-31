@@ -4759,4 +4759,60 @@ theorem finiteModeCoupling_implicitMidpoint_mixedWeightedPairing_eq
   exact sub_eq_zero.mp hdiff
 
 
+/-- Two implicit-midpoint trajectories may use different step sizes
+and different coupling matrices while preserving their weighted
+bilinear pairing. The required cancellation is imposed on the
+step-size-scaled generators, so neither unscaled coupling needs to
+be skew-adjoint and the two step sizes need not agree.
+
+**Assumptions:** a finite coordinate type, arbitrary real coordinate
+weights, two real step sizes, two real coupling matrices, two
+implicit-midpoint transitions using their respective step sizes and
+couplings, and the scaled cross-adjoint condition
+w_i * (τLeft * VLeft_ij) = -w_j * (τRight * VRight_ji).
+No positivity or nondegeneracy of the weights, nor restriction on
+either step size, is required. -/
+theorem finiteModeCoupling_implicitMidpoint_mixedWeightedPairing_independent_steps_eq
+    {n : ℕ} (w : Fin n → ℝ)
+    (x xNext y yNext : Fin n → ℝ)
+    (VLeft VRight : Fin n → Fin n → ℝ)
+    (τLeft τRight : ℝ)
+    (hscaledCrossAdjoint : ∀ i j,
+      w i * (τLeft * VLeft i j) =
+        -(w j * (τRight * VRight j i)))
+    (hstepX : ∀ i,
+      xNext i - x i =
+        τLeft * finiteModeCoupling VLeft
+          (fun j => (xNext j + x j) / 2) i)
+    (hstepY : ∀ i,
+      yNext i - y i =
+        τRight * finiteModeCoupling VRight
+          (fun j => (yNext j + y j) / 2) i) :
+    (∑ i : Fin n, w i * xNext i * yNext i) =
+      ∑ i : Fin n, w i * x i * y i := by
+  let WLeft : Fin n → Fin n → ℝ :=
+    fun i j => τLeft * VLeft i j
+  let WRight : Fin n → Fin n → ℝ :=
+    fun i j => τRight * VRight i j
+  have hskew : ∀ i j, w i * WLeft i j = -(w j * WRight j i) := by
+    intro i j
+    exact hscaledCrossAdjoint i j
+  have hleft : ∀ i,
+      xNext i - x i =
+        finiteModeCoupling WLeft
+          (fun j => (xNext j + x j) / 2) i := by
+    intro i
+    simpa [WLeft, finiteModeCoupling, Finset.mul_sum, mul_assoc] using
+      hstepX i
+  have hright : ∀ i,
+      yNext i - y i =
+        finiteModeCoupling WRight
+          (fun j => (yNext j + y j) / 2) i := by
+    intro i
+    simpa [WRight, finiteModeCoupling, Finset.mul_sum, mul_assoc] using
+      hstepY i
+  exact finiteModeCoupling_implicitMidpoint_mixedWeightedPairing_eq
+    w x xNext y yNext WLeft WRight 1 hskew hleft hright
+
+
 end CRPCRD.Omnidirectional
