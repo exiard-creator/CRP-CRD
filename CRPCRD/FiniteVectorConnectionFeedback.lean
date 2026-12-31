@@ -206,6 +206,70 @@ theorem finiteVectorConnectionTrajectory_forcing_difference_bound
           push_cast
           ring
 
+/--
+Sharp geometric input-robustness bound for a diagonally damped vector
+connection. If every mode has damping magnitude at most q < 1 and
+the difference between two forcing histories is uniformly bounded by
+D, then the trajectory difference is bounded by the accumulated
+geometric memory factor, rather than the linear-in-time estimate.
+
+**Assumptions:** a finite real coordinate type, 0 ≤ q < 1, modewise
+damping |rᵢ| ≤ q, a common arbitrary initial vector, nonnegative D,
+and a uniform coordinatewise forcing-difference bound D. -/
+theorem finiteVectorConnectionTrajectory_forcing_difference_geometric_bound
+    {m : ℕ} (r : Fin m → ℝ) (lam q D : ℝ)
+    (a₀ : Fin m → ℝ)
+    (j₁ j₂ : ℕ → Fin m → ℝ)
+    (hq0 : 0 ≤ q) (hq1 : q < 1)
+    (hr : ∀ i, |r i| ≤ q)
+    (hD : ∀ k i, |j₁ k i - j₂ k i| ≤ D)
+    (hD_nonneg : 0 ≤ D) :
+    ∀ n i,
+      |finiteVectorConnectionTrajectory r lam a₀ j₁ n i -
+        finiteVectorConnectionTrajectory r lam a₀ j₂ n i| ≤
+      |lam| * D * finiteConnectionMemoryFactor q n := by
+  intro n
+  induction n with
+  | zero =>
+      intro i
+      simp [finiteVectorConnectionTrajectory_zero,
+        finiteConnectionMemoryFactor]
+  | succ n ih =>
+      intro i
+      rw [finiteVectorConnectionTrajectory_step,
+        finiteVectorConnectionTrajectory_step]
+      let diff := finiteVectorConnectionTrajectory r lam a₀ j₁ n i -
+        finiteVectorConnectionTrajectory r lam a₀ j₂ n i
+      have hfirst : |r i * diff| ≤
+          q * (|lam| * D * finiteConnectionMemoryFactor q n) := by
+        rw [abs_mul]
+        calc
+          |r i| * |diff| ≤ q * |diff| :=
+            mul_le_mul_of_nonneg_right (hr i) (abs_nonneg diff)
+          _ ≤ q * (|lam| * D * finiteConnectionMemoryFactor q n) :=
+            mul_le_mul_of_nonneg_left (ih i) hq0
+      have hsecond : |lam * (j₁ n i - j₂ n i)| ≤ |lam| * D := by
+        rw [abs_mul]
+        exact mul_le_mul_of_nonneg_left (hD n i) (abs_nonneg lam)
+      have hregroup :
+          (r i * finiteVectorConnectionTrajectory r lam a₀ j₁ n i +
+              lam * j₁ n i) -
+            (r i * finiteVectorConnectionTrajectory r lam a₀ j₂ n i +
+              lam * j₂ n i) =
+            r i * diff + lam * (j₁ n i - j₂ n i) := by
+        dsimp [diff]
+        ring
+      rw [hregroup]
+      calc
+        |r i * diff + lam * (j₁ n i - j₂ n i)| ≤
+            |r i * diff| + |lam * (j₁ n i - j₂ n i)| := abs_add _ _
+        _ ≤ q * (|lam| * D * finiteConnectionMemoryFactor q n) +
+              |lam| * D := add_le_add hfirst hsecond
+        _ = |lam| * D * finiteConnectionMemoryFactor q (n + 1) := by
+          rw [finiteConnectionMemoryFactor]
+          ring
+
+
 /-- Coordinatewise finite-time stability for a vector connection
 with diagonal damping and bounded modewise readout. -/
 theorem finiteVectorConnectionTrajectory_coordinate_bound
