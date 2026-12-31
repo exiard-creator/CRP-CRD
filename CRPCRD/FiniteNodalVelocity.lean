@@ -1779,4 +1779,55 @@ theorem finiteWeightedCrossCovariance_mixing_determinant_scaling
   rw [h11', h12', h21', h22', hdc]
   ring
 
+
+/--
+The determinant of the weighted covariance Gram matrix is covariant
+under independent affine transformations of the two finite profiles.
+The translation offsets disappear after centering, and the two
+independent scale factors contribute their product squared. This
+extends the linear-mixing determinant law to the full independent
+affine action on the two profile coordinates.
+
+**Assumptions:** a finite index type, two arbitrary real profiles,
+arbitrary real weights with nonzero total mass, and independent real
+scale factors and translation offsets. No positivity assumption on
+the weights is required.
+-/
+theorem finiteWeightedCrossCovariance_independent_affine_determinant_scaling
+    {k : ℕ} (c d : Fin k → ℝ) (α : Fin k → ℝ)
+    (p q r s : ℝ) (hmass : (∑ a, α a) ≠ 0) :
+    (let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun x y =>
+      ∑ a, α a *
+        (x a - (∑ b, α b * x b) / (∑ b, α b)) *
+        (y a - (∑ b, α b * y b) / (∑ b, α b))
+     cov (fun a => p * c a + r) (fun a => p * c a + r) *
+       cov (fun a => q * d a + s) (fun a => q * d a + s) -
+       cov (fun a => p * c a + r) (fun a => q * d a + s) *
+       cov (fun a => q * d a + s) (fun a => p * c a + r) =
+     (p * q) ^ 2 * (cov c c * cov d d - cov c d * cov d c)) := by
+  classical
+  intro cov
+  have hcc := finiteWeightedCrossCovariance_independent_affine_covariant
+    c c α p p r r hmass
+  have hdd := finiteWeightedCrossCovariance_independent_affine_covariant
+    d d α q q s s hmass
+  have hcd := finiteWeightedCrossCovariance_independent_affine_covariant
+    c d α p q r s hmass
+  have hdc := finiteWeightedCrossCovariance_independent_affine_covariant
+    d c α q p s r hmass
+  have hcc' : cov (fun a => p * c a + r) (fun a => p * c a + r) =
+      (p * p) * cov c c := by
+    simpa [cov] using hcc
+  have hdd' : cov (fun a => q * d a + s) (fun a => q * d a + s) =
+      (q * q) * cov d d := by
+    simpa [cov] using hdd
+  have hcd' : cov (fun a => p * c a + r) (fun a => q * d a + s) =
+      (p * q) * cov c d := by
+    simpa [cov] using hcd
+  have hdc' : cov (fun a => q * d a + s) (fun a => p * c a + r) =
+      (q * p) * cov d c := by
+    simpa [cov] using hdc
+  rw [hcc', hdd', hcd', hdc']
+  ring
+
 end CRPCRD.SpatialClosure
