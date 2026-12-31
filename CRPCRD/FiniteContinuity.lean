@@ -626,6 +626,141 @@ theorem finiteDensityDerivative_region_constant_shift_invariant_iff_zero_total
       _ = ∑ i ∈ S, φ i * finiteDensityDerivative J i := by
             simp [htotal]
 
+
+/-- A finite partition turns the regional continuity equation into an
+exact coarse-grained balance: the weighted rate of the block
+populations is the negative exterior transport plus the antisymmetric
+exchange between distinct blocks. Internal currents within each block
+cancel, while each interface between two blocks is counted once with
+the difference of their block test values.
+
+**Assumptions:** finite vertex and block-index types, an antisymmetric
+real directed edge current, a finite region partitioned exactly by
+pairwise disjoint blocks, and an arbitrary real value assigned to
+each block. No positivity, connectedness, or nonzero-current
+assumption is required. -/
+theorem finiteDensityDerivative_partition_coarse_grained_balance
+    {n m : ℕ} (J : Fin n → Fin n → ℝ)
+    (hanti : ∀ i j, J j i = -J i j)
+    (S : Finset (Fin n)) (A : Finset (Fin m))
+    (R : Fin m → Finset (Fin n)) (c : Fin m → ℝ)
+    (hcontained : ∀ a ∈ A, R a ⊆ S)
+    (hcover : ∀ i ∈ S, ∃ a ∈ A, i ∈ R a)
+    (hdisj : ∀ a ∈ A, ∀ b ∈ A, a ≠ b →
+      Disjoint (R a) (R b)) :
+    (∑ a ∈ A, c a *
+        (∑ i ∈ R a, finiteDensityDerivative J i)) =
+      -(∑ a ∈ A, c a *
+          (∑ i ∈ R a, ∑ j ∈ Sᶜ, J i j)) -
+        (1 / 2 : ℝ) *
+          (∑ a ∈ A, ∑ b ∈ A,
+            (c a - c b) *
+              (∑ i ∈ R a, ∑ j ∈ R b, J i j)) := by
+  classical
+  have hunion : A.biUnion R = S := by
+    ext i
+    simp only [Finset.mem_biUnion]
+    constructor
+    · rintro ⟨a, ha, hi⟩
+      exact hcontained a ha hi
+    · intro hi
+      obtain ⟨a, ha, hi⟩ := hcover i hi
+      exact ⟨a, ha, hi⟩
+  have hblock (a : Fin m) :
+      (∑ i ∈ R a, ∑ j ∈ S, J i j) =
+        ∑ b ∈ A, ∑ i ∈ R a, ∑ j ∈ R b, J i j := by
+    rw [← hunion]
+    rw [Finset.sum_biUnion]
+    · rw [Finset.sum_comm]
+    · intro b hb d hd hbd
+      exact hdisj b hb d hd hbd
+  have hcross :
+      (∑ a ∈ A, ∑ b ∈ A,
+        c b * (∑ i ∈ R a, ∑ j ∈ R b, J i j)) =
+      -(∑ a ∈ A, ∑ b ∈ A,
+        c a * (∑ i ∈ R a, ∑ j ∈ R b, J i j)) := by
+    calc
+      (∑ a ∈ A, ∑ b ∈ A,
+          c b * (∑ i ∈ R a, ∑ j ∈ R b, J i j)) =
+        ∑ b ∈ A, ∑ a ∈ A,
+          c b * (∑ i ∈ R a, ∑ j ∈ R b, J i j) := by
+            rw [Finset.sum_comm]
+      _ = ∑ b ∈ A, ∑ a ∈ A,
+          -(c b * (∑ i ∈ R b, ∑ j ∈ R a, J i j)) := by
+            apply Finset.sum_congr rfl
+            intro b hb
+            apply Finset.sum_congr rfl
+            intro a ha
+            have hswap :
+                (∑ i ∈ R a, ∑ j ∈ R b, J i j) =
+                  -(∑ i ∈ R b, ∑ j ∈ R a, J i j) := by
+              calc
+                (∑ i ∈ R a, ∑ j ∈ R b, J i j) =
+                    ∑ j ∈ R b, ∑ i ∈ R a, J i j := by
+                      rw [Finset.sum_comm]
+                _ = ∑ j ∈ R b, ∑ i ∈ R a, -J j i := by
+                      apply Finset.sum_congr rfl
+                      intro j hj
+                      apply Finset.sum_congr rfl
+                      intro i hi
+                      rw [hanti]
+                _ = -(∑ j ∈ R b, ∑ i ∈ R a, J j i) := by
+                      simp [Finset.sum_neg_distrib]
+                _ = -(∑ i ∈ R b, ∑ j ∈ R a, J i j) := by
+                      congr 1
+                      rw [Finset.sum_comm]
+            rw [hswap]
+            ring
+      _ = -(∑ b ∈ A, ∑ a ∈ A,
+          c b * (∑ i ∈ R b, ∑ j ∈ R a, J i j)) := by
+            simp only [Finset.sum_neg_distrib]
+      _ = -(∑ a ∈ A, ∑ b ∈ A,
+          c a * (∑ i ∈ R a, ∑ j ∈ R b, J i j)) := by
+            congr 1
+            rw [Finset.sum_comm]
+  have hsymm :
+      (∑ a ∈ A, ∑ b ∈ A,
+        (c a - c b) *
+          (∑ i ∈ R a, ∑ j ∈ R b, J i j)) =
+      2 * (∑ a ∈ A, c a *
+        (∑ i ∈ R a, ∑ j ∈ S, J i j)) := by
+    calc
+      (∑ a ∈ A, ∑ b ∈ A,
+          (c a - c b) *
+            (∑ i ∈ R a, ∑ j ∈ R b, J i j)) =
+        (∑ a ∈ A, ∑ b ∈ A,
+          c a * (∑ i ∈ R a, ∑ j ∈ R b, J i j)) -
+        (∑ a ∈ A, ∑ b ∈ A,
+          c b * (∑ i ∈ R a, ∑ j ∈ R b, J i j)) := by
+            simp only [sub_mul, Finset.sum_sub_distrib]
+      _ = 2 * (∑ a ∈ A, ∑ b ∈ A,
+          c a * (∑ i ∈ R a, ∑ j ∈ R b, J i j)) := by
+            rw [hcross]
+            ring
+      _ = 2 * (∑ a ∈ A, c a *
+          (∑ i ∈ R a, ∑ j ∈ S, J i j)) := by
+            congr 1
+            apply Finset.sum_congr rfl
+            intro a ha
+            rw [hblock a]
+  have hsplit (i : Fin n) :
+      (∑ j, J i j) =
+        (∑ j ∈ S, J i j) + (∑ j ∈ Sᶜ, J i j) := by
+    exact Finset.sum_add_sum_compl (s := S) (f := fun j => J i j)
+  have hrate :
+      (∑ a ∈ A, c a *
+          (∑ i ∈ R a, finiteDensityDerivative J i)) =
+      -(∑ a ∈ A, c a *
+          (∑ i ∈ R a, ∑ j ∈ S, J i j)) -
+        (∑ a ∈ A, c a *
+          (∑ i ∈ R a, ∑ j ∈ Sᶜ, J i j)) := by
+    simp only [finiteDensityDerivative, finiteDivergence]
+    simp_rw [hsplit]
+    simp only [Finset.sum_add_distrib, mul_add, Finset.sum_neg_distrib]
+    ring
+  rw [hrate, hsymm]
+  ring
+
 end CRPCRD
 
 
