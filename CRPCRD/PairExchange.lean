@@ -1358,4 +1358,35 @@ theorem pairExchangeFlow_finite_rate_time_schedule_smul
   ext <;> simp [pairRotation] <;> ring
 
 
+/-- A finite heterogeneous rate-time schedule preserves every finite
+real weighted superposition of pair states. Applying the schedule to
+the weighted sum is exactly the same as applying it to each state
+first and then taking the weighted sum. This is the finite ensemble
+superposition law, with no restriction on the number of states or on
+the real weights.
+
+**Assumptions:** an arbitrary finite list of real-weight/state pairs,
+where each weight is an arbitrary real number and each state is an
+arbitrary real balance--contrast pair; the schedule is an arbitrary
+finite list of real rate-time pairs. Zero and negative weights, as
+well as zero and negative rates or times, are allowed. -/
+theorem pairExchangeFlow_finite_rate_time_schedule_weighted_sum
+    (schedule : List (ℝ × ℝ))
+    (samples : List (ℝ × RealPair)) :
+    schedule.foldr
+        (fun p state => pairExchangeFlow p.1 p.2 state)
+        (samples.map (fun p => p.1 • p.2)).sum =
+      (samples.map
+        (fun p =>
+          p.1 • schedule.foldr
+            (fun q state => pairExchangeFlow q.1 q.2 state) p.2)).sum := by
+  induction samples with
+  | nil =>
+      simp
+  | cons p ps ih =>
+      simp only [List.map_cons, List.sum_cons]
+      rw [pairExchangeFlow_finite_rate_time_schedule_additive,
+        pairExchangeFlow_finite_rate_time_schedule_smul, ih]
+
+
 end CRPCRD
