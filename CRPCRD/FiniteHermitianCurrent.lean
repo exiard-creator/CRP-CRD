@@ -955,6 +955,38 @@ theorem finiteHermitianCurrent_cutFlux_localPhaseGauge_commonScalar_covariant
             H ψ g hg S]
 
 
+/-- The instantaneous density rate is covariant under the combined
+action of a vertexwise unit phase and a common complex amplitude
+rescaling. The local phases cancel from the Hamiltonian action, while
+the common scalar contributes its squared modulus.
+
+**Assumptions:** a finite vertex type, an arbitrary complex coupling
+matrix and amplitude, vertexwise unit-modulus complex factors, an
+arbitrary common complex scalar, and a vertex. -/
+theorem finiteQuantumDensityDerivative_localPhaseGauge_commonScalar_covariant
+    {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ g : Fin n → ℂ)
+    (hg : ∀ i, star (g i) * g i = 1)
+    (c : ℂ) (i : Fin n) :
+    finiteQuantumDensityDerivative
+        (fun i j => g i * H i j * star (g j))
+        (fun i => c * (g i * ψ i)) i =
+      (star c * c).re * finiteQuantumDensityDerivative H ψ i := by
+  calc
+    finiteQuantumDensityDerivative
+        (fun i j => g i * H i j * star (g j))
+        (fun i => c * (g i * ψ i)) i =
+      (star c * c).re *
+        finiteQuantumDensityDerivative
+          (fun i j => g i * H i j * star (g j))
+          (fun i => g i * ψ i) i := by
+            exact finiteQuantumDensityDerivative_commonScalar_scale
+              (fun i j => g i * H i j * star (g j))
+              (fun i => g i * ψ i) c i
+    _ = (star c * c).re * finiteQuantumDensityDerivative H ψ i := by
+          rw [finiteQuantumDensityDerivative_localPhaseGauge_invariant
+            H ψ g hg i]
+
+
 /-- Vanishing of the finite density-rate pairing against every real
 test function is equivalent to pointwise vanishing of the density rate.
 This is the finite-dimensional separation principle for weak
