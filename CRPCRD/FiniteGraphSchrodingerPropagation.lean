@@ -6778,7 +6778,7 @@ uniform lower bound on the shifted on-site coefficients, and a real
 solution of the coordinatewise inhomogeneous resolvent equation.
 No connectedness, strict edge positivity, or positivity of the lower
 bound is assumed. -/
-theorem finiteWeightedGraphP123Schrodinger_resolvent_energy_bound_eq_iff_remainders_zero
+theorem finiteWeightedGraphP123Schrodinger_resolvent_vertexwise_energy_bound_eq_iff_remainders_zero
     {n : ℕ} (G : FiniteWeightedGraphP123 n) (c δ : ℝ)
     (hdiag : ∀ i : Fin n, δ ≤ c + G.potential i)
     (f x : Fin n → ℝ)
@@ -6896,7 +6896,7 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_energy_bound_eq_iff_pointwi
       (∀ i, c + G.potential i > δ → x i = 0) ∧
         (∀ i j, 0 < G.kappa i j → x i = x j) := by
   have hrem :=
-    finiteWeightedGraphP123Schrodinger_resolvent_energy_bound_eq_iff_remainders_zero
+    finiteWeightedGraphP123Schrodinger_resolvent_vertexwise_energy_bound_eq_iff_remainders_zero
       G c δ hdiag f x hsolve
   have hdiag_nonneg (i : Fin n) :
       0 ≤ (c + G.potential i - δ) * (x i) ^ 2 :=
