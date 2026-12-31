@@ -1576,4 +1576,39 @@ theorem pairExchangeFlow_finite_rate_time_schedule_weighted_graph_oriented_area_
   intro e he
   rw [pairExchangeFlow_finite_rate_time_schedule_orientedArea_invariant]
 
+
+
+/--
+A finite heterogeneous rate-time schedule preserves the full
+complex-valued edge pairing sum on every finite directed weighted
+graph. This single invariant simultaneously packages the weighted
+endpoint inner products and oriented areas, while allowing arbitrary
+signed real edge weights and arbitrary directed incidence data.
+
+**Assumptions:** arbitrary types of vertices and edge indices, a
+finite edge set, arbitrary source and target maps, arbitrary real
+edge weights, arbitrary vertex states in `RealPair`, and an
+arbitrary finite list of real rate-time pairs. No positivity,
+normalization, or nonzero assumptions are imposed.
+-/
+theorem pairExchangeFlow_finite_rate_time_schedule_weighted_graph_complex_pairing_invariant
+    {ι V : Type*}
+    (schedule : List (ℝ × ℝ)) (edges : Finset ι)
+    (weight : ι → ℝ) (source target : ι → V)
+    (state : V → RealPair) :
+    (∑ e ∈ edges, (weight e : ℂ) *
+      (star (pairToComplex
+          (schedule.foldr
+            (fun p x => pairExchangeFlow p.1 p.2 x) (state (source e)))) *
+        pairToComplex
+          (schedule.foldr
+            (fun p x => pairExchangeFlow p.1 p.2 x) (state (target e))))) =
+    ∑ e ∈ edges, (weight e : ℂ) *
+      (star (pairToComplex (state (source e))) *
+        pairToComplex (state (target e))) := by
+  apply Finset.sum_congr rfl
+  intro e he
+  rw [pairExchangeFlow_finite_rate_time_schedule_complex_pairing_invariant]
+
+
 end CRPCRD
