@@ -1250,9 +1250,14 @@ theorem finiteWeightedCauchySchwarz_equality_iff_constant
         (∑ a, α a * c a * c a) -
           (∑ a, α a * c a) * (∑ a, α a * c a) / mass := by
     dsimp [variance, mean, mass]
-    rw [finiteWeightedCrossCovariance_centered_eq_raw_moment
-      (c := c) (d := c) (α := α) hmass]
-    ring
+    rw [show (∑ a, α a *
+          (c a - (∑ b, α b * c b) / (∑ b, α b)) ^ 2) =
+        ∑ a, α a *
+          (c a - (∑ b, α b * c b) / (∑ b, α b)) *
+          (c a - (∑ b, α b * c b) / (∑ b, α b)) from
+      Finset.sum_congr rfl (fun a _ => by ring),
+      finiteWeightedCrossCovariance_centered_eq_raw_moment
+        (c := c) (d := c) (α := α) hmass]
   have hdet :
       mass * variance =
         mass * (∑ a, α a * c a * c a) -
@@ -1266,7 +1271,7 @@ theorem finiteWeightedCauchySchwarz_equality_iff_constant
     have hv : variance = 0 := by
       have hm : mass * variance = 0 := by
         rw [hdet]
-        exact hz.symm
+        exact hz
       exact (mul_eq_zero.mp hm).resolve_left (ne_of_gt hmass_pos)
     have hterms :
         ∀ a, α a * (c a - mean) ^ 2 = 0 := by
@@ -1292,9 +1297,9 @@ theorem finiteWeightedCauchySchwarz_equality_iff_constant
       dsimp [variance]
       apply Finset.sum_eq_zero
       intro a ha
-      simp [mean, hall a]
+      simp [mean, mass, hall a]
     have hz : mass * variance = 0 := by rw [hv, mul_zero]
     rw [hdet] at hz
-    exact hz.symm
+    exact hz
 
 end CRPCRD.SpatialClosure
