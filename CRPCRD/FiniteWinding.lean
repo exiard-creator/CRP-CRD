@@ -710,4 +710,58 @@ theorem finiteCovariantCirculationFrom_perturbation_nonincreasing_all_intervals_
       exact hpoint (start + i)
     exact sub_nonpos.mp hdiff
 
+
+
+/-- Under a nonnegative local-defect condition, the perturbed
+covariant circulation is strictly larger on a finite interval exactly
+when at least one edge has a strictly positive local defect. This is
+the sharp finite criterion dual to strict decrease: it identifies
+when nonnegative local contributions produce a genuine net increase.
+
+**Assumptions:** arbitrary real constants and phase, connection, and
+perturbation profiles, together with a nonnegative local defect on
+every edge of the selected finite interval. No nonzero-mass,
+periodicity, or endpoint-balance assumption is required. -/
+theorem finiteCovariantCirculationFrom_perturbation_strict_increase_iff_exists_positive_local_defect
+    (hbar mass : ℝ) (θ A δ B : ℕ → ℝ)
+    (start length : ℕ)
+    (hlocal : ∀ i ∈ Finset.range length,
+      0 ≤ (hbar / mass) *
+        (δ (start + i + 1) - δ (start + i)) - B (start + i)) :
+    finiteCovariantCirculationFrom hbar mass
+        (fun i => θ i + δ i)
+        (fun i => A i + B i) start length >
+      finiteCovariantCirculationFrom hbar mass θ A start length ↔
+    ∃ i ∈ Finset.range length,
+      (hbar / mass) *
+        (δ (start + i + 1) - δ (start + i)) - B (start + i) > 0 := by
+  have hresponse :=
+    finiteCovariantCirculationFrom_perturbation_response_eq_sum_local_defect
+      hbar mass θ A δ B start length
+  constructor
+  · intro hstrict
+    by_contra hnone
+    push_neg at hnone
+    have hnonpos :
+        (∑ i ∈ Finset.range length,
+          ((hbar / mass) *
+            (δ (start + i + 1) - δ (start + i)) - B (start + i))) ≤ 0 := by
+      apply Finset.sum_nonpos
+      intro i hi
+      exact hnone i hi
+    linarith
+  · rintro ⟨j, hj, hjpos⟩
+    have hsumgt :
+        0 < ∑ i ∈ Finset.range length,
+          ((hbar / mass) *
+            (δ (start + i + 1) - δ (start + i)) - B (start + i)) := by
+      have hlt := Finset.sum_lt_sum
+        (s := Finset.range length)
+        (f := fun _ => (0 : ℝ))
+        (g := fun i => (hbar / mass) *
+          (δ (start + i + 1) - δ (start + i)) - B (start + i))
+        (fun i hi => hlocal i hi) ⟨j, hj, hjpos⟩
+      simpa using hlt
+    linarith
+
 end CRPCRD
