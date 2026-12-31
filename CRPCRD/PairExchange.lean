@@ -1312,7 +1312,235 @@ theorem pairExchangeFlow_finite_rate_time_schedule_pairwise_distance_invariant
     (Real.cos_sq_add_sin_sq θ) (x - y)
 
 
+ 
+/-- A finite heterogeneous rate-time schedule preserves every
+real-weighted graph energy built from pairwise squared separations.
+Each edge may connect arbitrary vertices, and edge weights may have
+either sign; the result gives invariance of arbitrary finite weighted
+interaction networks, not only individual distances.
+
+**Assumptions:** a finite edge-index type, arbitrary source and target
+vertex maps, arbitrary real edge weights and vertex states, and an
+arbitrary finite list of real rate-time pairs. No positivity,
+normalization, or nonzero assumptions are imposed. -/
+theorem pairExchangeFlow_finite_rate_time_schedule_weighted_graph_energy_invariant
+    {ι : Type*} [DecidableEq ι]
+    (schedule : List (ℝ × ℝ)) (edges : Finset ι)
+    (weight : ι → ℝ) (source target : ι → RealPair)
+    (state : ι → RealPair) :
+    (∑ e ∈ edges, weight e *
+      pairNormSq
+        (schedule.foldr
+          (fun p x => pairExchangeFlow p.1 p.2 x) (state (source e)) -
+         schedule.foldr
+          (fun p x => pairExchangeFlow p.1 p.2 x) (state (target e)))) =
+    ∑ e ∈ edges, weight e *
+      pairNormSq (state (source e) - state (target e)) := by
+  apply Finset.sum_congr rfl
+  intro e he
+  rw [pairExchangeFlow_finite_rate_time_schedule_pairwise_distance_invariant]
+
+
 /-- Every finite heterogeneous rate-time schedule is additive in its
+initial state: evolving a sum of two states is exactly the sum of the
+separately evolved states. Thus the complete finite schedule defines
+an additive endomorphism of the real balance--contrast plane, rather
+than merely preserving norms or pairwise distances.
+
+**Assumptions:** an arbitrary finite list of real angular-rate/time
+pairs and two arbitrary real pair states. Rates and elapsed times may
+be zero, negative, or vary independently; no normalization or
+nondegeneracy condition is imposed. -/
+theorem pairExchangeFlow_finite_rate_time_schedule_additive
+    (schedule : List (ℝ × ℝ)) (x y : RealPair) :
+    schedule.foldr
+        (fun p state => pairExchangeFlow p.1 p.2 state) (x + y) =
+      schedule.foldr
+          (fun p state => pairExchangeFlow p.1 p.2 state) x +
+        schedule.foldr
+          (fun p state => pairExchangeFlow p.1 p.2 state) y := by
+  rw [pairExchangeFlow_finite_rate_time_schedule schedule (x + y),
+    pairExchangeFlow_finite_rate_time_schedule schedule x,
+    pairExchangeFlow_finite_rate_time_schedule schedule y]
+  simp only [pairExchangeFlow, one_mul]
+  ext <;> simp [pairRotation] <;> ring
+
+
+/-- Every finite heterogeneous rate-time schedule is homogeneous under
+real scalar multiplication of its initial state. Together with
+`pairExchangeFlow_finite_rate_time_schedule_additive`, this identifies
+the schedule action as a real-linear endomorphism of the balance--contrast
+plane.
+
+**Assumptions:** an arbitrary finite list of real angular-rate/time
+pairs, a real scalar, and an arbitrary real pair state. Rates and
+elapsed times may be zero, negative, or vary independently. -/
+theorem pairExchangeFlow_finite_rate_time_schedule_smul
+    (schedule : List (ℝ × ℝ)) (r : ℝ) (x : RealPair) :
+    schedule.foldr
+        (fun p state => pairExchangeFlow p.1 p.2 state) (r • x) =
+      r • schedule.foldr
+        (fun p state => pairExchangeFlow p.1 p.2 state) x := by
+  rw [pairExchangeFlow_finite_rate_time_schedule schedule (r • x),
+    pairExchangeFlow_finite_rate_time_schedule schedule x]
+  simp only [pairExchangeFlow, one_mul]
+  ext <;> simp [pairRotation] <;> ring
+
+
+/-- A finite heterogeneous rate-time schedule preserves every finite
+real weighted superposition of pair states. Applying the schedule to
+the weighted sum is exactly the same as applying it to each state
+first and then taking the weighted sum. This is the finite ensemble
+superposition law, with no restriction on the number of states or on
+the real weights.
+
+**Assumptions:** an arbitrary finite list of real-weight/state pairs,
+where each weight is an arbitrary real number and each state is an
+arbitrary real balance--contrast pair; the schedule is an arbitrary
+finite list of real rate-time pairs. Zero and negative weights, as
+well as zero and negative rates or times, are allowed. -/
+theorem pairExchangeFlow_finite_rate_time_schedule_weighted_sum
+    (schedule : List (ℝ × ℝ))
+    (samples : List (ℝ × RealPair)) :
+    schedule.foldr
+        (fun p state => pairExchangeFlow p.1 p.2 state)
+        (samples.map (fun p => p.1 • p.2)).sum =
+      (samples.map
+        (fun p =>
+          p.1 • schedule.foldr
+            (fun q state => pairExchangeFlow q.1 q.2 state) p.2)).sum := by
+  induction samples with
+  | nil =>
+      simp only [List.map_nil, List.sum_nil]
+      rw [pairExchangeFlow_finite_rate_time_schedule]
+      simp [pairExchangeFlow, pairRotation]
+  | cons p ps ih =>
+      simp only [List.map_cons, List.sum_cons]
+      rw [pairExchangeFlow_finite_rate_time_schedule_additive,
+        pairExchangeFlow_finite_rate_time_schedule_smul, ih]
+
+
+
+/-- Every finite heterogeneous rate-time schedule preserves the
+complex pairing of every ordered pair of real pair states. The real
+and imaginary components encode, respectively, the Euclidean inner
+product and oriented area, so this is a single invariant for the full
+pairing rather than two unrelated scalar observations.
+
+**Assumptions:** an arbitrary finite list of real rate-time pairs
+and arbitrary real pair states. Rates and elapsed times may be zero,
+negative, or vary independently; no normalization or
+nondegeneracy condition is imposed. -/
+theorem pairExchangeFlow_finite_rate_time_schedule_complex_pairing_invariant
+    (schedule : List (ℝ × ℝ)) (x y : RealPair) :
+    star
+        (pairToComplex
+          (schedule.foldr
+            (fun p state => pairExchangeFlow p.1 p.2 state) x)) *
+      pairToComplex
+        (schedule.foldr
+          (fun p state => pairExchangeFlow p.1 p.2 state) y) =
+    star (pairToComplex x) * pairToComplex y := by
+  apply Complex.ext
+  · simpa [pairToComplex, Complex.mul_re, Complex.mul_im] using
+      pairExchangeFlow_finite_rate_time_schedule_innerProduct_invariant
+        schedule x y
+  · simpa [pairToComplex, Complex.mul_re, Complex.mul_im] using
+      pairExchangeFlow_finite_rate_time_schedule_orientedArea_invariant
+        schedule x y
+
+
+/--
+A finite heterogeneous rate-time schedule is an involution on the
+entire balance--contrast plane exactly when its accumulated phase,
+doubled by applying the schedule twice, has identity rotation
+coefficients. This characterizes genuine order-two schedule actions,
+including the identity as a degenerate involution, without imposing
+conditions on any individual rate or duration.
+
+**Assumptions:** an arbitrary finite list of real rate-time pairs.
+Rates and durations may be zero, negative, or vary independently;
+the equivalence concerns the action on every real pair state.
+-/
+theorem pairExchangeFlow_finite_rate_time_schedule_involution_iff_double_phase_identity
+    (schedule : List (ℝ × ℝ)) :
+    (∀ x : RealPair,
+      schedule.foldr
+          (fun p state => pairExchangeFlow p.1 p.2 state)
+          (schedule.foldr
+            (fun p state => pairExchangeFlow p.1 p.2 state) x) = x) ↔
+      Real.cos (2 * (schedule.map
+        (fun p : ℝ × ℝ => p.1 * p.2)).sum) = 1 ∧
+        Real.sin (2 * (schedule.map
+          (fun p : ℝ × ℝ => p.1 * p.2)).sum) = 0 := by
+  let phase := (schedule.map
+    (fun p : ℝ × ℝ => p.1 * p.2)).sum
+  simp only [pairExchangeFlow_finite_rate_time_schedule]
+  have hcompose (x : RealPair) :
+      pairExchangeFlow 1 phase (pairExchangeFlow 1 phase x) =
+        pairExchangeFlow 1 (2 * phase) x := by
+    simpa [two_mul] using
+      pairExchangeFlow_compose_as_single_phase 1 1 phase phase x
+  constructor
+  · intro h
+    have hpoint : ∀ x : RealPair,
+        pairRotation (Real.cos (2 * phase))
+          (Real.sin (2 * phase)) x =
+        pairRotation 1 0 x := by
+      intro x
+      have hx := h x
+      rw [hcompose] at hx
+      simpa [pairExchangeFlow, pairRotation] using hx
+    have hcoeff :=
+      (pairRotation_pointwise_eq_iff_coefficients_eq
+        (Real.cos (2 * phase)) (Real.sin (2 * phase)) 1 0).mp hpoint
+    simpa using hcoeff
+  · rintro ⟨hcos, hsin⟩ x
+    rw [hcompose]
+    simp [pairExchangeFlow, pairRotation, phase, hcos, hsin]
+
+
+
+/-- A finite heterogeneous rate-time schedule acts as the identity
+on every real pair state if and only if its accumulated phase has
+identity cosine and zero sine. This is a global operator criterion:
+it distinguishes identity action from nontrivial rotations without
+requiring any restriction on individual schedule entries.
+
+**Assumptions:** an arbitrary finite list of real rate-time pairs.
+Rates and durations may be zero, negative, or vary independently. -/
+theorem pairExchangeFlow_finite_rate_time_schedule_identity_iff_phase_identity
+    (schedule : List (ℝ × ℝ)) :
+    (∀ x : RealPair,
+      schedule.foldr
+        (fun p state => pairExchangeFlow p.1 p.2 state) x = x) ↔
+      Real.cos (schedule.map
+        (fun p : ℝ × ℝ => p.1 * p.2)).sum = 1 ∧
+      Real.sin (schedule.map
+        (fun p : ℝ × ℝ => p.1 * p.2)).sum = 0 := by
+  let phase := (schedule.map
+    (fun p : ℝ × ℝ => p.1 * p.2)).sum
+  simp only [pairExchangeFlow_finite_rate_time_schedule]
+  have hpoint :
+      (∀ x : RealPair,
+        pairRotation (Real.cos phase) (Real.sin phase) x = x) ↔
+      Real.cos phase = 1 ∧ Real.sin phase = 0 := by
+    constructor
+    · intro h
+      have h' : ∀ x : RealPair,
+          pairRotation (Real.cos phase) (Real.sin phase) x =
+            pairRotation 1 0 x := fun x => by
+        simpa [pairRotation] using h x
+      have hcoeff :=
+        (pairRotation_pointwise_eq_iff_coefficients_eq
+          (Real.cos phase) (Real.sin phase) 1 0).mp h'
+      simpa using hcoeff
+    · rintro ⟨hcos, hsin⟩ x
+      simp [pairRotation, hcos, hsin]
+  simpa [phase, pairExchangeFlow] using hpoint
+
+end CRPCRD
+
 initial state: evolving a sum of two states is exactly the sum of the
 separately evolved states. Thus the complete finite schedule defines
 an additive endomorphism of the real balance--contrast plane, rather
