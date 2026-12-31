@@ -1736,7 +1736,7 @@ theorem finiteWeightedCrossCovariance_mixing_determinant_scaling
     (let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun x y =>
       ∑ a, α a *
         (x a - (∑ b, α b * x b) / (∑ b, α b)) *
-        (y a - (∑ b, α b * y b))
+        (y a - (∑ b, α b * y b) / (∑ b, α b))
      cov (fun a => p * c a + q * d a) (fun a => p * c a + q * d a) *
        cov (fun a => r * c a + s * d a) (fun a => r * c a + s * d a) -
        cov (fun a => p * c a + q * d a) (fun a => r * c a + s * d a) *
@@ -1744,11 +1744,7 @@ theorem finiteWeightedCrossCovariance_mixing_determinant_scaling
      (p * s - q * r) ^ 2 *
        (cov c c * cov d d - cov c d * cov d c)) := by
   classical
-  dsimp only
-  let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun x y =>
-    ∑ a, α a *
-      (x a - (∑ b, α b * x b) / (∑ b, α b)) *
-      (y a - (∑ b, α b * y b) / (∑ b, α b))
+  intro cov
   have h11 := finiteWeightedCrossCovariance_two_profile_mixing
     c d α p q p q hmass
   have h12 := finiteWeightedCrossCovariance_two_profile_mixing
@@ -1759,7 +1755,7 @@ theorem finiteWeightedCrossCovariance_mixing_determinant_scaling
     c d α r s p q hmass
   have hdc : cov d c = cov c d := by
     dsimp [cov]
-    exact (finiteWeightedCrossCovariance_symmetric d c α hmass).symm
+    exact finiteWeightedCrossCovariance_symmetric d c α hmass
   have h11' : cov (fun a => p * c a + q * d a)
       (fun a => p * c a + q * d a) =
       p * p * cov c c + p * q * cov c d +
