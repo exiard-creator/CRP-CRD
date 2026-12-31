@@ -935,6 +935,52 @@ theorem pairExchangeFlow_finite_rate_time_schedule_inverse
   exact hcancel
 
 
+/-- Every finite heterogeneous rate-time schedule acts as a bijection
+of the real pair plane. Its inverse is the reversed schedule with each
+elapsed time negated, so the result is an automorphism of the finite
+pair state space, without restrictions on the rates or times.
+
+**Assumptions:** an arbitrary finite list of real angular-rate/time
+pairs. Rates and times may be zero, negative, or vary independently;
+the initial and target vectors are arbitrary real pairs. -/
+theorem pairExchangeFlow_finite_rate_time_schedule_bijective
+    (schedule : List (ℝ × ℝ)) :
+    Function.Bijective
+      (fun x : RealPair =>
+        schedule.foldr
+          (fun p state => pairExchangeFlow p.1 p.2 state) x) := by
+  constructor
+  · intro x y hxy
+    have hx := pairExchangeFlow_finite_rate_time_schedule_inverse
+      schedule x
+    have hy := pairExchangeFlow_finite_rate_time_schedule_inverse
+      schedule y
+    calc
+      x = (schedule.reverse.map
+          (fun p : ℝ × ℝ => (p.1, -p.2))).foldr
+            (fun p state => pairExchangeFlow p.1 p.2 state)
+            (schedule.foldr
+              (fun p state => pairExchangeFlow p.1 p.2 state) x) := hx.symm
+      _ = (schedule.reverse.map
+          (fun p : ℝ × ℝ => (p.1, -p.2))).foldr
+            (fun p state => pairExchangeFlow p.1 p.2 state)
+            (schedule.foldr
+              (fun p state => pairExchangeFlow p.1 p.2 state) y) :=
+          congrArg
+            (fun z =>
+              (schedule.reverse.map
+                (fun p : ℝ × ℝ => (p.1, -p.2))).foldr
+                  (fun p state => pairExchangeFlow p.1 p.2 state) z)
+            hxy
+      _ = y := hy
+  · intro y
+    refine ⟨(schedule.reverse.map
+      (fun p : ℝ × ℝ => (p.1, -p.2))).foldr
+        (fun p state => pairExchangeFlow p.1 p.2 state) y, ?_⟩
+    exact pairExchangeFlow_finite_rate_time_schedule_inverse_right
+      schedule y
+
+
 /-- Concatenating two finite heterogeneous rate-time schedules adds
 their accumulated phases exactly. Equivalently, applying the second
 schedule and then the first is a single pair-exchange flow whose phase
