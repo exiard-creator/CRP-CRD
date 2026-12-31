@@ -3009,4 +3009,28 @@ theorem finiteCurvatureEnergy_finite_window_excursion_bounded_by_total_variation
           |curvature (m + j + 1) ^ 2 - curvature (m + j) ^ 2| := by
         simp [f, Nat.add_assoc]
 
+
+/-- The sum of all intermediate absolute energy excursions from the
+start of a finite observation window is bounded by the window's total
+variation budget repeated once for each observation time. This gives
+an aggregate finite-horizon excursion estimate, not merely a
+pointwise bound on one selected time.
+
+**Assumptions:** an arbitrary real-valued trajectory and finite
+endpoints m ≤ n; no update law or monotonicity is required. -/
+theorem finiteCurvatureEnergy_finite_window_cumulative_excursion_budget
+    (curvature : ℕ → ℝ) (m n : ℕ)
+    (hmn : m ≤ n) :
+    (∑ j in Finset.range (n - m + 1),
+      |curvature (m + j) ^ 2 - curvature m ^ 2|) ≤
+    ∑ j in Finset.range (n - m + 1),
+      (∑ i in Finset.range (n - m),
+        |curvature (m + i + 1) ^ 2 - curvature (m + i) ^ 2|) := by
+  apply Finset.sum_le_sum
+  intro j hj
+  have hjlt := Finset.mem_range.mp hj
+  have hjle : j ≤ n - m := Nat.lt_succ_iff.mp hjlt
+  exact finiteCurvatureEnergy_finite_window_excursion_bounded_by_total_variation
+    curvature m (m + j) n (by omega) (by omega)
+
 end CRPCRD
