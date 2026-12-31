@@ -5838,8 +5838,6 @@ theorem finiteDiagonalSchrodingerEvolution_real_time_preserves_weighted_coherenc
     rw [hreal]
     simp
   rw [finiteDiagonalSchrodingerEvolution_real_time_pointwise_relative_phase_transport,
-    finiteDiagonalSchrodingerEvolution_real_time_pointwise_relative_phase_transport,
-    finiteDiagonalSchrodingerEvolution_real_time_pointwise_relative_phase_transport,
     finiteDiagonalSchrodingerEvolution_real_time_pointwise_relative_phase_transport]
   calc
     weight i *
