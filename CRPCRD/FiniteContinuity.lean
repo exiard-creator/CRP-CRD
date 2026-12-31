@@ -1212,7 +1212,7 @@ theorem finiteComplexPartitionSymmetryDefect_invisible_iff_each_block_zero
   · intro hall
     apply hdual.mp
     intro c
-    simpa only [hblock] using hall c
+    simpa only [← hblock] using hall c
   · intro hzero c
     have hvanish := (hdual.mpr hzero) c
     simpa only [hblock] using hvanish
