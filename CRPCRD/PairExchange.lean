@@ -949,37 +949,17 @@ theorem pairExchangeFlow_finite_rate_time_schedule_bijective
       (fun x : RealPair =>
         schedule.foldr
           (fun p state => pairExchangeFlow p.1 p.2 state) x) := by
-  constructor
-  · intro x y hxy
-    have hx := pairExchangeFlow_finite_rate_time_schedule_inverse
-      schedule x
-    have hy := pairExchangeFlow_finite_rate_time_schedule_inverse
-      schedule y
-    calc
-      x = (schedule.reverse.map
-          (fun p : ℝ × ℝ => (p.1, -p.2))).foldr
-            (fun p state => pairExchangeFlow p.1 p.2 state)
-            (schedule.foldr
-              (fun p state => pairExchangeFlow p.1 p.2 state) x) := hx.symm
-      _ = (schedule.reverse.map
-          (fun p : ℝ × ℝ => (p.1, -p.2))).foldr
-            (fun p state => pairExchangeFlow p.1 p.2 state)
-            (schedule.foldr
-              (fun p state => pairExchangeFlow p.1 p.2 state) y) :=
-          congrArg
-            (fun z =>
-              (schedule.reverse.map
-                (fun p : ℝ × ℝ => (p.1, -p.2))).foldr
-                  (fun p state => pairExchangeFlow p.1 p.2 state) z)
-            hxy
-      _ = y := hy
-  · intro y
-    refine ⟨(schedule.reverse.map
+  apply Function.bijective_iff_has_inverse.mpr
+  refine ⟨fun x : RealPair =>
+    (schedule.reverse.map
       (fun p : ℝ × ℝ => (p.1, -p.2))).foldr
-        (fun p state => pairExchangeFlow p.1 p.2 state) y, ?_⟩
+        (fun p state => pairExchangeFlow p.1 p.2 state) x, ?_, ?_⟩
+  · intro x
+    exact pairExchangeFlow_finite_rate_time_schedule_inverse
+      schedule x
+  · intro x
     exact pairExchangeFlow_finite_rate_time_schedule_inverse_right
-      schedule y
-
+      schedule x
 
 /-- Concatenating two finite heterogeneous rate-time schedules adds
 their accumulated phases exactly. Equivalently, applying the second
