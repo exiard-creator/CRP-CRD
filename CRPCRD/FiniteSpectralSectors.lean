@@ -5294,14 +5294,13 @@ coordinates.
 
 **Assumptions:** a finite coordinate type, two arbitrary real diagonal
 spectral profiles, two arbitrary real evolution times, arbitrary
-complex coordinate weights and initial amplitudes, and a nonnegative
-real uniform bound on the coordinatewise phase defects. No positivity
+complex coordinate weights and initial amplitudes, and a real uniform bound on the coordinatewise
+phase defects. No positivity
 or normalization of the weights or amplitudes is required. -/
 theorem finiteDiagonalSchrodingerEvolution_real_time_cross_pairing_uniform_phase_defect_bound
     {n : ℕ} (tLeft tRight : ℝ)
     (eigenvalueLeft eigenvalueRight : Fin n → ℝ)
     (weight f g : Fin n → ℂ) (δ : ℝ)
-    (hδ : 0 ≤ δ)
     (hphase : ∀ i : Fin n,
       ‖Complex.exp
           (star ((tLeft : ℂ) *
