@@ -490,6 +490,41 @@ theorem finiteWeightedDensityDerivative_region_nonHermitian_internal_defect_spli
   ring
 
 
+/-- The outward boundary flux of a finite region is the sum of the
+outward boundary fluxes of the pieces of any finite disjoint
+partition. This extends the binary disjoint-union law to an arbitrary
+finite partition, with all internal interfaces cancelling globally.
+
+**Assumptions:** a finite vertex type and finite partition-index type,
+an arbitrary real edge current satisfying pairwise antisymmetry, a
+finite target region, subregions contained in and covering the target,
+and pairwise disjointness of distinct pieces. -/
+theorem finiteCutFlux_finite_partition_additive
+    {n m : ℕ} (J : Fin n → Fin n → ℝ)
+    (hanti : ∀ i j, J j i = -J i j)
+    (S : Finset (Fin n)) (A : Finset (Fin m))
+    (R : Fin m → Finset (Fin n))
+    (hcontained : ∀ a ∈ A, R a ⊆ S)
+    (hcover : ∀ i ∈ S, ∃ a ∈ A, i ∈ R a)
+    (hdisj : ∀ a ∈ A, ∀ b ∈ A, a ≠ b → Disjoint (R a) (R b)) :
+    finiteCutFlux J S = ∑ a ∈ A, finiteCutFlux J (R a) := by
+  classical
+  have hunion : A.biUnion R = S := by
+    ext i
+    simp only [Finset.mem_biUnion]
+    constructor
+    · rintro ⟨a, ha, hi⟩
+      exact hcontained a ha hi
+    · intro hi
+      obtain ⟨a, ha, hiR⟩ := hcover i hi
+      exact ⟨a, ha, hiR⟩
+  rw [← finiteDivergence_sum_eq_cutFlux J hanti S, hunion]
+  rw [Finset.sum_biUnion]
+  · simp_rw [finiteDivergence_sum_eq_cutFlux J hanti]
+  · intro a ha b hb hab
+    exact hdisj a (Finset.mem_coe.mp ha) b (Finset.mem_coe.mp hb) hab
+
+
 /-- A weighted density-rate observable is exactly additive over any
 finite partition of a region into pairwise disjoint subregions. The
 partition may be indexed by an arbitrary finite type; the result does
