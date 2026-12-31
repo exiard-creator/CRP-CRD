@@ -1160,8 +1160,8 @@ theorem pairExchangeFlow_finite_rate_time_schedule_displacement_normSq
       2 * (1 - Real.cos
         (schedule.map (fun p : ℝ × ℝ => p.1 * p.2)).sum) *
         pairNormSq x := by
-  simp only [pairExchangeFlow_finite_rate_time_schedule,
-    pairExchangeFlow, pairRotation, pairNormSq]
+  rw [pairExchangeFlow_finite_rate_time_schedule]
+  simp only [pairExchangeFlow, pairRotation, pairNormSq, one_mul]
   nlinarith [Real.sin_sq_add_cos_sq
     (schedule.map (fun p : ℝ × ℝ => p.1 * p.2)).sum]
 
