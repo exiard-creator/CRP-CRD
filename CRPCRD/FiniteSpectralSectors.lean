@@ -4436,4 +4436,37 @@ theorem finiteDiagonalSchrodingerEvolution_real_time_preserves_cross_spectral_we
     tLeft eigenvalueLeft weight f g
 
 
+/-- Real-time diagonal Schrödinger evolution preserves each
+coordinate's complex cross-coherence, not merely its sum over the
+finite spectrum.
+
+**Assumptions:** a finite coordinate type, arbitrary real diagonal
+spectral values, two arbitrary complex amplitude families, an
+arbitrary real time, and one selected coordinate. No positivity,
+spectral nondegeneracy, or normalization assumption is required. -/
+theorem finiteDiagonalSchrodingerEvolution_real_time_preserves_pointwise_coherence
+    {n : ℕ} (t : ℝ) (eigenvalue : Fin n → ℝ)
+    (f g : Fin n → ℂ) (i : Fin n) :
+    star (finiteDiagonalSchrodingerEvolution (t : ℂ) eigenvalue f i) *
+        finiteDiagonalSchrodingerEvolution (t : ℂ) eigenvalue g i =
+      star (f i) * g i := by
+  simp only [finiteDiagonalSchrodingerEvolution]
+  have hexp :
+      star (Complex.exp ((t : ℂ) * (-Complex.I * (eigenvalue i : ℂ)))) =
+        Complex.exp (star ((t : ℂ) * (-Complex.I * (eigenvalue i : ℂ)))) := by
+    simp only [Complex.star_def]
+    exact (Complex.exp_conj _).symm
+  rw [star_mul, hexp]
+  have harg :
+      star ((t : ℂ) * (-Complex.I * (eigenvalue i : ℂ))) +
+        (t : ℂ) * (-Complex.I * (eigenvalue i : ℂ)) = 0 := by
+    simp
+  have hprod :
+      Complex.exp (star ((t : ℂ) * (-Complex.I * (eigenvalue i : ℂ)))) *
+        Complex.exp ((t : ℂ) * (-Complex.I * (eigenvalue i : ℂ))) = 1 := by
+    rw [← Complex.exp_add, harg]
+    simp
+  linear_combination (star (f i) * g i) * hprod
+
+
 end CRPCRD.Omnidirectional
