@@ -1007,6 +1007,8 @@ theorem pairExchangeFlow_finite_rate_time_schedule_block_commute
         (schedule.foldr
           (fun p state => pairExchangeFlow p.1 p.2 state) x) := by
   rw [pairExchangeFlow_finite_rate_time_schedule,
+    pairExchangeFlow_finite_rate_time_schedule,
+    pairExchangeFlow_finite_rate_time_schedule,
     pairExchangeFlow_finite_rate_time_schedule]
   calc
     pairExchangeFlow 1
@@ -1016,7 +1018,7 @@ theorem pairExchangeFlow_finite_rate_time_schedule_block_commute
       pairExchangeFlow 1
         ((schedule.map (fun p : ℝ × ℝ => p.1 * p.2)).sum +
           (tail.map (fun p : ℝ × ℝ => p.1 * p.2)).sum) x :=
-      pairExchangeFlow_compose_as_single_phase
+      by simpa using pairExchangeFlow_compose_as_single_phase
         1 1
         (schedule.map (fun p : ℝ × ℝ => p.1 * p.2)).sum
         (tail.map (fun p : ℝ × ℝ => p.1 * p.2)).sum x
@@ -1030,7 +1032,7 @@ theorem pairExchangeFlow_finite_rate_time_schedule_block_commute
         (tail.map (fun p : ℝ × ℝ => p.1 * p.2)).sum
         (pairExchangeFlow 1
           (schedule.map (fun p : ℝ × ℝ => p.1 * p.2)).sum x) :=
-      (pairExchangeFlow_compose_as_single_phase
+      by simpa using (pairExchangeFlow_compose_as_single_phase
         1 1
         (tail.map (fun p : ℝ × ℝ => p.1 * p.2)).sum
         (schedule.map (fun p : ℝ × ℝ => p.1 * p.2)).sum x).symm
