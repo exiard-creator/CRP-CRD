@@ -1812,10 +1812,12 @@ theorem finiteComplexPartitionSymmetryDefect_total_eq_block_pair_sum
           apply Finset.sum_congr rfl
           intro a ha
           simp_rw [← hunion, hinner]
+          exact Finset.sum_comm
     _ = ∑ i ∈ S, ∑ j ∈ S, (J i j + J j i) := by
-          rw [← hunion]
-          simp_rw [houter]
-          rw [Finset.sum_comm]
+          rw [← hunion, ← Finset.sum_biUnion
+            (fun a ha b hb hab =>
+              hdisj a (Finset.mem_coe.mp ha) b
+                (Finset.mem_coe.mp hb) hab)]
 
 end CRPCRD
 
