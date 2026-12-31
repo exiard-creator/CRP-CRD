@@ -2553,7 +2553,7 @@ theorem finiteWeightedSamplePositiveKernelChain_complex_coherence_invariant
           intro y hy
           obtain ⟨w, -, rfl⟩ := List.mem_map.mp hy
           exact w.nonneg x } j
-  rw [finiteWeightedSamplePositiveKernelChain_kernel_eq_product_sample, hdi, hdj]
+  rw [hdi, hdj, finiteWeightedSamplePositiveKernelChain_kernel_eq_product_sample]
   simp only [finiteWeightedSampleKernel]
   rw [Real.sqrt_mul (le_of_lt hprod_i),
     Real.sqrt_mul (le_of_lt hprod_j)]
