@@ -1398,7 +1398,7 @@ theorem finiteCoupledConnectionForcedTrajectory_weighted_finite_sum
         apply Finset.sum_congr rfl
         intro p hp
         ring
-      rw [hmatrix, hforce, Finset.sum_add_distrib]
+      rw [hmatrix, hforce, ← Finset.sum_add_distrib]
       apply Finset.sum_congr rfl
       intro p hp
       ring
