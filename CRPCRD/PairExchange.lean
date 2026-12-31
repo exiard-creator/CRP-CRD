@@ -868,6 +868,73 @@ theorem pairExchangeFlow_finite_rate_time_schedule_inverse_right
   exact hcancel
 
 
+/-- The reversed finite rate-time schedule with each elapsed time
+negated cancels the original schedule when applied afterwards.
+Together with the inverse-right law, this gives a genuine two-sided
+inverse action for every heterogeneous finite schedule.
+
+**Assumptions:** an arbitrary finite list of real angular-rate/time
+pairs and an arbitrary initial vector in the real pair plane. Rates
+and times may be zero, negative, or vary independently; no
+normalization or nonzero condition is required. -/
+theorem pairExchangeFlow_finite_rate_time_schedule_inverse
+    (schedule : List (ℝ × ℝ)) (x : RealPair) :
+    (schedule.reverse.map
+      (fun p : ℝ × ℝ => (p.1, -p.2))).foldr
+        (fun p state => pairExchangeFlow p.1 p.2 state)
+        (schedule.foldr
+          (fun p state => pairExchangeFlow p.1 p.2 state) x) = x := by
+  rw [pairExchangeFlow_finite_rate_time_schedule,
+    pairExchangeFlow_finite_rate_time_schedule]
+  have hneg :
+      (schedule.map
+        (fun p : ℝ × ℝ => p.1 * (-p.2))).sum =
+        - (schedule.map
+          (fun p : ℝ × ℝ => p.1 * p.2)).sum := by
+    induction schedule with
+    | nil => simp
+    | cons p rest ih =>
+        simp only [List.map_cons, List.sum_cons]
+        rw [ih]
+        ring
+  have hsum :
+      (schedule.reverse.map
+        (fun p : ℝ × ℝ => p.1 * (-p.2))).sum =
+        - (schedule.map
+          (fun p : ℝ × ℝ => p.1 * p.2)).sum := by
+    rw [List.map_reverse, List.sum_reverse]
+    exact hneg
+  have hmap :
+      (List.map (fun p : ℝ × ℝ => p.1 * p.2)
+        (List.map (fun p : ℝ × ℝ => (p.1, -p.2))
+          schedule.reverse)).sum =
+        - (schedule.map
+          (fun p : ℝ × ℝ => p.1 * p.2)).sum := by
+    rw [List.map_map]
+    exact hsum
+  rw [hmap]
+  have hcancel :
+      pairExchangeFlow 1
+          (- (schedule.map
+            (fun p : ℝ × ℝ => p.1 * p.2)).sum)
+          (pairExchangeFlow 1
+            (schedule.map
+              (fun p : ℝ × ℝ => p.1 * p.2).sum x)) = x := by
+    have h := pairExchangeFlow_compose_as_single_phase
+      1 1
+      (- (schedule.map
+        (fun p : ℝ × ℝ => p.1 * p.2)).sum)
+      (schedule.map
+        (fun p : ℝ × ℝ => p.1 * p.2).sum) x
+    rw [show 1 *
+        (- (schedule.map
+          (fun p : ℝ × ℝ => p.1 * p.2)).sum) +
+        1 * (schedule.map
+          (fun p : ℝ × ℝ => p.1 * p.2).sum) = 0 by ring] at h
+    simpa [pairExchangeFlow, pairRotation] using h
+  exact hcancel
+
+
 /-- Concatenating two finite heterogeneous rate-time schedules adds
 their accumulated phases exactly. Equivalently, applying the second
 schedule and then the first is a single pair-exchange flow whose phase
