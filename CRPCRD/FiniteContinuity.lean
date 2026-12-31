@@ -1115,5 +1115,46 @@ theorem finiteComplexDensityDerivative_partition_nonHermitian_coarse_grained_bal
   rw [hrate]
   linear_combination (1 / 2 : ℂ) * hsymm
 
+
+/-- The symmetric-current defect of a finite complex coarse graining is
+undetectable by every complex block test function exactly when its
+aggregate vanishes on each individual block. This is a finite dual
+separation principle: it does not require pointwise antisymmetry of the
+directed current, only the vanishing of each block's total symmetric
+current.
+
+**Assumptions:** a finite block-index type, a finite vertex type, an
+arbitrary complex directed edge current, and a finite family of blocks.
+No disjointness, covering, Hermiticity, positivity, or nonvanishing
+assumption is required. -/
+theorem finiteComplexCoarseGrainedSymmetryDefect_invisible_iff_each_block_zero
+    {n m : ℕ} (J : Fin n → Fin n → ℂ)
+    (S : Finset (Fin n)) (A : Finset (Fin m))
+    (R : Fin m → Finset (Fin n)) :
+    (∀ c : Fin m → ℂ,
+      (∑ a ∈ A, c a *
+        (∑ i ∈ R a, ∑ j ∈ S, (J i j + J j i))) = 0) ↔
+    ∀ a ∈ A, (∑ i ∈ R a, ∑ j ∈ S, (J i j + J j i)) = 0 := by
+  classical
+  constructor
+  · intro hall a ha
+    have htest := hall (fun b => if b = a then (1 : ℂ) else 0)
+    have hsum :
+        (∑ b ∈ A, (if b = a then (1 : ℂ) else 0) *
+          (∑ i ∈ R b, ∑ j ∈ S, (J i j + J j i))) =
+          (∑ i ∈ R a, ∑ j ∈ S, (J i j + J j i)) := by
+      rw [Finset.sum_eq_single a]
+      · simp
+      · intro b hb hba
+        simp [hba]
+      · intro hnot
+        exact (hnot ha).elim
+    rw [hsum] at htest
+    exact htest
+  · intro h c
+    apply Finset.sum_eq_zero
+    intro a ha
+    simp [h a ha]
+
 end CRPCRD
 
