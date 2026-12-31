@@ -518,11 +518,12 @@ theorem finiteCutFlux_finite_partition_additive
     · intro hi
       obtain ⟨a, ha, hiR⟩ := hcover i hi
       exact ⟨a, ha, hiR⟩
-  rw [← finiteDivergence_sum_eq_cutFlux J hanti S, hunion]
-  rw [Finset.sum_biUnion]
-  · simp_rw [finiteDivergence_sum_eq_cutFlux J hanti]
-  · intro a ha b hb hab
-    exact hdisj a (Finset.mem_coe.mp ha) b (Finset.mem_coe.mp hb) hab
+  rw [← finiteDivergence_sum_eq_cutFlux J hanti S]
+  simp_rw [← finiteDivergence_sum_eq_cutFlux J hanti]
+  rw [← hunion]
+  exact Finset.sum_biUnion
+    (fun a ha b hb hab =>
+      hdisj a (Finset.mem_coe.mp ha) b (Finset.mem_coe.mp hb) hab)
 
 
 /-- A weighted density-rate observable is exactly additive over any
