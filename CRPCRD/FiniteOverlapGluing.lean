@@ -397,7 +397,7 @@ theorem finiteTransitionCocycle_reference_anchor_change_unique_scalar
     (hcompose : ∀ i j k, g i j * g j k = g i k)
     (r s : Fin N) (hrs : g s r ≠ 0) :
     ∃! c : ℂ, c ≠ 0 ∧ ∀ i, g i r = g i s * c := by
-  refine ⟨g s r, hrs, ?_, ?_⟩
+  refine ⟨g s r, ⟨hrs, ?_⟩, ?_⟩
   · intro i
     exact (hcompose i s r).symm
   · intro c hc
@@ -407,6 +407,6 @@ theorem finiteTransitionCocycle_reference_anchor_change_unique_scalar
       exact mul_right_cancel₀ hrs h'
     have hvalue := hc.2 s
     rw [hss] at hvalue
-    exact hvalue.symm
+    simpa using hvalue.symm
 
 end CRPCRD.Omnidirectional
