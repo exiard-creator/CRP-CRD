@@ -1294,11 +1294,10 @@ theorem finiteDirectionalTemporalKernelResponse_channel_pair_ledger
   unfold finiteDirectionalTemporalKernelResponse
   simp_rw [Finset.sum_mul, Finset.mul_sum]
   simp_rw [mul_assoc, mul_left_comm (p _), mul_comm (p _)]
-  simp_rw [mul_assoc, mul_left_comm (q _), mul_comm (q _)]
   rw [Finset.sum_comm]
   simp_rw [Finset.sum_comm (s := directions)]
   rw [Finset.sum_comm]
   simp_rw [Finset.sum_comm (s := Finset.range N)]
-  simp_rw [mul_assoc]
+  simp_rw [mul_left_comm (K _ _ _)]
 
 end CRPCRD.Omnidirectional
