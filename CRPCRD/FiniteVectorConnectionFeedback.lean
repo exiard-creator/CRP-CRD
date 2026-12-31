@@ -1403,4 +1403,30 @@ theorem finiteCoupledConnectionForcedTrajectory_weighted_finite_sum
       intro p hp
       ring
 
+
+/-- Exact restart law for a finite coupled connection recurrence
+with time-dependent forcing. The tail of a trajectory after n steps
+is the trajectory restarted from its state at n and driven by the
+forcing sequence shifted by n.
+
+**Assumptions:** a finite real coordinate space, an arbitrary real
+coupling matrix and feedback gain, an arbitrary initial vector, and
+an arbitrary time-dependent forcing sequence. No symmetry,
+positivity, contraction, or boundedness assumption is required. -/
+theorem finiteCoupledConnectionForcedTrajectory_restart_shifted_forcing
+    {m : ℕ} (A : Fin m → Fin m → ℝ) (lam : ℝ)
+    (a₀ : Fin m → ℝ) (f : ℕ → Fin m → ℝ)
+    (n k : ℕ) :
+    finiteCoupledConnectionForcedTrajectory A lam a₀ f (n + k) =
+      finiteCoupledConnectionForcedTrajectory A lam
+        (finiteCoupledConnectionForcedTrajectory A lam a₀ f n)
+        (fun q => f (n + q)) k := by
+  induction k with
+  | zero =>
+      simp [finiteCoupledConnectionForcedTrajectory]
+  | succ k ih =>
+      rw [Nat.add_succ]
+      simp only [finiteCoupledConnectionForcedTrajectory]
+      rw [ih]
+
 end CRPCRD.Omnidirectional
