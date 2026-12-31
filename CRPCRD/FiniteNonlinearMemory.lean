@@ -1148,8 +1148,18 @@ theorem finiteNonlinearUnresolvedErrorEnvelope_positive_iff_surviving_source
               finiteNonlinearUnresolvedPropagator r (k + 1) (n - 1 - k) := by
         rw [hbaseeq, zero_add] at hp
         exact hp
-      obtain ⟨k, hk, hkpos⟩ :=
-        (Finset.sum_pos_iff_of_nonneg hterms).mp hsumpos
+      have hexists : ∃ k ∈ Finset.range n,
+          0 < c k * δ k *
+            finiteNonlinearUnresolvedPropagator r (k + 1) (n - 1 - k) := by
+        by_contra hnone
+        push_neg at hnone
+        have hzero : (∑ k ∈ Finset.range n,
+            c k * δ k *
+              finiteNonlinearUnresolvedPropagator r (k + 1) (n - 1 - k)) = 0 :=
+          Finset.sum_eq_zero (fun k hk =>
+            le_antisymm (hnone k hk) (hterms k hk))
+        linarith
+      obtain ⟨k, hk, hkpos⟩ := hexists
       exact ⟨k, Finset.mem_range.mp hk, hkpos⟩
   · rintro (hbasepos | ⟨k, hk, hkpos⟩)
     · exact add_pos_of_pos_of_nonneg hbasepos
@@ -1158,8 +1168,8 @@ theorem finiteNonlinearUnresolvedErrorEnvelope_positive_iff_surviving_source
           0 < ∑ k ∈ Finset.range n,
             c k * δ k *
               finiteNonlinearUnresolvedPropagator r (k + 1) (n - 1 - k) :=
-        (Finset.sum_pos_iff_of_nonneg hterms).mpr
-          ⟨k, Finset.mem_range.mpr hk, hkpos⟩
+        lt_of_lt_of_le hkpos
+          (Finset.single_le_sum hterms (Finset.mem_range.mpr hk))
       exact add_pos_of_nonneg_of_pos hbase hsumpos
 
 
