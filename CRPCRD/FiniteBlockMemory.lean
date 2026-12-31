@@ -1414,4 +1414,47 @@ theorem finiteDirectionalTemporalKernelResponse_symmetric_difference_decompositi
   ring
 
 
+/-- Finite-horizon stability of a direction-time response under
+pointwise perturbations of the kernel-input product. The absolute
+change in the complete response is bounded by the sum of the
+direction- and time-dependent local error budgets.
+
+**Assumptions:** a finite direction set, two arbitrary real
+direction-time kernel/input pairs, a nonnegative or otherwise
+pointwise-valid real error budget, and a finite time horizon. The
+pointwise hypothesis explicitly bounds each product discrepancy;
+no separability, positivity of the kernels, stationarity, or
+contraction assumption is imposed. -/
+theorem finiteDirectionalTemporalKernelResponse_stability_bound
+    {D : Type*} [DecidableEq D]
+    (directions : Finset D)
+    (K₁ K₂ u₁ u₂ ε : D → ℕ → ℝ) (N : ℕ)
+    (hpoint : ∀ d ∈ directions, ∀ k, k < N →
+      |K₁ d k * u₁ d k - K₂ d k * u₂ d k| ≤ ε d k) :
+    |finiteDirectionalTemporalKernelResponse directions K₁ u₁ N -
+        finiteDirectionalTemporalKernelResponse directions K₂ u₂ N| ≤
+      ∑ k ∈ Finset.range N, ∑ d ∈ directions, ε d k := by
+  unfold finiteDirectionalTemporalKernelResponse
+  rw [← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib]
+  calc
+    |∑ k ∈ Finset.range N, ∑ d ∈ directions,
+        (K₁ d k * u₁ d k - K₂ d k * u₂ d k)| ≤
+      ∑ k ∈ Finset.range N,
+        |∑ d ∈ directions,
+          (K₁ d k * u₁ d k - K₂ d k * u₂ d k)| := by
+            exact Finset.abs_sum_le_sum_abs _ _
+    _ ≤ ∑ k ∈ Finset.range N,
+          ∑ d ∈ directions,
+            |K₁ d k * u₁ d k - K₂ d k * u₂ d k| := by
+          apply Finset.sum_le_sum
+          intro k hk
+          exact Finset.abs_sum_le_sum_abs _ _
+    _ ≤ ∑ k ∈ Finset.range N, ∑ d ∈ directions, ε d k := by
+          apply Finset.sum_le_sum
+          intro k hk
+          apply Finset.sum_le_sum
+          intro d hd
+          exact hpoint d hd k (Finset.mem_range.mp hk)
+
+
 end CRPCRD.Omnidirectional
