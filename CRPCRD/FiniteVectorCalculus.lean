@@ -224,4 +224,36 @@ theorem finiteCurlGeneral_gradient_eq_zero_iff_pointwise_commuting
   · rintro ⟨h₁, h₂, h₃⟩
     simp [finiteCurlGeneral, h₁, h₂, h₃]
 
+
+/--
+The norm of the discrete divergence of a general finite curl is
+bounded by the sum of the norms of its three commutator defects.
+This gives a quantitative stability estimate even when the
+difference operators do not commute.
+
+**Assumptions:** a real normed vector space and three real-linear
+endomorphisms. No commutativity, finite-dimensionality, or
+nondegeneracy assumption is required.
+-/
+theorem finiteVectorDivergenceGeneral_finiteCurlGeneral_norm_le_commutator_defects
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (D : FiniteLinearDifferenceTriple V) (F : V × V × V) :
+    ‖finiteVectorDivergenceGeneral D (finiteCurlGeneral D F)‖ ≤
+      ‖D.dx (D.dy F.2.2) - D.dy (D.dx F.2.2)‖ +
+        ‖D.dy (D.dz F.1) - D.dz (D.dy F.1)‖ +
+        ‖D.dz (D.dx F.2.1) - D.dx (D.dz F.2.1)‖ := by
+  rw [finiteVectorDivergenceGeneral_finiteCurlGeneral_commutator_defect]
+  calc
+    ‖(D.dx (D.dy F.2.2) - D.dy (D.dx F.2.2)) +
+        (D.dy (D.dz F.1) - D.dz (D.dy F.1)) +
+        (D.dz (D.dx F.2.1) - D.dx (D.dz F.2.1))‖
+        ≤ ‖(D.dx (D.dy F.2.2) - D.dy (D.dx F.2.2)) +
+            (D.dy (D.dz F.1) - D.dz (D.dy F.1))‖ +
+          ‖D.dz (D.dx F.2.1) - D.dx (D.dz F.2.1)‖ :=
+            norm_add_le _ _
+    _ ≤ (‖D.dx (D.dy F.2.2) - D.dy (D.dx F.2.2)‖ +
+          ‖D.dy (D.dz F.1) - D.dz (D.dy F.1)‖) +
+          ‖D.dz (D.dx F.2.1) - D.dx (D.dz F.2.1)‖ :=
+            add_le_add_right (norm_add_le _ _) _
+
 end CRPCRD
