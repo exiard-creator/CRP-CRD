@@ -4180,4 +4180,30 @@ theorem finiteDiagonalSchrodingerEvolution_real_time_support_iff
       f i = 0 := by
   simp [finiteDiagonalSchrodingerEvolution]
 
+
+
+
+/-- Real-time finite diagonal Schrödinger evolution has the exact
+additive-time composition law: evolving first for time t and then
+for time s is identical to one evolution for time s + t. This is the
+finite group-action law for the diagonal unitary dynamics.
+
+**Assumptions:** a finite coordinate type, arbitrary real diagonal
+spectral values, arbitrary complex initial amplitudes, and arbitrary
+real times. No spectral-sign, nonzero, or normalization condition
+is required. -/
+theorem finiteDiagonalSchrodingerEvolution_real_time_compose
+    {n : ℕ} (s t : ℝ) (eigenvalue : Fin n → ℝ)
+    (f : Fin n → ℂ) :
+    finiteDiagonalSchrodingerEvolution ((s + t : ℝ) : ℂ)
+        eigenvalue f =
+      finiteDiagonalSchrodingerEvolution (s : ℂ) eigenvalue
+        (finiteDiagonalSchrodingerEvolution (t : ℂ) eigenvalue f) := by
+  funext i
+  simp only [finiteDiagonalSchrodingerEvolution]
+  rw [← Complex.exp_add]
+  congr 1
+  push_cast
+  ring
+
 end CRPCRD.Omnidirectional
