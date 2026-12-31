@@ -170,6 +170,48 @@ theorem finiteVectorDivergenceGeneral_finiteCurlGeneral_eq_zero_iff_commuting
     rw [hxy, hxz, hyz]
     abel
 
+/--
+The discrete divergence-curl residual vanishes for every field if
+and only if the three pairwise commutators are equal as linear
+endomorphisms. This upgrades the pointwise commutation criterion to
+an operator identity, allowing the cancellation law to be reused
+without unpacking its action on individual vectors.
+
+**Assumptions:** an additive commutative group with a real module
+structure and three real-linear endomorphisms. No
+finite-dimensionality or norm is required.
+-/
+theorem finiteVectorDivergenceGeneral_finiteCurlGeneral_eq_zero_iff_commutator_maps_eq
+    {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (D : FiniteLinearDifferenceTriple V) :
+    (∀ F : V × V × V,
+      finiteVectorDivergenceGeneral D (finiteCurlGeneral D F) = 0) ↔
+    (D.dx.comp D.dy = D.dy.comp D.dx) ∧
+      (D.dx.comp D.dz = D.dz.comp D.dx) ∧
+      (D.dy.comp D.dz = D.dz.comp D.dy) := by
+  rw [finiteVectorDivergenceGeneral_finiteCurlGeneral_eq_zero_iff_commuting]
+  constructor
+  · rintro ⟨hxy, hxz, hyz⟩
+    refine ⟨?_, ?_, ?_⟩
+    · ext v
+      simpa only [LinearMap.comp_apply] using hxy v
+    · ext v
+      simpa only [LinearMap.comp_apply] using hxz v
+    · ext v
+      simpa only [LinearMap.comp_apply] using hyz v
+  · rintro ⟨hxy, hxz, hyz⟩
+    refine ⟨?_, ?_, ?_⟩
+    · intro v
+      have hv := congrArg (fun f : V →ₗ[ℝ] V => f v) hxy
+      simpa only [LinearMap.comp_apply] using hv
+    · intro v
+      have hv := congrArg (fun f : V →ₗ[ℝ] V => f v) hxz
+      simpa only [LinearMap.comp_apply] using hv
+    · intro v
+      have hv := congrArg (fun f : V →ₗ[ℝ] V => f v) hyz
+      simpa only [LinearMap.comp_apply] using hv
+
+
 
 /--
 For an arbitrary triple of real-linear finite difference operators,
