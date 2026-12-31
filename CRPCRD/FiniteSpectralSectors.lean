@@ -5463,4 +5463,39 @@ theorem finiteDiagonalSchrodingerEvolution_real_time_cross_pairing_two_interval_
       add_le_add hfirst hsecond
 
 
+
+
+/-- A common shift of the two real diagonal spectra leaves their
+equal-time complex weighted cross-pairing unchanged. Each state
+acquires the same global phase, which cancels in the conjugate-linear
+first slot and linear second slot. The spectra themselves need not
+coincide, and the weights and amplitudes are arbitrary.
+
+**Assumptions:** a finite coordinate type, arbitrary real diagonal
+spectral profiles, one common real evolution time, an arbitrary real
+common spectral offset, and arbitrary complex weights and amplitudes.
+No support restriction, positivity, or normalization is required. -/
+theorem finiteDiagonalSchrodingerEvolution_real_time_common_spectral_shift_cross_pairing_invariant
+    {n : ℕ} (t c : ℝ)
+    (eigenvalueLeft eigenvalueRight : Fin n → ℝ)
+    (weight f g : Fin n → ℂ) :
+    (∑ i : Fin n, weight i *
+      (star (finiteDiagonalSchrodingerEvolution (t : ℂ)
+          (fun j => eigenvalueLeft j + c) f i) *
+        finiteDiagonalSchrodingerEvolution (t : ℂ)
+          (fun j => eigenvalueRight j + c) g i)) =
+    ∑ i : Fin n, weight i *
+      (star (finiteDiagonalSchrodingerEvolution (t : ℂ)
+          eigenvalueLeft f i) *
+        finiteDiagonalSchrodingerEvolution (t : ℂ)
+          eigenvalueRight g i) := by
+  apply Finset.sum_congr rfl
+  intro i hi
+  rw [finiteDiagonalSchrodingerEvolution_real_time_pointwise_relative_phase_transport,
+    finiteDiagonalSchrodingerEvolution_real_time_pointwise_relative_phase_transport]
+  congr 2
+  simp only [Complex.ofReal_add, mul_add, star_add]
+  ring
+
+
 end CRPCRD.Omnidirectional
