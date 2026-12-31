@@ -77,6 +77,39 @@ theorem finiteBlock_resolved_no_memory
   rw [hmem]
   ring
 
+
+/-- Sparse-direction reduction for a finite direction-time response.
+If the kernel-input product vanishes at every direction outside a
+prescribed finite subset, the complete response is unchanged when
+the direction sum is restricted to that subset. The condition is
+allowed to vary with time and does not require either factor to
+vanish separately.
+
+**Assumptions:** a finite direction type, two finite direction
+subsets, arbitrary real direction-time kernel and input, a finite
+time horizon, and pointwise vanishing of their product outside the
+selected subset. No positivity, separability, symmetry, or
+stationarity assumption is imposed. -/
+theorem finiteDirectionalTemporalKernelResponse_sparse_direction_restriction
+    {D : Type*} [DecidableEq D]
+    (directions selected : Finset D)
+    (K u : D → ℕ → ℝ) (N : ℕ)
+    (hsupport : ∀ d ∈ directions, d ∉ selected →
+      ∀ k, k < N → K d k * u d k = 0) :
+    finiteDirectionalTemporalKernelResponse directions K u N =
+      finiteDirectionalTemporalKernelResponse (directions ∩ selected) K u N := by
+  unfold finiteDirectionalTemporalKernelResponse
+  apply Finset.sum_congr rfl
+  intro k hk
+  symm
+  apply Finset.sum_subset Finset.inter_subset_left
+  intro d hd hnot
+  have hdselected : d ∉ selected := by
+    intro hmem
+    exact hnot (Finset.mem_inter.mpr ⟨hd, hmem⟩)
+  rw [hsupport d hd hdselected k (Finset.mem_range.mp hk)]
+  simp
+
 end CRPCRD.Omnidirectional
 
 
