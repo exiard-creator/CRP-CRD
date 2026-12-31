@@ -1735,4 +1735,37 @@ theorem finiteQuantumDensityRate_region_complex_weighted_nonHermitian_internal_d
       Complex.ofReal_re, Complex.ofReal_im,
       apply_ite Complex.im] using him
 
+
+/-- The combined local-phase and common-scalar covariance law for
+regional weak density-rate pairings extends to arbitrary complex
+vertex test functions. The phase factors cancel pointwise, and the
+common amplitude scalar contributes its squared modulus to the full
+complex pairing.
+
+**Assumptions:** a finite vertex type, an arbitrary complex coupling
+matrix and amplitude, vertexwise unit-modulus complex factors, an
+arbitrary common complex scalar, an arbitrary complex-valued test
+function, and a finite vertex region. No Hermiticity or positivity
+assumption is required. -/
+theorem finiteQuantumDensityRate_complexWeighted_region_localPhaseGauge_commonScalar_covariant
+    {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ g : Fin n → ℂ)
+    (hg : ∀ i, star (g i) * g i = 1)
+    (c : ℂ) (φ : Fin n → ℂ) (S : Finset (Fin n)) :
+    (∑ i ∈ S, φ i *
+      (finiteQuantumDensityDerivative
+        (fun i j => g i * H i j * star (g j))
+        (fun i => c * (g i * ψ i)) i : ℂ)) =
+      ((star c * c).re : ℂ) *
+        (∑ i ∈ S, φ i *
+          (finiteQuantumDensityDerivative H ψ i : ℂ)) := by
+  have hre :=
+    finiteQuantumDensityRate_weighted_region_localPhaseGauge_commonScalar_covariant
+      H ψ g hg c (fun i => (φ i).re) S
+  have him :=
+    finiteQuantumDensityRate_weighted_region_localPhaseGauge_commonScalar_covariant
+      H ψ g hg c (fun i => (φ i).im) S
+  apply Complex.ext
+  · simpa [Complex.mul_re, apply_ite Complex.re] using hre
+  · simpa [Complex.mul_im, apply_ite Complex.im] using him
+
 end CRPCRD
