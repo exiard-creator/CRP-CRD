@@ -2504,4 +2504,64 @@ theorem finiteWeightedSamplePositiveKernelChain_normalized_coherence_invariant
     ne_of_gt hdiag_i, ne_of_gt hdiag_j]
   <;> ring
 
+
+/-- The complex normalized coherence itself, not only its squared
+magnitude, is invariant under finite positive diagonal sampling.
+The endpoint square-root weights cancel against the sampled diagonal
+normalizations, so the relative complex phase is preserved exactly.
+
+**Assumptions:** a finite Hermitian positive-semidefinite kernel,
+a finite list of coordinatewise nonnegative sampling profiles, two
+coordinates with strictly positive original diagonal populations,
+and strictly positive cumulative sampling products at both
+coordinates. -/
+theorem finiteWeightedSamplePositiveKernelChain_complex_coherence_invariant
+    {N : ℕ} (K : FiniteComplexPositiveKernel N)
+    (weights : List (FiniteNonnegativeWeights N))
+    (i j : Fin N)
+    (hdiag_i : 0 < (K.kernel i i).re)
+    (hdiag_j : 0 < (K.kernel j j).re)
+    (hprod_i : 0 < (weights.map (fun w => w.value i)).prod)
+    (hprod_j : 0 < (weights.map (fun w => w.value j)).prod) :
+    (finiteWeightedSamplePositiveKernelChain K weights).kernel i j /
+        ((Real.sqrt ((finiteWeightedSamplePositiveKernelChain K weights).kernel i i).re : ℂ) *
+         (Real.sqrt ((finiteWeightedSamplePositiveKernelChain K weights).kernel j j).re : ℂ)) =
+      K.kernel i j /
+        ((Real.sqrt (K.kernel i i).re : ℂ) *
+         (Real.sqrt (K.kernel j j).re : ℂ)) := by
+  have hdi :
+      ((finiteWeightedSamplePositiveKernelChain K weights).kernel i i).re =
+        (weights.map (fun w => w.value i)).prod * (K.kernel i i).re := by
+    rw [finiteWeightedSamplePositiveKernelChain_kernel_eq_product_sample]
+    exact finiteWeightedSampleKernel_diagonal_re K
+      { value := fun x => (weights.map (fun w => w.value x)).prod
+        nonneg := by
+          intro x
+          apply List.prod_nonneg
+          intro y hy
+          obtain ⟨w, -, rfl⟩ := List.mem_map.mp hy
+          exact w.nonneg x } i
+  have hdj :
+      ((finiteWeightedSamplePositiveKernelChain K weights).kernel j j).re =
+        (weights.map (fun w => w.value j)).prod * (K.kernel j j).re := by
+    rw [finiteWeightedSamplePositiveKernelChain_kernel_eq_product_sample]
+    exact finiteWeightedSampleKernel_diagonal_re K
+      { value := fun x => (weights.map (fun w => w.value x)).prod
+        nonneg := by
+          intro x
+          apply List.prod_nonneg
+          intro y hy
+          obtain ⟨w, -, rfl⟩ := List.mem_map.mp hy
+          exact w.nonneg x } j
+  rw [finiteWeightedSamplePositiveKernelChain_kernel_eq_product_sample, hdi, hdj]
+  simp only [finiteWeightedSampleKernel]
+  rw [Real.sqrt_mul (le_of_lt hprod_i),
+    Real.sqrt_mul (le_of_lt hprod_j)]
+  field_simp [ne_of_gt (Real.sqrt_pos.2 hprod_i),
+    ne_of_gt (Real.sqrt_pos.2 hprod_j),
+    ne_of_gt (Real.sqrt_pos.2 hdiag_i),
+    ne_of_gt (Real.sqrt_pos.2 hdiag_j)]
+  <;> ring
+
+
 end CRPCRD.Omnidirectional
