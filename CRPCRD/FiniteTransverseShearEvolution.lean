@@ -183,4 +183,30 @@ theorem finiteCross3_mixed_finite_difference_zero_iff_interaction_zero
   · intro h
     simp [h]
 
+
+/-- The squared Euclidean magnitude of the mixed finite difference
+is exactly the squared product of the two step sizes times the
+squared magnitude of the cross-coupled interaction vector. This
+quantifies not only whether mixed interaction vanishes, but also
+its finite-response strength.
+
+**Assumptions:** arbitrary real three-vectors and arbitrary real
+increments. No nonzero-step, regularity, positivity, or
+nondegeneracy assumption is required. -/
+theorem finiteCross3_mixed_finite_difference_normSq_eq_scaled_interaction
+    (gradρ dGradρ₁ dGradρ₂ phase dPhase₁ dPhase₂ : Vec3)
+    (s t : ℝ) :
+    normSq3
+        (cross3 (gradρ + s • dGradρ₁ + t • dGradρ₂)
+            (phase + s • dPhase₁ + t • dPhase₂)
+          - cross3 (gradρ + s • dGradρ₁) (phase + s • dPhase₁)
+          - cross3 (gradρ + t • dGradρ₂) (phase + t • dPhase₂)
+          + cross3 gradρ phase) =
+      (s * t) ^ 2 *
+        normSq3 (cross3 dGradρ₁ dPhase₂ +
+          cross3 dGradρ₂ dPhase₁) := by
+  rw [finiteCross3_mixed_finite_difference_eq_interaction]
+  simp [normSq3, dot3, Pi.smul_apply]
+  ring
+
 end CRPCRD.SpatialClosure
