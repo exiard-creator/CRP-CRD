@@ -508,4 +508,31 @@ theorem finiteCross3_finite_increment_normSq_quartic_balance
   <;> ring
 
 
+/-- The average of the squared transverse-shear responses at opposite
+finite increments is an exact even quartic expression. The symmetric
+pair cancels the odd first-order and cubic interference terms, while
+retaining the quadratic coupling and the squared first- and
+second-order responses.
+
+**Assumptions:** arbitrary real three-dimensional background and
+perturbation vectors and an arbitrary real increment parameter. No
+zero-shear, nonzero-step, regularity, or nondegeneracy assumption is
+required. -/
+theorem finiteCross3_symmetric_increment_normSq_even_quartic_balance
+    (gradρ dGradρ phase dPhase : Vec3) (t : ℝ) :
+    normSq3 (cross3 (gradρ + t • dGradρ) (phase + t • dPhase)) +
+      normSq3 (cross3 (gradρ + (-t) • dGradρ)
+        (phase + (-t) • dPhase)) =
+      2 * normSq3 (cross3 gradρ phase) +
+        4 * t ^ 2 * dot3 (cross3 gradρ phase) (cross3 dGradρ dPhase) +
+        2 * t ^ 2 *
+          normSq3 (finiteCross3FirstVariation gradρ dGradρ phase dPhase) +
+        2 * t ^ 4 * normSq3 (cross3 dGradρ dPhase) := by
+  rw [finiteCross3_finite_increment_normSq_quartic_balance
+      gradρ dGradρ phase dPhase t,
+    finiteCross3_finite_increment_normSq_quartic_balance
+      gradρ dGradρ phase dPhase (-t)]
+  ring
+
+
 end CRPCRD.SpatialClosure
