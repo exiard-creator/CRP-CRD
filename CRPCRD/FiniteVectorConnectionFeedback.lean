@@ -1464,4 +1464,39 @@ theorem finiteCoupledConnectionForcedTrajectory_affine_shift_covariant
       simp only [mul_add, Finset.sum_add_distrib]
       linear_combination hbalance i
 
+
+
+/-- Exact equilibrium criterion for a finite coupled recurrence with
+constant forcing. The trajectory remains at a prescribed state at
+every discrete time if and only if the coupling matrix applied to
+that state plus the scaled constant forcing reproduces the state.
+
+**Assumptions:** a finite real coordinate space, an arbitrary real
+coupling matrix, feedback gain, equilibrium candidate and constant
+forcing vector. No symmetry, positivity, contraction, or boundedness
+assumption is required. -/
+theorem finiteCoupledConnectionForcedTrajectory_constant_iff_equilibrium_balance
+    {m : ℕ} (A : Fin m → Fin m → ℝ) (lam : ℝ)
+    (e c : Fin m → ℝ) :
+    (∀ n,
+      finiteCoupledConnectionForcedTrajectory A lam e
+        (fun _ => c) n = e) ↔
+      ∀ i, (∑ j : Fin m, A i j * e j) + lam * c i = e i := by
+  constructor
+  · intro h i
+    have hstep := congrFun (h 1) i
+    simpa [finiteCoupledConnectionForcedTrajectory,
+      finiteCoupledConnectionForcedStep,
+      finiteCoupledConnectionLinearStep] using hstep
+  · intro h n
+    induction n with
+    | zero =>
+        rfl
+    | succ n ih =>
+        funext i
+        simp only [finiteCoupledConnectionForcedTrajectory,
+          finiteCoupledConnectionForcedStep]
+        rw [ih]
+        exact h i
+
 end CRPCRD.Omnidirectional
