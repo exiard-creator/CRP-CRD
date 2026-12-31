@@ -829,66 +829,6 @@ theorem discreteFanCurvature_subdivision_invariant_iff_triangle_flat
     simp [h u w v]
 
 
-/-- Refining two distinct boundary edges of a finite fan is additive:
-the total change is the sum of the two local fan-curvature patches.
-The inserted chains may have arbitrary finite lengths, and the edge
-cochain need not be antisymmetric. This gives a compositional
-two-edge refinement law rather than only a one-edge defect formula.
-
-**Assumptions:** an arbitrary vertex type and real edge connection,
-an anchor, arbitrary finite prefix, middle, and suffix lists, two
-finite inserted-vertex lists, and four endpoints delimiting the two
-refined edges. No antisymmetry, injectivity, or geometric
-nondegeneracy assumption is required. -/
-theorem discreteFanCurvature_two_boundary_refinements_additive
-    {V : Type*} (A : DiscreteConnection V)
-    (anchor : V) (xs ws ys zs ts : List V)
-    (u v p q : V) :
-    discreteFanCurvature A anchor
-        (xs ++ [u] ++ ws ++ [v] ++ ys ++ [p] ++ zs ++ [q] ++ ts) =
-      discreteFanCurvature A anchor
-          (xs ++ [u, v] ++ ys ++ [p, q] ++ ts) +
-        discreteFanCurvature A u (ws ++ [v]) +
-        discreteFanCurvature A p (zs ++ [q]) := by
-  have hfirst :=
-    discreteFanCurvature_finite_boundary_refinement_defect
-      A anchor xs ws (ys ++ [p] ++ zs ++ [q] ++ ts) u v
-  have hfirst' :
-      discreteFanCurvature A anchor
-          (xs ++ [u] ++ ws ++ [v] ++ ys ++ [p] ++ zs ++ [q] ++ ts) =
-        discreteFanCurvature A anchor
-          (xs ++ [u, v] ++ ys ++ [p] ++ zs ++ [q] ++ ts) +
-          discreteFanCurvature A u (ws ++ [v]) := by
-    simpa [List.append_assoc] using hfirst
-  have hsecond :=
-    discreteFanCurvature_finite_boundary_refinement_defect
-      A anchor (xs ++ [u, v] ++ ys) zs ts p q
-  have hsecond' :
-      discreteFanCurvature A anchor
-          (xs ++ [u, v] ++ ys ++ [p] ++ zs ++ [q] ++ ts) =
-        discreteFanCurvature A anchor
-          (xs ++ [u, v] ++ ys ++ [p, q] ++ ts) +
-          discreteFanCurvature A p (zs ++ [q]) := by
-    simpa [List.append_assoc] using hsecond
-  calc
-    discreteFanCurvature A anchor
-        (xs ++ [u] ++ ws ++ [v] ++ ys ++ [p] ++ zs ++ [q] ++ ts) =
-      discreteFanCurvature A anchor
-          (xs ++ [u, v] ++ ys ++ [p] ++ zs ++ [q] ++ ts) +
-        discreteFanCurvature A u (ws ++ [v]) := hfirst'
-    _ =
-      discreteFanCurvature A anchor
-          (xs ++ [u, v] ++ ys ++ [p, q] ++ ts) +
-        discreteFanCurvature A p (zs ++ [q]) +
-        discreteFanCurvature A u (ws ++ [v]) := by
-          rw [hsecond']
-    _ =
-      discreteFanCurvature A anchor
-          (xs ++ [u, v] ++ ys ++ [p, q] ++ ts) +
-        discreteFanCurvature A u (ws ++ [v]) +
-        discreteFanCurvature A p (zs ++ [q]) := by
-          ring
-
 end CRPCRD.Omnidirectional
 
 namespace CRPCRD.Omnidirectional
@@ -983,5 +923,65 @@ theorem discreteFanCurvature_finite_boundary_refinement_defect
                           (discreteTriangleCurvature A u w z +
                             discreteFanCurvature A u (z :: rest ++ [v]))
                     ring
+
+/-- Refining two distinct boundary edges of a finite fan is additive:
+the total change is the sum of the two local fan-curvature patches.
+The inserted chains may have arbitrary finite lengths, and the edge
+cochain need not be antisymmetric. This gives a compositional
+two-edge refinement law rather than only a one-edge defect formula.
+
+**Assumptions:** an arbitrary vertex type and real edge connection,
+an anchor, arbitrary finite prefix, middle, and suffix lists, two
+finite inserted-vertex lists, and four endpoints delimiting the two
+refined edges. No antisymmetry, injectivity, or geometric
+nondegeneracy assumption is required. -/
+theorem discreteFanCurvature_two_boundary_refinements_additive
+    {V : Type*} (A : DiscreteConnection V)
+    (anchor : V) (xs ws ys zs ts : List V)
+    (u v p q : V) :
+    discreteFanCurvature A anchor
+        (xs ++ [u] ++ ws ++ [v] ++ ys ++ [p] ++ zs ++ [q] ++ ts) =
+      discreteFanCurvature A anchor
+          (xs ++ [u, v] ++ ys ++ [p, q] ++ ts) +
+        discreteFanCurvature A u (ws ++ [v]) +
+        discreteFanCurvature A p (zs ++ [q]) := by
+  have hfirst :=
+    discreteFanCurvature_finite_boundary_refinement_defect
+      A anchor xs ws (ys ++ [p] ++ zs ++ [q] ++ ts) u v
+  have hfirst' :
+      discreteFanCurvature A anchor
+          (xs ++ [u] ++ ws ++ [v] ++ ys ++ [p] ++ zs ++ [q] ++ ts) =
+        discreteFanCurvature A anchor
+          (xs ++ [u, v] ++ ys ++ [p] ++ zs ++ [q] ++ ts) +
+          discreteFanCurvature A u (ws ++ [v]) := by
+    simpa [List.append_assoc] using hfirst
+  have hsecond :=
+    discreteFanCurvature_finite_boundary_refinement_defect
+      A anchor (xs ++ [u, v] ++ ys) zs ts p q
+  have hsecond' :
+      discreteFanCurvature A anchor
+          (xs ++ [u, v] ++ ys ++ [p] ++ zs ++ [q] ++ ts) =
+        discreteFanCurvature A anchor
+          (xs ++ [u, v] ++ ys ++ [p, q] ++ ts) +
+          discreteFanCurvature A p (zs ++ [q]) := by
+    simpa [List.append_assoc] using hsecond
+  calc
+    discreteFanCurvature A anchor
+        (xs ++ [u] ++ ws ++ [v] ++ ys ++ [p] ++ zs ++ [q] ++ ts) =
+      discreteFanCurvature A anchor
+          (xs ++ [u, v] ++ ys ++ [p] ++ zs ++ [q] ++ ts) +
+        discreteFanCurvature A u (ws ++ [v]) := hfirst'
+    _ =
+      discreteFanCurvature A anchor
+          (xs ++ [u, v] ++ ys ++ [p, q] ++ ts) +
+        discreteFanCurvature A p (zs ++ [q]) +
+        discreteFanCurvature A u (ws ++ [v]) := by
+          rw [hsecond']
+    _ =
+      discreteFanCurvature A anchor
+          (xs ++ [u, v] ++ ys ++ [p, q] ++ ts) +
+        discreteFanCurvature A u (ws ++ [v]) +
+        discreteFanCurvature A p (zs ++ [q]) := by
+          ring
 
 end CRPCRD.Omnidirectional
