@@ -1461,13 +1461,13 @@ theorem pairExchangeFlow_finite_rate_time_schedule_involution_iff_double_phase_i
       intro x
       have hx := h x
       rw [hcompose] at hx
-      simpa [pairExchangeFlow] using hx
+      simpa [pairExchangeFlow, pairRotation] using hx
     have hcoeff :=
       (pairRotation_pointwise_eq_iff_coefficients_eq
         (Real.cos (2 * phase)) (Real.sin (2 * phase)) 1 0).mp hpoint
     simpa using hcoeff
   · rintro ⟨hcos, hsin⟩ x
     rw [hcompose]
-    simp [pairExchangeFlow, pairRotation, hcos, hsin]
+    simp [pairExchangeFlow, pairRotation, phase, hcos, hsin]
 
 end CRPCRD
