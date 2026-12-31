@@ -737,8 +737,8 @@ theorem pairExchangeFlow_finite_rate_time_schedule_permutation_invariant
   rw [pairExchangeFlow_finite_rate_time_schedule,
     pairExchangeFlow_finite_rate_time_schedule]
   have hmapped :
-      schedule.map (fun p : ℝ × ℝ => p.1 * p.2) ~
-        schedule'.map (fun p : ℝ × ℝ => p.1 * p.2) :=
+      List.Perm (schedule.map (fun p : ℝ × ℝ => p.1 * p.2))
+        (schedule'.map (fun p : ℝ × ℝ => p.1 * p.2)) :=
     hperm.map _
   have hsum :=
     hmapped.sum_eq
