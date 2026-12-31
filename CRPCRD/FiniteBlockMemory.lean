@@ -1266,4 +1266,39 @@ theorem finiteDirectionalTemporalKernelResponse_finite_channel_expansion
   unfold finiteDirectionalTemporalKernelResponse
   simp_rw [Finset.sum_mul, Finset.mul_sum]
 
+
+/-- The finite multi-channel direction-time response can also be
+regrouped by channel pairs before summing over directions and time.
+Thus each kernel/input channel pair contributes its own complete
+finite response, scaled by the product of its two channel weights.
+This is an exact channel-pair ledger identity, not merely a pointwise
+expansion of the integrand.
+
+**Assumptions:** finite direction and independent finite kernel/input
+channel sets, decidable equality on all index types, arbitrary real
+channel coefficients, arbitrary real direction-time kernel and input
+families, and a finite time horizon. No positivity, symmetry,
+separability, stationarity, or contraction assumption is imposed. -/
+theorem finiteDirectionalTemporalKernelResponse_channel_pair_ledger
+    {D α β : Type*} [DecidableEq D] [DecidableEq α] [DecidableEq β]
+    (directions : Finset D) (S : Finset α) (T : Finset β)
+    (K : α → D → ℕ → ℝ) (u : β → D → ℕ → ℝ)
+    (p : α → ℝ) (q : β → ℝ) (N : ℕ) :
+    finiteDirectionalTemporalKernelResponse directions
+        (fun d k => ∑ a in S, p a * K a d k)
+        (fun d k => ∑ b in T, q b * u b d k) N =
+      ∑ a in S, ∑ b in T,
+        p a * q b *
+          finiteDirectionalTemporalKernelResponse directions
+            (K a) (u b) N := by
+  unfold finiteDirectionalTemporalKernelResponse
+  simp_rw [Finset.sum_mul, Finset.mul_sum]
+  simp_rw [mul_assoc, mul_left_comm (p _), mul_comm (p _)]
+  simp_rw [mul_assoc, mul_left_comm (q _), mul_comm (q _)]
+  rw [Finset.sum_comm]
+  simp_rw [Finset.sum_comm (s := directions)]
+  rw [Finset.sum_comm]
+  simp_rw [Finset.sum_comm (s := Finset.range N)]
+  simp_rw [mul_assoc]
+
 end CRPCRD.Omnidirectional
