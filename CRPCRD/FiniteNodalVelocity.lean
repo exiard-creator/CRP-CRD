@@ -926,4 +926,86 @@ theorem finiteWeightedCrossCovariance_independent_translation_invariant
   ring
 
 
+
+/-- Weighted cross-covariance transforms by the product of the two
+independent scale factors under separate affine changes of its scalar
+profiles. Translation offsets disappear after centering, while each
+profile's scale contributes linearly. The weights may have either
+sign; only nonzero total mass is required.
+
+**Assumptions:** a finite index type, arbitrary real profiles and
+weights, independent real scale factors and translation offsets, and
+nonzero total weight. -/
+theorem finiteWeightedCrossCovariance_independent_affine_covariant
+    {k : ℕ} (c d : Fin k → ℝ) (α : Fin k → ℝ)
+    (p q r s : ℝ) (hmass : (∑ a, α a) ≠ 0) :
+    (∑ a, α a *
+      ((p * c a + r) -
+        (∑ b, α b * (p * c b + r)) / (∑ b, α b)) *
+      ((q * d a + s) -
+        (∑ b, α b * (q * d b + s)) / (∑ b, α b))) =
+      (p * q) *
+        ∑ a, α a *
+          (c a - (∑ b, α b * c b) / (∑ b, α b)) *
+          (d a - (∑ b, α b * d b) / (∑ b, α b)) := by
+  classical
+  let mass := ∑ a, α a
+  have hmeanC :
+      (∑ a, α a * (p * c a + r)) / mass =
+        p * ((∑ a, α a * c a) / mass) + r := by
+    calc
+      (∑ a, α a * (p * c a + r)) / mass =
+          (p * (∑ a, α a * c a) + mass * r) / mass := by
+            congr 1
+            calc
+              (∑ a, α a * (p * c a + r)) =
+                  ∑ a, (p * (α a * c a) + α a * r) := by
+                    apply Finset.sum_congr rfl
+                    intro a ha
+                    ring
+              _ = p * (∑ a, α a * c a) + mass * r := by
+                    rw [Finset.sum_add_distrib, ← Finset.mul_sum,
+                      ← Finset.sum_mul]
+      _ = p * ((∑ a, α a * c a) / mass) + r := by
+            field_simp [hmass]
+            <;> ring
+  have hmeanD :
+      (∑ a, α a * (q * d a + s)) / mass =
+        q * ((∑ a, α a * d a) / mass) + s := by
+    calc
+      (∑ a, α a * (q * d a + s)) / mass =
+          (q * (∑ a, α a * d a) + mass * s) / mass := by
+            congr 1
+            calc
+              (∑ a, α a * (q * d a + s)) =
+                  ∑ a, (q * (α a * d a) + α a * s) := by
+                    apply Finset.sum_congr rfl
+                    intro a ha
+                    ring
+              _ = q * (∑ a, α a * d a) + mass * s := by
+                    rw [Finset.sum_add_distrib, ← Finset.mul_sum,
+                      ← Finset.sum_mul]
+      _ = q * ((∑ a, α a * d a) / mass) + s := by
+            field_simp [hmass]
+            <;> ring
+  simp only [mass] at hmeanC hmeanD ⊢
+  rw [hmeanC, hmeanD]
+  calc
+    (∑ a, α a *
+      (p * (c a - (∑ b, α b * c b) / (∑ b, α b))) *
+      (q * (d a - (∑ b, α b * d b) / (∑ b, α b)))) =
+      ∑ a, (p * q) *
+        (α a *
+          (c a - (∑ b, α b * c b) / (∑ b, α b)) *
+          (d a - (∑ b, α b * d b) / (∑ b, α b))) := by
+            apply Finset.sum_congr rfl
+            intro a ha
+            ring
+    _ = (p * q) *
+        ∑ a, α a *
+          (c a - (∑ b, α b * c b) / (∑ b, α b)) *
+          (d a - (∑ b, α b * d b) / (∑ b, α b)) := by
+            rw [Finset.mul_sum]
+
+
 end CRPCRD.SpatialClosure
