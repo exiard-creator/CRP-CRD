@@ -1217,5 +1217,87 @@ theorem finiteComplexPartitionSymmetryDefect_invisible_iff_each_block_zero
     have hvanish := (hdual.mpr hzero) c
     simpa only [hblock] using hvanish
 
+
+/-- A finite weighted density-rate pairing is unchanged by coarsening
+a disjoint finite partition: blocks with the same coarse label may be
+merged, provided their test weight is the value assigned to that
+label. This is an exact finite aggregation law and does not require
+antisymmetry or any sign condition on the directed edge current.
+
+**Assumptions:** finite vertex, fine-block, and coarse-label types; an
+arbitrary real directed edge current; a finite region exactly covered
+by pairwise disjoint fine blocks; and an arbitrary real weight on
+coarse labels. The coarse partition is the image of the fine
+partition under the specified labeling map. -/
+theorem finiteDensityDerivative_partition_coarsening_invariant
+    {n m k : ℕ} (J : Fin n → Fin n → ℝ)
+    (S : Finset (Fin n)) (A : Finset (Fin m))
+    (R : Fin m → Finset (Fin n)) (q : Fin m → Fin k)
+    (d : Fin k → ℝ)
+    (hcontained : ∀ a ∈ A, R a ⊆ S)
+    (hcover : ∀ i ∈ S, ∃ a ∈ A, i ∈ R a)
+    (hdisj : ∀ a ∈ A, ∀ b ∈ A, a ≠ b →
+      Disjoint (R a) (R b)) :
+    (∑ b ∈ A.image q,
+      d b *
+        (∑ i ∈ (A.filter (fun a => q a = b)).biUnion R,
+          finiteDensityDerivative J i)) =
+    ∑ a ∈ A,
+      d (q a) * (∑ i ∈ R a, finiteDensityDerivative J i) := by
+  classical
+  have hfiber_disjoint :
+      ∀ b ∈ A.image q, ∀ c ∈ A.image q, b ≠ c →
+        Disjoint
+          (A.filter (fun a => q a = b))
+          (A.filter (fun a => q a = c)) := by
+    intro b hb c hc hbc
+    apply Finset.disjoint_left.mpr
+    intro a hab hac
+    have hab' : q a = b := (Finset.mem_filter.mp hab).2
+    have hac' : q a = c := (Finset.mem_filter.mp hac).2
+    exact hbc (hab'.symm.trans hac')
+  have hfiber_union :
+      (A.image q).biUnion (fun b => A.filter (fun a => q a = b)) = A := by
+    ext a
+    simp
+  have hblock (b : Fin k) :
+      (∑ i ∈ (A.filter (fun a => q a = b)).biUnion R,
+        finiteDensityDerivative J i) =
+      ∑ a ∈ A.filter (fun a => q a = b),
+        ∑ i ∈ R a, finiteDensityDerivative J i := by
+    apply Finset.sum_biUnion
+    intro a ha c hc hac
+    apply hdisj a (Finset.mem_filter.mp ha |>.1)
+      c (Finset.mem_filter.mp hc |>.1)
+    intro h
+    subst c
+    exact hac rfl
+  calc
+    (∑ b ∈ A.image q,
+        d b *
+          (∑ i ∈ (A.filter (fun a => q a = b)).biUnion R,
+            finiteDensityDerivative J i)) =
+      ∑ b ∈ A.image q,
+        ∑ a ∈ A.filter (fun a => q a = b),
+          d b * (∑ i ∈ R a, finiteDensityDerivative J i) := by
+            apply Finset.sum_congr rfl
+            intro b hb
+            rw [hblock, ← Finset.mul_sum]
+    _ =
+      ∑ b ∈ A.image q,
+        ∑ a ∈ A.filter (fun a => q a = b),
+          d (q a) * (∑ i ∈ R a, finiteDensityDerivative J i) := by
+            apply Finset.sum_congr rfl
+            intro b hb
+            apply Finset.sum_congr rfl
+            intro a ha
+            rw [(Finset.mem_filter.mp ha).2]
+    _ =
+      ∑ a ∈ A,
+        d (q a) * (∑ i ∈ R a, finiteDensityDerivative J i) := by
+          rw [← hfiber_union]
+          apply Finset.sum_biUnion
+          exact hfiber_disjoint
+
 end CRPCRD
 
