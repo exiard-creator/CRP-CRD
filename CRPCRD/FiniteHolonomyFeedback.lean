@@ -1166,4 +1166,87 @@ theorem finiteHolonomyFeedback_fullyVarying_channel_product_background_normalize
       A₀ damping returned Φ start vertices τ η coupling s hclosed]
   field_simp [hbase]
 
+
+/-- Background-normalized aggregation for an arbitrary finite family
+of possibly overlapping channel blocks. Every channel occurrence is
+normalized by the common initial holonomy, so repeated occurrences
+contribute repeatedly to the aggregate feedback phase while no residual
+power of the background holonomy remains.
+
+**Assumptions:** a finite channel type with decidable equality, a
+finite family of finite channel blocks with no disjointness requirement,
+a common closed finite path, a common initial connection and
+temporal-gauge potential, and arbitrary real channel parameters and
+edge cochains. No positivity or channelwise nonvanishing assumption
+is required. -/
+theorem finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normalized
+    {V ι : Type*} [DecidableEq ι]
+    (A₀ : DiscreteConnection V)
+    (damping returned : ι → DiscreteConnection V)
+    (Φ : DiscreteGaugeParameter V)
+    (start : V) (vertices : List V)
+    (τ η coupling : ι → ℝ)
+    (blocks : Finset (Finset ι))
+    (hclosed : discretePathEndpoint start vertices = start) :
+    (∏ b ∈ blocks,
+      ∏ k ∈ b,
+        (discretePathHolonomy
+          (finiteAffineConnection A₀
+            (finiteHolonomyFeedbackVelocity (η k) (coupling k)
+              (damping k) (returned k) Φ) (τ k))
+          start vertices /
+          discretePathHolonomy A₀ start vertices)) =
+      Complex.exp
+        (Complex.I *
+          (((∑ b ∈ blocks, ∑ k ∈ b,
+              τ k *
+                (-η k * discretePathIntegral (damping k) start vertices +
+                  coupling k * discretePathIntegral (returned k) start vertices)) : ℝ) : ℂ)) := by
+  classical
+  have hblock (b : Finset ι) :
+      (∏ k ∈ b,
+        (discretePathHolonomy
+          (finiteAffineConnection A₀
+            (finiteHolonomyFeedbackVelocity (η k) (coupling k)
+              (damping k) (returned k) Φ) (τ k))
+          start vertices /
+          discretePathHolonomy A₀ start vertices)) =
+        Complex.exp
+          (Complex.I *
+            (((∑ k ∈ b,
+                τ k *
+                  (-η k * discretePathIntegral (damping k) start vertices +
+                    coupling k * discretePathIntegral (returned k) start vertices)) : ℝ) : ℂ)) := by
+    exact finiteHolonomyFeedback_fullyVarying_channel_product_background_normalized
+      A₀ damping returned Φ start vertices τ η coupling b hclosed
+  have hfactor :
+      (∏ b ∈ blocks,
+        ∏ k ∈ b,
+          (discretePathHolonomy
+            (finiteAffineConnection A₀
+              (finiteHolonomyFeedbackVelocity (η k) (coupling k)
+                (damping k) (returned k) Φ) (τ k))
+            start vertices /
+            discretePathHolonomy A₀ start vertices)) =
+        ∏ b ∈ blocks,
+          Complex.exp
+            (Complex.I *
+              (((∑ k ∈ b,
+                  τ k *
+                    (-η k * discretePathIntegral (damping k) start vertices +
+                      coupling k * discretePathIntegral (returned k) start vertices)) : ℝ) : ℂ)) := by
+    apply Finset.prod_congr rfl
+    intro b hb
+    exact hblock b
+  rw [hfactor]
+  induction blocks using Finset.induction_on with
+  | empty =>
+      simp
+  | @insert b s hb ih =>
+      simp only [Finset.prod_insert hb, Finset.sum_insert hb, ih]
+      rw [← Complex.exp_add]
+      congr 1
+      push_cast
+      ring
+
 end CRPCRD.Omnidirectional
