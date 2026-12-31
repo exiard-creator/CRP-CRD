@@ -1505,8 +1505,8 @@ theorem finiteWeightedCrossCovariance_cauchy_schwarz_eq_iff_dependent
         (sq_eq_zero_iff.mp hsquare)
       linarith
   · rintro (hxzero | ⟨r, hr⟩)
-    change B ^ 2 = A * C
-    · have hBzero : B = 0 := by
+    · change B ^ 2 = A * C
+      have hBzero : B = 0 := by
         dsimp [B]
         apply Finset.sum_eq_zero
         intro a ha
@@ -1517,7 +1517,8 @@ theorem finiteWeightedCrossCovariance_cauchy_schwarz_eq_iff_dependent
         intro a ha
         simp [x, hxzero a]
       simp [hBzero, hAzero]
-    · have hAeq : A = r ^ 2 * C := by
+    · change B ^ 2 = A * C
+      have hAeq : A = r ^ 2 * C := by
         dsimp [A, C]
         apply Finset.sum_congr rfl
         intro a ha
