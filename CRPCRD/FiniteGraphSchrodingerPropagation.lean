@@ -7573,4 +7573,101 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_vertexwise_energy_bound_str
       nlinarith
   rw [hstrict, hdiag_character, hedge_character]
 
+
+
+/-- Edgewise rigidity of equality in the vertexwise finite weighted-graph
+Schrödinger resolvent estimate. Equality holds precisely when every
+vertex carrying a nonzero solution value saturates its diagonal lower
+envelope, and the solution is constant across every edge of positive
+weight. This refines the aggregate Dirichlet-defect equality condition
+to a local condition on each active vertex and edge.
+
+**Assumptions:** a finite undirected weighted graph with symmetric
+nonnegative edge weights, an arbitrary real shift and potential, a
+vertexwise real lower-bound function satisfying the pointwise
+shifted-potential inequalities, and a real solution of the
+coordinatewise inhomogeneous resolvent equation. No connectedness,
+uniform lower bound, or strict positivity of all edge weights is
+assumed. -/
+theorem finiteWeightedGraphP123Schrodinger_resolvent_vertexwise_energy_bound_eq_iff_local_rigidity
+    {n : ℕ} (G : FiniteWeightedGraphP123 n) (c : ℝ)
+    (δ : Fin n → ℝ)
+    (hdiag : ∀ i : Fin n, δ i ≤ c + G.potential i)
+    (f x : Fin n → ℝ)
+    (hsolve : ∀ i,
+      c * x i +
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i) = f i) :
+    (∑ i, δ i * (x i) ^ 2) = ∑ i, f i * x i ↔
+      (∀ i, δ i = c + G.potential i ∨ x i = 0) ∧
+        (∀ i j, 0 < G.kappa i j → x i = x j) := by
+  rw [finiteWeightedGraphP123Schrodinger_resolvent_vertexwise_energy_bound_eq_iff_pointwise_diagonal_saturation
+    G c δ hdiag f x hsolve]
+  constructor
+  · rintro ⟨hdiagZero, hedgeZero⟩
+    constructor
+    · intro i
+      have hterm := hdiagZero i
+      by_cases hx : x i = 0
+      · exact Or.inr hx
+      · right
+        by_contra hsat
+        have hgap : 0 < c + G.potential i - δ i := by
+          have hle := hdiag i
+          have hne : c + G.potential i - δ i ≠ 0 := by
+            intro hz
+            apply hsat
+            linarith
+          exact lt_of_le_of_ne (sub_nonneg.mpr hle) (Ne.symm hne)
+        have hsquare : (x i) ^ 2 ≠ 0 := pow_ne_zero 2 hx
+        have hprod : (c + G.potential i - δ i) * (x i) ^ 2 ≠ 0 :=
+          mul_ne_zero (ne_of_gt hgap) hsquare
+        exact hprod hterm
+    · intro i j hij
+      have hrow_nonneg : ∀ k,
+          0 ≤ ∑ l, G.kappa k l * (x k - x l) ^ 2 := by
+        intro k
+        apply Finset.sum_nonneg
+        intro l hl
+        exact mul_nonneg (G.kappa_nonneg k l) (sq_nonneg (x k - x l))
+      have hrow : ∑ l, G.kappa i l * (x i - x l) ^ 2 = 0 := by
+        have hle : ∑ l, G.kappa i l * (x i - x l) ^ 2 ≤
+            ∑ k, ∑ l, G.kappa k l * (x k - x l) ^ 2 :=
+          Finset.single_le_sum (fun k hk => hrow_nonneg k) (Finset.mem_univ i)
+        have htotal : ∑ k, ∑ l, G.kappa k l * (x k - x l) ^ 2 = 0 := by
+          have := hedgeZero
+          nlinarith
+        exact le_antisymm (by rw [htotal] at hle; exact hle)
+          (hrow_nonneg i)
+      have hterm_nonneg : ∀ l,
+          0 ≤ G.kappa i l * (x i - x l) ^ 2 := by
+        intro l
+        exact mul_nonneg (G.kappa_nonneg i l) (sq_nonneg (x i - x l))
+      have hterm_le : G.kappa i j * (x i - x j) ^ 2 ≤
+          ∑ l, G.kappa i l * (x i - x l) ^ 2 :=
+        Finset.single_le_sum (fun l hl => hterm_nonneg l) (Finset.mem_univ j)
+      have htermzero : G.kappa i j * (x i - x j) ^ 2 = 0 := by
+        rw [hrow] at hterm_le
+        exact le_antisymm hterm_le (hterm_nonneg j)
+      have hsqzero : (x i - x j) ^ 2 = 0 :=
+        (mul_eq_zero.mp htermzero).resolve_left (ne_of_gt hij)
+      exact sub_eq_zero.mp (pow_eq_zero hsqzero)
+  · rintro ⟨hdiagLocal, hedgeLocal⟩
+    constructor
+    · apply Finset.sum_eq_zero
+      intro i hi
+      rcases hdiagLocal i with hsat | hx
+      · rw [hsat]
+        simp
+      · simp [hx]
+    · have htermzero : ∀ i j, G.kappa i j * (x i - x j) ^ 2 = 0 := by
+        intro i j
+        by_cases hk : 0 < G.kappa i j
+        · rw [hedgeLocal i j hk]
+          simp
+        · have hkzero : G.kappa i j = 0 :=
+            le_antisymm (le_of_not_gt hk) (G.kappa_nonneg i j)
+          simp [hkzero]
+      simp [htermzero]
+
 end CRPCRD
