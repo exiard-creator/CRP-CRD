@@ -1104,11 +1104,25 @@ theorem pairExchangeFlow_finite_rate_time_schedule_nonzero_fixed_point_iff_ident
       intro hzero
       apply hx
       apply Prod.ext <;> nlinarith
+    have hfirst_mul :
+        (Real.cos (schedule.map
+          (fun p : ℝ × ℝ => p.1 * p.2)).sum * a -
+          Real.sin (schedule.map
+            (fun p : ℝ × ℝ => p.1 * p.2)).sum * b) * a =
+          a * a := by
+      exact congrArg (fun z : ℝ => z * a) hfirst
+    have hsecond_mul :
+        (Real.sin (schedule.map
+          (fun p : ℝ × ℝ => p.1 * p.2)).sum * a +
+          Real.cos (schedule.map
+            (fun p : ℝ × ℝ => p.1 * p.2)).sum * b) * b =
+          b * b := by
+      exact congrArg (fun z : ℝ => z * b) hsecond
     have hscale :
         (Real.cos (schedule.map
           (fun p : ℝ × ℝ => p.1 * p.2)).sum - 1) *
           (a ^ 2 + b ^ 2) = 0 := by
-      nlinarith [hfirst, hsecond]
+      nlinarith [hfirst_mul, hsecond_mul]
     have hcos :
         Real.cos (schedule.map
           (fun p : ℝ × ℝ => p.1 * p.2)).sum = 1 :=
