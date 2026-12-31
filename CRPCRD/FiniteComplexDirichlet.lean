@@ -1113,4 +1113,67 @@ theorem finiteComplexRelationalDirichlet_complex_polarization_identity
     simp [Complex.mul_re, Complex.mul_im, Finset.mul_sum] <;>
     ring
 
+
+/-- Exact energy identity for an affine mixture of two complex
+amplitude profiles. The mixed profile's Dirichlet energy equals the
+affine average of the two endpoint energies minus the variance term
+of their difference. This gives an exact finite interpolation law,
+including signed directed edge weights.
+
+**Assumptions:** a finite vertex type, arbitrary real coupling,
+arbitrary real directed edge weights, two arbitrary complex amplitude
+profiles, and an arbitrary real mixing coefficient. No positivity,
+symmetry, connectivity, or normalization assumption is imposed. -/
+theorem finiteComplexRelationalDirichlet_affine_mixture_identity
+    {n : ℕ} (γ : ℝ) (W : Fin n → Fin n → ℝ)
+    (ψ φ : Fin n → ℂ) (t : ℝ) :
+    finiteComplexRelationalDirichlet γ W
+        (fun i => (t : ℂ) * ψ i + ((1 - t : ℝ) : ℂ) * φ i) =
+      t * finiteComplexRelationalDirichlet γ W ψ +
+        (1 - t) * finiteComplexRelationalDirichlet γ W φ -
+          (t * (1 - t)) *
+            finiteComplexRelationalDirichlet γ W
+              (fun i => ψ i - φ i) := by
+  have hpoint (a b : ℂ) :
+      Complex.normSq ((t : ℂ) * a + ((1 - t : ℝ) : ℂ) * b) =
+        t * Complex.normSq a +
+          (1 - t) * Complex.normSq b -
+            (t * (1 - t)) * Complex.normSq (a - b) := by
+    simp [Complex.normSq, Complex.add_re, Complex.add_im]
+    ring
+  unfold finiteComplexRelationalDirichlet
+  rw [show
+    (∑ i, ∑ j, W i j *
+      Complex.normSq ((t : ℂ) * (ψ i - ψ j) +
+        ((1 - t : ℝ) : ℂ) * (φ i - φ j))) =
+    t * (∑ i, ∑ j, W i j * Complex.normSq (ψ i - ψ j)) +
+      (1 - t) * (∑ i, ∑ j, W i j * Complex.normSq (φ i - φ j)) -
+        (t * (1 - t)) *
+          (∑ i, ∑ j, W i j * Complex.normSq
+            ((ψ i - φ i) - (ψ j - φ j))) by
+      calc
+        _ = ∑ i, ∑ j,
+            (t * (W i j * Complex.normSq (ψ i - ψ j)) +
+              (1 - t) * (W i j * Complex.normSq (φ i - φ j)) -
+                (t * (1 - t)) *
+                  (W i j * Complex.normSq
+                    ((ψ i - φ i) - (ψ j - φ j)))) := by
+              apply Finset.sum_congr rfl
+              intro i hi
+              apply Finset.sum_congr rfl
+              intro j hj
+              rw [show (t : ℂ) * ψ i +
+                    ((1 - t : ℝ) : ℂ) * φ i -
+                    ((t : ℂ) * ψ j +
+                      ((1 - t : ℝ) : ℂ) * φ j) =
+                    (t : ℂ) * (ψ i - ψ j) +
+                      ((1 - t : ℝ) : ℂ) * (φ i - φ j) by ring]
+              rw [hpoint]
+              ring
+        _ = _ := by
+              simp only [Finset.sum_sub_distrib, Finset.sum_add_distrib,
+                Finset.mul_sum]
+              ring]
+  ring
+
 end CRPCRD.Omnidirectional
