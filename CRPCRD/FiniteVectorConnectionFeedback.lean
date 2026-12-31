@@ -1721,4 +1721,73 @@ theorem finiteCoupledConnectionForcedTrajectory_constant_iff_equilibrium_balance
         rw [ih]
         exact h i
 
+
+/--
+Finite-dimensional energy estimate for the response to a bounded
+forcing perturbation under strict modewise contraction. The coordinate
+geometric-memory estimate combines into a global sum-of-squares bound,
+with the number of active coordinates appearing explicitly.
+
+**Assumptions:** a finite real coordinate space, a common contraction
+factor q with 0 ≤ q < 1 bounding every modewise damping magnitude,
+a common arbitrary initial vector, nonnegative D, and a uniform
+coordinatewise bound D on the difference of the two forcing histories.
+-/
+theorem finiteVectorConnectionTrajectory_forcing_difference_energy_geometric_bound
+    {m : ℕ} (r : Fin m → ℝ) (lam q D : ℝ)
+    (a₀ : Fin m → ℝ)
+    (j₁ j₂ : ℕ → Fin m → ℝ)
+    (hq0 : 0 ≤ q) (hq1 : q < 1)
+    (hr : ∀ i, |r i| ≤ q)
+    (hD : ∀ k i, |j₁ k i - j₂ k i| ≤ D)
+    (hD_nonneg : 0 ≤ D) :
+    ∀ n,
+      finiteConnectionEnergy
+        (fun i => finiteVectorConnectionTrajectory r lam a₀ j₁ n i -
+          finiteVectorConnectionTrajectory r lam a₀ j₂ n i) ≤
+      (m : ℝ) *
+        (|lam| * D * finiteConnectionMemoryFactor q n) ^ 2 := by
+  intro n
+  have hmem : 0 ≤ finiteConnectionMemoryFactor q n := by
+    induction n with
+    | zero =>
+        simp [finiteConnectionMemoryFactor]
+    | succ n ih =>
+        simp [finiteConnectionMemoryFactor]
+        positivity
+  let B : ℝ := |lam| * D * finiteConnectionMemoryFactor q n
+  have hB : 0 ≤ B := by
+    dsimp [B]
+    positivity
+  have hcoord : ∀ i,
+      |finiteVectorConnectionTrajectory r lam a₀ j₁ n i -
+        finiteVectorConnectionTrajectory r lam a₀ j₂ n i| ≤ B := by
+    intro i
+    exact finiteVectorConnectionTrajectory_forcing_difference_geometric_bound
+      r lam q D a₀ j₁ j₂ hq0 hq1 hr hD hD_nonneg n i
+  unfold finiteConnectionEnergy
+  calc
+    (∑ i : Fin m,
+        (finiteVectorConnectionTrajectory r lam a₀ j₁ n i -
+          finiteVectorConnectionTrajectory r lam a₀ j₂ n i) ^ 2) ≤
+        ∑ i : Fin m, B ^ 2 := by
+      apply Finset.sum_le_sum
+      intro i hi
+      have hbound := hcoord i
+      have hproduct :
+          0 ≤ (B -
+              |finiteVectorConnectionTrajectory r lam a₀ j₁ n i -
+                finiteVectorConnectionTrajectory r lam a₀ j₂ n i|) *
+            (B +
+              |finiteVectorConnectionTrajectory r lam a₀ j₁ n i -
+                finiteVectorConnectionTrajectory r lam a₀ j₂ n i|) :=
+        mul_nonneg (sub_nonneg.mpr hbound)
+          (add_nonneg hB (abs_nonneg _))
+      nlinarith [sq_abs
+        (finiteVectorConnectionTrajectory r lam a₀ j₁ n i -
+          finiteVectorConnectionTrajectory r lam a₀ j₂ n i), hproduct]
+    _ = (m : ℝ) * B ^ 2 := by
+      simp [Finset.sum_const, nsmul_eq_mul]
+  simpa [B] using this
+
 end CRPCRD.Omnidirectional
