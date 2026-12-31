@@ -1147,12 +1147,17 @@ theorem finiteWeightedCrossCovariance_symmetric
       (d a - (∑ b, α b * d b) / (∑ b, α b))) =
     (∑ a, α a *
       (d a - (∑ b, α b * d b) / (∑ b, α b)) *
-      (c a - (∑ b, α b * c b) / (∑ b, α b)) := by
+      (c a - (∑ b, α b * c b) / (∑ b, α b))) := by
   classical
   rw [finiteWeightedCrossCovariance_centered_eq_raw_moment
       (c := c) (d := d) (α := α) hmass,
     finiteWeightedCrossCovariance_centered_eq_raw_moment
       (c := d) (d := c) (α := α) hmass]
+  have hsum : (∑ a, α a * c a * d a) = (∑ a, α a * d a * c a) := by
+    apply Finset.sum_congr rfl
+    intro a ha
+    ring
+  rw [hsum]
   ring
 
 end CRPCRD.SpatialClosure
