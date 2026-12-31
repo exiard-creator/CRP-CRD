@@ -1230,7 +1230,8 @@ theorem pairExchangeFlow_finite_rate_time_schedule_max_displacement_iff_zero_sta
           Real.cos (schedule.map (fun p : ℝ × ℝ => p.1 * p.2)).sum = -1) := by
   rw [pairExchangeFlow_finite_rate_time_schedule_displacement_normSq]
   have hn : 0 ≤ pairNormSq x := by
-    simp [pairNormSq]
+    unfold pairNormSq
+    positivity
   have hc : -1 ≤ Real.cos
       (schedule.map (fun p : ℝ × ℝ => p.1 * p.2)).sum :=
     Real.neg_one_le_cos _
@@ -1248,7 +1249,7 @@ theorem pairExchangeFlow_finite_rate_time_schedule_max_displacement_iff_zero_sta
       · exact Or.inl hnorm
     · rintro (hnorm | hcos)
       · simp [hnorm]
-      · simp [hcos]
+      · rw [hcos]; ring
 
 
 end CRPCRD
