@@ -788,7 +788,7 @@ theorem finiteWeightedReferenceRoutedKernel_trace_preserved_iff_weighted_defect_
         ((Complex.normSq (ρ i) : ℂ) - 1) *
           finiteWeightedSampleKernel
             (finiteReferenceRoutedKernel φ τ) w i i := by
-    rw [Finset.sum_sub_distrib]
+    rw [← Finset.sum_sub_distrib]
     apply Finset.sum_congr rfl
     intro i hi
     ring
@@ -816,7 +816,7 @@ theorem finiteWeightedReferenceRoutedKernel_trace_preserved_iff_weighted_defect_
       rw [hdefect]
       exact h
     have heq := sub_eq_zero.mp hz
-    rw [← hscale]
+    rw [hscale]
     exact heq
 
 
