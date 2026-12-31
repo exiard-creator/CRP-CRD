@@ -852,4 +852,49 @@ theorem finiteWeightedSampleComplexPureKernel_trace_lt_upper_bound_iff_active_be
     rw [hgap] at hsum
     linarith
 
+
+/-- A weighted coherent superposition has the same trace as the
+incoherent sum of its two component populations exactly when its
+weighted real cross-inner-product vanishes.
+
+**Assumptions:** arbitrary finite complex feature vectors and an
+arbitrary finite family of nonnegative sampling weights. Neither
+state is required to be normalized or nonzero. The criterion is
+orthogonality with respect to the real part of the weighted complex
+inner product; full complex orthogonality is sufficient but not
+required. -/
+theorem finiteWeightedSampleComplexPureKernel_trace_superposition_iff_weighted_real_inner_product_zero
+    {N : ℕ} (ψ φ : Fin N → ℂ)
+    (w : FiniteNonnegativeWeights N) :
+    (∑ i, w.value i * Complex.normSq (ψ i + φ i)) =
+        (∑ i, w.value i * Complex.normSq (ψ i)) +
+          (∑ i, w.value i * Complex.normSq (φ i)) ↔
+      (∑ i, w.value i *
+        ((ψ i).re * (φ i).re + (ψ i).im * (φ i).im)) = 0 := by
+  have hdecomp :=
+    finiteWeightedSampleComplexPureKernel_trace_superposition_interference_decomposition
+      ψ φ w
+  have hcross :
+      (∑ i, 2 * w.value i *
+        ((ψ i).re * (φ i).re + (ψ i).im * (φ i).im)) =
+      2 * (∑ i, w.value i *
+        ((ψ i).re * (φ i).re + (ψ i).im * (φ i).im)) := by
+    calc
+      (∑ i, 2 * w.value i *
+          ((ψ i).re * (φ i).re + (ψ i).im * (φ i).im)) =
+        ∑ i, 2 * (w.value i *
+          ((ψ i).re * (φ i).re + (ψ i).im * (φ i).im)) := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            ring
+      _ = 2 * (∑ i, w.value i *
+          ((ψ i).re * (φ i).re + (ψ i).im * (φ i).im)) := by
+            rw [← Finset.mul_sum]
+  rw [hdecomp, hcross]
+  constructor
+  · intro h
+    linarith
+  · intro h
+    linarith
+
 end CRPCRD.Omnidirectional
