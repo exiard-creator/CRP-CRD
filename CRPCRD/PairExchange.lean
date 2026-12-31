@@ -210,6 +210,24 @@ theorem pairRotation_compose
         (s₁ * c₂ + c₁ * s₂) x := by
   ext <;> simp [pairRotation] <;> ring
 
+/-- Pointwise equality of two planar pair rotations forces equality
+of both rotation coefficients, and conversely equal coefficients give
+the same transformation.
+
+**Assumptions:** arbitrary real coefficient pairs and equality on every
+vector of the finite real pair plane; no unit-determinant or
+nondegeneracy condition is imposed. -/
+theorem pairRotation_pointwise_eq_iff_coefficients_eq
+    (c₁ s₁ c₂ s₂ : ℝ) :
+    (∀ x : RealPair, pairRotation c₁ s₁ x = pairRotation c₂ s₂ x) ↔
+      c₁ = c₂ ∧ s₁ = s₂ := by
+  constructor
+  · intro h
+    have h₁ := h (1, 0)
+    simpa [pairRotation] using h₁
+  · rintro ⟨hc, hs⟩ x
+    simp [pairRotation, hc, hs]
+
 /-- A planar pair rotation scales every oriented two-vector area
 by the determinant factor c²+s². In particular, the unit-circle
 coefficients of the exchange flow preserve oriented area, not only
