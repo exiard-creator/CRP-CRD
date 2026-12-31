@@ -191,4 +191,37 @@ theorem finiteVectorDivergenceGeneral_finiteCurlGeneral_commutator_defect
   simp [finiteVectorDivergenceGeneral, finiteCurlGeneral, map_sub]
   abel
 
+
+/--
+For an arbitrary triple of real-linear finite difference operators,
+the curl of the associated gradient at a fixed potential vanishes
+if and only if all three pairwise commutators vanish on that
+potential. This is a pointwise criterion and does not require the
+operators to commute on the whole module.
+
+**Assumptions:** an additive commutative group equipped with a real
+module structure, three real-linear endomorphisms, and one potential.
+No finite-dimensionality, injectivity, or global commutativity
+assumption is imposed.
+-/
+theorem finiteCurlGeneral_gradient_eq_zero_iff_pointwise_commuting
+    {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (D : FiniteLinearDifferenceTriple V) (φ : V) :
+    finiteCurlGeneral D (D.dx φ, D.dy φ, D.dz φ) = 0 ↔
+      (D.dy (D.dz φ) = D.dz (D.dy φ)) ∧
+      (D.dz (D.dx φ) = D.dx (D.dz φ)) ∧
+      (D.dx (D.dy φ) = D.dy (D.dx φ)) := by
+  constructor
+  · intro h
+    change
+      (D.dy (D.dz φ) - D.dz (D.dy φ),
+        D.dz (D.dx φ) - D.dx (D.dz φ),
+        D.dx (D.dy φ) - D.dy (D.dx φ)) = (0, 0, 0) at h
+    simp only [Prod.mk.injEq] at h
+    rcases h with ⟨h₁, h₂, h₃⟩
+    exact ⟨sub_eq_zero.mp h₁, sub_eq_zero.mp h₂,
+      sub_eq_zero.mp h₃⟩
+  · rintro ⟨h₁, h₂, h₃⟩
+    simp [finiteCurlGeneral, h₁, h₂, h₃]
+
 end CRPCRD
