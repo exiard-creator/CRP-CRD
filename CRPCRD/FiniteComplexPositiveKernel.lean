@@ -956,7 +956,7 @@ theorem finiteWeightedSamplePositiveKernelChain_trace_order_eq_iff_profile_eq_on
       intro i hdiagpos
       have hmulzero := hterms i (Finset.mem_univ i)
       rcases mul_eq_zero.mp hmulzero with hgap | hdiagzero
-      · exact sub_eq_zero.mp hgap
+      · exact (sub_eq_zero.mp hgap).symm
       · exact False.elim ((ne_of_gt hdiagpos) hdiagzero)
     · intro hprofile_eq
       have hzero :
