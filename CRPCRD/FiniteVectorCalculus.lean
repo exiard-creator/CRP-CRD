@@ -558,4 +558,38 @@ theorem finiteVectorDivergenceGeneral_finiteCurlGeneral_operator_norm_stability_
     exact finiteVectorDivergenceGeneral_finiteCurlGeneral_operator_norm_stability
       D Cxy Cyz Czx hCxy hCyz hCzx hxy hyz hzx F
 
+
+/--
+Exact polarization formula for the squared norm of the finite
+divergence-curl residual. Besides the three individual commutator
+defect energies, the identity records all pairwise inner-product
+interference terms. It therefore distinguishes orthogonal defect
+contributions from reinforcement or cancellation between them.
+
+**Assumptions:** a real inner-product space and three real-linear
+difference operators. No commutativity or finite-dimensionality
+assumption is required.
+-/
+theorem finiteVectorDivergenceGeneral_finiteCurlGeneral_norm_sq_exact_commutator_polarization
+    {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    (D : FiniteLinearDifferenceTriple V) (F : V × V × V) :
+    ‖finiteVectorDivergenceGeneral D (finiteCurlGeneral D F)‖ ^ 2 =
+      ‖D.dx (D.dy F.2.2) - D.dy (D.dx F.2.2)‖ ^ 2 +
+        ‖D.dy (D.dz F.1) - D.dz (D.dy F.1)‖ ^ 2 +
+        ‖D.dz (D.dx F.2.1) - D.dx (D.dz F.2.1)‖ ^ 2 +
+        2 * (
+          (inner
+            (D.dx (D.dy F.2.2) - D.dy (D.dx F.2.2))
+            (D.dy (D.dz F.1) - D.dz (D.dy F.1)) : ℝ) +
+          (inner
+            (D.dx (D.dy F.2.2) - D.dy (D.dx F.2.2))
+            (D.dz (D.dx F.2.1) - D.dx (D.dz F.2.1)) : ℝ) +
+          (inner
+            (D.dy (D.dz F.1) - D.dz (D.dy F.1))
+            (D.dz (D.dx F.2.1) - D.dx (D.dz F.2.1)) : ℝ)) := by
+  rw [finiteVectorDivergenceGeneral_finiteCurlGeneral_commutator_defect]
+  simp [inner_add_left, inner_add_right, real_inner_self_eq_norm_sq,
+    real_inner_comm]
+  <;> ring
+
 end CRPCRD
