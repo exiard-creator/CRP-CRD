@@ -1139,4 +1139,31 @@ theorem pairExchangeFlow_finite_rate_time_schedule_nonzero_fixed_point_iff_ident
     exact ⟨(1, 0), by norm_num, h (1, 0)⟩
 
 
+/-- The squared displacement produced by an arbitrary finite
+heterogeneous rate-time schedule is exactly determined by its
+accumulated phase and the initial squared norm. In particular, the
+identity gives a quantitative finite-time rigidity measure: the
+schedule moves a state by zero precisely when the phase has unit
+cosine (including all periodic returns).
+
+**Assumptions:** an arbitrary finite list of real rate-time pairs
+and an arbitrary initial real pair. Rates and times may be zero,
+negative, or vary independently; no normalization or nonzero
+condition is required. -/
+theorem pairExchangeFlow_finite_rate_time_schedule_displacement_normSq
+    (schedule : List (ℝ × ℝ)) (x : RealPair) :
+    pairNormSq
+        ((schedule.foldr
+            (fun p state => pairExchangeFlow p.1 p.2 state) x).1 - x.1,
+         (schedule.foldr
+            (fun p state => pairExchangeFlow p.1 p.2 state) x).2 - x.2) =
+      2 * (1 - Real.cos
+        (schedule.map (fun p : ℝ × ℝ => p.1 * p.2)).sum) *
+        pairNormSq x := by
+  simp only [pairExchangeFlow_finite_rate_time_schedule,
+    pairExchangeFlow, pairRotation, pairNormSq]
+  nlinarith [Real.sin_sq_add_cos_sq
+    (schedule.map (fun p : ℝ × ℝ => p.1 * p.2)).sum]
+
+
 end CRPCRD
