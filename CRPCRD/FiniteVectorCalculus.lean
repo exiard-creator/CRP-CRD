@@ -346,6 +346,82 @@ theorem finiteVectorDivergenceGeneral_finiteCurlGeneral_operator_norm_stability
 
 
 /--
+The divergence-curl residual is Lipschitz with respect to perturbations
+of the three field components whenever the three pairwise commutators
+have uniform operator bounds. The estimate controls the change in the
+residual between two arbitrary fields, rather than only its magnitude
+for one field.
+
+**Assumptions:** a real normed vector space, three real-linear
+difference operators, nonnegative constants bounding each pairwise
+commutator on every vector, and two arbitrary three-component fields.
+No commutativity or finite-dimensionality assumption is required.
+-/
+theorem finiteVectorDivergenceGeneral_finiteCurlGeneral_field_perturbation_stability
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (D : FiniteLinearDifferenceTriple V)
+    (Cxy Cyz Czx : ℝ)
+    (hCxy : 0 ≤ Cxy) (hCyz : 0 ≤ Cyz) (hCzx : 0 ≤ Czx)
+    (hxy : ∀ v : V,
+      ‖D.dx (D.dy v) - D.dy (D.dx v)‖ ≤ Cxy * ‖v‖)
+    (hyz : ∀ v : V,
+      ‖D.dy (D.dz v) - D.dz (D.dy v)‖ ≤ Cyz * ‖v‖)
+    (hzx : ∀ v : V,
+      ‖D.dz (D.dx v) - D.dx (D.dz v)‖ ≤ Czx * ‖v‖)
+    (F G : V × V × V) :
+    ‖finiteVectorDivergenceGeneral D (finiteCurlGeneral D F) -
+      finiteVectorDivergenceGeneral D (finiteCurlGeneral D G)‖ ≤
+      Cxy * ‖F.2.2 - G.2.2‖ +
+        Cyz * ‖F.1 - G.1‖ +
+        Czx * ‖F.2.1 - G.2.1‖ := by
+  rw [finiteVectorDivergenceGeneral_finiteCurlGeneral_commutator_defect,
+    finiteVectorDivergenceGeneral_finiteCurlGeneral_commutator_defect]
+  have hdiff :
+      ((D.dx (D.dy F.2.2) - D.dy (D.dx F.2.2)) +
+          (D.dy (D.dz F.1) - D.dz (D.dy F.1)) +
+          (D.dz (D.dx F.2.1) - D.dx (D.dz F.2.1))) -
+        ((D.dx (D.dy G.2.2) - D.dy (D.dx G.2.2)) +
+          (D.dy (D.dz G.1) - D.dz (D.dy G.1)) +
+          (D.dz (D.dx G.2.1) - D.dx (D.dz G.2.1))) =
+        (D.dx (D.dy (F.2.2 - G.2.2)) -
+          D.dy (D.dx (F.2.2 - G.2.2))) +
+        (D.dy (D.dz (F.1 - G.1)) -
+          D.dz (D.dy (F.1 - G.1))) +
+        (D.dz (D.dx (F.2.1 - G.2.1)) -
+          D.dx (D.dz (F.2.1 - G.2.1))) := by
+    simp only [map_sub]
+    abel
+  rw [hdiff]
+  calc
+    ‖(D.dx (D.dy (F.2.2 - G.2.2)) -
+          D.dy (D.dx (F.2.2 - G.2.2))) +
+        (D.dy (D.dz (F.1 - G.1)) -
+          D.dz (D.dy (F.1 - G.1))) +
+        (D.dz (D.dx (F.2.1 - G.2.1)) -
+          D.dx (D.dz (F.2.1 - G.2.1)))‖
+        ≤ ‖D.dx (D.dy (F.2.2 - G.2.2)) -
+            D.dy (D.dx (F.2.2 - G.2.2)) +
+            (D.dy (D.dz (F.1 - G.1)) -
+              D.dz (D.dy (F.1 - G.1)))‖ +
+          ‖D.dz (D.dx (F.2.1 - G.2.1)) -
+            D.dx (D.dz (F.2.1 - G.2.1))‖ := norm_add_le _ _
+    _ ≤ (‖D.dx (D.dy (F.2.2 - G.2.2)) -
+            D.dy (D.dx (F.2.2 - G.2.2))‖ +
+          ‖D.dy (D.dz (F.1 - G.1)) -
+            D.dz (D.dy (F.1 - G.1))‖) +
+          ‖D.dz (D.dx (F.2.1 - G.2.1)) -
+            D.dx (D.dz (F.2.1 - G.2.1))‖ :=
+              add_le_add_right (norm_add_le _ _) _
+    _ ≤ Cxy * ‖F.2.2 - G.2.2‖ +
+          Cyz * ‖F.1 - G.1‖ +
+          Czx * ‖F.2.1 - G.2.1‖ := by
+            exact add_le_add
+              (add_le_add (hxy (F.2.2 - G.2.2))
+                (hyz (F.1 - G.1)))
+              (hzx (F.2.1 - G.2.1))
+
+
+/--
 The squared norm of the finite divergence-curl residual is bounded
 by three times the sum of the squared norms of the three
 componentwise commutator defects. This is a quadratic stability
