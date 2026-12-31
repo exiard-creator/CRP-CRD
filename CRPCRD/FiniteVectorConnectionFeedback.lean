@@ -1790,4 +1790,82 @@ theorem finiteVectorConnectionTrajectory_forcing_difference_energy_geometric_bou
         (|lam| * D * finiteConnectionMemoryFactor q n) ^ 2 := by
       simp [Finset.sum_const, nsmul_eq_mul, Fintype.card_fin, B]
 
+
+/--
+Joint finite-time stability estimate for a genuinely coupled forced
+connection recurrence. It separates the propagated initial-state
+discrepancy from the accumulated forcing discrepancy, with the latter
+controlled by the finite geometric-memory factor.
+
+**Assumptions:** a finite real coordinate space, nonnegative row-sum
+contraction factor r, absolute row sums of the coupling matrix bounded
+by r, initial states differing coordinatewise by at most M, and
+forcing histories differing coordinatewise by at most D, where
+M,D ≥ 0. No symmetry or positivity of the coupling entries is needed.
+-/
+theorem finiteCoupledConnectionForcedTrajectory_joint_initial_forcing_perturbation_bound
+    {m : ℕ} (A : Fin m → Fin m → ℝ) (r lam M D : ℝ)
+    (hr0 : 0 ≤ r)
+    (hrow : ∀ i, (∑ j : Fin m, |A i j|) ≤ r)
+    (hM : 0 ≤ M) (hD : 0 ≤ D)
+    (a b : Fin m → ℝ)
+    (f g : ℕ → Fin m → ℝ)
+    (hinit : ∀ i, |a i - b i| ≤ M)
+    (hforce : ∀ k i, |f k i - g k i| ≤ D) :
+    ∀ n i,
+      |finiteCoupledConnectionForcedTrajectory A lam a f n i -
+        finiteCoupledConnectionForcedTrajectory A lam b g n i| ≤
+      r ^ n * M +
+        |lam| * D * finiteConnectionMemoryFactor r n := by
+  intro n i
+  have hinitial :=
+    finiteCoupledConnectionForcedTrajectory_initial_difference_bound
+      A r lam M hr0 hrow hM a b f hinit n i
+  have hforcing :=
+    finiteCoupledConnectionForcedTrajectory_finite_time_bound
+      A r lam 0 D hr0 hrow (le_rfl) hD
+      (fun _ => 0) (fun k j => f k j - g k j)
+      (by intro j; simp)
+      (by intro k j; exact hforce k j) n i
+  have hsuper :=
+    finiteCoupledConnectionForcedTrajectory_superposition
+      A lam b (fun _ => 0) g
+      (fun k j => f k j - g k j) n
+  have hfg :
+      (fun k j => g k j + (f k j - g k j)) = f := by
+    funext k j
+    ring
+  have hsplit :
+      finiteCoupledConnectionForcedTrajectory A lam b f n i =
+        finiteCoupledConnectionForcedTrajectory A lam b g n i +
+          finiteCoupledConnectionForcedTrajectory A lam
+            (fun _ => 0) (fun k j => f k j - g k j) n i := by
+    have hcoord := congrFun hsuper i
+    simpa [hfg] using hcoord
+  have hdecomp :
+      finiteCoupledConnectionForcedTrajectory A lam a f n i -
+        finiteCoupledConnectionForcedTrajectory A lam b g n i =
+      (finiteCoupledConnectionForcedTrajectory A lam a f n i -
+        finiteCoupledConnectionForcedTrajectory A lam b f n i) +
+        finiteCoupledConnectionForcedTrajectory A lam
+          (fun _ => 0) (fun k j => f k j - g k j) n i := by
+    rw [hsplit]
+    ring
+  rw [hdecomp]
+  calc
+    |(finiteCoupledConnectionForcedTrajectory A lam a f n i -
+        finiteCoupledConnectionForcedTrajectory A lam b f n i) +
+        finiteCoupledConnectionForcedTrajectory A lam
+          (fun _ => 0) (fun k j => f k j - g k j) n i| ≤
+      |finiteCoupledConnectionForcedTrajectory A lam a f n i -
+        finiteCoupledConnectionForcedTrajectory A lam b f n i| +
+        |finiteCoupledConnectionForcedTrajectory A lam
+          (fun _ => 0) (fun k j => f k j - g k j) n i| := abs_add _ _
+    _ ≤ r ^ n * M +
+        (r ^ n * 0 +
+          |lam| * D * finiteConnectionMemoryFactor r n) :=
+      add_le_add hinitial hforcing
+    _ = r ^ n * M +
+        |lam| * D * finiteConnectionMemoryFactor r n := by ring
+
 end CRPCRD.Omnidirectional
