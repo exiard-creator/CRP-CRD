@@ -6655,4 +6655,51 @@ theorem finiteDiagonalSchrodingerEvolution_real_time_preserves_phase_synchronize
     simp
   rw [hmag]
 
+
+/-- Finite-time composition of mixed implicit-midpoint pairing
+conservation with independently varying step sizes and coupling
+matrices. At every step, the two scaled generators are negative
+adjoints in the same diagonal weighted pairing; consequently the
+pairing is conserved from the initial states to every finite horizon.
+
+**Assumptions:** a finite coordinate type, arbitrary real coordinate
+weights, two arbitrary sequences of real coupling matrices, two
+arbitrary real step-size sequences, two real state histories satisfying
+their respective implicit-midpoint update equations at every step,
+and the stepwise scaled cross-adjoint condition. No positivity or
+nondegeneracy of the weights, symmetry of either generator, or
+restriction on the step sizes is required. -/
+theorem finiteModeCoupling_implicitMidpoint_mixedWeightedPairing_finite_schedule_eq
+    {n : ℕ} (w : Fin n → ℝ)
+    (x y : ℕ → Fin n → ℝ)
+    (VLeft VRight : ℕ → Fin n → Fin n → ℝ)
+    (τLeft τRight : ℕ → ℝ) (N : ℕ)
+    (hscaledCrossAdjoint : ∀ k i j,
+      w i * (τLeft k * VLeft k i j) =
+        -(w j * (τRight k * VRight k j i)))
+    (hstepX : ∀ k i,
+      x (k + 1) i - x k i =
+        τLeft k * finiteModeCoupling (VLeft k)
+          (fun j => (x (k + 1) j + x k j) / 2) i)
+    (hstepY : ∀ k i,
+      y (k + 1) i - y k i =
+        τRight k * finiteModeCoupling (VRight k)
+          (fun j => (y (k + 1) j + y k j) / 2) i) :
+    (∑ i : Fin n, w i * x N i * y N i) =
+      ∑ i : Fin n, w i * x 0 i * y 0 i := by
+  induction N with
+  | zero =>
+      rfl
+  | succ N ih =>
+      calc
+        (∑ i : Fin n, w i * x (N + 1) i * y (N + 1) i) =
+            ∑ i : Fin n, w i * x N i * y N i := by
+              exact finiteModeCoupling_implicitMidpoint_mixedWeightedPairing_independent_steps_eq
+                w (x N) (x (N + 1)) (y N) (y (N + 1))
+                (VLeft N) (VRight N) (τLeft N) (τRight N)
+                (fun i j => hscaledCrossAdjoint N i j)
+                (fun i => hstepX N i)
+                (fun i => hstepY N i)
+        _ = ∑ i : Fin n, w i * x 0 i * y 0 i := ih
+
 end CRPCRD.Omnidirectional
