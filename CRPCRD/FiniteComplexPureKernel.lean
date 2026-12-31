@@ -1123,4 +1123,62 @@ theorem finiteWeightedSampleComplexPureKernelOperator_range_eq_span_of_active_su
     (fun i => (Real.sqrt (w.value i) : ℂ) * ψ i) hsampled
 
 
+
+/-- A nonzero finite pure-kernel operator is idempotent exactly when
+its defining feature has unit squared norm.
+
+**Assumptions:** a finite complex feature vector that is not identically
+zero. No coordinatewise nonvanishing or phase restriction is imposed.
+The zero-feature exception is excluded because its zero operator is
+idempotent without a normalization condition. -/
+theorem finiteComplexPureKernelOperator_idempotent_iff_normalized_of_nonzero
+    {N : ℕ} (ψ : Fin N → ℂ) (hψ : ψ ≠ 0) :
+    (∀ f, finiteComplexPureKernelOperator ψ
+        (finiteComplexPureKernelOperator ψ f) =
+          finiteComplexPureKernelOperator ψ f) ↔
+      ∑ i, Complex.normSq (ψ i) = 1 := by
+  constructor
+  · intro hidem
+    obtain ⟨i, hi⟩ : ∃ i, ψ i ≠ 0 := by
+      by_contra hnot
+      push_neg at hnot
+      apply hψ
+      funext j
+      exact hnot j
+    let f : Fin N → ℂ := fun j =>
+      if j = i then (ψ i)⁻¹ else 0
+    have hpair : (∑ j, ψ j * f j) = 1 := by
+      simp [f, hi]
+    have hout :
+        finiteComplexPureKernelOperator ψ f =
+          (fun j => star (ψ j)) := by
+      rw [finiteComplexPureKernelOperator_factorization, hpair]
+      simp
+    have hscale :
+        (∑ j, Complex.normSq (ψ j) : ℝ) •
+            (fun j => star (ψ j)) =
+          (fun j => star (ψ j)) := by
+      have hcomp :=
+        finiteComplexPureKernelOperator_comp_self ψ f
+      rw [hout] at hcomp
+      have hfix := hidem f
+      rw [hout] at hfix
+      exact hcomp.symm.trans hfix
+    have hcoord := congrFun hscale i
+    have hscalar :
+        ((∑ j, Complex.normSq (ψ j) : ℝ) : ℂ) *
+            star (ψ i) = star (ψ i) := by
+      simpa [Pi.smul_apply, smul_eq_mul, Complex.real_smul] using hcoord
+    have hprod :
+        (((∑ j, Complex.normSq (ψ j) : ℝ) : ℂ) - 1) *
+            star (ψ i) = 0 := by
+      linear_combination hscalar
+    rcases mul_eq_zero.mp hprod with hnorm | hcoordzero
+    · exact_mod_cast sub_eq_zero.mp hnorm
+    · exact (star_ne_zero.mpr hi) hcoordzero
+  · intro hnorm f
+    exact finiteComplexPureKernelOperator_idempotent_of_normalized
+      ψ hnorm f
+
+
 end CRPCRD.Omnidirectional
