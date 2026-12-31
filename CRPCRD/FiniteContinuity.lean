@@ -996,3 +996,125 @@ theorem finiteComplexDensityDerivative_partition_coarse_grained_balance
   rw [hrate, hsymm]
   ring
 
+namespace CRPCRD
+
+/-- Exact coarse-grained balance for an arbitrary complex directed edge
+current on a finite partition. The weighted block density rate splits
+into exterior transport, antisymmetric transport between blocks, and
+the symmetric internal-current defect. The last term records the
+failure of current antisymmetry inside and across the partition.
+
+**Assumptions:** finite vertex and block-index types, an arbitrary
+complex directed edge current, a finite region exactly covered by
+pairwise disjoint blocks, and arbitrary complex block weights. No
+Hermiticity, antisymmetry, positivity, connectedness, or
+nonvanishing assumption is imposed. -/
+theorem finiteComplexDensityDerivative_partition_nonHermitian_coarse_grained_balance
+    {n m : ℕ} (J : Fin n → Fin n → ℂ)
+    (S : Finset (Fin n)) (A : Finset (Fin m))
+    (R : Fin m → Finset (Fin n)) (c : Fin m → ℂ)
+    (hcontained : ∀ a ∈ A, R a ⊆ S)
+    (hcover : ∀ i ∈ S, ∃ a ∈ A, i ∈ R a)
+    (hdisj : ∀ a ∈ A, ∀ b ∈ A, a ≠ b →
+      Disjoint (R a) (R b)) :
+    (∑ a ∈ A, c a *
+        (∑ i ∈ R a, _root_.finiteComplexDensityDerivative J i)) =
+      -(∑ a ∈ A, c a *
+          (∑ i ∈ R a, ∑ j ∈ Sᶜ, J i j)) -
+        (1 / 2 : ℂ) *
+          (∑ a ∈ A, ∑ b ∈ A,
+            (c a - c b) *
+              (∑ i ∈ R a, ∑ j ∈ R b, J i j)) -
+        (1 / 2 : ℂ) *
+          (∑ a ∈ A, ∑ b ∈ A,
+            c a *
+              (∑ i ∈ R a, ∑ j ∈ R b, (J i j + J j i))) := by
+  classical
+  have hunion : A.biUnion R = S := by
+    ext i
+    simp only [Finset.mem_biUnion]
+    constructor
+    · rintro ⟨a, ha, hi⟩
+      exact hcontained a ha hi
+    · intro hi
+      obtain ⟨a, ha, hi⟩ := hcover i hi
+      exact ⟨a, ha, hi⟩
+  have hblock (a : Fin m) :
+      (∑ i ∈ R a, ∑ j ∈ S, J i j) =
+        ∑ b ∈ A, ∑ i ∈ R a, ∑ j ∈ R b, J i j := by
+    have hinner (i : Fin n) :
+        (∑ j ∈ A.biUnion R, J i j) =
+          ∑ b ∈ A, ∑ j ∈ R b, J i j :=
+      Finset.sum_biUnion
+        (fun b hb d hd hbd =>
+          hdisj b (Finset.mem_coe.mp hb) d
+            (Finset.mem_coe.mp hd) hbd)
+    rw [← hunion]
+    simp_rw [hinner]
+    rw [Finset.sum_comm]
+  have htranspose :
+      (∑ a ∈ A, ∑ b ∈ A,
+        c b * (∑ i ∈ R a, ∑ j ∈ R b, J i j)) =
+      (∑ a ∈ A, ∑ b ∈ A,
+        c a * (∑ i ∈ R a, ∑ j ∈ R b, J j i)) := by
+    calc
+      (∑ a ∈ A, ∑ b ∈ A,
+          c b * (∑ i ∈ R a, ∑ j ∈ R b, J i j)) =
+        ∑ b ∈ A, ∑ a ∈ A,
+          c b * (∑ i ∈ R a, ∑ j ∈ R b, J i j) := by
+            rw [Finset.sum_comm]
+      _ = ∑ b ∈ A, ∑ a ∈ A,
+          c b * (∑ i ∈ R b, ∑ j ∈ R a, J j i) := by
+            apply Finset.sum_congr rfl
+            intro b hb
+            apply Finset.sum_congr rfl
+            intro a ha
+            congr 2
+            rw [Finset.sum_comm]
+      _ = ∑ a ∈ A, ∑ b ∈ A,
+          c a * (∑ i ∈ R a, ∑ j ∈ R b, J j i) := by
+            rw [Finset.sum_comm]
+  have hsymm :
+      (∑ a ∈ A, ∑ b ∈ A,
+        (c a - c b) *
+          (∑ i ∈ R a, ∑ j ∈ R b, J i j)) +
+      (∑ a ∈ A, ∑ b ∈ A,
+        c a * (∑ i ∈ R a, ∑ j ∈ R b, (J i j + J j i))) =
+      2 * (∑ a ∈ A, c a *
+        (∑ i ∈ R a, ∑ j ∈ S, J i j)) := by
+    have hmul :
+        (∑ a ∈ A, c a *
+          (∑ i ∈ R a, ∑ j ∈ S, J i j)) =
+        ∑ a ∈ A, ∑ b ∈ A,
+          c a * (∑ i ∈ R a, ∑ j ∈ R b, J i j) := by
+      congr 1
+      apply Finset.sum_congr rfl
+      intro a ha
+      rw [← Finset.mul_sum, ← hblock a]
+    rw [hmul]
+    simp only [sub_mul, mul_add, Finset.sum_sub_distrib,
+      Finset.sum_add_distrib]
+    rw [htranspose]
+    ring
+  have hsplit (i : Fin n) :
+      (∑ j, J i j) =
+        (∑ j ∈ S, J i j) + (∑ j ∈ Sᶜ, J i j) := by
+    exact (Finset.sum_add_sum_compl (s := S) (f := fun j => J i j)).symm
+  have hrate :
+      (∑ a ∈ A, c a *
+          (∑ i ∈ R a, _root_.finiteComplexDensityDerivative J i)) =
+      -(∑ a ∈ A, c a *
+          (∑ i ∈ R a, ∑ j ∈ S, J i j)) -
+        (∑ a ∈ A, c a *
+          (∑ i ∈ R a, ∑ j ∈ Sᶜ, J i j)) := by
+    simp only [_root_.finiteComplexDensityDerivative,
+      _root_.finiteComplexDivergence]
+    simp_rw [hsplit]
+    simp only [Finset.sum_add_distrib, mul_add, mul_neg, neg_add,
+      Finset.sum_neg_distrib, Finset.sum_sub_distrib]
+    ring
+  rw [hrate, hsymm]
+  ring
+
+end CRPCRD
+
