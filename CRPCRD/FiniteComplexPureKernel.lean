@@ -1175,7 +1175,7 @@ theorem finiteComplexPureKernelOperator_idempotent_iff_normalized_of_nonzero
       linear_combination hscalar
     rcases mul_eq_zero.mp hprod with hnorm | hcoordzero
     · exact_mod_cast sub_eq_zero.mp hnorm
-    · exact (star_ne_zero.mpr hi) hcoordzero
+    · exact False.elim ((star_ne_zero.mpr hi) hcoordzero)
   · intro hnorm f
     exact finiteComplexPureKernelOperator_idempotent_of_normalized
       ψ hnorm f
