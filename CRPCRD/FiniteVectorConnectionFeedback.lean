@@ -1786,8 +1786,8 @@ theorem finiteVectorConnectionTrajectory_forcing_difference_energy_geometric_bou
       nlinarith [sq_abs
         (finiteVectorConnectionTrajectory r lam a₀ j₁ n i -
           finiteVectorConnectionTrajectory r lam a₀ j₂ n i), hproduct]
-    _ = (m : ℝ) * B ^ 2 := by
-      simp [Finset.sum_const, nsmul_eq_mul]
-  simpa [B] using this
+    _ = (m : ℝ) *
+        (|lam| * D * finiteConnectionMemoryFactor q n) ^ 2 := by
+      simp [Finset.sum_const, nsmul_eq_mul, Fintype.card_fin, B]
 
 end CRPCRD.Omnidirectional
