@@ -5793,4 +5793,82 @@ theorem finiteDiagonalSchrodingerEvolution_real_time_preserves_weighted_cross_co
 
 
 
+/-- Two finite cross-coherence profiles transported by the same pair
+of real diagonal Schrödinger evolutions retain their weighted
+squared-distance. Each coordinate acquires the same unit relative
+phase in both profiles, so their difference is rotated without
+changing its magnitude. This is a profile-level isometry, stronger
+than preservation of each profile's coordinate magnitudes.
+
+**Assumptions:** a finite coordinate type, arbitrary real
+coordinate weights, two arbitrary real diagonal spectra, two
+arbitrary real evolution times, and four arbitrary complex initial
+amplitude profiles. No positivity of weights, spectral
+nondegeneracy, or normalization is required. -/
+theorem finiteDiagonalSchrodingerEvolution_real_time_preserves_weighted_coherence_profile_distance
+    {n : ℕ} (tLeft tRight : ℝ)
+    (eigenvalueLeft eigenvalueRight weight : Fin n → ℝ)
+    (f g u v : Fin n → ℂ) :
+    (∑ i : Fin n, weight i *
+      ‖(star (finiteDiagonalSchrodingerEvolution (tLeft : ℂ)
+            eigenvalueLeft f i) *
+          finiteDiagonalSchrodingerEvolution (tRight : ℂ)
+            eigenvalueRight g i) -
+        (star (finiteDiagonalSchrodingerEvolution (tLeft : ℂ)
+            eigenvalueLeft u i) *
+          finiteDiagonalSchrodingerEvolution (tRight : ℂ)
+            eigenvalueRight v i)‖ ^ 2) =
+    ∑ i : Fin n, weight i *
+      ‖(star (f i) * g i) - (star (u i) * v i)‖ ^ 2 := by
+  apply Finset.sum_congr rfl
+  intro i hi
+  have hphase :
+      ‖Complex.exp
+          (star ((tLeft : ℂ) *
+              (-Complex.I * (eigenvalueLeft i : ℂ))) +
+            (tRight : ℂ) *
+              (-Complex.I * (eigenvalueRight i : ℂ)))‖ = 1 := by
+    rw [Complex.norm_exp]
+    have hreal :
+        (star ((tLeft : ℂ) *
+            (-Complex.I * (eigenvalueLeft i : ℂ))) +
+          (tRight : ℂ) *
+            (-Complex.I * (eigenvalueRight i : ℂ))).re = 0 := by
+      simp
+    rw [hreal]
+    simp
+  rw [finiteDiagonalSchrodingerEvolution_real_time_pointwise_relative_phase_transport,
+    finiteDiagonalSchrodingerEvolution_real_time_pointwise_relative_phase_transport,
+    finiteDiagonalSchrodingerEvolution_real_time_pointwise_relative_phase_transport,
+    finiteDiagonalSchrodingerEvolution_real_time_pointwise_relative_phase_transport]
+  calc
+    weight i *
+        ‖Complex.exp
+            (star ((tLeft : ℂ) *
+                (-Complex.I * (eigenvalueLeft i : ℂ))) +
+              (tRight : ℂ) *
+                (-Complex.I * (eigenvalueRight i : ℂ))) *
+          (star (f i) * g i) -
+          Complex.exp
+            (star ((tLeft : ℂ) *
+                (-Complex.I * (eigenvalueLeft i : ℂ))) +
+              (tRight : ℂ) *
+                (-Complex.I * (eigenvalueRight i : ℂ))) *
+          (star (u i) * v i)‖ ^ 2 =
+      weight i *
+        ‖Complex.exp
+            (star ((tLeft : ℂ) *
+                (-Complex.I * (eigenvalueLeft i : ℂ))) +
+              (tRight : ℂ) *
+                (-Complex.I * (eigenvalueRight i : ℂ))) *
+          ((star (f i) * g i) - (star (u i) * v i))‖ ^ 2 := by
+          congr 2
+          ring
+    _ = weight i * ‖(star (f i) * g i) - (star (u i) * v i)‖ ^ 2 := by
+          rw [norm_mul, hphase]
+          simp
+
+
+
+
 end CRPCRD.Omnidirectional
