@@ -771,4 +771,33 @@ theorem pairExchangeFlow_finite_rate_time_schedule_innerProduct_invariant
   exact pairExchangeFlow_innerProduct_invariant
     1 (schedule.map (fun p : ℝ × ℝ => p.1 * p.2)).sum x y
 
+
+
+/-- A finite schedule of pair-exchange flows with independently
+varying angular rates and elapsed times preserves the oriented area
+of every ordered pair of balance--contrast vectors. This strengthens
+the corresponding norm and inner-product invariance to preservation
+of orientation as well.
+
+**Assumptions:** an arbitrary finite list of real angular-rate/time
+pairs and two arbitrary real vectors in the pair plane. Rates and
+times may vary independently and may be zero or negative; no
+normalization or nonzero condition is required. -/
+theorem pairExchangeFlow_finite_rate_time_schedule_orientedArea_invariant
+    (schedule : List (ℝ × ℝ)) (x y : RealPair) :
+    (schedule.foldr
+        (fun p state => pairExchangeFlow p.1 p.2 state) x).1 *
+        (schedule.foldr
+          (fun p state => pairExchangeFlow p.1 p.2 state) y).2 -
+      (schedule.foldr
+        (fun p state => pairExchangeFlow p.1 p.2 state) x).2 *
+        (schedule.foldr
+          (fun p state => pairExchangeFlow p.1 p.2 state) y).1 =
+      x.1 * y.2 - x.2 * y.1 := by
+  rw [pairExchangeFlow_finite_rate_time_schedule,
+    pairExchangeFlow_finite_rate_time_schedule]
+  exact pairExchangeFlow_orientedArea_invariant
+    1 (schedule.map (fun p : ℝ × ℝ => p.1 * p.2)).sum x y
+
+
 end CRPCRD
