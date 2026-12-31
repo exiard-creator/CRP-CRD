@@ -379,4 +379,34 @@ theorem finiteTransitionCocycle_reference_anchor_change_global_scalar
   intro i
   exact (hcompose i s r).symm
 
+
+
+/-- Changing the reference patch determines not only a common
+nonzero rescaling of all reference-column factors, but determines that
+rescaling uniquely: it must equal the transition from the new anchor
+to the old anchor. This is the finite gauge-parameter uniqueness law
+for a change of cocycle trivialization.
+
+**Assumptions:** a finite nonempty patch index, a complex transition
+system satisfying triple composition, and a nonzero transition from
+the new reference patch `s` to the old reference patch `r`. No
+unitary normalization or nonvanishing assumption on unrelated
+transitions is required. -/
+theorem finiteTransitionCocycle_reference_anchor_change_unique_scalar
+    {N : ℕ} [NeZero N] (g : FiniteTransitionSystem N)
+    (hcompose : ∀ i j k, g i j * g j k = g i k)
+    (r s : Fin N) (hrs : g s r ≠ 0) :
+    ∃! c : ℂ, c ≠ 0 ∧ ∀ i, g i r = g i s * c := by
+  refine ⟨g s r, hrs, ?_, ?_⟩
+  · intro i
+    exact (hcompose i s r).symm
+  · intro c hc
+    have hss : g s s = 1 := by
+      have h := hcompose s s r
+      have h' : g s s * g s r = 1 * g s r := by simpa using h
+      exact mul_right_cancel₀ hrs h'
+    have hvalue := hc.2 s
+    rw [hss] at hvalue
+    exact hvalue.symm
+
 end CRPCRD.Omnidirectional
