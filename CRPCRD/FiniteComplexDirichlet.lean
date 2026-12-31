@@ -1142,35 +1142,27 @@ theorem finiteComplexRelationalDirichlet_affine_mixture_identity
     simp [Complex.normSq, Complex.add_re, Complex.add_im]
     ring
   unfold finiteComplexRelationalDirichlet
-  rw [show
-    (∑ i, ∑ j, W i j *
-      Complex.normSq ((t : ℂ) * (ψ i - ψ j) +
-        ((1 - t : ℝ) : ℂ) * (φ i - φ j))) =
-    t * (∑ i, ∑ j, W i j * Complex.normSq (ψ i - ψ j)) +
-      (1 - t) * (∑ i, ∑ j, W i j * Complex.normSq (φ i - φ j)) -
-        (t * (1 - t)) *
-          (∑ i, ∑ j, W i j * Complex.normSq
-            ((ψ i - φ i) - (ψ j - φ j))) by
-      calc
-        _ = ∑ i, ∑ j,
-            (t * (W i j * Complex.normSq (ψ i - ψ j)) +
-              (1 - t) * (W i j * Complex.normSq (φ i - φ j)) -
-                (t * (1 - t)) *
-                  (W i j * Complex.normSq
-                    ((ψ i - φ i) - (ψ j - φ j)))) := by
-              apply Finset.sum_congr rfl
-              intro i hi
-              apply Finset.sum_congr rfl
-              intro j hj
-              rw [show (t : ℂ) * ψ i +
-                    ((1 - t : ℝ) : ℂ) * φ i -
-                    ((t : ℂ) * ψ j +
-                      ((1 - t : ℝ) : ℂ) * φ j) =
-                    (t : ℂ) * (ψ i - ψ j) +
-                      ((1 - t : ℝ) : ℂ) * (φ i - φ j) by ring]
-              rw [hpoint]
-              ring
-        _ = _ := by
+  dsimp only
+  have hterm : ∀ i j : Fin n,
+      W i j * Complex.normSq
+          ((t : ℂ) * ψ i + ((1 - t : ℝ) : ℂ) * φ i -
+            ((t : ℂ) * ψ j + ((1 - t : ℝ) : ℂ) * φ j)) =
+        t * (W i j * Complex.normSq (ψ i - ψ j)) +
+          (1 - t) * (W i j * Complex.normSq (φ i - φ j)) -
+            (t * (1 - t)) *
+              (W i j * Complex.normSq ((ψ i - φ i) - (ψ j - φ j))) := by
+    intro i j
+    rw [show (t : ℂ) * ψ i + ((1 - t : ℝ) : ℂ) * φ i -
+          ((t : ℂ) * ψ j + ((1 - t : ℝ) : ℂ) * φ j) =
+        (t : ℂ) * (ψ i - ψ j) +
+          ((1 - t : ℝ) : ℂ) * (φ i - φ j) by ring]
+    rw [hpoint]
+    ring
+  simp_rw [hterm]
+  simp only [Finset.sum_sub_distrib, Finset.sum_add_distrib,
+    Finset.mul_sum]
+  simp_rw [← Finset.mul_sum]
+  ring        _ = _ := by
               simp only [Finset.sum_sub_distrib, Finset.sum_add_distrib,
                 Finset.mul_sum]
               ring]
