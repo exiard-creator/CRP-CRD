@@ -987,4 +987,43 @@ theorem pairExchangeFlow_finite_rate_time_schedule_append_phase_additive
   simp only [List.map_append, List.sum_append]
 
 
+
+/-- Two finite heterogeneous rate-time schedules induce the same
+transformation on every real pair exactly when their accumulated
+phases have equal cosine and equal sine. This characterizes equality
+of the complete schedule actions while retaining the full periodic
+phase ambiguity, rather than imposing equality of the raw phase sums.
+
+**Assumptions:** two arbitrary finite lists of real angular-rate/time
+pairs. Rates and times may be zero, negative, or vary independently;
+the characterization quantifies over every initial real pair and
+assumes no normalization or nondegeneracy condition. -/
+theorem pairExchangeFlow_finite_rate_time_schedule_pointwise_eq_iff_trigonometric_phase_eq
+    (schedule schedule' : List (ℝ × ℝ)) :
+    (∀ x : RealPair,
+      schedule.foldr
+          (fun p state => pairExchangeFlow p.1 p.2 state) x =
+        schedule'.foldr
+          (fun p state => pairExchangeFlow p.1 p.2 state) x) ↔
+      Real.cos (schedule.map (fun p : ℝ × ℝ => p.1 * p.2)).sum =
+          Real.cos (schedule'.map
+            (fun p : ℝ × ℝ => p.1 * p.2)).sum ∧
+        Real.sin (schedule.map
+          (fun p : ℝ × ℝ => p.1 * p.2)).sum =
+          Real.sin (schedule'.map
+            (fun p : ℝ × ℝ => p.1 * p.2)).sum := by
+  rw [pairExchangeFlow_finite_rate_time_schedule,
+    pairExchangeFlow_finite_rate_time_schedule]
+  simpa [pairExchangeFlow] using
+    (pairRotation_pointwise_eq_iff_coefficients_eq
+      (Real.cos (schedule.map
+        (fun p : ℝ × ℝ => p.1 * p.2)).sum)
+      (Real.sin (schedule.map
+        (fun p : ℝ × ℝ => p.1 * p.2)).sum)
+      (Real.cos (schedule'.map
+        (fun p : ℝ × ℝ => p.1 * p.2)).sum)
+      (Real.sin (schedule'.map
+        (fun p : ℝ × ℝ => p.1 * p.2)).sum))
+
+
 end CRPCRD
