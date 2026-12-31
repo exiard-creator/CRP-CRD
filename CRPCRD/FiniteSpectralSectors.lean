@@ -320,6 +320,38 @@ theorem finiteModeHeatEvolution_compose_distinct_spectra
       ring
 
 /--
+An independently damped finite cross-pairing has an exact
+coordinatewise exposure representation. The two profiles may use
+different real spectra, damping coefficients, and times; their
+combined attenuation at each coordinate is the exponential of the
+sum of the two spectral exposures. This identifies the full
+weighted bilinear interaction, not only the separate profile norms.
+
+**Assumptions:** a finite coordinate type, arbitrary real weights,
+two arbitrary real spectral profiles, two arbitrary real damping
+coefficients and times, and arbitrary real initial profiles. No
+positivity, spectral agreement, or normalization assumption is
+required.
+-/
+theorem finiteModeHeatEvolution_independent_exposure_weighted_cross_pairing
+    {n : ℕ} (κ₁ κ₂ t₁ t₂ : ℝ)
+    (eigenvalue₁ eigenvalue₂ weight f g : Fin n → ℝ) :
+    (∑ i : Fin n, weight i *
+      (finiteModeHeatEvolution κ₁ t₁ eigenvalue₁ f i *
+        finiteModeHeatEvolution κ₂ t₂ eigenvalue₂ g i)) =
+    ∑ i : Fin n, weight i *
+      (Real.exp (-(κ₁ * t₁ * eigenvalue₁ i +
+        κ₂ * t₂ * eigenvalue₂ i)) * (f i * g i)) := by
+  apply Finset.sum_congr rfl
+  intro i hi
+  simp only [finiteModeHeatEvolution]
+  rw [← Real.exp_add]
+  congr 1
+  · congr 1
+    ring
+  · ring
+
+/--
 The finite diagonal heat-evolution map is bijective for every real
 time, including negative time. Its inverse is the evolution at the
 opposite time, by the additive-time semigroup law.
