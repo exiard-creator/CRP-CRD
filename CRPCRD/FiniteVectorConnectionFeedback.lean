@@ -1306,8 +1306,5 @@ theorem finiteCoupledConnectionForcedTrajectory_finite_sum
             ∑ p : Fin ι, lam * f p n i := by
         rw [Finset.mul_sum]
       rw [hmatrix, hforce, Finset.sum_add_distrib]
-      apply Finset.sum_congr rfl
-      intro p hp
-      rfl
 
 end CRPCRD.Omnidirectional
