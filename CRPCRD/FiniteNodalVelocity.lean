@@ -1364,15 +1364,20 @@ theorem finiteWeightedCrossCovariance_cauchy_schwarz
               t ^ 2 * (∑ a, α a * y a ^ 2) := by
                 simp only [Finset.sum_add_distrib]
                 rw [← Finset.mul_sum, ← Finset.mul_sum]
-                ring
     rw [hexpand] at hsum
     exact hsum
   have hBC : B ^ 2 ≤ A * C := by
     by_cases hCpos : 0 < C
     · have htest := hquad (-B / C)
       have hCne : C ≠ 0 := ne_of_gt hCpos
-      field_simp [hCne] at htest
-      nlinarith
+      have hscaled : 0 ≤ (A + 2 * (-B / C) * B + (-B / C) ^ 2 * C) * C :=
+        mul_nonneg htest (le_of_lt hCpos)
+      have heq : (A + 2 * (-B / C) * B + (-B / C) ^ 2 * C) * C =
+          A * C - B ^ 2 := by
+        field_simp
+        ring
+      rw [heq] at hscaled
+      linarith
     · have hCzero : C = 0 :=
         le_antisymm (le_of_not_gt hCpos) hC
       have hterms : ∀ a, α a * (y a) ^ 2 = 0 := by
@@ -1394,7 +1399,7 @@ theorem finiteWeightedCrossCovariance_cauchy_schwarz
         apply Finset.sum_eq_zero
         intro a ha
         simp [hyzero a]
-      rw [hBzero]
+      rw [hBzero, hCzero]
       simp
   change B ^ 2 ≤ A * C
   exact hBC
