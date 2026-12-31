@@ -7270,4 +7270,44 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_vertexwise_energy_bound_eq_
     linarith
 
 
+/-- Strong discrete minimum principle on positive-weight components.
+If a real field is harmonic at every vertex and attains a global
+minimum at a chosen vertex, then it is constant on the entire
+positive-coupling component of that vertex. The graph may be sparse
+and its nonnegative edge weights need not have a uniform positive
+lower bound.
+
+**Assumptions:** a finite undirected weighted graph with symmetric
+nonnegative edge weights, a real-valued field harmonic at every
+vertex, and a chosen vertex whose value is a global minimum. -/
+theorem finiteWeightedGraphP123Laplacian_strong_minimum_principle
+    {n : ℕ} (G : FiniteWeightedGraphP123 n) (x : Fin n → ℝ)
+    (i : Fin n)
+    (hmin : ∀ j, x i ≤ x j)
+    (hharmonic : ∀ v,
+      finiteWeightedGraphP123LaplacianAction G x v = 0) :
+    ∀ j, FiniteWeightedGraphP123PositiveConnected G i j →
+      x j = x i := by
+  have hnegmax : ∀ j, -x j ≤ -x i := by
+    intro j
+    linarith [hmin j]
+  have hnegharmonic : ∀ v,
+      finiteWeightedGraphP123LaplacianAction G (-x) v = 0 := by
+    intro v
+    have h := hharmonic v
+    have hneg :
+        finiteWeightedGraphP123LaplacianAction G (-x) v =
+          -finiteWeightedGraphP123LaplacianAction G x v := by
+      simp [finiteWeightedGraphP123LaplacianAction]
+      ring
+    rw [hneg, h]
+    ring
+  have hconstant :=
+    finiteWeightedGraphP123Laplacian_strong_maximum_principle
+      G (-x) i hnegmax hnegharmonic
+  intro j hj
+  have h := hconstant j hj
+  linarith
+
+
 end CRPCRD
