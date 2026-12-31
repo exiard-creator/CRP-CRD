@@ -1558,11 +1558,13 @@ theorem finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normal
   have hunion : (left ∪ middle) ∩ right =
       (left ∩ right) ∪ (middle ∩ right) := by
     ext b
-    simp [and_left_comm, and_assoc]
+    simp only [Finset.mem_inter, Finset.mem_union]
+    tauto
   have hinter : (left ∩ right) ∩ (middle ∩ right) =
       left ∩ middle ∩ right := by
     ext b
-    simp [and_left_comm, and_assoc, and_comm]
+    simp only [Finset.mem_inter]
+    tauto
   dsimp [phase] at hAB hABC hABCinter
   rw [hunion] at hABC
   rw [hinter] at hABCinter
