@@ -854,9 +854,11 @@ theorem finiteNodalVelocity_weighted_ensemble_variance_zero_iff_constant
       · exact hsq
     nlinarith [sq_eq_zero_iff.mp hsq]
   · intro hall
-    apply Finset.sum_eq_zero
-    intro a ha
-    simp [hall a]
+    have hsum : (∑ a, α a * (coefficient a - mean) ^ 2) = 0 := by
+      apply Finset.sum_eq_zero
+      intro a ha
+      simp [hall a]
+    rw [hsum, mul_zero]
 
 
 end CRPCRD.SpatialClosure
