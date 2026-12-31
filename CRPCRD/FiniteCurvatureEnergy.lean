@@ -2396,28 +2396,28 @@ theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_window_minimum_iff_inco
       have henergy := hminimum t hmt (le_trans htk hkn)
       have hbalance :=
         finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_exact_balance
-          D t k τ η coupling curvature source hupdate (le_trans htk hkn)
+          D t k τ η coupling curvature source hupdate htk
       rw [hbalance] at henergy
       linarith
     · intro t hkt htn
       have henergy := hminimum t (le_trans hmk hkt) htn
       have hbalance :=
         finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_exact_balance
-          D k t τ η coupling curvature source hupdate (le_trans hmk hkt)
+          D k t τ η coupling curvature source hupdate hkt
       rw [hbalance] at henergy
       linarith
   · rintro ⟨hincoming, houtgoing⟩ t hmt htn
     by_cases htk : t ≤ k
     · have hbalance :=
         finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_exact_balance
-          D t k τ η coupling curvature source hupdate (le_trans htk hkn)
+          D t k τ η coupling curvature source hupdate htk
       have hledger := hincoming t hmt htk
       rw [hbalance]
       linarith
     · have hkt : k ≤ t := by omega
       have hbalance :=
         finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_exact_balance
-          D k t τ η coupling curvature source hupdate (le_trans hmk hkt)
+          D k t τ η coupling curvature source hupdate hkt
       have hledger := houtgoing t hkt htn
       rw [hbalance]
       linarith
