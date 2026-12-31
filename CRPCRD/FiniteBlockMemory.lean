@@ -1319,6 +1319,7 @@ theorem finiteDirectionalTemporalKernelResponse_union_intersection
       finiteDirectionalTemporalKernelResponse left K u N +
         finiteDirectionalTemporalKernelResponse right K u N := by
   unfold finiteDirectionalTemporalKernelResponse
+  rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
   apply Finset.sum_congr rfl
   intro k hk
   exact Finset.sum_union_inter (s₁ := left) (s₂ := right)
