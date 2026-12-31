@@ -861,4 +861,71 @@ theorem finiteNodalVelocity_weighted_ensemble_variance_zero_iff_constant
     rw [hsum, mul_zero]
 
 
+/-- Finite weighted cross-covariance is invariant under independent
+constant translations of its two scalar profiles. The offsets may
+differ, and the real weights may have either sign; only nonzero total
+mass is required. This isolates the translation symmetry underlying
+the centered tangential-coefficient covariance of admissible nodal
+velocity ensembles.
+
+**Assumptions:** a finite index type, arbitrary real profiles and
+weights, two arbitrary real offsets, and nonzero total weight. -/
+theorem finiteWeightedCrossCovariance_independent_translation_invariant
+    {k : ℕ} (c d : Fin k → ℝ) (α : Fin k → ℝ)
+    (r s : ℝ) (hmass : (∑ a, α a) ≠ 0) :
+    (∑ a, α a *
+      ((c a + r) -
+        (∑ b, α b * (c b + r)) / (∑ b, α b)) *
+      ((d a + s) -
+        (∑ b, α b * (d b + s)) / (∑ b, α b))) =
+    ∑ a, α a *
+      (c a - (∑ b, α b * c b) / (∑ b, α b)) *
+      (d a - (∑ b, α b * d b) / (∑ b, α b)) := by
+  classical
+  let mass := ∑ a, α a
+  have hmeanC :
+      (∑ a, α a * (c a + r)) / mass =
+        (∑ a, α a * c a) / mass + r := by
+    calc
+      (∑ a, α a * (c a + r)) / mass =
+          ((∑ a, α a * c a) + mass * r) / mass := by
+            congr 1
+            calc
+              (∑ a, α a * (c a + r)) =
+                  ∑ a, (α a * c a + α a * r) := by
+                    apply Finset.sum_congr rfl
+                    intro a ha
+                    ring
+              _ = (∑ a, α a * c a) + mass * r := by
+                    rw [Finset.sum_add_distrib, ← Finset.sum_mul]
+                    rfl
+      _ = (∑ a, α a * c a) / mass + r := by
+            field_simp [hmass]
+            <;> ring
+  have hmeanD :
+      (∑ a, α a * (d a + s)) / mass =
+        (∑ a, α a * d a) / mass + s := by
+    calc
+      (∑ a, α a * (d a + s)) / mass =
+          ((∑ a, α a * d a) + mass * s) / mass := by
+            congr 1
+            calc
+              (∑ a, α a * (d a + s)) =
+                  ∑ a, (α a * d a + α a * s) := by
+                    apply Finset.sum_congr rfl
+                    intro a ha
+                    ring
+              _ = (∑ a, α a * d a) + mass * s := by
+                    rw [Finset.sum_add_distrib, ← Finset.sum_mul]
+                    rfl
+      _ = (∑ a, α a * d a) / mass + s := by
+            field_simp [hmass]
+            <;> ring
+  simp only [mass] at hmeanC hmeanD ⊢
+  rw [hmeanC, hmeanD]
+  apply Finset.sum_congr rfl
+  intro a ha
+  ring
+
+
 end CRPCRD.SpatialClosure
