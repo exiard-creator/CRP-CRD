@@ -1081,4 +1081,36 @@ theorem finiteComplexRelationalDirichlet_real_imag_decomposition
   rw [hsum]
 
 
+
+/-- The two real polarization measurements jointly reconstruct the
+full complex weighted interference pairing. The sum/difference
+experiments with the original and quarter-turned second profile
+recover, respectively, its real and imaginary parts, so no phase
+component of the finite edge pairing is lost.
+
+**Assumptions:** a finite vertex type, two arbitrary complex amplitude
+fields, arbitrary real directed edge weights, and arbitrary real
+coupling. No positivity, symmetry, connectivity, or normalization
+assumption is required. -/
+theorem finiteComplexRelationalDirichlet_complex_polarization_identity
+    {n : ℕ} (γ : ℝ) (W : Fin n → Fin n → ℝ)
+    (ψ φ : Fin n → ℂ) :
+    ((finiteComplexRelationalDirichlet γ W
+          (fun i => ψ i + φ i) -
+        finiteComplexRelationalDirichlet γ W
+          (fun i => ψ i - φ i) : ℝ) : ℂ) +
+      Complex.I *
+        ((finiteComplexRelationalDirichlet γ W
+            (fun i => ψ i + Complex.I * φ i) -
+          finiteComplexRelationalDirichlet γ W
+            (fun i => ψ i - Complex.I * φ i) : ℝ) : ℂ) =
+      (2 * γ : ℂ) *
+        ∑ i, ∑ j, (W i j : ℂ) *
+          ((ψ i - ψ j) * star (φ i - φ j)) := by
+  rw [finiteComplexRelationalDirichlet_real_polarization_identity,
+    finiteComplexRelationalDirichlet_imaginary_polarization_identity]
+  apply Complex.ext <;>
+    simp [Complex.mul_re, Complex.mul_im, Finset.mul_sum] <;>
+    ring
+
 end CRPCRD.Omnidirectional
