@@ -1498,12 +1498,16 @@ theorem pairExchangeFlow_finite_rate_time_schedule_identity_iff_phase_identity
       Real.cos phase = 1 ∧ Real.sin phase = 0 := by
     constructor
     · intro h
+      have h' : ∀ x : RealPair,
+          pairRotation (Real.cos phase) (Real.sin phase) x =
+            pairRotation 1 0 x := fun x => by
+        simpa [pairRotation] using h x
       have hcoeff :=
         (pairRotation_pointwise_eq_iff_coefficients_eq
-          (Real.cos phase) (Real.sin phase) 1 0).mp h
+          (Real.cos phase) (Real.sin phase) 1 0).mp h'
       simpa using hcoeff
     · rintro ⟨hcos, hsin⟩ x
       simp [pairRotation, hcos, hsin]
-  simpa [phase] using hpoint
+  simpa [phase, pairExchangeFlow] using hpoint
 
 end CRPCRD
