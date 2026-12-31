@@ -1830,4 +1830,53 @@ theorem finiteWeightedCrossCovariance_independent_affine_determinant_scaling
   rw [hcc', hdd', hcd', hdc']
   ring
 
+
+/-- The weighted covariance Gram determinant is strictly positive
+exactly when the two centered finite profiles are linearly independent.
+Together with the finite Cauchy--Schwarz inequality, this gives a
+nondegeneracy criterion for the two-profile covariance matrix: its
+determinant vanishes precisely when one centered profile is a scalar
+multiple of the other (including the zero-profile cases).
+
+**Assumptions:** a finite index type, two arbitrary real profiles,
+and strictly positive real weights. -/
+theorem finiteWeightedCrossCovariance_gram_determinant_pos_iff_centered_independent
+    {k : ℕ} (c d : Fin k → ℝ) (α : Fin k → ℝ)
+    (hpositive : ∀ a, 0 < α a) :
+    (let x : Fin k → ℝ := fun a =>
+      c a - (∑ b, α b * c b) / (∑ b, α b)
+     let y : Fin k → ℝ := fun a =>
+      d a - (∑ b, α b * d b) / (∑ b, α b)
+     0 < (∑ a, α a * (x a) ^ 2) *
+         (∑ a, α a * (y a) ^ 2) -
+       (∑ a, α a * x a * y a) ^ 2) ↔
+    (let x : Fin k → ℝ := fun a =>
+      c a - (∑ b, α b * c b) / (∑ b, α b)
+     let y : Fin k → ℝ := fun a =>
+      d a - (∑ b, α b * d b) / (∑ b, α b)
+     ¬ ((∃ r : ℝ, ∀ a, x a = r * y a) ∨
+        (∃ r : ℝ, ∀ a, y a = r * x a))) := by
+  classical
+  dsimp only
+  have hcs := finiteWeightedCrossCovariance_cauchy_schwarz
+    c d α hpositive
+  have heq := finiteWeightedCrossCovariance_cauchy_schwarz_eq_iff_dependent
+    c d α hpositive
+  constructor
+  · intro h hdep
+    have heq' := heq.mpr hdep
+    linarith
+  · intro hnot
+    have hne :
+        (∑ a, α a * (c a - (∑ b, α b * c b) / (∑ b, α b)) ^ 2) *
+          (∑ a, α a * (d a - (∑ b, α b * d b) / (∑ b, α b)) ^ 2) -
+        (∑ a, α a *
+          (c a - (∑ b, α b * c b) / (∑ b, α b)) *
+          (d a - (∑ b, α b * d b) / (∑ b, α b))) ^ 2 ≠ 0 := by
+      intro hz
+      apply hnot
+      apply heq.mp
+      nlinarith [hz]
+    nlinarith [hcs]
+
 end CRPCRD.SpatialClosure
