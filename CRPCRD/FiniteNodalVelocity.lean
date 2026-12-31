@@ -637,4 +637,61 @@ theorem finiteNodalVelocity_weighted_ensemble_variance_decomposition
           ring
 
 
+/-- Finite affine barycenters of admissible nodal velocities remain
+admissible. When the ensemble weights have total mass one, the
+weighted velocity average has the same two prescribed differentiated
+nodal constraints. In the normal-tangent decomposition, averaging
+changes only the tangential coefficient and leaves the common normal
+component fixed.
+
+**Assumptions:** a finite nonempty-or-empty indexed ensemble of
+velocities, real weights summing to one, nonzero linearly independent
+real and imaginary gradients, and common differentiated nodal
+constraints for every ensemble member. No positivity of the weights
+is required. -/
+theorem finiteNodalVelocity_affine_ensemble_preserves_constraints
+    {k : ℕ} (g h : Vec3) (v : Fin k → Vec3)
+    (α : Fin k → ℝ) (dbdt dcdt : ℝ)
+    (hg : g ≠ 0)
+    (hindependent : ¬ ∃ r : ℝ, h = r • g)
+    (hreal : ∀ a, dot3 g (v a) = -dbdt)
+    (himaginary : ∀ a, dot3 h (v a) = -dcdt)
+    (hmass : (∑ a, α a) = 1) :
+    dot3 g (∑ a, α a • v a) = -dbdt ∧
+      dot3 h (∑ a, α a • v a) = -dcdt := by
+  classical
+  let normal := finiteNodalNormalVelocity g h dbdt dcdt
+  let tangent := cross3 g h
+  let coefficient := fun a =>
+    finiteNodalTangentialCoefficient g h (v a)
+  let meanCoefficient := ∑ a, α a * coefficient a
+  have hdecomp (a : Fin k) :
+      v a = normal + coefficient a • tangent :=
+    finiteNodalVelocity_decomposition g h (v a) dbdt dcdt
+      hg hindependent (hreal a) (himaginary a)
+  have hbary :
+      (∑ a, α a • v a) =
+        normal + meanCoefficient • tangent := by
+    calc
+      (∑ a, α a • v a) =
+          ∑ a, α a • (normal + coefficient a • tangent) := by
+            apply Finset.sum_congr rfl
+            intro a ha
+            rw [hdecomp a]
+      _ = (∑ a, α a) • normal +
+            (∑ a, α a * coefficient a) • tangent := by
+          simp only [smul_add, Finset.sum_add_distrib, smul_smul,
+            ← Finset.sum_smul]
+      _ = normal + meanCoefficient • tangent := by
+          simp [hmass, meanCoefficient]
+  rw [hbary]
+  exact finiteNodalVelocity_add_tangent_satisfies_constraints
+    g h normal dbdt dcdt
+    (finiteNodalNormalVelocity_satisfies_real_constraint
+      g h dbdt dcdt hg hindependent)
+    (finiteNodalNormalVelocity_satisfies_imaginary_constraint
+      g h dbdt dcdt hg hindependent)
+    meanCoefficient
+
+
 end CRPCRD.SpatialClosure
