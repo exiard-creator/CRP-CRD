@@ -5583,4 +5583,73 @@ theorem finiteDiagonalSchrodingerEvolution_real_time_common_spectral_shift_cross
         intro i hi
         ring
 
+
+/-- Exact sensitivity of the independently timed complex weighted
+cross-pairing to a common real shift of both diagonal spectra. The
+norm of the change is exactly the modulus of the induced relative
+phase defect multiplied by the norm of the unshifted pairing. Thus
+the covariance law yields a sharp quantitative identity, not merely
+an upper estimate.
+
+**Assumptions:** a finite coordinate type, two arbitrary real
+diagonal spectral profiles, two arbitrary real evolution times,
+an arbitrary real common spectral offset, and arbitrary complex
+coordinate weights and amplitudes. No positivity, support, or
+normalization assumption is imposed. -/
+theorem finiteDiagonalSchrodingerEvolution_real_time_common_spectral_shift_cross_pairing_exact_variation_norm
+    {n : ℕ} (tLeft tRight c : ℝ)
+    (eigenvalueLeft eigenvalueRight : Fin n → ℝ)
+    (weight f g : Fin n → ℂ) :
+    ‖(∑ i : Fin n, weight i *
+        (star (finiteDiagonalSchrodingerEvolution (tLeft : ℂ)
+            (fun j => eigenvalueLeft j + c) f i) *
+          finiteDiagonalSchrodingerEvolution (tRight : ℂ)
+            (fun j => eigenvalueRight j + c) g i)) -
+      (∑ i : Fin n, weight i *
+        (star (finiteDiagonalSchrodingerEvolution (tLeft : ℂ)
+            eigenvalueLeft f i) *
+          finiteDiagonalSchrodingerEvolution (tRight : ℂ)
+            eigenvalueRight g i))‖ =
+      ‖Complex.exp
+          (star ((tLeft : ℂ) * (-Complex.I * (c : ℂ))) +
+            (tRight : ℂ) * (-Complex.I * (c : ℂ))) - 1‖ *
+        ‖∑ i : Fin n, weight i *
+          (star (finiteDiagonalSchrodingerEvolution (tLeft : ℂ)
+              eigenvalueLeft f i) *
+            finiteDiagonalSchrodingerEvolution (tRight : ℂ)
+              eigenvalueRight g i)‖ := by
+  rw [finiteDiagonalSchrodingerEvolution_real_time_common_spectral_shift_cross_pairing_phase_covariant]
+  calc
+    ‖Complex.exp
+          (star ((tLeft : ℂ) * (-Complex.I * (c : ℂ))) +
+            (tRight : ℂ) * (-Complex.I * (c : ℂ))) *
+        (∑ i : Fin n, weight i *
+          (star (finiteDiagonalSchrodingerEvolution (tLeft : ℂ)
+              eigenvalueLeft f i) *
+            finiteDiagonalSchrodingerEvolution (tRight : ℂ)
+              eigenvalueRight g i)) -
+      (∑ i : Fin n, weight i *
+        (star (finiteDiagonalSchrodingerEvolution (tLeft : ℂ)
+            eigenvalueLeft f i) *
+          finiteDiagonalSchrodingerEvolution (tRight : ℂ)
+            eigenvalueRight g i))‖ =
+      ‖(Complex.exp
+          (star ((tLeft : ℂ) * (-Complex.I * (c : ℂ))) +
+            (tRight : ℂ) * (-Complex.I * (c : ℂ))) - 1) *
+        (∑ i : Fin n, weight i *
+          (star (finiteDiagonalSchrodingerEvolution (tLeft : ℂ)
+              eigenvalueLeft f i) *
+            finiteDiagonalSchrodingerEvolution (tRight : ℂ)
+              eigenvalueRight g i))‖ := by
+        congr 1
+        ring
+    _ = ‖Complex.exp
+          (star ((tLeft : ℂ) * (-Complex.I * (c : ℂ))) +
+            (tRight : ℂ) * (-Complex.I * (c : ℂ))) - 1‖ *
+        ‖∑ i : Fin n, weight i *
+          (star (finiteDiagonalSchrodingerEvolution (tLeft : ℂ)
+              eigenvalueLeft f i) *
+            finiteDiagonalSchrodingerEvolution (tRight : ℂ)
+              eigenvalueRight g i)‖ := norm_mul _ _
+
 end CRPCRD.Omnidirectional
