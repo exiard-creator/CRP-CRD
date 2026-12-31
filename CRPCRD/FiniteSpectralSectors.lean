@@ -4132,4 +4132,35 @@ theorem finiteDiagonalSchrodingerEvolution_real_time_preserves_total_norm
   rw [hreal]
   simp
 
+
+/-- Every real diagonal observable is conserved by the finite
+real-time diagonal Schrödinger evolution. In particular, this records
+coordinate populations with arbitrary real weights, not only their
+unweighted total. The result is a finite discrete spectral conservation
+law and does not require positivity of the weights or spectrum.
+
+**Assumptions:** a finite coordinate type, arbitrary real spectral
+values, arbitrary real observable weights, arbitrary complex initial
+amplitudes, and arbitrary real time. -/
+theorem finiteDiagonalSchrodingerEvolution_real_time_preserves_weighted_diagonal_observable
+    {n : ℕ} (t : ℝ) (eigenvalue weight : Fin n → ℝ)
+    (f : Fin n → ℂ) :
+    (∑ i : Fin n, weight i *
+      ‖finiteDiagonalSchrodingerEvolution (t : ℂ) eigenvalue f i‖ ^ 2) =
+    ∑ i : Fin n, weight i * ‖f i‖ ^ 2 := by
+  classical
+  apply Finset.sum_congr rfl
+  intro i hi
+  have hnorm :
+      ‖finiteDiagonalSchrodingerEvolution (t : ℂ) eigenvalue f i‖ ^ 2 =
+        ‖f i‖ ^ 2 := by
+    simp only [finiteDiagonalSchrodingerEvolution, norm_mul,
+      Complex.norm_exp]
+    have hreal :
+        (((t : ℂ) * (-Complex.I * (eigenvalue i : ℂ))).re) = 0 := by
+      simp
+    rw [hreal]
+    simp
+  rw [hnorm]
+
 end CRPCRD.Omnidirectional
