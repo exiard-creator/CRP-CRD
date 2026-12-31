@@ -1111,16 +1111,18 @@ theorem finiteHolonomyFeedback_fullyVarying_channel_product_overlapping_block_ag
                   coupling k * discretePathIntegral (returned k) start vertices)) : ℝ) : ℂ)) *
         (discretePathHolonomy A₀ start vertices) ^
           (∑ b ∈ blocks, b.card) := by
+
   classical
-  rw [finiteHolonomyFeedback_fullyVarying_channel_product_overlapping_block_factorization]
+  rw [finiteHolonomyFeedback_fullyVarying_channel_product_overlapping_block_factorization
+    A₀ damping returned Φ start vertices τ η coupling blocks hclosed]
   induction blocks using Finset.induction_on with
   | empty =>
       simp
   | @insert b s hb ih =>
       simp only [Finset.prod_insert hb, Finset.sum_insert hb, ih, pow_add]
-      push_cast
-      rw [← Complex.exp_add]
+      rw [mul_mul_mul_comm, ← Complex.exp_add]
       congr 1
+      push_cast
       ring
 
 end CRPCRD.Omnidirectional
