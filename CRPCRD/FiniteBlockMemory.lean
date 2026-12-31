@@ -1484,8 +1484,6 @@ theorem finiteDirectionalTemporalKernelResponse_separate_kernel_input_stability_
     (hMK : ∀ d ∈ directions, ∀ k, k < N →
       |K₂ d k| ≤ MK d k)
     (hδK : ∀ d ∈ directions, ∀ k, k < N → 0 ≤ δK d k)
-    (hδu : ∀ d ∈ directions, ∀ k, k < N → 0 ≤ δu d k)
-    (hMu_nonneg : ∀ d ∈ directions, ∀ k, k < N → 0 ≤ Mu d k)
     (hMK_nonneg : ∀ d ∈ directions, ∀ k, k < N → 0 ≤ MK d k) :
     |finiteDirectionalTemporalKernelResponse directions K₁ u₁ N -
         finiteDirectionalTemporalKernelResponse directions K₂ u₂ N| ≤
@@ -1518,8 +1516,6 @@ theorem finiteDirectionalTemporalKernelResponse_separate_kernel_input_stability_
           have hmul := hMu d hd k (Finset.mem_range.mp hk)
           have hmkl := hMK d hd k (Finset.mem_range.mp hk)
           have hdk := hδK d hd k (Finset.mem_range.mp hk)
-          have hdu := hδu d hd k (Finset.mem_range.mp hk)
-          have hmu := hMu_nonneg d hd k (Finset.mem_range.mp hk)
           have hmk := hMK_nonneg d hd k (Finset.mem_range.mp hk)
           have hfactor :
               K₁ d k * u₁ d k - K₂ d k * u₂ d k =
@@ -1533,9 +1529,19 @@ theorem finiteDirectionalTemporalKernelResponse_separate_kernel_input_stability_
                 |K₂ d k * (u₁ d k - u₂ d k)| := abs_add _ _
             _ ≤ δK d k * Mu d k + MK d k * δu d k := by
               rw [abs_mul, abs_mul]
-              exact add_le_add
-                (mul_le_mul hkl hmul hmu hdk)
-                (mul_le_mul hmkl hul hdu hmk)
+              apply add_le_add
+              · calc
+                  |K₁ d k - K₂ d k| * |u₁ d k| ≤
+                      δK d k * |u₁ d k| :=
+                    mul_le_mul_of_nonneg_right hkl (abs_nonneg _)
+                  _ ≤ δK d k * Mu d k :=
+                    mul_le_mul_of_nonneg_left hmul hdk
+              · calc
+                  |K₂ d k| * |u₁ d k - u₂ d k| ≤
+                      MK d k * |u₁ d k - u₂ d k| :=
+                    mul_le_mul_of_nonneg_right hmkl (abs_nonneg _)
+                  _ ≤ MK d k * δu d k :=
+                    mul_le_mul_of_nonneg_left hul hmk
 
 
 end CRPCRD.Omnidirectional
