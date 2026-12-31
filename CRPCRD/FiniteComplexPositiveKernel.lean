@@ -2693,16 +2693,8 @@ theorem finiteWeightedSamplePositiveKernelChain_normalized_minor_determinant_his
     (hweights_j : 0 < (weights.map (fun w => w.value j)).prod)
     (hweights'_i : 0 < (weights'.map (fun w => w.value i)).prod)
     (hweights'_j : 0 < (weights'.map (fun w => w.value j)).prod) :
-    (1 - ‖
-      (finiteWeightedSamplePositiveKernelChain K weights).kernel i j /
-        ((Real.sqrt ((finiteWeightedSamplePositiveKernelChain K weights).kernel i i).re : ℂ) *
-         (Real.sqrt ((finiteWeightedSamplePositiveKernelChain K weights).kernel j j).re : ℂ))
-      ‖ ^ 2) =
-    (1 - ‖
-      (finiteWeightedSamplePositiveKernelChain K weights').kernel i j /
-        ((Real.sqrt ((finiteWeightedSamplePositiveKernelChain K weights').kernel i i).re : ℂ) *
-         (Real.sqrt ((finiteWeightedSamplePositiveKernelChain K weights').kernel j j).re : ℂ))
-      ‖ ^ 2) := by
+    (1 - ‖(finiteWeightedSamplePositiveKernelChain K weights).kernel i j / ((Real.sqrt ((finiteWeightedSamplePositiveKernelChain K weights).kernel i i).re : ℂ) * (Real.sqrt ((finiteWeightedSamplePositiveKernelChain K weights).kernel j j).re : ℂ))‖ ^ 2) =
+    (1 - ‖(finiteWeightedSamplePositiveKernelChain K weights').kernel i j / ((Real.sqrt ((finiteWeightedSamplePositiveKernelChain K weights').kernel i i).re : ℂ) * (Real.sqrt ((finiteWeightedSamplePositiveKernelChain K weights').kernel j j).re : ℂ))‖ ^ 2) := by
   have hcoh :=
     finiteWeightedSamplePositiveKernelChain_complex_coherence_history_independent
       K weights weights' i j hdiag_i hdiag_j
