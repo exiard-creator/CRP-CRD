@@ -898,7 +898,6 @@ theorem finiteWeightedCrossCovariance_independent_translation_invariant
                     ring
               _ = (∑ a, α a * c a) + mass * r := by
                     rw [Finset.sum_add_distrib, ← Finset.sum_mul]
-                    rfl
       _ = (∑ a, α a * c a) / mass + r := by
             field_simp [hmass]
             <;> ring
@@ -917,7 +916,6 @@ theorem finiteWeightedCrossCovariance_independent_translation_invariant
                     ring
               _ = (∑ a, α a * d a) + mass * s := by
                     rw [Finset.sum_add_distrib, ← Finset.sum_mul]
-                    rfl
       _ = (∑ a, α a * d a) / mass + s := by
             field_simp [hmass]
             <;> ring
