@@ -909,6 +909,66 @@ theorem finitePartitionWeightedSymmetryDefect_total_eq_block_pair_sum
                 (Finset.mem_coe.mp hb) hab)]
 
 
+
+/-- Exact two-sided complex-weighted reconstruction of the symmetric
+current defect over a finite disjoint partition. Independent complex
+observables on source and target vertices are retained in every
+ordered block-pair contribution, so the full bilinear defect is
+recovered without imposing antisymmetry or Hermiticity.
+
+**Assumptions:** finite vertex and block-index types, an arbitrary
+complex directed edge current, two arbitrary complex vertex weights,
+and a finite region exactly covered by pairwise disjoint blocks. No
+sign, positivity, antisymmetry, Hermiticity, or nonvanishing
+assumption is imposed. -/
+theorem finiteComplexPartitionTwoSidedWeightedSymmetryDefect_total_eq_block_pair_sum
+    {n m : ℕ} (J : Fin n → Fin n → ℂ)
+    (φ ψ : Fin n → ℂ)
+    (S : Finset (Fin n)) (A : Finset (Fin m))
+    (R : Fin m → Finset (Fin n))
+    (hcontained : ∀ a ∈ A, R a ⊆ S)
+    (hcover : ∀ i ∈ S, ∃ a ∈ A, i ∈ R a)
+    (hdisj : ∀ a ∈ A, ∀ b ∈ A, a ≠ b →
+      Disjoint (R a) (R b)) :
+    (∑ a ∈ A, ∑ b ∈ A, ∑ i ∈ R a, ∑ j ∈ R b,
+      φ i * ψ j * (J i j + J j i)) =
+      ∑ i ∈ S, ∑ j ∈ S,
+        φ i * ψ j * (J i j + J j i) := by
+  classical
+  have hunion : A.biUnion R = S := by
+    ext i
+    simp only [Finset.mem_biUnion]
+    constructor
+    · rintro ⟨a, ha, hi⟩
+      exact hcontained a ha hi
+    · intro hi
+      obtain ⟨a, ha, hi⟩ := hcover i hi
+      exact ⟨a, ha, hi⟩
+  have hinner (i : Fin n) :
+      (∑ j ∈ S, φ i * ψ j * (J i j + J j i)) =
+        ∑ b ∈ A, ∑ j ∈ R b,
+          φ i * ψ j * (J i j + J j i) := by
+    rw [← hunion]
+    exact Finset.sum_biUnion
+      (fun b hb d hd hbd =>
+        hdisj b (Finset.mem_coe.mp hb) d
+          (Finset.mem_coe.mp hd) hbd)
+  calc
+    (∑ a ∈ A, ∑ b ∈ A, ∑ i ∈ R a, ∑ j ∈ R b,
+        φ i * ψ j * (J i j + J j i)) =
+      ∑ a ∈ A, ∑ i ∈ R a, ∑ j ∈ S,
+        φ i * ψ j * (J i j + J j i) := by
+          apply Finset.sum_congr rfl
+          intro a ha
+          simp_rw [hinner]
+          exact Finset.sum_comm
+    _ = ∑ i ∈ S, ∑ j ∈ S,
+        φ i * ψ j * (J i j + J j i) := by
+          rw [← hunion, ← Finset.sum_biUnion
+            (fun a ha b hb hab =>
+              hdisj a (Finset.mem_coe.mp ha) b
+                (Finset.mem_coe.mp hb) hab)]
+
 end CRPCRD
 
 
