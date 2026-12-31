@@ -4227,15 +4227,23 @@ theorem finiteDiagonalSchrodingerEvolution_real_time_preserves_pairing
   classical
   apply Finset.sum_congr rfl
   intro i hi
-  simp only [finiteDiagonalSchrodingerEvolution, map_mul,
-    Complex.conj_exp]
+  have hexp : star (Complex.exp ((t : ℂ) * (-Complex.I * (eigenvalue i : ℂ)))) =
+      Complex.exp (star ((t : ℂ) * (-Complex.I * (eigenvalue i : ℂ)))) := by
+    simp only [Complex.star_def]
+    exact (Complex.exp_conj _).symm
+  show star (Complex.exp ((t : ℂ) * (-Complex.I * (eigenvalue i : ℂ))) * f i) *
+        (Complex.exp ((t : ℂ) * (-Complex.I * (eigenvalue i : ℂ))) * g i) =
+      star (f i) * g i
+  rw [star_mul, hexp]
   have harg :
       star ((t : ℂ) * (-Complex.I * (eigenvalue i : ℂ))) +
         (t : ℂ) * (-Complex.I * (eigenvalue i : ℂ)) = 0 := by
     simp
-    ring
-  rw [← Complex.exp_add, harg]
-  simp
-  ring
+  have hprod :
+      Complex.exp (star ((t : ℂ) * (-Complex.I * (eigenvalue i : ℂ)))) *
+        Complex.exp ((t : ℂ) * (-Complex.I * (eigenvalue i : ℂ))) = 1 := by
+    rw [← Complex.exp_add, harg]
+    simp
+  linear_combination (star (f i) * g i) * hprod
 
 end CRPCRD.Omnidirectional
