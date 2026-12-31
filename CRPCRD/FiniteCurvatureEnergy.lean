@@ -1530,7 +1530,7 @@ theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_energy_le_iff_
           (τ (m + k)) ^ 2 *
             ‖D.d (finiteConnectionVelocity D (η (m + k))
               (coupling (m + k)) (curvature (m + k))
-              (source (m + k)))‖ ^ 2) ≤ 0 := by
+              (source (m + k)))‖ ^ 2)) ≤ 0 := by
   have hledger :=
     finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_exact_balance
       D m n τ η coupling curvature source hupdate hmn
