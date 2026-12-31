@@ -204,6 +204,7 @@ theorem indexedHodgeDegree_bounded_involution_bijective
   · intro k l h
     apply Subtype.ext
     have hvalue := congrArg Subtype.val h
+    simp only [] at hvalue
     calc
       k.1 = indexedHodgeDegree n
           (indexedHodgeDegree n k.1 q) q := by
