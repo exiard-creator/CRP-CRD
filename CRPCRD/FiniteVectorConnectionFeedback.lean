@@ -90,8 +90,7 @@ theorem finiteVectorConnectionTrajectory_finite_forcing_convolution
       ring
 
 
-/-- Coordinatewise finite-time stability for a vector connection
-with diagonal damping and bounded modewise readout. -/
+
 
 
 /--
@@ -139,6 +138,8 @@ theorem finiteVectorConnectionTrajectory_forcing_difference_convolution
           intro k hk
           ring
 
+/-- Coordinatewise finite-time stability for a vector connection
+with diagonal damping and bounded modewise readout. -/
 theorem finiteVectorConnectionTrajectory_coordinate_bound
     {m : ℕ} (r : Fin m → ℝ) (lam : ℝ)
     (a₀ C : Fin m → ℝ) (j : ℕ → Fin m → ℝ)
