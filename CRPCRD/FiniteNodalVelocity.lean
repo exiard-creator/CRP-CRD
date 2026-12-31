@@ -995,4 +995,79 @@ theorem finiteWeightedCrossCovariance_independent_affine_covariant
   intro a ha
   ring
 
+
+/-- The centered finite weighted cross-covariance equals the raw
+weighted mixed moment minus the product of the two weighted means,
+scaled by the total mass. This identity converts between centered
+ensemble statistics and directly accumulated finite moments, and
+holds for signed weights as well as positive weights.
+
+**Assumptions:** a finite index type, arbitrary real profiles and
+weights, and nonzero total weight. No positivity assumption is needed.
+-/
+theorem finiteWeightedCrossCovariance_centered_eq_raw_moment
+    {k : ℕ} (c d : Fin k → ℝ) (α : Fin k → ℝ)
+    (hmass : (∑ a, α a) ≠ 0) :
+    (∑ a, α a *
+      (c a - (∑ b, α b * c b) / (∑ b, α b)) *
+      (d a - (∑ b, α b * d b) / (∑ b, α b))) =
+      (∑ a, α a * c a * d a) -
+        ((∑ a, α a * c a) * (∑ a, α a * d a)) /
+          (∑ a, α a) := by
+  classical
+  let mass : ℝ := ∑ a, α a
+  let meanC : ℝ := (∑ a, α a * c a) / mass
+  let meanD : ℝ := (∑ a, α a * d a) / mass
+  have hmassC : (∑ a, α a * c a) = mass * meanC := by
+    dsimp [meanC]
+    field_simp [hmass]
+  have hmassD : (∑ a, α a * d a) = mass * meanD := by
+    dsimp [meanD]
+    field_simp [hmass]
+  have hcenterC :
+      (∑ a, α a * (c a - meanC)) = 0 := by
+    calc
+      (∑ a, α a * (c a - meanC)) =
+          (∑ a, α a * c a) - mass * meanC := by
+            rw [Finset.sum_sub_distrib]
+            congr 1
+            rw [← Finset.sum_mul]
+      _ = 0 := by rw [hmassC]; ring
+  have hcenterD :
+      (∑ a, α a * (d a - meanD)) = 0 := by
+    calc
+      (∑ a, α a * (d a - meanD)) =
+          (∑ a, α a * d a) - mass * meanD := by
+            rw [Finset.sum_sub_distrib]
+            congr 1
+            rw [← Finset.sum_mul]
+      _ = 0 := by rw [hmassD]; ring
+  have hexpanded :
+      (∑ a, α a * (c a - meanC) * (d a - meanD)) =
+        (∑ a, α a * c a * d a) -
+          meanD * (∑ a, α a * c a) -
+          meanC * (∑ a, α a * d a) +
+          meanC * meanD * mass := by
+    calc
+      (∑ a, α a * (c a - meanC) * (d a - meanD)) =
+          ∑ a, (α a * c a * d a -
+            (α a * c a) * meanD -
+            (α a * meanC) * d a +
+            (α a * meanC) * meanD) := by
+              apply Finset.sum_congr rfl
+              intro a ha
+              ring
+      _ = (∑ a, α a * c a * d a) -
+            meanD * (∑ a, α a * c a) -
+            meanC * (∑ a, α a * d a) +
+            meanC * meanD * mass := by
+              simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib]
+              rw [← Finset.sum_mul, ← Finset.mul_sum,
+                ← Finset.mul_sum, ← Finset.sum_mul]
+              ring
+  dsimp [mass, meanC, meanD] at hmassC hmassD hcenterC hcenterD hexpanded ⊢
+  rw [hexpanded, hmassC, hmassD]
+  field_simp [hmass]
+  <;> ring
+
 end CRPCRD.SpatialClosure
