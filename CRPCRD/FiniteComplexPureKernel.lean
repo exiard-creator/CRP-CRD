@@ -1117,7 +1117,7 @@ theorem finiteWeightedSampleComplexPureKernelOperator_range_eq_span_of_active_su
     have hcoord := congrFun hzero i
     simp only [Pi.zero_apply] at hcoord
     have hsqrt : (Real.sqrt (w.value i) : ℂ) ≠ 0 := by
-      exact_mod_cast (ne_of_gt (Real.sqrt_pos.2 hiw))
+      exact Complex.ofReal_ne_zero.mpr (ne_of_gt (Real.sqrt_pos.2 hiw))
     exact hψ ((mul_eq_zero.mp hcoord).resolve_left hsqrt)
   exact finiteComplexPureKernelOperator_range_eq_span_of_nonzero
     (fun i => (Real.sqrt (w.value i) : ℂ) * ψ i) hsampled
