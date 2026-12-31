@@ -7452,4 +7452,121 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_vertexwise_energy_bound_str
     · linarith [hgap]
     · linarith [hgap]
 
+
+
+/-- Local-to-edge characterization of strictness for the vertexwise
+finite weighted-graph Schrödinger energy estimate. Strictness occurs
+precisely when either some vertex has both a nonzero solution value
+and a strict diagonal lower-envelope gap, or some positively weighted
+edge joins vertices with different solution values. Thus the global
+energy defect is detected by a concrete local witness.
+
+**Assumptions:** a finite undirected weighted graph with symmetric
+nonnegative edge weights, an arbitrary real shift and potential, a
+vertexwise real lower-bound function bounded above by the shifted
+potential, and a real solution of the coordinatewise inhomogeneous
+resolvent equation. No connectedness, uniform lower bound, or strict
+positivity of individual edge weights is assumed. -/
+theorem finiteWeightedGraphP123Schrodinger_resolvent_vertexwise_energy_bound_strict_iff_local_or_edge_defect
+    {n : ℕ} (G : FiniteWeightedGraphP123 n) (c : ℝ)
+    (δ : Fin n → ℝ)
+    (hdiag : ∀ i : Fin n, δ i ≤ c + G.potential i)
+    (f x : Fin n → ℝ)
+    (hsolve : ∀ i,
+      c * x i +
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i) = f i) :
+    (∑ i, δ i * (x i) ^ 2) < ∑ i, f i * x i ↔
+      (∃ i, δ i < c + G.potential i ∧ x i ≠ 0) ∨
+        (∃ i j, 0 < G.kappa i j ∧ x i ≠ x j) := by
+  have hstrict :=
+    finiteWeightedGraphP123Schrodinger_resolvent_vertexwise_energy_bound_strict_iff_positive_defect_channel
+      G c δ hdiag f x hsolve
+  have hsum_pos {ι : Type} [Fintype ι] (g : ι → ℝ)
+      (hg : ∀ i, 0 ≤ g i) :
+      0 < ∑ i, g i ↔ ∃ i, 0 < g i := by
+    constructor
+    · intro hs
+      by_contra hnone
+      have hz : ∀ i, g i = 0 := by
+        intro i
+        apply le_antisymm
+        · exact le_of_not_gt (by
+            intro hpos
+            exact hnone ⟨i, hpos⟩)
+        · exact hg i
+      have hzero : (∑ i, g i) = 0 := by simp [hz]
+      linarith
+    · rintro ⟨i, hi⟩
+      have hle : g i ≤ ∑ j, g j :=
+        Finset.single_le_sum (fun j hj => hg j) (Finset.mem_univ i)
+      linarith
+  have hdiag_nonneg : ∀ i,
+      0 ≤ (c + G.potential i - δ i) * (x i) ^ 2 := by
+    intro i
+    exact mul_nonneg (sub_nonneg.mpr (hdiag i)) (sq_nonneg (x i))
+  have hedge_nonneg : ∀ i,
+      0 ≤ ∑ j, G.kappa i j * (x i - x j) ^ 2 := by
+    intro i
+    apply Finset.sum_nonneg
+    intro j hj
+    exact mul_nonneg (G.kappa_nonneg i j) (sq_nonneg (x i - x j))
+  have hdiag_character :
+      0 < ∑ i, (c + G.potential i - δ i) * (x i) ^ 2 ↔
+        ∃ i, δ i < c + G.potential i ∧ x i ≠ 0 := by
+    rw [hsum_pos _ hdiag_nonneg]
+    constructor
+    · rintro ⟨i, hi⟩
+      have hgap_nonneg : 0 ≤ c + G.potential i - δ i :=
+        sub_nonneg.mpr (hdiag i)
+      have hx2 : 0 < (x i) ^ 2 :=
+        (mul_pos_iff_of_pos_left hgap_nonneg).mp hi
+      exact ⟨i, by linarith, (sq_pos_iff).mp hx2⟩
+    · rintro ⟨i, hgap, hx⟩
+      exact ⟨i, mul_pos (by linarith) (sq_pos_of_ne_zero hx)⟩
+  have hedge_character :
+      0 < (1 / 2 : ℝ) *
+          ∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2 ↔
+        ∃ i j, 0 < G.kappa i j ∧ x i ≠ x j := by
+    constructor
+    · intro hpos
+      have houter :
+          0 < ∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2 := by
+        nlinarith
+      obtain ⟨i, hi⟩ := (hsum_pos _ hedge_nonneg).mp houter
+      have hinner :
+          0 < ∑ j, G.kappa i j * (x i - x j) ^ 2 := hi
+      have hterm_nonneg : ∀ j,
+          0 ≤ G.kappa i j * (x i - x j) ^ 2 := by
+        intro j
+        exact mul_nonneg (G.kappa_nonneg i j) (sq_nonneg (x i - x j))
+      obtain ⟨j, hj⟩ := (hsum_pos _ hterm_nonneg).mp hinner
+      have hk : 0 < G.kappa i j := by
+        by_contra hnot
+        have hk0 : G.kappa i j = 0 :=
+          le_antisymm (le_of_not_gt hnot) (G.kappa_nonneg i j)
+        simp [hk0] at hj
+      have hdiff : x i ≠ x j := by
+        intro heq
+        simp [heq] at hj
+      exact ⟨i, j, hk, hdiff⟩
+    · rintro ⟨i, j, hk, hdiff⟩
+      have hterm : 0 < G.kappa i j * (x i - x j) ^ 2 :=
+        mul_pos hk (sq_pos_of_ne_zero (sub_ne_zero.mpr hdiff))
+      have hinner_nonneg := hedge_nonneg i
+      have hinner : 0 < ∑ k, G.kappa i k * (x i - x k) ^ 2 :=
+        lt_of_lt_of_le hterm
+          (Finset.single_le_sum
+            (fun k hk' => mul_nonneg (G.kappa_nonneg i k)
+              (sq_nonneg (x i - x k))) (Finset.mem_univ j))
+      have houter_nonneg :
+          ∀ k, 0 ≤ ∑ j, G.kappa k j * (x k - x j) ^ 2 :=
+        hedge_nonneg
+      have houter :
+          0 < ∑ k, ∑ j, G.kappa k j * (x k - x j) ^ 2 :=
+        lt_of_lt_of_le hinner
+          (Finset.single_le_sum houter_nonneg (Finset.mem_univ i))
+      nlinarith
+  rw [hstrict, hdiag_character, hedge_character]
+
 end CRPCRD
