@@ -4201,7 +4201,7 @@ theorem finiteDiagonalSchrodingerEvolution_real_time_compose
         (finiteDiagonalSchrodingerEvolution (t : ℂ) eigenvalue f) := by
   funext i
   simp only [finiteDiagonalSchrodingerEvolution]
-  rw [← Complex.exp_add]
+  conv_rhs => rw [← mul_assoc, ← Complex.exp_add]
   congr 1
   push_cast
   ring
