@@ -625,4 +625,70 @@ theorem discreteFanCurvature_subdivision_defect_pullback_gauge_covariant
           A (q anchor) (xs.map q) (q u) (q w) (q v) (ys.map q))
 
 
+
+/-- A two-stage pullback with a gauge transformation at each stage
+has the same finite fan curvature as the original target connection
+pulled back along the composite vertex map. The intermediate gauge
+potential is first pulled back to the intermediate vertex space, and
+the source-level gauge potential is then applied after the second
+pullback. Thus finite fan curvature is coherent under a genuinely
+iterated pullback-and-gauge construction, not only under a single
+combined transformation.
+
+**Assumptions:** arbitrary source, intermediate, and target vertex
+types, two vertex maps, a real target connection, real gauge
+potentials on the target and source spaces, an anchor, and a finite
+boundary list. No antisymmetry, injectivity, surjectivity, or
+nondegeneracy assumption is required. -/
+theorem discreteFanCurvature_two_stage_pullback_gauge_comp
+    {N M Q : Type*} (p : N → M) (q : M → Q)
+    (A : DiscreteConnection Q) (χ : DiscreteGaugeParameter Q)
+    (ψ : DiscreteGaugeParameter N)
+    (anchor : N) (xs : List N) :
+    discreteFanCurvature
+        (fun x y =>
+          discretePullbackConnection p
+              (discreteGaugeTransform
+                (discretePullbackConnection q A)
+                (discretePullbackScalar q χ)) x y +
+            ψ y - ψ x)
+        anchor xs =
+      discreteFanCurvature A (q (p anchor))
+        ((xs.map p).map q) := by
+  calc
+    discreteFanCurvature
+        (fun x y =>
+          discretePullbackConnection p
+              (discreteGaugeTransform
+                (discretePullbackConnection q A)
+                (discretePullbackScalar q χ)) x y +
+            ψ y - ψ x)
+        anchor xs =
+      discreteFanCurvature
+        (discretePullbackConnection p
+          (discreteGaugeTransform
+            (discretePullbackConnection q A)
+            (discretePullbackScalar q χ)))
+        anchor xs :=
+      discreteFanCurvature_gauge_invariant
+        (discretePullbackConnection p
+          (discreteGaugeTransform
+            (discretePullbackConnection q A)
+            (discretePullbackScalar q χ)))
+        ψ anchor xs
+    _ =
+      discreteFanCurvature
+        (discretePullbackConnection p
+          (discretePullbackConnection q A))
+        anchor xs := by
+      rw [discretePullbackConnection_gauge]
+      exact discreteFanCurvature_gauge_invariant
+        (discretePullbackConnection p
+          (discretePullbackConnection q A))
+        (discretePullbackScalar p (discretePullbackScalar q χ))
+        anchor xs
+    _ = discreteFanCurvature A (q (p anchor))
+          ((xs.map p).map q) :=
+      discreteFanCurvature_pullback_comp p q A anchor xs
+
 end CRPCRD.Omnidirectional
