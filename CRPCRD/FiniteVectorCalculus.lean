@@ -335,13 +335,13 @@ theorem finiteVectorDivergenceGeneral_finiteCurlGeneral_operator_norm_stability_
     refine ⟨?_, ?_, ?_⟩
     · intro v
       have hv := h (0, 0, v)
-      simpa [finiteVectorDivergenceGeneral, finiteCurlGeneral] using hv
+      simpa [finiteVectorDivergenceGeneral, finiteCurlGeneral, sub_eq_add_neg] using hv
     · intro v
       have hv := h (v, 0, 0)
-      simpa [finiteVectorDivergenceGeneral, finiteCurlGeneral] using hv
+      simpa [finiteVectorDivergenceGeneral, finiteCurlGeneral, sub_eq_add_neg] using hv
     · intro v
       have hv := h (0, v, 0)
-      simpa [finiteVectorDivergenceGeneral, finiteCurlGeneral] using hv
+      simpa [finiteVectorDivergenceGeneral, finiteCurlGeneral, sub_eq_add_neg, add_comm] using hv
   · rintro ⟨hxy, hyz, hzx⟩ F
     exact finiteVectorDivergenceGeneral_finiteCurlGeneral_operator_norm_stability
       D Cxy Cyz Czx hCxy hCyz hCzx hxy hyz hzx F
