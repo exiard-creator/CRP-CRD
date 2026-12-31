@@ -665,4 +665,40 @@ theorem realScalarLinearMap_visibleProjection_finite_fold_absorption
         (B v / B d.1) • d.1
       rw [hreadout]
 
+
+/--
+Applying any finite sequence of visible-direction projections with a
+common scalar readout before a fixed invisible-kernel projection does
+not change the final invisible component. Each visible projection
+preserves the readout, so the final kernel projection removes the
+entire visible contribution independently of the preceding schedule.
+
+**Assumptions:** a real vector space, one real-linear scalar readout,
+a finite list of directions and a final direction, each with nonzero
+readout. No finite-dimensionality or inner product is required.
+-/
+theorem realScalarLinearMap_kernelProjection_after_finite_visible_fold
+    {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (B : V →ₗ[ℝ] ℝ)
+    (ds : List {x : V // B x ≠ 0})
+    (d : {x : V // B x ≠ 0}) (v : V) :
+    realScalarLinearMap_kernelProjection B d.1 d.2
+        (List.foldl
+          (fun w e =>
+            realScalarLinearMap_visibleProjection B e.1 e.2 w)
+          v ds) =
+      realScalarLinearMap_kernelProjection B d.1 d.2 v := by
+  have hreadout (e : {x : V // B x ≠ 0}) (w : V) :
+      B (realScalarLinearMap_visibleProjection B e.1 e.2 w) = B w := by
+    simp only [realScalarLinearMap_visibleProjection, map_smul, smul_eq_mul]
+    exact div_mul_cancel₀ (B w) e.2
+  induction ds generalizing v with
+  | nil =>
+      rfl
+  | cons e es ih =>
+      simp only [List.foldl_cons]
+      rw [ih]
+      simp [realScalarLinearMap_kernelProjection,
+        realScalarLinearMap_visibleProjection, hreadout]
+
 end CRPCRD.Omnidirectional
