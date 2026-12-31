@@ -588,8 +588,8 @@ theorem finiteVectorDivergenceGeneral_finiteCurlGeneral_norm_sq_exact_commutator
             (D.dy (D.dz F.1) - D.dz (D.dy F.1))
             (D.dz (D.dx F.2.1) - D.dx (D.dz F.2.1)) : ℝ)) := by
   rw [finiteVectorDivergenceGeneral_finiteCurlGeneral_commutator_defect]
-  simp [inner_add_left, inner_add_right, real_inner_self_eq_norm_sq,
-    real_inner_comm]
-  <;> ring
+  rw [norm_add_sq_real, norm_add_sq_real]
+  simp only [inner_add_left, inner_add_right, real_inner_self_eq_norm_sq]
+  ring
 
 end CRPCRD
