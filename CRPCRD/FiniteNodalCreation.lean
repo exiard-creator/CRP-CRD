@@ -481,4 +481,31 @@ theorem quadraticNode_branch_jacobian_secant_cross_inner
   field_simp [ne_of_gt (add_pos (Real.sqrt_pos.2 ht) (Real.sqrt_pos.2 hs))]
   ring
 
+
+/-- The paired finite responses of branch position and signed transverse
+Jacobian have an exact weighted Gram law. For arbitrary real coefficients,
+the squared norm of their linear combination depends only on the combined
+amplitude α + 2β. In particular, the two response channels cancel exactly
+when α + 2β = 0.
+
+**Assumptions:** two distinct positive control parameters in the finite
+quadratic-node normal form; arbitrary real channel coefficients. -/
+theorem quadraticNode_branch_secant_weighted_gram
+    {s t : ℝ} (hs : 0 < s) (ht : 0 < t) (hst : s ≠ t)
+    (α β : ℝ) :
+    (α * ((Real.sqrt t - Real.sqrt s) / (t - s)) +
+        β * ((quadraticNodeJacobian (Real.sqrt t) -
+          quadraticNodeJacobian (Real.sqrt s)) / (t - s)) ) ^ 2 +
+      (α * (((-Real.sqrt t) - (-Real.sqrt s)) / (t - s)) +
+        β * ((quadraticNodeJacobian (-Real.sqrt t) -
+          quadraticNodeJacobian (-Real.sqrt s)) / (t - s)) ) ^ 2 =
+      2 * (α + 2 * β) ^ 2 / (Real.sqrt t + Real.sqrt s) ^ 2 := by
+  rw [quadraticNode_positive_branch_secant hs ht hst,
+    quadraticNode_negative_branch_secant hs ht hst,
+    quadraticNode_pair_jacobian_secant_response_normSq hs ht hst]
+  have hden : Real.sqrt t + Real.sqrt s ≠ 0 :=
+    ne_of_gt (add_pos (Real.sqrt_pos.2 ht) (Real.sqrt_pos.2 hs))
+  field_simp [hden]
+  <|> ring
+
 end CRPCRD.SpatialClosure
