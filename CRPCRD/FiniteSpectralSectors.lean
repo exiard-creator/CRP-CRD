@@ -5652,4 +5652,74 @@ theorem finiteDiagonalSchrodingerEvolution_real_time_common_spectral_shift_cross
             finiteDiagonalSchrodingerEvolution (tRight : ℂ)
               eigenvalueRight g i)‖ := norm_mul _ _
 
+
+/-- A common real spectral shift leaves an independently timed
+complex weighted cross-pairing unchanged exactly in the two
+degenerate cases: the induced relative phase is one, or the
+unshifted cross-pairing vanishes. This distinguishes genuine
+phase cancellation from a zero-interference state.
+
+**Assumptions:** a finite coordinate type, two arbitrary real
+diagonal spectral profiles, two arbitrary real evolution times,
+an arbitrary real common spectral offset, and arbitrary complex
+coordinate weights and amplitudes. No positivity, support, or
+normalization assumption is imposed. -/
+theorem finiteDiagonalSchrodingerEvolution_real_time_common_spectral_shift_cross_pairing_preserved_iff_phase_or_zero
+    {n : ℕ} (tLeft tRight c : ℝ)
+    (eigenvalueLeft eigenvalueRight : Fin n → ℝ)
+    (weight f g : Fin n → ℂ) :
+    (let phase := Complex.exp
+        (star ((tLeft : ℂ) * (-Complex.I * (c : ℂ))) +
+          (tRight : ℂ) * (-Complex.I * (c : ℂ)))
+     let pairing := ∑ i : Fin n, weight i *
+        (star (finiteDiagonalSchrodingerEvolution (tLeft : ℂ)
+            eigenvalueLeft f i) *
+          finiteDiagonalSchrodingerEvolution (tRight : ℂ)
+            eigenvalueRight g i)
+     (∑ i : Fin n, weight i *
+        (star (finiteDiagonalSchrodingerEvolution (tLeft : ℂ)
+            (fun j => eigenvalueLeft j + c) f i) *
+          finiteDiagonalSchrodingerEvolution (tRight : ℂ)
+            (fun j => eigenvalueRight j + c) g i)) = pairing ↔
+       phase = 1 ∨ pairing = 0) := by
+  dsimp only
+  rw [finiteDiagonalSchrodingerEvolution_real_time_common_spectral_shift_cross_pairing_phase_covariant]
+  constructor
+  · intro h
+    have hmul :
+        (Complex.exp
+            (star ((tLeft : ℂ) * (-Complex.I * (c : ℂ))) +
+              (tRight : ℂ) * (-Complex.I * (c : ℂ))) - 1) *
+          (∑ i : Fin n, weight i *
+            (star (finiteDiagonalSchrodingerEvolution (tLeft : ℂ)
+                eigenvalueLeft f i) *
+              finiteDiagonalSchrodingerEvolution (tRight : ℂ)
+                eigenvalueRight g i)) = 0 := by
+      calc
+        _ =
+          Complex.exp
+              (star ((tLeft : ℂ) * (-Complex.I * (c : ℂ))) +
+                (tRight : ℂ) * (-Complex.I * (c : ℂ))) *
+            (∑ i : Fin n, weight i *
+              (star (finiteDiagonalSchrodingerEvolution (tLeft : ℂ)
+                  eigenvalueLeft f i) *
+                finiteDiagonalSchrodingerEvolution (tRight : ℂ)
+                  eigenvalueRight g i)) -
+          (∑ i : Fin n, weight i *
+            (star (finiteDiagonalSchrodingerEvolution (tLeft : ℂ)
+                eigenvalueLeft f i) *
+              finiteDiagonalSchrodingerEvolution (tRight : ℂ)
+                eigenvalueRight g i)) := by ring
+        _ = 0 := by rw [h]; ring
+    rcases mul_eq_zero.mp hmul with hphase | hpairing
+    · left
+      exact sub_eq_zero.mp hphase
+    · right
+      exact hpairing
+  · rintro (hphase | hpairing)
+    · rw [hphase]
+      simp
+    · rw [hpairing]
+      simp
+
 end CRPCRD.Omnidirectional
