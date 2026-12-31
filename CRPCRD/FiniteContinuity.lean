@@ -900,7 +900,7 @@ theorem finitePartitionWeightedSymmetryDefect_total_eq_block_pair_sum
         φ i * (J i j + J j i) := by
           apply Finset.sum_congr rfl
           intro a ha
-          simp_rw [← hunion, hinner]
+          simp_rw [hinner]
           exact Finset.sum_comm
     _ = ∑ i ∈ S, ∑ j ∈ S, φ i * (J i j + J j i) := by
           rw [← hunion, ← Finset.sum_biUnion
