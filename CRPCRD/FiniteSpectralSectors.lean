@@ -4799,14 +4799,14 @@ theorem finiteModeCoupling_implicitMidpoint_mixedWeightedPairing_independent_ste
     exact hscaledCrossAdjoint i j
   have hleft : ∀ i,
       xNext i - x i =
-        finiteModeCoupling WLeft
+        1 * finiteModeCoupling WLeft
           (fun j => (xNext j + x j) / 2) i := by
     intro i
     simpa [WLeft, finiteModeCoupling, Finset.mul_sum, mul_assoc] using
       hstepX i
   have hright : ∀ i,
       yNext i - y i =
-        finiteModeCoupling WRight
+        1 * finiteModeCoupling WRight
           (fun j => (yNext j + y j) / 2) i := by
     intro i
     simpa [WRight, finiteModeCoupling, Finset.mul_sum, mul_assoc] using
