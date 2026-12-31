@@ -669,11 +669,16 @@ theorem finiteDensityDerivative_partition_coarse_grained_balance
   have hblock (a : Fin m) :
       (∑ i ∈ R a, ∑ j ∈ S, J i j) =
         ∑ b ∈ A, ∑ i ∈ R a, ∑ j ∈ R b, J i j := by
+    have hinner (i : Fin n) :
+        (∑ j ∈ A.biUnion R, J i j) =
+          ∑ b ∈ A, ∑ j ∈ R b, J i j :=
+      Finset.sum_biUnion
+        (fun b hb d hd hbd =>
+          hdisj b (Finset.mem_coe.mp hb) d
+            (Finset.mem_coe.mp hd) hbd)
     rw [← hunion]
-    rw [Finset.sum_biUnion]
-    · rw [Finset.sum_comm]
-    · intro b hb d hd hbd
-      exact hdisj b hb d hd hbd
+    simp_rw [hinner]
+    rw [Finset.sum_comm]
   have hcross :
       (∑ a ∈ A, ∑ b ∈ A,
         c b * (∑ i ∈ R a, ∑ j ∈ R b, J i j)) =
@@ -708,7 +713,6 @@ theorem finiteDensityDerivative_partition_coarse_grained_balance
                       simp [Finset.sum_neg_distrib]
                 _ = -(∑ i ∈ R b, ∑ j ∈ R a, J i j) := by
                       congr 1
-                      rw [Finset.sum_comm]
             rw [hswap]
             ring
       _ = -(∑ b ∈ A, ∑ a ∈ A,
@@ -717,7 +721,6 @@ theorem finiteDensityDerivative_partition_coarse_grained_balance
       _ = -(∑ a ∈ A, ∑ b ∈ A,
           c a * (∑ i ∈ R a, ∑ j ∈ R b, J i j)) := by
             congr 1
-            rw [Finset.sum_comm]
   have hsymm :
       (∑ a ∈ A, ∑ b ∈ A,
         (c a - c b) *
@@ -742,11 +745,11 @@ theorem finiteDensityDerivative_partition_coarse_grained_balance
             congr 1
             apply Finset.sum_congr rfl
             intro a ha
-            rw [hblock a]
+            rw [← Finset.mul_sum, ← hblock a]
   have hsplit (i : Fin n) :
       (∑ j, J i j) =
         (∑ j ∈ S, J i j) + (∑ j ∈ Sᶜ, J i j) := by
-    exact Finset.sum_add_sum_compl (s := S) (f := fun j => J i j)
+    exact (Finset.sum_add_sum_compl (s := S) (f := fun j => J i j)).symm
   have hrate :
       (∑ a ∈ A, c a *
           (∑ i ∈ R a, finiteDensityDerivative J i)) =
@@ -756,7 +759,8 @@ theorem finiteDensityDerivative_partition_coarse_grained_balance
           (∑ i ∈ R a, ∑ j ∈ Sᶜ, J i j)) := by
     simp only [finiteDensityDerivative, finiteDivergence]
     simp_rw [hsplit]
-    simp only [Finset.sum_add_distrib, mul_add, Finset.sum_neg_distrib]
+    simp only [Finset.sum_add_distrib, mul_add, mul_neg, neg_add,
+      Finset.sum_neg_distrib, Finset.sum_sub_distrib]
     ring
   rw [hrate, hsymm]
   ring
