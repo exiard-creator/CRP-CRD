@@ -2829,4 +2829,86 @@ theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_window_nonincreasing_if
     rw [hbalance]
     linarith
 
+
+/-- Finite-window energy variation is controlled by the total absolute
+local balance budget. Unlike monotonicity criteria, this estimate
+allows positive and negative step contributions to alternate: no
+cancellation in the accumulated energy change can exceed the sum of
+the magnitudes of the individual curvature-dissipation, source, and
+discrete-correction ledgers.
+
+**Assumptions:** real inner-product spaces with the specified
+curvature/codifferential adjunction; arbitrary time-dependent real
+step sizes, damping parameters, and source couplings; an explicit
+Euler trajectory; and ordered finite-window endpoints m ≤ n. No
+sign, positivity, spectral-gap, or small-step assumption is imposed. -/
+theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_energy_variation_bound
+    {A F : Type*}
+    [NormedAddCommGroup A] [InnerProductSpace ℝ A]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    (D : FiniteCurvatureAdjunction A F)
+    (m n : ℕ) (τ η coupling : ℕ → ℝ)
+    (curvature : ℕ → F) (source : ℕ → A)
+    (hupdate : ∀ k,
+      curvature (k + 1) =
+        curvature k + τ k •
+          D.d (finiteConnectionVelocity D (η k) (coupling k)
+            (curvature k) (source k)))
+    (hmn : m ≤ n) :
+    |‖curvature n‖ ^ 2 - ‖curvature m‖ ^ 2| ≤
+      ∑ k in Finset.range (n - m),
+        |(2 * τ (m + k) *
+            (-(η (m + k)) * ‖D.codifferential (curvature (m + k))‖ ^ 2 +
+              coupling (m + k) *
+                (inner (D.codifferential (curvature (m + k)))
+                  (source (m + k)) : ℝ)) +
+          (τ (m + k)) ^ 2 *
+            ‖D.d (finiteConnectionVelocity D (η (m + k))
+              (coupling (m + k)) (curvature (m + k))
+              (source (m + k)))‖ ^ 2)| := by
+  have hbalance :=
+    finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_exact_balance
+      D m n τ η coupling curvature source hupdate hmn
+  rw [hbalance]
+  calc
+    |(‖curvature m‖ ^ 2 +
+        ∑ k in Finset.range (n - m),
+          (2 * τ (m + k) *
+              (-(η (m + k)) *
+                  ‖D.codifferential (curvature (m + k))‖ ^ 2 +
+                coupling (m + k) *
+                  (inner (D.codifferential (curvature (m + k)))
+                    (source (m + k)) : ℝ)) +
+            (τ (m + k)) ^ 2 *
+              ‖D.d (finiteConnectionVelocity D (η (m + k))
+                (coupling (m + k)) (curvature (m + k))
+                (source (m + k)))‖ ^ 2) -
+        ‖curvature m‖ ^ 2| =
+      |∑ k in Finset.range (n - m),
+          (2 * τ (m + k) *
+              (-(η (m + k)) *
+                  ‖D.codifferential (curvature (m + k))‖ ^ 2 +
+                coupling (m + k) *
+                  (inner (D.codifferential (curvature (m + k)))
+                    (source (m + k)) : ℝ)) +
+            (τ (m + k)) ^ 2 *
+              ‖D.d (finiteConnectionVelocity D (η (m + k))
+                (coupling (m + k)) (curvature (m + k))
+                (source (m + k)))‖ ^ 2)| := by
+          congr 1
+          ring
+    _ ≤
+      ∑ k in Finset.range (n - m),
+        |(2 * τ (m + k) *
+            (-(η (m + k)) * ‖D.codifferential (curvature (m + k))‖ ^ 2 +
+              coupling (m + k) *
+                (inner (D.codifferential (curvature (m + k)))
+                  (source (m + k)) : ℝ)) +
+          (τ (m + k)) ^ 2 *
+            ‖D.d (finiteConnectionVelocity D (η (m + k))
+              (coupling (m + k)) (curvature (m + k))
+              (source (m + k)))‖ ^ 2)| := by
+          exact Finset.abs_sum_le_sum_abs _ _
+
+
 end CRPCRD
