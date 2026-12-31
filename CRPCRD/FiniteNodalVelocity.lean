@@ -1879,4 +1879,49 @@ theorem finiteWeightedCrossCovariance_gram_determinant_pos_iff_centered_independ
       nlinarith [hz]
     exact lt_of_le_of_ne (by linarith [hcs]) (Ne.symm hne)
 
+
+/-- An invertible two-profile mixing preserves strict positivity of
+the weighted covariance Gram determinant, and a singular mixing
+destroys it. Thus, when the original centered profiles are
+nondegenerate, the mixed pair is nondegenerate exactly when the
+two-dimensional mixing matrix is invertible.
+
+**Assumptions:** a finite index type, two real profiles, strictly
+positive real weights, and a strictly positive original covariance
+Gram determinant. -/
+theorem finiteWeightedCrossCovariance_mixing_preserves_nonzero_gram_iff
+    {k : ℕ} (c d : Fin k → ℝ) (α : Fin k → ℝ)
+    (p q r s : ℝ) (hpositive : ∀ a, 0 < α a)
+    (hbase :
+      (∑ a, α a *
+        (c a - (∑ b, α b * c b) / (∑ b, α b)) ^ 2) *
+      (∑ a, α a *
+        (d a - (∑ b, α b * d b) / (∑ b, α b)) ^ 2) -
+      (∑ a, α a *
+        (c a - (∑ b, α b * c b) / (∑ b, α b)) *
+        (d a - (∑ b, α b * d b)) / (∑ b, α b)) ^ 2 > 0) :
+    (let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun x y =>
+      ∑ a, α a *
+        (x a - (∑ b, α b * x b) / (∑ b, α b)) *
+        (y a - (∑ b, α b * y b) / (∑ b, α b))
+     cov (fun a => p * c a + q * d a)
+       (fun a => p * c a + q * d a) *
+       cov (fun a => r * c a + s * d a)
+       (fun a => r * c a + s * d a) -
+       cov (fun a => p * c a + q * d a)
+       (fun a => r * c a + s * d a) *
+       cov (fun a => r * c a + s * d a)
+       (fun a => p * c a + q * d a) > 0) ↔
+      p * s - q * r ≠ 0 := by
+  classical
+  intro cov
+  have hscale := finiteWeightedCrossCovariance_mixing_determinant_scaling
+    c d α p q r s (ne_of_gt (Finset.sum_pos (fun a ha => hpositive a)))
+  rw [hscale]
+  constructor
+  · intro h hz
+    simp [hz] at h
+  · intro hdet
+    exact mul_pos (sq_pos_of_ne_zero hdet) hbase
+
 end CRPCRD.SpatialClosure
