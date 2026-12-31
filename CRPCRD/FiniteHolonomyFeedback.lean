@@ -1293,4 +1293,69 @@ theorem finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normal
   classical
   rw [Finset.prod_union hdisj]
 
+
+/-- Multiplicative inclusion-exclusion for background-normalized
+holonomy over two arbitrary finite families of channel blocks. Blocks
+belonging to both families occur in each separate product, so the
+intersection product is the exact correction that makes the union
+product agree. No disjointness of the block families, nor of channels
+inside distinct blocks, is required.
+
+**Assumptions:** a finite channel type with decidable equality, two
+arbitrary finite families of finite channel blocks, a common closed
+finite path, a common initial connection and temporal-gauge potential,
+and arbitrary real channel parameters and edge cochains. No positivity
+or channelwise nonvanishing assumption is required. -/
+theorem finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normalized_union_intersection
+    {V ι : Type*} [DecidableEq ι]
+    (A₀ : DiscreteConnection V)
+    (damping returned : ι → DiscreteConnection V)
+    (Φ : DiscreteGaugeParameter V)
+    (start : V) (vertices : List V)
+    (τ η coupling : ι → ℝ)
+    (left right : Finset (Finset ι))
+    (hclosed : discretePathEndpoint start vertices = start) :
+    (∏ b ∈ left ∪ right,
+      ∏ k ∈ b,
+        (discretePathHolonomy
+          (finiteAffineConnection A₀
+            (finiteHolonomyFeedbackVelocity (η k) (coupling k)
+              (damping k) (returned k) Φ) (τ k))
+          start vertices /
+          discretePathHolonomy A₀ start vertices)) *
+    (∏ b ∈ left ∩ right,
+      ∏ k ∈ b,
+        (discretePathHolonomy
+          (finiteAffineConnection A₀
+            (finiteHolonomyFeedbackVelocity (η k) (coupling k)
+              (damping k) (returned k) Φ) (τ k))
+          start vertices /
+          discretePathHolonomy A₀ start vertices)) =
+    (∏ b ∈ left,
+      ∏ k ∈ b,
+        (discretePathHolonomy
+          (finiteAffineConnection A₀
+            (finiteHolonomyFeedbackVelocity (η k) (coupling k)
+              (damping k) (returned k) Φ) (τ k))
+          start vertices /
+          discretePathHolonomy A₀ start vertices)) *
+    (∏ b ∈ right,
+      ∏ k ∈ b,
+        (discretePathHolonomy
+          (finiteAffineConnection A₀
+            (finiteHolonomyFeedbackVelocity (η k) (coupling k)
+              (damping k) (returned k) Φ) (τ k))
+          start vertices /
+          discretePathHolonomy A₀ start vertices)) := by
+  classical
+  let factor : Finset ι → ℂ := fun b =>
+    ∏ k ∈ b,
+      (discretePathHolonomy
+        (finiteAffineConnection A₀
+          (finiteHolonomyFeedbackVelocity (η k) (coupling k)
+            (damping k) (returned k) Φ) (τ k))
+        start vertices /
+        discretePathHolonomy A₀ start vertices)
+  simpa [factor] using (Finset.prod_union_inter left right factor)
+
 end CRPCRD.Omnidirectional
