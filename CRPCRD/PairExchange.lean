@@ -1012,8 +1012,7 @@ theorem pairExchangeFlow_finite_rate_time_schedule_pointwise_eq_iff_trigonometri
           (fun p : ℝ × ℝ => p.1 * p.2)).sum =
           Real.sin (schedule'.map
             (fun p : ℝ × ℝ => p.1 * p.2)).sum := by
-  rw [pairExchangeFlow_finite_rate_time_schedule,
-    pairExchangeFlow_finite_rate_time_schedule]
+  simp only [pairExchangeFlow_finite_rate_time_schedule]
   simpa [pairExchangeFlow] using
     (pairRotation_pointwise_eq_iff_coefficients_eq
       (Real.cos (schedule.map
