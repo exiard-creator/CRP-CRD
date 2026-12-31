@@ -5284,4 +5284,76 @@ theorem finiteDiagonalSchrodingerEvolution_real_time_cross_pairing_phase_defect_
       ring
 
 
+/-- A uniform bound on every coordinate's relative phase defect gives
+a dimension-independent weighted cross-pairing stability estimate.
+The total change is controlled by the common phase-defect bound times
+the initial weighted coherence mass. Unlike the coordinatewise sum
+bound, this separates spectral-phase control from the amplitudes and
+weights, allowing one phase estimate to be reused across all finite
+coordinates.
+
+**Assumptions:** a finite coordinate type, two arbitrary real diagonal
+spectral profiles, two arbitrary real evolution times, arbitrary
+complex coordinate weights and initial amplitudes, and a nonnegative
+real uniform bound on the coordinatewise phase defects. No positivity
+or normalization of the weights or amplitudes is required. -/
+theorem finiteDiagonalSchrodingerEvolution_real_time_cross_pairing_uniform_phase_defect_bound
+    {n : ℕ} (tLeft tRight : ℝ)
+    (eigenvalueLeft eigenvalueRight : Fin n → ℝ)
+    (weight f g : Fin n → ℂ) (δ : ℝ)
+    (hδ : 0 ≤ δ)
+    (hphase : ∀ i : Fin n,
+      ‖Complex.exp
+          (star ((tLeft : ℂ) *
+              (-Complex.I * (eigenvalueLeft i : ℂ))) +
+            (tRight : ℂ) *
+              (-Complex.I * (eigenvalueRight i : ℂ))) - 1‖ ≤ δ) :
+    ‖(∑ i : Fin n, weight i *
+        (star (finiteDiagonalSchrodingerEvolution (tLeft : ℂ)
+            eigenvalueLeft f i) *
+          finiteDiagonalSchrodingerEvolution (tRight : ℂ)
+            eigenvalueRight g i)) -
+      (∑ i : Fin n, weight i * (star (f i) * g i))‖ ≤
+      δ * (∑ i : Fin n, ‖weight i‖ * ‖f i‖ * ‖g i‖) := by
+  have hterm : ∀ i : Fin n,
+      ‖weight i‖ *
+          ‖Complex.exp
+              (star ((tLeft : ℂ) *
+                  (-Complex.I * (eigenvalueLeft i : ℂ))) +
+                (tRight : ℂ) *
+                  (-Complex.I * (eigenvalueRight i : ℂ))) - 1‖ *
+          ‖f i‖ * ‖g i‖ ≤
+        δ * (‖weight i‖ * ‖f i‖ * ‖g i‖) := by
+    intro i
+    have hc : 0 ≤ ‖weight i‖ * ‖f i‖ * ‖g i‖ :=
+      mul_nonneg (mul_nonneg (norm_nonneg _) (norm_nonneg _))
+        (norm_nonneg _)
+    have hmul := mul_le_mul_of_nonneg_left (hphase i) hc
+    simpa [mul_assoc, mul_left_comm, mul_comm] using hmul
+  calc
+    ‖(∑ i : Fin n, weight i *
+          (star (finiteDiagonalSchrodingerEvolution (tLeft : ℂ)
+              eigenvalueLeft f i) *
+            finiteDiagonalSchrodingerEvolution (tRight : ℂ)
+              eigenvalueRight g i)) -
+        (∑ i : Fin n, weight i * (star (f i) * g i))‖ ≤
+      ∑ i : Fin n,
+        ‖weight i‖ *
+          ‖Complex.exp
+              (star ((tLeft : ℂ) *
+                  (-Complex.I * (eigenvalueLeft i : ℂ))) +
+                (tRight : ℂ) *
+                  (-Complex.I * (eigenvalueRight i : ℂ))) - 1‖ *
+          ‖f i‖ * ‖g i‖ :=
+      finiteDiagonalSchrodingerEvolution_real_time_cross_pairing_phase_defect_norm_bound
+        tLeft tRight eigenvalueLeft eigenvalueRight weight f g
+    _ ≤ ∑ i : Fin n, δ * (‖weight i‖ * ‖f i‖ * ‖g i‖) := by
+      apply Finset.sum_le_sum
+      intro i hi
+      exact hterm i
+    _ = δ * (∑ i : Fin n, ‖weight i‖ * ‖f i‖ * ‖g i‖) := by
+      rw [Finset.mul_sum]
+
+
+
 end CRPCRD.Omnidirectional
