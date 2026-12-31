@@ -477,4 +477,35 @@ theorem finiteCross3_mixed_response_gram_determinant_pos_iff_interactions_indepe
     exact mul_pos hscale_pos hnorm
 
 
+/-- The squared magnitude of a finite transverse-shear increment is
+an exact quartic polynomial in the perturbation parameter. Its
+coefficients separate the linear response, the quadratic mixed
+response, and their interference, giving a finite quantitative
+balance rather than only a vector-valued expansion.
+
+**Assumptions:** arbitrary real three-dimensional background and
+perturbation vectors and an arbitrary real increment parameter; no
+zero-shear, nonzero-step, regularity, or nondegeneracy assumption is
+required. -/
+theorem finiteCross3_finite_increment_normSq_quartic_balance
+    (gradρ dGradρ phase dPhase : Vec3) (t : ℝ) :
+    normSq3 (cross3 (gradρ + t • dGradρ) (phase + t • dPhase)) =
+      normSq3 (cross3 gradρ phase)
+        + 2 * t *
+            dot3 (cross3 gradρ phase)
+              (finiteCross3FirstVariation gradρ dGradρ phase dPhase)
+        + 2 * t ^ 2 *
+            dot3 (cross3 gradρ phase) (cross3 dGradρ dPhase)
+        + t ^ 2 *
+            normSq3 (finiteCross3FirstVariation gradρ dGradρ phase dPhase)
+        + 2 * t ^ 3 *
+            dot3 (finiteCross3FirstVariation gradρ dGradρ phase dPhase)
+              (cross3 dGradρ dPhase)
+        + t ^ 4 * normSq3 (cross3 dGradρ dPhase) := by
+  rw [finiteCross3_exact_increment]
+  simp [normSq3, dot3, Pi.add_apply, Pi.smul_apply,
+    finiteCross3FirstVariation]
+  <;> ring
+
+
 end CRPCRD.SpatialClosure
