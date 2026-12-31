@@ -4379,4 +4379,58 @@ theorem finiteDiagonalSchrodingerEvolution_real_time_preserves_cross_spectral_we
     t eigenvalueLeft weight f g
 
 
+
+/-- A weighted cross-pairing is conserved when two states evolve for
+independent real durations under different diagonal spectral
+generators, provided their accumulated spectral phases agree on the
+support of the weight. The condition is local to the measured
+coordinates; the generators may differ arbitrarily elsewhere.
+
+**Assumptions:** a finite coordinate type, two arbitrary real
+diagonal spectral profiles, two arbitrary real evolution times, an
+arbitrary real coordinate weight, arbitrary complex initial
+amplitudes, and equality of the time-weighted spectral values wherever
+the coordinate weight is nonzero. No positivity or normalization
+assumption is required. -/
+theorem finiteDiagonalSchrodingerEvolution_real_time_preserves_cross_spectral_weighted_pairing_independent_times
+    {n : ℕ} (tLeft tRight : ℝ)
+    (eigenvalueLeft eigenvalueRight weight : Fin n → ℝ)
+    (f g : Fin n → ℂ)
+    (hsupport : ∀ i, weight i ≠ 0 →
+      tLeft * eigenvalueLeft i = tRight * eigenvalueRight i) :
+    (∑ i : Fin n, (weight i : ℂ) *
+      (star (finiteDiagonalSchrodingerEvolution (tLeft : ℂ)
+          eigenvalueLeft f i) *
+        finiteDiagonalSchrodingerEvolution (tRight : ℂ)
+          eigenvalueRight g i)) =
+    ∑ i : Fin n, (weight i : ℂ) *
+      (star (f i) * g i) := by
+  have hrewrite :
+      (∑ i : Fin n, (weight i : ℂ) *
+        (star (finiteDiagonalSchrodingerEvolution (tLeft : ℂ)
+            eigenvalueLeft f i) *
+          finiteDiagonalSchrodingerEvolution (tRight : ℂ)
+            eigenvalueRight g i)) =
+      ∑ i : Fin n, (weight i : ℂ) *
+        (star (finiteDiagonalSchrodingerEvolution (tLeft : ℂ)
+            eigenvalueLeft f i) *
+          finiteDiagonalSchrodingerEvolution (tLeft : ℂ)
+            eigenvalueLeft g i) := by
+    apply Finset.sum_congr rfl
+    intro i hi
+    by_cases hw : weight i = 0
+    · simp [hw]
+    · have heq := hsupport i hw
+      have harg :
+          (tRight : ℂ) * (-Complex.I * (eigenvalueRight i : ℂ)) =
+            (tLeft : ℂ) * (-Complex.I * (eigenvalueLeft i : ℂ)) := by
+        rw [← Complex.ofReal_mul, ← Complex.ofReal_mul]
+        rw [heq]
+      simp only [finiteDiagonalSchrodingerEvolution]
+      rw [harg]
+  rw [hrewrite]
+  exact finiteDiagonalSchrodingerEvolution_real_time_preserves_weighted_pairing
+    tLeft eigenvalueLeft weight f g
+
+
 end CRPCRD.Omnidirectional
