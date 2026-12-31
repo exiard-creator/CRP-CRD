@@ -2041,7 +2041,7 @@ theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_window_nondecreasing_if
                 (curvature k) (source k))‖ ^ 2) := by
   constructor
   · intro hwindow k hmk hkn
-    have hstep := hwindow k (k + 1) hmk (le_rfl k) (by omega)
+    have hstep := hwindow k (k + 1) hmk (Nat.le_refl k) (by omega)
     have hbalance :=
       finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_exact_balance
         D k (k + 1) τ η coupling curvature source hupdate (Nat.le_succ k)
