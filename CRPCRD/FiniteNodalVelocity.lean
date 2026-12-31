@@ -1087,4 +1087,36 @@ theorem finiteWeightedCrossCovariance_centered_eq_raw_moment
   field_simp [hmass]
   <;> ring
 
+
+/-- Finite weighted cross-covariance is additive in its first profile.
+The identity holds for arbitrary real weights, including signed
+weights, provided the total mass is nonzero. It is the first-variable
+linearity law for the centered finite ensemble pairing.
+
+**Assumptions:** a finite index type, three arbitrary real profiles,
+arbitrary real weights, and nonzero total weight. -/
+theorem finiteWeightedCrossCovariance_additive_left
+    {k : ℕ} (c e d : Fin k → ℝ) (α : Fin k → ℝ)
+    (hmass : (∑ a, α a) ≠ 0) :
+    (∑ a, α a *
+      ((c a + e a) -
+        (∑ b, α b * (c b + e b)) / (∑ b, α b)) *
+      (d a - (∑ b, α b * d b) / (∑ b, α b))) =
+      (∑ a, α a *
+        (c a - (∑ b, α b * c b) / (∑ b, α b)) *
+        (d a - (∑ b, α b * d b) / (∑ b, α b))) +
+      (∑ a, α a *
+        (e a - (∑ b, α b * e b) / (∑ b, α b)) *
+        (d a - (∑ b, α b * d b) / (∑ b, α b))) := by
+  classical
+  rw [finiteWeightedCrossCovariance_centered_eq_raw_moment
+      (c := fun a => c a + e a) (d := d) (α := α) hmass,
+    finiteWeightedCrossCovariance_centered_eq_raw_moment
+      (c := c) (d := d) (α := α) hmass,
+    finiteWeightedCrossCovariance_centered_eq_raw_moment
+      (c := e) (d := d) (α := α) hmass]
+  simp only [add_mul, Finset.sum_add_distrib]
+  field_simp [hmass]
+  <;> ring
+
 end CRPCRD.SpatialClosure
