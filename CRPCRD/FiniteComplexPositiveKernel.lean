@@ -1998,4 +1998,120 @@ theorem finiteWeightedSamplePositiveKernelChain_trace_lower_bound_eq_iff_cumulat
     exact sub_eq_zero.mp hdiff
 
 
+/-- Equality in the coordinatewise-product trace lower bound only
+constrains coordinates whose original diagonal population is positive.
+Coordinates with zero diagonal population contribute no trace slack,
+so their cumulative sampling products need not saturate the lower
+profile.
+
+**Assumptions:** a finite Hermitian positive-semidefinite kernel, a
+finite list of coordinatewise nonnegative sampling profiles, and a
+nonnegative coordinatewise lower profile bounded by every stage.
+Strict positivity of every diagonal entry is not required; empty
+chains and zero lower weights are allowed. -/
+theorem finiteWeightedSamplePositiveKernelChain_trace_lower_bound_eq_iff_cumulative_saturation_on_positive_diagonal_support
+    {N : ℕ} (K : FiniteComplexPositiveKernel N)
+    (weights : List (FiniteNonnegativeWeights N))
+    (lower : FiniteNonnegativeWeights N)
+    (hbound : ∀ w ∈ weights, ∀ i, lower.value i ≤ w.value i) :
+    finiteComplexPositiveKernelTrace
+        (finiteWeightedSamplePositiveKernelChain K weights) =
+      ∑ i, (weights.map (fun _ => lower.value i)).prod *
+        (K.kernel i i).re ↔
+    ∀ i, 0 < (K.kernel i i).re →
+      (weights.map (fun w => w.value i)).prod =
+        (weights.map (fun _ => lower.value i)).prod := by
+  have hlower_prod_nonneg :
+      ∀ (ws : List (FiniteNonnegativeWeights N)) (i : Fin N),
+        0 ≤ (ws.map (fun _ => lower.value i)).prod := by
+    intro ws
+    induction ws with
+    | nil =>
+        intro i
+        simp
+    | cons w ws ih =>
+        intro i
+        simp only [List.map_cons, List.prod_cons]
+        exact mul_nonneg (lower.nonneg i) (ih i)
+  have hprod :
+      ∀ ws : List (FiniteNonnegativeWeights N),
+        (∀ w ∈ ws, ∀ i, lower.value i ≤ w.value i) →
+        ∀ i,
+          (ws.map (fun _ => lower.value i)).prod ≤
+            (ws.map (fun w => w.value i)).prod := by
+    intro ws
+    induction ws with
+    | nil =>
+        intro h i
+        simp
+    | cons w ws ih =>
+        intro h i
+        have hw : lower.value i ≤ w.value i :=
+          h w (by simp) i
+        have htail : ∀ v ∈ ws, ∀ j,
+            lower.value j ≤ v.value j := by
+          intro v hv j
+          exact h v (by simp [hv]) j
+        simp only [List.map_cons, List.prod_cons]
+        exact mul_le_mul hw (ih htail i) (hlower_prod_nonneg ws i)
+          (w.nonneg i)
+  have hslack :=
+    (finiteWeightedSamplePositiveKernelChain_trace_lower_bound_slack
+      K weights lower hbound).2
+  have hdiag_nonneg : ∀ i : Fin N, 0 ≤ (K.kernel i i).re := by
+    intro i
+    exact (finiteComplexPositiveKernel_diagonal_nonneg K i).1
+  have hterm_nonneg : ∀ i : Fin N,
+      0 ≤
+        ((weights.map (fun w => w.value i)).prod -
+          (weights.map (fun _ => lower.value i)).prod) *
+            (K.kernel i i).re := by
+    intro i
+    exact mul_nonneg (sub_nonneg.mpr (hprod weights hbound i))
+      (hdiag_nonneg i)
+  constructor
+  · intro heq
+    have hzero :
+        (∑ i,
+          ((weights.map (fun w => w.value i)).prod -
+            (weights.map (fun _ => lower.value i)).prod) *
+              (K.kernel i i).re) = 0 := by
+      calc
+        _ = finiteComplexPositiveKernelTrace
+              (finiteWeightedSamplePositiveKernelChain K weights) -
+            ∑ i, (weights.map (fun _ => lower.value i)).prod *
+              (K.kernel i i).re := hslack.symm
+        _ = 0 := by rw [heq]; ring
+    have hterms :=
+      (Finset.sum_eq_zero_iff_of_nonneg
+        (fun i hi => hterm_nonneg i)).mp hzero
+    intro i hdiagpos
+    have hmulzero := hterms i (Finset.mem_univ i)
+    rcases mul_eq_zero.mp hmulzero with hgap | hdiagzero
+    · exact sub_eq_zero.mp hgap
+    · exact False.elim ((ne_of_gt hdiagpos) hdiagzero)
+  · intro hprofile
+    have hzero :
+        (∑ i,
+          ((weights.map (fun w => w.value i)).prod -
+            (weights.map (fun _ => lower.value i)).prod) *
+              (K.kernel i i).re) = 0 := by
+      apply Finset.sum_eq_zero
+      intro i hi
+      by_cases hdiagpos : 0 < (K.kernel i i).re
+      · rw [hprofile i hdiagpos]
+        simp
+      · have hdiagzero : (K.kernel i i).re = 0 :=
+          le_antisymm (le_of_not_gt hdiagpos) (hdiag_nonneg i)
+        simp [hdiagzero]
+    have hdiff :
+        finiteComplexPositiveKernelTrace
+            (finiteWeightedSamplePositiveKernelChain K weights) -
+          ∑ i, (weights.map (fun _ => lower.value i)).prod *
+            (K.kernel i i).re = 0 := by
+      rw [hslack]
+      exact hzero
+    exact sub_eq_zero.mp hdiff
+
+
 end CRPCRD.Omnidirectional
