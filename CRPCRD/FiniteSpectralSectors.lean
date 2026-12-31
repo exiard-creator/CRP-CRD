@@ -4850,8 +4850,25 @@ theorem finiteDiagonalSchrodingerEvolution_real_time_pointwise_relative_phase_tr
     simp only [Complex.star_def]
     exact (Complex.exp_conj _).symm
   rw [star_mul, hexp]
-  rw [← Complex.exp_add]
-  ring
+  calc
+    Complex.exp (star ((tLeft : ℂ) *
+        (-Complex.I * (eigenvalueLeft i : ℂ)))) *
+        star (f i) *
+        (Complex.exp ((tRight : ℂ) *
+          (-Complex.I * (eigenvalueRight i : ℂ))) * g i) =
+      (Complex.exp (star ((tLeft : ℂ) *
+          (-Complex.I * (eigenvalueLeft i : ℂ)))) *
+        Complex.exp ((tRight : ℂ) *
+          (-Complex.I * (eigenvalueRight i : ℂ)))) *
+        (star (f i) * g i) := by
+          ring
+    _ = Complex.exp
+        (star ((tLeft : ℂ) *
+            (-Complex.I * (eigenvalueLeft i : ℂ))) +
+          (tRight : ℂ) *
+            (-Complex.I * (eigenvalueRight i : ℂ))) *
+        (star (f i) * g i) := by
+          rw [← Complex.exp_add]
 
 
 end CRPCRD.Omnidirectional
