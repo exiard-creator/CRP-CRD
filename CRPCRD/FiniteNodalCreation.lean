@@ -264,7 +264,7 @@ theorem quadraticNode_branch_separation_sq_secant_constant
   rw [quadraticNode_branch_separation_sq t ht,
     quadraticNode_branch_separation_sq s hs]
   field_simp [sub_ne_zero.mpr (Ne.symm hst)]
-  <escape>ring</escape>
+  ring
 
 
 /-- On either regular branch, the absolute transverse Jacobian
