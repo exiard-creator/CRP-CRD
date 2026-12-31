@@ -1166,4 +1166,40 @@ theorem pairExchangeFlow_finite_rate_time_schedule_displacement_normSq
     (schedule.map (fun p : ℝ × ℝ => p.1 * p.2)).sum]
 
 
+/-- A finite heterogeneous rate-time schedule leaves a state
+unchanged exactly when the initial state is zero or the accumulated
+phase has cosine one. This separates the zero-state degeneracy from
+all periodic return phases and gives a necessary-and-sufficient
+criterion for vanishing displacement.
+
+**Assumptions:** an arbitrary finite list of real rate-time pairs
+and an arbitrary initial real pair. Rates and times may be zero,
+negative, or vary independently; no normalization or nonzero
+condition is required. -/
+theorem pairExchangeFlow_finite_rate_time_schedule_zero_displacement_iff_zero_state_or_unit_cosine
+    (schedule : List (ℝ × ℝ)) (x : RealPair) :
+    pairNormSq
+        ((schedule.foldr
+            (fun p state => pairExchangeFlow p.1 p.2 state) x).1 - x.1,
+         (schedule.foldr
+            (fun p state => pairExchangeFlow p.1 p.2 state) x).2 - x.2) = 0 ↔
+      pairNormSq x = 0 ∨
+        Real.cos (schedule.map (fun p : ℝ × ℝ => p.1 * p.2)).sum = 1 := by
+  rw [pairExchangeFlow_finite_rate_time_schedule_displacement_normSq]
+  constructor
+  · intro h
+    have hprod :
+        (1 - Real.cos
+          (schedule.map (fun p : ℝ × ℝ => p.1 * p.2)).sum) *
+          pairNormSq x = 0 := by
+      nlinarith
+    rcases mul_eq_zero.mp hprod with hphase | hnorm
+    · right
+      linarith
+    · exact Or.inl hnorm
+  · rintro (hnorm | hphase)
+    · simp [hnorm]
+    · simp [hphase]
+
+
 end CRPCRD
