@@ -1663,14 +1663,42 @@ theorem finiteWeightedCrossCovariance_two_profile_mixing
         (r * c a + s * d a -
           (r * ((∑ b, α b * c b) / (∑ b, α b)) +
             s * ((∑ b, α b * d b) / (∑ b, α b)))) =
-      ∑ a, α a *
-        (p * (c a - (∑ b, α b * c b) / (∑ b, α b)) +
-          q * (d a - (∑ b, α b * d b) / (∑ b, α b))) *
-        (r * (c a - (∑ b, α b * c b) / (∑ b, α b)) +
-          s * (d a - (∑ b, α b * d b) / (∑ b, α b)) := by
-            apply Finset.sum_congr rfl
-            intro a ha
-            ring
+      ∑ a, (p * r *
+          (α a *
+            (c a - (∑ b, α b * c b) / (∑ b, α b)) *
+            (c a - (∑ b, α b * c b) / (∑ b, α b))) +
+        p * s *
+          (α a *
+            (c a - (∑ b, α b * c b) / (∑ b, α b)) *
+            (d a - (∑ b, α b * d b) / (∑ b, α b))) +
+        q * r *
+          (α a *
+            (d a - (∑ b, α b * d b) / (∑ b, α b)) *
+            (c a - (∑ b, α b * c b) / (∑ b, α b))) +
+        q * s *
+          (α a *
+            (d a - (∑ b, α b * d b) / (∑ b, α b)) *
+            (d a - (∑ b, α b * d b) / (∑ b, α b)))) := by
+              apply Finset.sum_congr rfl
+              intro a ha
+              ring
+    _ = (∑ a, p * r *
+            (α a *
+              (c a - (∑ b, α b * c b) / (∑ b, α b)) *
+              (c a - (∑ b, α b * c b) / (∑ b, α b)))) +
+        (∑ a, p * s *
+            (α a *
+              (c a - (∑ b, α b * c b) / (∑ b, α b)) *
+              (d a - (∑ b, α b * d b) / (∑ b, α b)))) +
+        (∑ a, q * r *
+            (α a *
+              (d a - (∑ b, α b * d b) / (∑ b, α b)) *
+              (c a - (∑ b, α b * c b) / (∑ b, α b)))) +
+        (∑ a, q * s *
+            (α a *
+              (d a - (∑ b, α b * d b) / (∑ b, α b)) *
+              (d a - (∑ b, α b * d b) / (∑ b, α b)))) := by
+                simp only [Finset.sum_add_distrib]
     _ = p * r *
           (∑ a, α a *
             (c a - (∑ b, α b * c b) / (∑ b, α b)) *
@@ -1686,12 +1714,8 @@ theorem finiteWeightedCrossCovariance_two_profile_mixing
         q * s *
           (∑ a, α a *
             (d a - (∑ b, α b * d b) / (∑ b, α b)) *
-            (d a - (∑ b, α b * d b) / (∑ b, α b)) := by
-              simp only [Finset.sum_add_distrib]
+            (d a - (∑ b, α b * d b) / (∑ b, α b))) := by
               rw [← Finset.mul_sum, ← Finset.mul_sum,
                 ← Finset.mul_sum, ← Finset.mul_sum]
-              apply Finset.sum_congr rfl
-              intro a ha
-              ring
 
 end CRPCRD.SpatialClosure
