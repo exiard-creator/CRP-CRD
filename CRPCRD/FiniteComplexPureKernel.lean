@@ -447,6 +447,44 @@ theorem finiteWeightedSampleComplexPureKernel_trace
         simp
 
 
+/-- The weighted trace of a coherent superposition of two finite
+complex pure states splits into the two individual retained
+populations and an explicit interference contribution.
+
+**Assumptions:** two arbitrary complex state vectors on a finite
+index type and a finite nonnegative sampling-weight family. Neither
+state is required to be normalized or nonzero. -/
+theorem finiteWeightedSampleComplexPureKernel_trace_superposition_interference_decomposition
+    {N : ℕ} (ψ φ : Fin N → ℂ)
+    (w : FiniteNonnegativeWeights N) :
+    (∑ i, w.value i * Complex.normSq (ψ i + φ i)) =
+      (∑ i, w.value i * Complex.normSq (ψ i)) +
+        (∑ i, w.value i * Complex.normSq (φ i)) +
+          (∑ i, 2 * w.value i *
+            ((ψ i).re * (φ i).re + (ψ i).im * (φ i).im)) := by
+  have hcoordinate (i : Fin N) :
+      Complex.normSq (ψ i + φ i) =
+        Complex.normSq (ψ i) + Complex.normSq (φ i) +
+          2 * ((ψ i).re * (φ i).re + (ψ i).im * (φ i).im) := by
+    simp [Complex.normSq, Complex.add_re, Complex.add_im]
+    ring
+  calc
+    (∑ i, w.value i * Complex.normSq (ψ i + φ i)) =
+        ∑ i, (w.value i * Complex.normSq (ψ i) +
+          w.value i * Complex.normSq (φ i) +
+          2 * w.value i *
+            ((ψ i).re * (φ i).re + (ψ i).im * (φ i).im)) := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          rw [hcoordinate i]
+          ring
+    _ = (∑ i, w.value i * Complex.normSq (ψ i)) +
+          (∑ i, w.value i * Complex.normSq (φ i)) +
+          (∑ i, 2 * w.value i *
+            ((ψ i).re * (φ i).re + (ψ i).im * (φ i).im)) := by
+          rw [Finset.sum_add_distrib, Finset.sum_add_distrib]
+
+
 /-- The weighted trace of a finite pure kernel is nonnegative. -/
 theorem finiteWeightedSampleComplexPureKernel_trace_nonneg
     {N : ℕ} (ψ : Fin N → ℂ)
