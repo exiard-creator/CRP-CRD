@@ -1259,7 +1259,13 @@ theorem finiteDensityDerivative_partition_coarsening_invariant
   have hfiber_union :
       (A.image q).biUnion (fun b => A.filter (fun a => q a = b)) = A := by
     ext a
-    simp
+    simp only [Finset.mem_biUnion, Finset.mem_filter,
+      Finset.mem_image]
+    constructor
+    · rintro ⟨b, ⟨a', ha', rfl⟩, ha, -⟩
+      exact ha
+    · intro ha
+      exact ⟨q a, ⟨a, ha, rfl⟩, ha, rfl⟩
   have hblock (b : Fin k) :
       (∑ i ∈ (A.filter (fun a => q a = b)).biUnion R,
         finiteDensityDerivative J i) =
@@ -1295,9 +1301,11 @@ theorem finiteDensityDerivative_partition_coarsening_invariant
     _ =
       ∑ a ∈ A,
         d (q a) * (∑ i ∈ R a, finiteDensityDerivative J i) := by
-          rw [← hfiber_union]
-          apply Finset.sum_biUnion
-          exact hfiber_disjoint
+          conv_rhs => rw [← hfiber_union]
+          exact (Finset.sum_biUnion
+            (fun b hb c hc hbc =>
+              hfiber_disjoint b (Finset.mem_coe.mp hb) c
+                (Finset.mem_coe.mp hc) hbc)).symm
 
 end CRPCRD
 
