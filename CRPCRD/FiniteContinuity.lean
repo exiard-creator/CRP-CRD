@@ -520,7 +520,7 @@ theorem finiteDensityDerivative_weighted_partition_additive
       obtain ⟨a, ha, hiR⟩ := hcover i hi
       exact ⟨a, ha, hiR⟩
   rw [← hunion]
-  exact Finset.sum_biUnion hdisj (fun i => φ i * finiteDensityDerivative J i)
+  exact Finset.sum_biUnion (fun a ha b hb hab => hdisj a (Finset.mem_coe.mp ha) b (Finset.mem_coe.mp hb) hab)
 
 end CRPCRD
 
