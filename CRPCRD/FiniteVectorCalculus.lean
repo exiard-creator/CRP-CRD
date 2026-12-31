@@ -304,6 +304,48 @@ theorem finiteVectorDivergenceGeneral_finiteCurlGeneral_operator_norm_stability
 
 
 /--
+The squared norm of the finite divergence-curl residual is bounded
+by three times the sum of the squared norms of the three
+componentwise commutator defects. This is a quadratic stability
+estimate obtained without assuming that the defects have compatible
+directions or signs.
+
+**Assumptions:** a real normed vector space, three real-linear
+difference operators, and an arbitrary three-component field. No
+commutativity or finite-dimensionality assumption is required.
+-/
+theorem finiteVectorDivergenceGeneral_finiteCurlGeneral_norm_sq_le_three_sum_commutator_defect_norm_sq
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (D : FiniteLinearDifferenceTriple V) (F : V × V × V) :
+    ‖finiteVectorDivergenceGeneral D (finiteCurlGeneral D F)‖ ^ 2 ≤
+      3 * (‖D.dx (D.dy F.2.2) - D.dy (D.dx F.2.2)‖ ^ 2 +
+        ‖D.dy (D.dz F.1) - D.dz (D.dy F.1)‖ ^ 2 +
+        ‖D.dz (D.dx F.2.1) - D.dx (D.dz F.2.1)‖ ^ 2) := by
+  let a := ‖D.dx (D.dy F.2.2) - D.dy (D.dx F.2.2)‖
+  let b := ‖D.dy (D.dz F.1) - D.dz (D.dy F.1)‖
+  let c := ‖D.dz (D.dx F.2.1) - D.dx (D.dz F.2.1)‖
+  let r := ‖finiteVectorDivergenceGeneral D (finiteCurlGeneral D F)‖
+  have ha : 0 ≤ a := norm_nonneg _
+  have hb : 0 ≤ b := norm_nonneg _
+  have hc : 0 ≤ c := norm_nonneg _
+  have hr : 0 ≤ r := norm_nonneg _
+  have hsum : r ≤ a + b + c := by
+    simpa [a, b, c, r] using
+      finiteVectorDivergenceGeneral_finiteCurlGeneral_norm_le_commutator_defects D F
+  have hquad : (a + b + c) ^ 2 ≤ 3 * (a ^ 2 + b ^ 2 + c ^ 2) := by
+    nlinarith [sq_nonneg (a - b), sq_nonneg (a - c),
+      sq_nonneg (b - c)]
+  have hrquad : r ^ 2 ≤ (a + b + c) ^ 2 := by
+    nlinarith
+  calc
+    r ^ 2 ≤ (a + b + c) ^ 2 := hrquad
+    _ ≤ 3 * (a ^ 2 + b ^ 2 + c ^ 2) := hquad
+    _ = 3 * (‖D.dx (D.dy F.2.2) - D.dy (D.dx F.2.2)‖ ^ 2 +
+          ‖D.dy (D.dz F.1) - D.dz (D.dy F.1)‖ ^ 2 +
+          ‖D.dz (D.dx F.2.1) - D.dx (D.dz F.2.1)‖ ^ 2) := by
+      simp [a, b, c]
+
+/--
 The global weighted stability estimate for the finite divergence-curl
 residual holds for every three-component field exactly when each
 pairwise commutator separately satisfies its corresponding uniform
