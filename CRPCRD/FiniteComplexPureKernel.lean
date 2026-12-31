@@ -897,4 +897,128 @@ theorem finiteWeightedSampleComplexPureKernel_trace_superposition_iff_weighted_r
   · intro h
     linarith
 
+
+/-- Coordinate-dependent lower and upper sampling envelopes give sharp
+trace bounds for a finite pure state. Equality with either endpoint
+holds exactly when every occupied coordinate saturates the corresponding
+sampling envelope. Unlike uniform-bound criteria, the envelopes may
+vary independently from coordinate to coordinate.
+
+**Assumptions:** an arbitrary finite complex state and three finite
+nonnegative sampling-weight families (lower, actual, upper), with the
+actual weight lying between the two envelopes at every coordinate.
+No normalization or strict positivity assumption is imposed. -/
+theorem finiteWeightedSampleComplexPureKernel_trace_coordinatewise_bounds_eq_iff_saturation
+    {N : ℕ} (ψ : Fin N → ℂ)
+    (lower actual upper : FiniteNonnegativeWeights N)
+    (hlower : ∀ i, lower.value i ≤ actual.value i)
+    (hupper : ∀ i, actual.value i ≤ upper.value i) :
+    (∑ i, lower.value i * Complex.normSq (ψ i) ≤
+        ∑ i, actual.value i * Complex.normSq (ψ i) ∧
+      ∑ i, actual.value i * Complex.normSq (ψ i) ≤
+        ∑ i, upper.value i * Complex.normSq (ψ i)) ∧
+    ((∑ i, actual.value i * Complex.normSq (ψ i) =
+        ∑ i, lower.value i * Complex.normSq (ψ i)) ↔
+      ∀ i, actual.value i = lower.value i ∨ ψ i = 0) ∧
+    ((∑ i, actual.value i * Complex.normSq (ψ i) =
+        ∑ i, upper.value i * Complex.normSq (ψ i)) ↔
+      ∀ i, actual.value i = upper.value i ∨ ψ i = 0) := by
+  have hlowgap :
+      (∑ i, (actual.value i - lower.value i) *
+          Complex.normSq (ψ i)) =
+        (∑ i, actual.value i * Complex.normSq (ψ i)) -
+          ∑ i, lower.value i * Complex.normSq (ψ i) := by
+    calc
+      _ = ∑ i, (actual.value i * Complex.normSq (ψ i) -
+          lower.value i * Complex.normSq (ψ i)) := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            ring
+      _ = _ := by rw [Finset.sum_sub_distrib]
+  have hhighgap :
+      (∑ i, (upper.value i - actual.value i) *
+          Complex.normSq (ψ i)) =
+        (∑ i, upper.value i * Complex.normSq (ψ i)) -
+          ∑ i, actual.value i * Complex.normSq (ψ i) := by
+    calc
+      _ = ∑ i, (upper.value i * Complex.normSq (ψ i) -
+          actual.value i * Complex.normSq (ψ i)) := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            ring
+      _ = _ := by rw [Finset.sum_sub_distrib]
+  have hlowzero :
+      (∑ i, (actual.value i - lower.value i) *
+          Complex.normSq (ψ i) = 0) ↔
+        ∀ i, (actual.value i - lower.value i) *
+          Complex.normSq (ψ i) = 0 := by
+    rw [Finset.sum_eq_zero_iff_of_nonneg]
+    · simp
+    · intro i hi
+      exact mul_nonneg (sub_nonneg.mpr (hlower i))
+        (Complex.normSq_nonneg _)
+  have hhighzero :
+      (∑ i, (upper.value i - actual.value i) *
+          Complex.normSq (ψ i) = 0) ↔
+        ∀ i, (upper.value i - actual.value i) *
+          Complex.normSq (ψ i) = 0 := by
+    rw [Finset.sum_eq_zero_iff_of_nonneg]
+    · simp
+    · intro i hi
+      exact mul_nonneg (sub_nonneg.mpr (hupper i))
+        (Complex.normSq_nonneg _)
+  refine ⟨?_, ?_, ?_⟩
+  · constructor
+    · apply Finset.sum_le_sum
+      intro i hi
+      exact mul_le_mul_of_nonneg_right (hlower i)
+        (Complex.normSq_nonneg _)
+    · apply Finset.sum_le_sum
+      intro i hi
+      exact mul_le_mul_of_nonneg_right (hupper i)
+        (Complex.normSq_nonneg _)
+  · constructor
+    · intro heq i
+      have hzero : ∑ j, (actual.value j - lower.value j) *
+          Complex.normSq (ψ j) = 0 := by
+        rw [hlowgap, heq]
+        ring
+      have hi := hlowzero.mp hzero i
+      rcases mul_eq_zero.mp hi with hweight | hstate
+      · exact Or.inl (sub_eq_zero.mp hweight)
+      · exact Or.inr (Complex.normSq_eq_zero.mp hstate)
+    · intro hsat
+      have hall : ∀ i, (actual.value i - lower.value i) *
+          Complex.normSq (ψ i) = 0 := by
+        intro i
+        rcases hsat i with hweight | hstate
+        · simp [hweight]
+        · simp [hstate]
+      have hzero := hlowzero.mpr hall
+      rw [hlowgap] at hzero
+      exact (sub_eq_zero.mp hzero)
+  · constructor
+    · intro heq i
+      have hzero : ∑ j, (upper.value j - actual.value j) *
+          Complex.normSq (ψ j) = 0 := by
+        rw [hhighgap, heq]
+        ring
+      have hi := hhighzero.mp hzero i
+      rcases mul_eq_zero.mp hi with hweight | hstate
+      · exact Or.inl (sub_eq_zero.mp hweight).symm
+      · exact Or.inr (Complex.normSq_eq_zero.mp hstate)
+    · intro hsat
+      have hall : ∀ i, (upper.value i - actual.value i) *
+          Complex.normSq (ψ i) = 0 := by
+        intro i
+        rcases hsat i with hweight | hstate
+        · simp [hweight]
+        · simp [hstate]
+      have hzero := hhighzero.mpr hall
+      rw [hhighgap] at hzero
+      have hdiff :
+          (∑ i, upper.value i * Complex.normSq (ψ i)) -
+            ∑ i, actual.value i * Complex.normSq (ψ i) = 0 := hzero
+      exact (sub_eq_zero.mp hdiff).symm
+
 end CRPCRD.Omnidirectional
