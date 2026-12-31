@@ -181,6 +181,34 @@ theorem finiteCutFlux_complement
           congr 1
           rw [Finset.sum_comm]
 
+
+/-- For an arbitrary finite real directed edge current, the sum of
+the outward fluxes of a region and its complement is exactly the
+aggregate symmetric-current defect across their shared boundary.
+Thus complementary fluxes are negatives precisely when this defect
+vanishes; pointwise antisymmetry is sufficient but not required.
+
+**Assumptions:** a finite vertex type, an arbitrary real directed
+edge current, and a finite vertex region. No antisymmetry, sign,
+Hermiticity, or nonvanishing assumption is imposed. -/
+theorem finiteCutFlux_complement_defect
+    {n : ℕ} (J : Fin n → Fin n → ℝ) (S : Finset (Fin n)) :
+    finiteCutFlux J Sᶜ + finiteCutFlux J S =
+      ∑ i ∈ S, ∑ j ∈ Sᶜ, (J i j + J j i) := by
+  classical
+  unfold finiteCutFlux
+  have hcomp : (Sᶜ)ᶜ = S := by
+    ext x
+    simp
+  rw [hcomp]
+  have hswap :
+      (∑ i ∈ Sᶜ, ∑ j ∈ S, J i j) =
+        ∑ i ∈ S, ∑ j ∈ Sᶜ, J j i := by
+    rw [Finset.sum_comm]
+  rw [hswap]
+  simp_rw [Finset.sum_add_distrib]
+  ring
+
 /-- The density-rate sums on a region and its complement cancel
 exactly. This is the partition form of finite global conservation. -/
 theorem finiteDensityDerivative_region_complement
