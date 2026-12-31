@@ -4928,4 +4928,60 @@ theorem finiteDiagonalSchrodingerEvolution_real_time_preserves_pointwise_coheren
     _ = ‖star (f i) * g i‖ := by simp [norm_mul]
 
 
+/-- Exact criterion for preservation of a local cross-coherence under
+two independent real-time diagonal Schrödinger evolutions: it is
+preserved precisely when the initial coherence vanishes or the
+relative spectral phase is the identity.
+
+**Assumptions:** a finite coordinate type, two arbitrary real
+diagonal spectral profiles, two arbitrary real evolution times,
+arbitrary complex initial amplitudes, and one selected coordinate.
+No positivity, spectral nondegeneracy, or normalization assumption
+is required. -/
+theorem finiteDiagonalSchrodingerEvolution_real_time_pointwise_coherence_preserved_iff_phase_or_zero
+    {n : ℕ} (tLeft tRight : ℝ)
+    (eigenvalueLeft eigenvalueRight : Fin n → ℝ)
+    (f g : Fin n → ℂ) (i : Fin n) :
+    (star (finiteDiagonalSchrodingerEvolution (tLeft : ℂ)
+        eigenvalueLeft f i) *
+      finiteDiagonalSchrodingerEvolution (tRight : ℂ)
+        eigenvalueRight g i =
+      star (f i) * g i) ↔
+    (star (f i) * g i = 0 ∨
+      Complex.exp
+        (star ((tLeft : ℂ) *
+            (-Complex.I * (eigenvalueLeft i : ℂ))) +
+          (tRight : ℂ) *
+            (-Complex.I * (eigenvalueRight i : ℂ))) = 1) := by
+  let coherence : ℂ := star (f i) * g i
+  let phase : ℂ :=
+    Complex.exp
+      (star ((tLeft : ℂ) *
+          (-Complex.I * (eigenvalueLeft i : ℂ))) +
+        (tRight : ℂ) *
+          (-Complex.I * (eigenvalueRight i : ℂ)))
+  have htransport :=
+    finiteDiagonalSchrodingerEvolution_real_time_pointwise_relative_phase_transport
+      tLeft tRight eigenvalueLeft eigenvalueRight f g i
+  change (phase * coherence = coherence) ↔
+    (coherence = 0 ∨ phase = 1)
+  constructor
+  · intro h
+    by_cases hc : coherence = 0
+    · exact Or.inl hc
+    · right
+      have hzero : (phase - 1) * coherence = 0 := by
+        calc
+          (phase - 1) * coherence =
+              phase * coherence - coherence := by ring
+          _ = 0 := by rw [h]; ring
+      rcases mul_eq_zero.mp hzero with hp | hc'
+      · exact sub_eq_zero.mp hp
+      · exact (hc hc').elim
+  · intro h
+    rcases h with hc | hp
+    · simp [hc]
+    · simp [hp]
+
+
 end CRPCRD.Omnidirectional
