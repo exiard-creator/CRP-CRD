@@ -2669,4 +2669,45 @@ theorem finiteWeightedSamplePositiveKernelChain_complex_coherence_history_indepe
         K weights' i j hdiag_i hdiag_j hweights'_i hweights'_j).symm
 
 
+
+/-- The determinant of the normalized two-coordinate principal
+coherence matrix is independent of the finite diagonal-sampling
+history. Equivalently, the normalized Gram defect
+(1 - |\\gamma_{ij}|^2) is unchanged by any admissible sequence
+of coordinatewise nonnegative samplings. This transports the
+two-coordinate positivity margin, not just the off-diagonal
+coherence itself.
+
+**Assumptions:** a finite Hermitian positive-semidefinite kernel,
+two finite lists of coordinatewise nonnegative sampling profiles,
+strictly positive original diagonal populations at the selected
+coordinates, and strictly positive cumulative sampling products
+at both selected coordinates for both histories. -/
+theorem finiteWeightedSamplePositiveKernelChain_normalized_minor_determinant_history_independent
+    {N : ℕ} (K : FiniteComplexPositiveKernel N)
+    (weights weights' : List (FiniteNonnegativeWeights N))
+    (i j : Fin N)
+    (hdiag_i : 0 < (K.kernel i i).re)
+    (hdiag_j : 0 < (K.kernel j j).re)
+    (hweights_i : 0 < (weights.map (fun w => w.value i)).prod)
+    (hweights_j : 0 < (weights.map (fun w => w.value j)).prod)
+    (hweights'_i : 0 < (weights'.map (fun w => w.value i)).prod)
+    (hweights'_j : 0 < (weights'.map (fun w => w.value j)).prod) :
+    (1 - ‖
+      (finiteWeightedSamplePositiveKernelChain K weights).kernel i j /
+        ((Real.sqrt ((finiteWeightedSamplePositiveKernelChain K weights).kernel i i).re : ℂ) *
+         (Real.sqrt ((finiteWeightedSamplePositiveKernelChain K weights).kernel j j).re : ℂ))
+      ‖ ^ 2) =
+    (1 - ‖
+      (finiteWeightedSamplePositiveKernelChain K weights').kernel i j /
+        ((Real.sqrt ((finiteWeightedSamplePositiveKernelChain K weights').kernel i i).re : ℂ) *
+         (Real.sqrt ((finiteWeightedSamplePositiveKernelChain K weights').kernel j j).re : ℂ))
+      ‖ ^ 2) := by
+  have hcoh :=
+    finiteWeightedSamplePositiveKernelChain_complex_coherence_history_independent
+      K weights weights' i j hdiag_i hdiag_j
+      hweights_i hweights_j hweights'_i hweights'_j
+  rw [hcoh]
+
+
 end CRPCRD.Omnidirectional
