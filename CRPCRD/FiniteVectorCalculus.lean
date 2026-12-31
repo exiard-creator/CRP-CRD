@@ -170,4 +170,25 @@ theorem finiteVectorDivergenceGeneral_finiteCurlGeneral_eq_zero_iff_commuting
     rw [hxy, hxz, hyz]
     abel
 
+
+/--
+For an arbitrary triple of real-linear finite difference operators,
+the divergence of the corresponding curl is exactly the sum of the
+three pairwise commutator defects, evaluated on the complementary
+field components.
+
+**Assumptions:** an additive commutative group equipped with a real
+module structure, and three real-linear endomorphisms. No pairwise
+commutativity or finite-dimensionality assumption is required.
+-/
+theorem finiteVectorDivergenceGeneral_finiteCurlGeneral_commutator_defect
+    {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (D : FiniteLinearDifferenceTriple V) (F : V × V × V) :
+    finiteVectorDivergenceGeneral D (finiteCurlGeneral D F) =
+      (D.dx (D.dy F.2.2) - D.dy (D.dx F.2.2)) +
+        (D.dy (D.dz F.1) - D.dz (D.dy F.1)) +
+        (D.dz (D.dx F.2.1) - D.dx (D.dz F.2.1)) := by
+  simp [finiteVectorDivergenceGeneral, finiteCurlGeneral, map_sub]
+  abel
+
 end CRPCRD
