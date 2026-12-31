@@ -2425,4 +2425,30 @@ theorem finiteWeightedSamplePositiveKernelChain_kernel_eq_iff_trace_eq_of_ordere
     exact finiteWeightedSamplePositiveKernelChain_kernel_eq_of_cumulative_profile
       K weights weights' (fun i => hprofile_eq i (hdiag i))
 
+
+/-- The squared magnitude of a kernel entry under two concatenated
+finite sampling segments is obtained by multiplying its squared
+magnitude after the first segment by the two cumulative endpoint
+weight products of the second segment. This gives a segment-local
+composition law for coherence attenuation, rather than expressing
+the result only relative to the original kernel.
+
+**Assumptions:** a finite Hermitian positive-semidefinite kernel,
+two finite lists of coordinatewise nonnegative sampling profiles,
+and two finite coordinates. Empty segments and zero weights are
+allowed. -/
+theorem finiteWeightedSamplePositiveKernelChain_entry_normSq_append
+    {N : ℕ} (K : FiniteComplexPositiveKernel N)
+    (weights later : List (FiniteNonnegativeWeights N))
+    (i j : Fin N) :
+    ‖(finiteWeightedSamplePositiveKernelChain K (weights ++ later)).kernel i j‖ ^ 2 =
+      (later.map (fun w => w.value i)).prod *
+        (later.map (fun w => w.value j)).prod *
+          ‖(finiteWeightedSamplePositiveKernelChain K weights).kernel i j‖ ^ 2 := by
+  rw [finiteWeightedSamplePositiveKernelChain_append]
+  rw [finiteWeightedSamplePositiveKernelChain_entry_normSq_eq_cumulative_product]
+  rw [finiteWeightedSamplePositiveKernelChain_entry_normSq_eq_cumulative_product]
+  simp only [List.map_append, List.prod_append]
+  ring
+
 end CRPCRD.Omnidirectional
