@@ -2877,4 +2877,55 @@ theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_energy_variati
   rw [hcancel]
   exact Finset.abs_sum_le_sum_abs _ _
 
+
+/-- The total variation of the finite curvature-energy trajectory on
+an arbitrary observation window is exactly the sum of the absolute
+one-step balance contributions. Unlike an endpoint estimate, this
+identity records every intermediate energy excursion, including
+oscillations that cancel in the net energy difference.
+
+**Assumptions:** real inner-product spaces with the specified
+curvature/codifferential adjunction; arbitrary time-dependent real
+step sizes, damping parameters, and source couplings; an explicit
+Euler trajectory; and ordered finite-window endpoints m ≤ n. No
+sign, positivity, spectral-gap, or small-step assumption is imposed. -/
+theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_total_variation_exact_balance
+    {A F : Type*}
+    [NormedAddCommGroup A] [InnerProductSpace ℝ A]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    (D : FiniteCurvatureAdjunction A F)
+    (m n : ℕ) (τ η coupling : ℕ → ℝ)
+    (curvature : ℕ → F) (source : ℕ → A)
+    (hupdate : ∀ k,
+      curvature (k + 1) =
+        curvature k + τ k •
+          D.d (finiteConnectionVelocity D (η k) (coupling k)
+            (curvature k) (source k)))
+    (hmn : m ≤ n) :
+    (∑ k in Finset.range (n - m),
+      |‖curvature (m + k + 1)‖ ^ 2 -
+        ‖curvature (m + k)‖ ^ 2|) =
+    ∑ k in Finset.range (n - m),
+      |(2 * τ (m + k) *
+          (-(η (m + k)) * ‖D.codifferential (curvature (m + k))‖ ^ 2 +
+            coupling (m + k) *
+              (inner (D.codifferential (curvature (m + k)))
+                (source (m + k)) : ℝ)) +
+        (τ (m + k)) ^ 2 *
+          ‖D.d (finiteConnectionVelocity D (η (m + k))
+            (coupling (m + k)) (curvature (m + k))
+            (source (m + k)))‖ ^ 2)| := by
+  apply Finset.sum_congr rfl
+  intro k hk
+  have hnext : curvature (m + k + 1) =
+      curvature (m + k) + τ (m + k) •
+        D.d (finiteConnectionVelocity D (η (m + k))
+          (coupling (m + k)) (curvature (m + k))
+          (source (m + k))) := by
+    simpa [Nat.add_assoc] using hupdate (m + k)
+  rw [hnext, finiteCurvatureEnergy_explicitEuler_exact_dissipation_balance]
+  congr 1
+  ring
+
+
 end CRPCRD
