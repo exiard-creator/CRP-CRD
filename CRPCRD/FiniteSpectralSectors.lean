@@ -5062,4 +5062,30 @@ theorem finiteDiagonalSchrodingerEvolution_real_time_cross_pairing_phase_defect_
       exact h
     exact sub_eq_zero.mp hzero
 
+
+/-- Sequential real-time diagonal Schrödinger evolutions with
+different spectral profiles combine into a single diagonal evolution
+whose coordinatewise spectral phase is the sum of the two
+time-weighted spectral contributions. This is the finite composition
+law for piecewise-constant, mutually commuting diagonal generators.
+
+**Assumptions:** a finite coordinate type, two arbitrary real
+diagonal spectral profiles, two arbitrary real evolution times, and
+an arbitrary complex initial amplitude profile. No spectral
+nondegeneracy, sign, or normalization assumption is required. -/
+theorem finiteDiagonalSchrodingerEvolution_real_time_compose_different_spectra
+    {n : ℕ} (s t : ℝ)
+    (eigenvalueLeft eigenvalueRight : Fin n → ℝ)
+    (f : Fin n → ℂ) :
+    finiteDiagonalSchrodingerEvolution (s : ℂ) eigenvalueLeft
+      (finiteDiagonalSchrodingerEvolution (t : ℂ) eigenvalueRight f) =
+    finiteDiagonalSchrodingerEvolution (1 : ℂ)
+      (fun i => s * eigenvalueLeft i + t * eigenvalueRight i) f := by
+  funext i
+  simp only [finiteDiagonalSchrodingerEvolution]
+  rw [← mul_assoc, ← Complex.exp_add]
+  congr 1
+  push_cast
+  ring
+
 end CRPCRD.Omnidirectional
