@@ -2313,4 +2313,78 @@ theorem finiteWeightedSamplePositiveKernelChain_minor2_scaling
   simp only [finiteWeightedSampleKernel]
   ring
 
+
+/-- If every coordinate weight at every stage is strictly positive,
+then finite diagonal sampling preserves and reflects the vanishing
+of each two-by-two minor. Combined with the minor scaling identity,
+this gives an exact finite criterion for when sampling preserves
+rank-one minor relations; no upper bound or normalization of weights
+is needed.
+
+**Assumptions:** a finite Hermitian positive-semidefinite kernel,
+a finite list of coordinatewise nonnegative sampling profiles,
+and strict positivity of every weight at every coordinate. -/
+theorem finiteWeightedSamplePositiveKernelChain_minor2_zero_iff_of_positive_weights
+    {N : ℕ} (K : FiniteComplexPositiveKernel N)
+    (weights : List (FiniteNonnegativeWeights N))
+    (hpositive : ∀ w ∈ weights, ∀ x, 0 < w.value x)
+    (i j k l : Fin N) :
+    (finiteWeightedSamplePositiveKernelChain K weights).kernel i j *
+        (finiteWeightedSamplePositiveKernelChain K weights).kernel k l -
+      (finiteWeightedSamplePositiveKernelChain K weights).kernel i l *
+        (finiteWeightedSamplePositiveKernelChain K weights).kernel k j = 0 ↔
+    K.kernel i j * K.kernel k l - K.kernel i l * K.kernel k j = 0 := by
+  have hprod_pos : ∀ (ws : List (FiniteNonnegativeWeights N)),
+      (∀ w ∈ ws, ∀ x, 0 < w.value x) →
+      ∀ x, 0 < (ws.map (fun w => w.value x)).prod := by
+    intro ws
+    induction ws with
+    | nil =>
+        intro h x
+        simp
+    | cons w ws ih =>
+        intro h x
+        have hw : 0 < w.value x := h w (by simp) x
+        have htail : ∀ v ∈ ws, ∀ y, 0 < v.value y := by
+          intro v hv y
+          exact h v (by simp [hv]) y
+        simp only [List.map_cons, List.prod_cons]
+        exact mul_pos hw (ih htail x)
+  have hi := hprod_pos weights hpositive i
+  have hj := hprod_pos weights hpositive j
+  have hk := hprod_pos weights hpositive k
+  have hl := hprod_pos weights hpositive l
+  have hfactor :
+      (Real.sqrt ((weights.map (fun w => w.value i)).prod) : ℂ) *
+        (Real.sqrt ((weights.map (fun w => w.value j)).prod) : ℂ) *
+        (Real.sqrt ((weights.map (fun w => w.value k)).prod) : ℂ) *
+        (Real.sqrt ((weights.map (fun w => w.value l)).prod) : ℂ) ≠ 0 := by
+    apply mul_ne_zero
+    · apply mul_ne_zero
+      · exact Complex.ofReal_ne_zero.mpr (ne_of_gt (Real.sqrt_pos.2 hi))
+      · exact Complex.ofReal_ne_zero.mpr (ne_of_gt (Real.sqrt_pos.2 hj))
+    · apply mul_ne_zero
+      · exact Complex.ofReal_ne_zero.mpr (ne_of_gt (Real.sqrt_pos.2 hk))
+      · exact Complex.ofReal_ne_zero.mpr (ne_of_gt (Real.sqrt_pos.2 hl))
+  have hscale :=
+    finiteWeightedSamplePositiveKernelChain_minor2_scaling
+      K weights i j k l
+  dsimp at hscale
+  constructor
+  · intro hsample
+    have hzero :
+        ((Real.sqrt ((weights.map (fun w => w.value i)).prod) : ℂ) *
+          (Real.sqrt ((weights.map (fun w => w.value j)).prod) : ℂ) *
+          (Real.sqrt ((weights.map (fun w => w.value k)).prod) : ℂ) *
+          (Real.sqrt ((weights.map (fun w => w.value l)).prod) : ℂ)) *
+          (K.kernel i j * K.kernel k l - K.kernel i l * K.kernel k j) = 0 := by
+      rw [← hscale]
+      exact hsample
+    rcases mul_eq_zero.mp hzero with hbad | hminor
+    · exact (hfactor hbad).elim
+    · exact hminor
+  · intro hminor
+    rw [hscale, hminor]
+    simp
+
 end CRPCRD.Omnidirectional
