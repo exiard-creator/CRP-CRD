@@ -1131,4 +1131,28 @@ theorem finiteWeightedCrossCovariance_additive_left
   rw [h1, h2]
   ring
 
+
+
+/-- The finite weighted cross-covariance is symmetric in its two
+scalar profiles. This symmetry holds for arbitrary signed real weights;
+the only nondegeneracy condition is nonzero total mass.
+
+**Assumptions:** a finite index type, two arbitrary real profiles,
+arbitrary real weights, and nonzero total weight. -/
+theorem finiteWeightedCrossCovariance_symmetric
+    {k : ℕ} (c d : Fin k → ℝ) (α : Fin k → ℝ)
+    (hmass : (∑ a, α a) ≠ 0) :
+    (∑ a, α a *
+      (c a - (∑ b, α b * c b) / (∑ b, α b)) *
+      (d a - (∑ b, α b * d b) / (∑ b, α b))) =
+    (∑ a, α a *
+      (d a - (∑ b, α b * d b) / (∑ b, α b)) *
+      (c a - (∑ b, α b * c b) / (∑ b, α b)) := by
+  classical
+  rw [finiteWeightedCrossCovariance_centered_eq_raw_moment
+      (c := c) (d := d) (α := α) hmass,
+    finiteWeightedCrossCovariance_centered_eq_raw_moment
+      (c := d) (d := c) (α := α) hmass]
+  ring
+
 end CRPCRD.SpatialClosure
