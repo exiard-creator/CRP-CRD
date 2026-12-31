@@ -920,4 +920,52 @@ theorem finiteCovariantCirculationFrom_strictly_decreasing_all_nonempty_interval
     exact sub_neg.mp hdiff
 
 
+
+/--
+Under a nonpositive local-defect condition, the perturbed finite
+covariant circulation equals the unperturbed value exactly when every
+edgewise defect on the interval vanishes. This is the sharp equality
+case of the finite monotonicity estimate.
+
+**Assumptions:** arbitrary real constants and phase, connection, and
+perturbation profiles, with every local defect on the selected
+finite interval nonpositive. No nonzero-mass or periodicity
+assumption is required.
+-/
+theorem finiteCovariantCirculationFrom_perturbation_response_eq_iff_all_local_defects_zero_of_nonpositive
+    (hbar mass : ℝ) (θ A δ B : ℕ → ℝ)
+    (start length : ℕ)
+    (hlocal : ∀ i ∈ Finset.range length,
+      (hbar / mass) *
+        (δ (start + i + 1) - δ (start + i)) - B (start + i) ≤ 0) :
+    finiteCovariantCirculationFrom hbar mass
+        (fun i => θ i + δ i)
+        (fun i => A i + B i) start length =
+      finiteCovariantCirculationFrom hbar mass θ A start length ↔
+    (∀ i ∈ Finset.range length,
+      (hbar / mass) *
+        (δ (start + i + 1) - δ (start + i)) - B (start + i) = 0) := by
+  have hstrict :=
+    finiteCovariantCirculationFrom_perturbation_strict_iff_exists_negative_local_defect
+      hbar mass θ A δ B start length hlocal
+  constructor
+  · intro heq i hi
+    by_contra hne
+    have hneg :
+        (hbar / mass) *
+          (δ (start + i + 1) - δ (start + i)) - B (start + i) < 0 :=
+      lt_of_le_of_ne (hlocal i hi) (Ne.symm hne)
+    have hlt := hstrict.mpr ⟨i, hi, hneg⟩
+    linarith
+  · intro hzero
+    rw [finiteCovariantCirculationFrom_perturbation_response_eq_sum_local_defect]
+    have hsum :
+        (∑ i ∈ Finset.range length,
+          ((hbar / mass) *
+            (δ (start + i + 1) - δ (start + i)) - B (start + i))) = 0 := by
+      apply Finset.sum_eq_zero
+      intro i hi
+      exact hzero i hi
+    simp [hsum]
+
 end CRPCRD
