@@ -4558,15 +4558,18 @@ theorem finiteModeCoupling_implicitMidpoint_weightedPairing_eq
         τ * finiteModeCoupling V
           (fun j => ((xNext j + yNext j) + (x j + y j)) / 2) i := by
     intro i
-    rw [hstepX i, hstepY i]
     have hmid :
         (fun j => ((xNext j + yNext j) + (x j + y j)) / 2) =
           (fun j => (xNext j + x j) / 2 + (yNext j + y j) / 2) := by
       funext j
       ring
     rw [hmid]
-    simp [finiteModeCoupling, Finset.sum_add_distrib]
-    ring
+    simp only [finiteModeCoupling, mul_add, Finset.sum_add_distrib,
+      Finset.mul_sum]
+    have hx := hstepX i
+    have hy := hstepY i
+    simp only [finiteModeCoupling, Finset.mul_sum] at hx hy
+    linarith
   have hsum :=
     finiteModeCoupling_implicitMidpoint_weightedEnergy_eq
       w (fun i => x i + y i) (fun i => xNext i + yNext i)
@@ -4593,7 +4596,8 @@ theorem finiteModeCoupling_implicitMidpoint_weightedPairing_eq
           (∑ i : Fin n, w i * (xNext i + yNext i) ^ 2) -
             (∑ i : Fin n, w i * xNext i ^ 2) -
             (∑ i : Fin n, w i * yNext i ^ 2) := by
-              rw [← Finset.sum_sub_distrib]
+              rw [← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib,
+                Finset.mul_sum]
               apply Finset.sum_congr rfl
               intro i hi
               ring
@@ -4601,7 +4605,8 @@ theorem finiteModeCoupling_implicitMidpoint_weightedPairing_eq
             (∑ i : Fin n, w i * x i ^ 2) -
             (∑ i : Fin n, w i * y i ^ 2) := hpolar
       _ = 2 * (∑ i : Fin n, w i * x i * y i) := by
-              rw [← Finset.sum_sub_distrib]
+              rw [Finset.mul_sum, ← Finset.sum_sub_distrib,
+                ← Finset.sum_sub_distrib]
               apply Finset.sum_congr rfl
               intro i hi
               ring
