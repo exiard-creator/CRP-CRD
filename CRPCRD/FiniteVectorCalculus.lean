@@ -256,4 +256,50 @@ theorem finiteVectorDivergenceGeneral_finiteCurlGeneral_norm_le_commutator_defec
           ‖D.dz (D.dx F.2.1) - D.dx (D.dz F.2.1)‖ :=
             add_le_add_right (norm_add_le _ _) _
 
+
+/--
+The norm of the divergence-curl residual is controlled directly by
+operator-level commutator bounds and the norms of the three field
+components. This converts the pointwise commutator-defect estimate
+into a stability estimate that can be applied without evaluating
+the defects on the particular field.
+
+**Assumptions:** a real normed vector space, three real-linear
+difference operators, nonnegative constants bounding each of the
+three pairwise commutators on every vector, and an arbitrary
+three-component field. No commutativity or finite-dimensionality
+assumption is required.
+-/
+theorem finiteVectorDivergenceGeneral_finiteCurlGeneral_operator_norm_stability
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (D : FiniteLinearDifferenceTriple V)
+    (Cxy Cyz Czx : ℝ)
+    (hCxy : 0 ≤ Cxy) (hCyz : 0 ≤ Cyz) (hCzx : 0 ≤ Czx)
+    (hxy : ∀ v : V,
+      ‖D.dx (D.dy v) - D.dy (D.dx v)‖ ≤ Cxy * ‖v‖)
+    (hyz : ∀ v : V,
+      ‖D.dy (D.dz v) - D.dz (D.dy v)‖ ≤ Cyz * ‖v‖)
+    (hzx : ∀ v : V,
+      ‖D.dz (D.dx v) - D.dx (D.dz v)‖ ≤ Czx * ‖v‖)
+    (F : V × V × V) :
+    ‖finiteVectorDivergenceGeneral D (finiteCurlGeneral D F)‖ ≤
+      Cxy * ‖F.2.2‖ + Cyz * ‖F.1‖ + Czx * ‖F.2.1‖ := by
+  rw [finiteVectorDivergenceGeneral_finiteCurlGeneral_commutator_defect]
+  calc
+    ‖(D.dx (D.dy F.2.2) - D.dy (D.dx F.2.2)) +
+        (D.dy (D.dz F.1) - D.dz (D.dy F.1)) +
+        (D.dz (D.dx F.2.1) - D.dx (D.dz F.2.1))‖
+        ≤ ‖(D.dx (D.dy F.2.2) - D.dy (D.dx F.2.2)) +
+            (D.dy (D.dz F.1) - D.dz (D.dy F.1))‖ +
+          ‖D.dz (D.dx F.2.1) - D.dx (D.dz F.2.1)‖ := norm_add_le _ _
+    _ ≤ (‖D.dx (D.dy F.2.2) - D.dy (D.dx F.2.2)‖ +
+          ‖D.dy (D.dz F.1) - D.dz (D.dy F.1)‖) +
+          ‖D.dz (D.dx F.2.1) - D.dx (D.dz F.2.1)‖ :=
+            add_le_add_right (norm_add_le _ _) _
+    _ ≤ (Cxy * ‖F.2.2‖ + Cyz * ‖F.1‖) + Czx * ‖F.2.1‖ := by
+          exact add_le_add
+            (add_le_add (hxy F.2.2) (hyz F.1))
+            (hzx F.2.1)
+    _ = Cxy * ‖F.2.2‖ + Cyz * ‖F.1‖ + Czx * ‖F.2.1‖ := by ring
+
 end CRPCRD
