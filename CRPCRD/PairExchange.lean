@@ -1574,8 +1574,6 @@ theorem pairExchangeFlow_finite_rate_time_schedule_weighted_graph_oriented_area_
         (state (source e)).2 * (state (target e)).1) := by
   apply Finset.sum_congr rfl
   intro e he
-  apply Finset.sum_congr rfl
-  intro h hmem
   rw [pairExchangeFlow_finite_rate_time_schedule_orientedArea_invariant]
 
 end CRPCRD
