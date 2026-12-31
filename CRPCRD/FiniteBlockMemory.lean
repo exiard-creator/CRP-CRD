@@ -1378,24 +1378,39 @@ theorem finiteDirectionalTemporalKernelResponse_symmetric_difference_decompositi
       finiteDirectionalTemporalKernelResponse left K u N +
         finiteDirectionalTemporalKernelResponse right K u N := by
   unfold finiteDirectionalTemporalKernelResponse
+  rw [Finset.mul_sum, ← Finset.sum_add_distrib,
+    ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
   apply Finset.sum_congr rfl
   intro k hk
-  have hleft : left = (left \ right) ∪ (left ∩ right) := by
+  have hleft : left = (left \\ right) ∪ (left ∩ right) := by
     ext d
-    simp [and_left_comm, and_assoc]
-  have hright : right = (right \ left) ∪ (left ∩ right) := by
+    simp only [Finset.mem_sdiff, Finset.mem_inter, Finset.mem_union]
+    tauto
+  have hright : right = (right \\ left) ∪ (left ∩ right) := by
     ext d
-    simp [and_left_comm, and_assoc]
-  have hdisjLeft : Disjoint (left \ right) (left ∩ right) := by
+    simp only [Finset.mem_sdiff, Finset.mem_inter, Finset.mem_union]
+    tauto
+  have hdisjLeft : Disjoint (left \\ right) (left ∩ right) := by
     apply Finset.disjoint_left.mpr
     intro d hdl hdi
-    exact hdl.2 hdi.2
-  have hdisjRight : Disjoint (right \ left) (left ∩ right) := by
+    exact (Finset.mem_sdiff.mp hdl).2 (Finset.mem_inter.mp hdi).2
+  have hdisjRight : Disjoint (right \\ left) (left ∩ right) := by
     apply Finset.disjoint_left.mpr
     intro d hdr hdi
-    exact hdr.2 hdi.1
-  rw [hleft, Finset.sum_union hdisjLeft,
-    hright, Finset.sum_union hdisjRight]
+    exact (Finset.mem_sdiff.mp hdr).2 (Finset.mem_inter.mp hdi).1
+  have hsumLeft :
+      (∑ d ∈ left, K d k * u d k) =
+        (∑ d ∈ left \\ right, K d k * u d k) +
+          ∑ d ∈ left ∩ right, K d k * u d k := by
+    conv_lhs => rw [hleft]
+    exact Finset.sum_union hdisjLeft
+  have hsumRight :
+      (∑ d ∈ right, K d k * u d k) =
+        (∑ d ∈ right \\ left, K d k * u d k) +
+          ∑ d ∈ left ∩ right, K d k * u d k := by
+    conv_lhs => rw [hright]
+    exact Finset.sum_union hdisjRight
+  rw [hsumLeft, hsumRight]
   ring
 
 
