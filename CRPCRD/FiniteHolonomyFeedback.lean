@@ -1032,4 +1032,46 @@ theorem finiteHolonomyFeedback_fullyVarying_channel_product_reindex_comp
             simp
 
 
+
+/-- A finite family of channel blocks admits an exact multiplicative
+holonomy factorization even when the blocks overlap. Each occurrence
+of a channel is counted once in every block containing it, so this law
+retains overlap multiplicity instead of collapsing the family to its
+set-theoretic union.
+
+**Assumptions:** a finite channel type, an arbitrary finite family of
+finite channel blocks (with no disjointness requirement), a common
+closed finite path, a common initial connection and temporal-gauge
+potential, and arbitrary real channel parameters and edge cochains.
+No positivity or nonvanishing assumption is required. -/
+theorem finiteHolonomyFeedback_fullyVarying_channel_product_overlapping_block_factorization
+    {V ι : Type*} [DecidableEq ι]
+    (A₀ : DiscreteConnection V)
+    (damping returned : ι → DiscreteConnection V)
+    (Φ : DiscreteGaugeParameter V)
+    (start : V) (vertices : List V)
+    (τ η coupling : ι → ℝ)
+    (blocks : Finset (Finset ι))
+    (hclosed : discretePathEndpoint start vertices = start) :
+    (∏ b ∈ blocks,
+      ∏ k ∈ b,
+        discretePathHolonomy
+          (finiteAffineConnection A₀
+            (finiteHolonomyFeedbackVelocity (η k) (coupling k)
+              (damping k) (returned k) Φ) (τ k))
+          start vertices) =
+      ∏ b ∈ blocks,
+        (Complex.exp
+          (Complex.I *
+            (((∑ k ∈ b,
+                τ k *
+                  (-η k * discretePathIntegral (damping k) start vertices +
+                    coupling k * discretePathIntegral (returned k) start vertices)) : ℝ) : ℂ)) *
+          (discretePathHolonomy A₀ start vertices) ^ b.card) := by
+  classical
+  apply Finset.prod_congr rfl
+  intro b hb
+  exact finiteHolonomyFeedback_fullyVarying_channel_product
+    A₀ damping returned Φ start vertices τ η coupling b hclosed
+
 end CRPCRD.Omnidirectional
