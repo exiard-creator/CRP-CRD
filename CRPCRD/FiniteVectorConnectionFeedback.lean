@@ -187,12 +187,24 @@ theorem finiteVectorConnectionTrajectory_forcing_difference_bound
           |lam * (j₁ n i - j₂ n i)| ≤ |lam| * D := by
         rw [abs_mul]
         exact mul_le_mul_of_nonneg_left (hD n i) (abs_nonneg lam)
+      have hregroup :
+          (r i * finiteVectorConnectionTrajectory r lam a₀ j₁ n i +
+              lam * j₁ n i) -
+            (r i * finiteVectorConnectionTrajectory r lam a₀ j₂ n i +
+              lam * j₂ n i) =
+            r i * diff + lam * (j₁ n i - j₂ n i) := by
+        dsimp [diff]
+        ring
+      rw [hregroup]
       calc
         |r i * diff + lam * (j₁ n i - j₂ n i)| ≤
             |r i * diff| + |lam * (j₁ n i - j₂ n i)| := hstep
         _ ≤ n * |lam| * D + |lam| * D :=
           add_le_add hfirst hsecond
-        _ = (n + 1) * |lam| * D := by ring
+        _ = ((n : ℝ) + 1) * |lam| * D := by ring
+        _ = ((n + 1 : ℕ) : ℝ) * |lam| * D := by
+          push_cast
+          ring
 
 /-- Coordinatewise finite-time stability for a vector connection
 with diagonal damping and bounded modewise readout. -/
