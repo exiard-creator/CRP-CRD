@@ -2331,13 +2331,13 @@ theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_window_constant_iff_eac
     have hbalance :=
       finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_energy_eq_iff_balance_zero
         D k (k + 1) τ η coupling curvature source hupdate (Nat.le_succ k)
-    have hzero := hbalance.mp hstep
+    have hzero := hbalance.mp hstep.symm
     simpa [Nat.add_sub_cancel_left] using hzero
   · intro hlocal a b hma hab hbn
     have hbalance :=
       finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_energy_eq_iff_balance_zero
         D a b τ η coupling curvature source hupdate hab
-    apply hbalance.mpr
+    refine Eq.symm (hbalance.mpr ?_)
     apply Finset.sum_eq_zero
     intro j hj
     have hjlt : j < b - a := Finset.mem_range.mp hj
