@@ -495,6 +495,67 @@ theorem finiteCovariantCirculationFrom_perturbation_response_split
   ring
 
 
+/-- The actual change in finite covariant circulation under independent
+phase and connection perturbations is additive when an interval is
+split at an arbitrary intermediate vertex. This combines the exact
+perturbation response with the finite path concatenation law.
+
+**Assumptions:** arbitrary real constants and phase, connection, and
+perturbation profiles on the natural-number path, with arbitrary
+finite interval lengths. No nonzero-mass, sign, periodicity, or
+endpoint-balance assumption is required. -/
+theorem finiteCovariantCirculationFrom_perturbation_response_interval_additive
+    (hbar mass : ℝ) (θ A δ B : ℕ → ℝ)
+    (start firstLength secondLength : ℕ) :
+    (finiteCovariantCirculationFrom hbar mass
+        (fun i => θ i + δ i)
+        (fun i => A i + B i) start (firstLength + secondLength) -
+      finiteCovariantCirculationFrom hbar mass θ A start
+        (firstLength + secondLength)) =
+    (finiteCovariantCirculationFrom hbar mass
+        (fun i => θ i + δ i)
+        (fun i => A i + B i) start firstLength -
+      finiteCovariantCirculationFrom hbar mass θ A start firstLength) +
+    (finiteCovariantCirculationFrom hbar mass
+        (fun i => θ i + δ i)
+        (fun i => A i + B i) (start + firstLength) secondLength -
+      finiteCovariantCirculationFrom hbar mass θ A
+        (start + firstLength) secondLength) := by
+  calc
+    (finiteCovariantCirculationFrom hbar mass
+        (fun i => θ i + δ i)
+        (fun i => A i + B i) start (firstLength + secondLength) -
+      finiteCovariantCirculationFrom hbar mass θ A start
+        (firstLength + secondLength)) =
+      (hbar / mass) *
+          (δ (start + (firstLength + secondLength)) - δ start) -
+        finiteConnectionIncrementSumFrom B start
+          (firstLength + secondLength) := by
+            rw [finiteCovariantCirculationFrom_perturbation_response]
+    _ =
+      ((hbar / mass) * (δ (start + firstLength) - δ start) -
+        finiteConnectionIncrementSumFrom B start firstLength) +
+      ((hbar / mass) *
+          (δ (start + firstLength + secondLength) -
+            δ (start + firstLength)) -
+        finiteConnectionIncrementSumFrom B
+          (start + firstLength) secondLength) :=
+      finiteCovariantCirculationFrom_perturbation_response_split
+        hbar mass θ A δ B start firstLength secondLength
+    _ =
+      (finiteCovariantCirculationFrom hbar mass
+          (fun i => θ i + δ i)
+          (fun i => A i + B i) start firstLength -
+        finiteCovariantCirculationFrom hbar mass θ A start firstLength) +
+      (finiteCovariantCirculationFrom hbar mass
+          (fun i => θ i + δ i)
+          (fun i => A i + B i) (start + firstLength) secondLength -
+        finiteCovariantCirculationFrom hbar mass θ A
+          (start + firstLength) secondLength) := by
+            rw [← finiteCovariantCirculationFrom_perturbation_response,
+              ← finiteCovariantCirculationFrom_perturbation_response]
+
+
 /-- Independent phase and connection perturbations preserve covariant
 circulation on every finite interval if and only if their local
 increments balance at every edge. Thus the interval response identity
