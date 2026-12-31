@@ -855,4 +855,49 @@ theorem discreteFanCurvature_stokes_identity_iff_antisymmetric
   · intro h anchor xs
     exact discreteFanCurvature_eq_boundary A h anchor xs
 
+
+
+
+/-- Refining one boundary edge of a finite fan by an arbitrary finite
+vertex chain changes the total fan curvature by exactly the fan
+curvature swept out by that chain from the initial endpoint. This
+extends the single-vertex subdivision defect to an arbitrary finite
+edge-path refinement, with no restriction on the edge cochain.
+
+**Assumptions:** an arbitrary vertex type, an arbitrary real edge
+connection, an anchor, finite prefix, inserted-vertex, and suffix
+lists, and the two endpoints of the refined boundary edge. No
+antisymmetry, injectivity, or geometric nondegeneracy is required. -/
+theorem discreteFanCurvature_finite_boundary_refinement_defect
+    {V : Type*} (A : DiscreteConnection V)
+    (anchor : V) (xs ws ys : List V) (u v : V) :
+    discreteFanCurvature A anchor
+        (xs ++ [u] ++ ws ++ [v] ++ ys) =
+      discreteFanCurvature A anchor (xs ++ [u, v] ++ ys) +
+        discreteFanCurvature A u (ws ++ [v]) := by
+  have hnew := discreteFanCurvature_concat_split
+    A anchor xs u (ws ++ [v] ++ ys)
+  have hold := discreteFanCurvature_concat_split
+    A anchor xs u (v :: ys)
+  have htail := discreteFanCurvature_concat_split
+    A u ws v ys
+  have hnew' :
+      discreteFanCurvature A anchor
+          (xs ++ [u] ++ ws ++ [v] ++ ys) =
+        discreteFanCurvature A anchor (xs ++ [u]) +
+          discreteFanCurvature A u (ws ++ [v] ++ ys) := by
+    simpa [List.append_assoc] using hnew
+  have hold' :
+      discreteFanCurvature A anchor (xs ++ [u, v] ++ ys) =
+        discreteFanCurvature A anchor (xs ++ [u]) +
+          discreteFanCurvature A u (v :: ys) := by
+    simpa [List.append_assoc] using hold
+  have htail' :
+      discreteFanCurvature A u (ws ++ [v] ++ ys) =
+        discreteFanCurvature A u (ws ++ [v]) +
+          discreteFanCurvature A u (v :: ys) := by
+    simpa [List.append_assoc] using htail
+  rw [hnew', htail', hold']
+  ring
+
 end CRPCRD.Omnidirectional
