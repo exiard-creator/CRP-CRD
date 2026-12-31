@@ -1718,6 +1718,7 @@ theorem finiteCoupledConnectionForcedTrajectory_affine_shift_iff_balance
     simp only [finiteCoupledConnectionForcedTrajectory,
       finiteCoupledConnectionForcedStep,
       finiteCoupledConnectionLinearStep] at hstep
+    simp only [mul_add, Finset.sum_add_distrib] at hstep
     linear_combination hstep
   · intro h n
     exact finiteCoupledConnectionForcedTrajectory_affine_shift_covariant
