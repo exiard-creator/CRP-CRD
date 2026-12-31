@@ -1470,4 +1470,40 @@ theorem pairExchangeFlow_finite_rate_time_schedule_involution_iff_double_phase_i
     rw [hcompose]
     simp [pairExchangeFlow, pairRotation, phase, hcos, hsin]
 
+
+
+/-- A finite heterogeneous rate-time schedule acts as the identity
+on every real pair state if and only if its accumulated phase has
+identity cosine and zero sine. This is a global operator criterion:
+it distinguishes identity action from nontrivial rotations without
+requiring any restriction on individual schedule entries.
+
+**Assumptions:** an arbitrary finite list of real rate-time pairs.
+Rates and durations may be zero, negative, or vary independently. -/
+theorem pairExchangeFlow_finite_rate_time_schedule_identity_iff_phase_identity
+    (schedule : List (ℝ × ℝ)) :
+    (∀ x : RealPair,
+      schedule.foldr
+        (fun p state => pairExchangeFlow p.1 p.2 state) x = x) ↔
+      Real.cos (schedule.map
+        (fun p : ℝ × ℝ => p.1 * p.2)).sum = 1 ∧
+      Real.sin (schedule.map
+        (fun p : ℝ × ℝ => p.1 * p.2)).sum = 0 := by
+  let phase := (schedule.map
+    (fun p : ℝ × ℝ => p.1 * p.2)).sum
+  simp only [pairExchangeFlow_finite_rate_time_schedule]
+  have hpoint :
+      (∀ x : RealPair,
+        pairRotation (Real.cos phase) (Real.sin phase) x = x) ↔
+      Real.cos phase = 1 ∧ Real.sin phase = 0 := by
+    constructor
+    · intro h
+      have hcoeff :=
+        (pairRotation_pointwise_eq_iff_coefficients_eq
+          (Real.cos phase) (Real.sin phase) 1 0).mp h
+      simpa using hcoeff
+    · rintro ⟨hcos, hsin⟩ x
+      simp [pairRotation, hcos, hsin]
+  simpa [phase] using hpoint
+
 end CRPCRD
