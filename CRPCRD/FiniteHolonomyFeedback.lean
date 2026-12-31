@@ -1238,15 +1238,9 @@ theorem finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normal
     apply Finset.prod_congr rfl
     intro b hb
     exact hblock b
-  rw [hfactor]
-  induction blocks using Finset.induction_on with
-  | empty =>
-      simp
-  | @insert b s hb ih =>
-      simp only [Finset.prod_insert hb, Finset.sum_insert hb, ih]
-      rw [← Complex.exp_add]
-      congr 1
-      push_cast
-      ring
+  rw [hfactor, ← Complex.exp_sum]
+  congr 1
+  push_cast
+  rw [Finset.mul_sum]
 
 end CRPCRD.Omnidirectional
