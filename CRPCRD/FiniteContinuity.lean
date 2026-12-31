@@ -1676,5 +1676,27 @@ theorem finiteComplexDensityDerivative_region_constant_shift_invariant_iff_cutFl
       J S).mpr
     rw [htotal_eq, hflux, neg_zero]
 
+/-- The complex outward flux of a union plus that of the intersection
+equals the sum of the two individual complex outward fluxes. This
+modularity law allows arbitrary overlap between the two finite regions.
+
+**Assumptions:** a finite vertex type, an arbitrary complex directed
+edge current satisfying pairwise antisymmetry, and two finite vertex
+regions. No Hermiticity, positivity, or nonvanishing assumption is
+required. -/
+theorem finiteComplexCutFlux_union_intersection
+    {n : ℕ} (J : Fin n → Fin n → ℂ)
+    (hanti : ∀ i j, J j i = -J i j)
+    (S T : Finset (Fin n)) :
+    finiteComplexCutFlux J (S ∪ T) +
+        finiteComplexCutFlux J (S ∩ T) =
+      finiteComplexCutFlux J S + finiteComplexCutFlux J T := by
+  classical
+  rw [← finiteComplexDivergence_sum_eq_cutFlux J hanti (S ∪ T),
+    ← finiteComplexDivergence_sum_eq_cutFlux J hanti (S ∩ T),
+    ← finiteComplexDivergence_sum_eq_cutFlux J hanti S,
+    ← finiteComplexDivergence_sum_eq_cutFlux J hanti T]
+  exact Finset.sum_union_inter
+
 end CRPCRD
 
