@@ -5088,4 +5088,69 @@ theorem finiteDiagonalSchrodingerEvolution_real_time_compose_different_spectra
   push_cast
   ring
 
+
+/-- Exact finite phase-defect balance for a complex weighted cross-pairing
+under two independent real-time diagonal Schrödinger evolutions.
+The change in the total pairing is exactly the sum of the coordinatewise
+relative-phase defects weighted by the initial local coherences. This
+identity allows cancellations between coordinates and does not require
+phase matching on the support.
+
+**Assumptions:** a finite coordinate type, two arbitrary real diagonal
+spectral profiles, two arbitrary real evolution times, arbitrary complex
+coordinate weights, and arbitrary complex initial amplitudes. No
+positivity, supportwise phase matching, or normalization assumption
+is required. -/
+theorem finiteDiagonalSchrodingerEvolution_real_time_cross_pairing_exact_phase_defect_balance
+    {n : ℕ} (tLeft tRight : ℝ)
+    (eigenvalueLeft eigenvalueRight : Fin n → ℝ)
+    (weight f g : Fin n → ℂ) :
+    (∑ i : Fin n, weight i *
+      (star (finiteDiagonalSchrodingerEvolution (tLeft : ℂ)
+          eigenvalueLeft f i) *
+        finiteDiagonalSchrodingerEvolution (tRight : ℂ)
+          eigenvalueRight g i)) -
+      (∑ i : Fin n, weight i * (star (f i) * g i)) =
+    ∑ i : Fin n, weight i *
+      ((Complex.exp
+          (star ((tLeft : ℂ) *
+              (-Complex.I * (eigenvalueLeft i : ℂ))) +
+            (tRight : ℂ) *
+              (-Complex.I * (eigenvalueRight i : ℂ))) - 1) *
+        (star (f i) * g i)) := by
+  have htransport : ∀ i : Fin n,
+      star (finiteDiagonalSchrodingerEvolution (tLeft : ℂ)
+          eigenvalueLeft f i) *
+        finiteDiagonalSchrodingerEvolution (tRight : ℂ)
+          eigenvalueRight g i =
+      Complex.exp
+          (star ((tLeft : ℂ) *
+              (-Complex.I * (eigenvalueLeft i : ℂ))) +
+            (tRight : ℂ) *
+              (-Complex.I * (eigenvalueRight i : ℂ))) *
+        (star (f i) * g i) := by
+    intro i
+    exact finiteDiagonalSchrodingerEvolution_real_time_pointwise_relative_phase_transport
+      tLeft tRight eigenvalueLeft eigenvalueRight f g i
+  rw [show
+      (∑ i : Fin n, weight i *
+        (star (finiteDiagonalSchrodingerEvolution (tLeft : ℂ)
+            eigenvalueLeft f i) *
+          finiteDiagonalSchrodingerEvolution (tRight : ℂ)
+            eigenvalueRight g i)) =
+      ∑ i : Fin n, weight i *
+        (Complex.exp
+            (star ((tLeft : ℂ) *
+                (-Complex.I * (eigenvalueLeft i : ℂ))) +
+              (tRight : ℂ) *
+                (-Complex.I * (eigenvalueRight i : ℂ))) *
+          (star (f i) * g i)) by
+    apply Finset.sum_congr rfl
+    intro i hi
+    rw [htransport i]]
+  rw [← Finset.sum_sub_distrib]
+  apply Finset.sum_congr rfl
+  intro i hi
+  ring
+
 end CRPCRD.Omnidirectional
