@@ -404,6 +404,62 @@ theorem finiteNodalVelocity_constraint_iff_tangential_decomposition
         g h dbdt dcdt hg hindependent)
 
 
+
+/-- The squared velocity splits exactly into its normal and
+tangential contributions. Since the canonical nodal velocity is
+orthogonal to the nodal tangent, the cross term vanishes and the
+tangential coefficient contributes its square times the squared
+tangent length.
+
+**Assumptions:** nonzero, linearly independent real and imaginary
+gradients in the finite three-dimensional Euclidean model, together
+with the two differentiated nodal constraints. -/
+theorem finiteNodalVelocity_normSq_decomposition
+    (g h v : Vec3) (dbdt dcdt : ℝ)
+    (hg : g ≠ 0)
+    (hindependent : ¬ ∃ r : ℝ, h = r • g)
+    (hreal : dot3 g v = -dbdt)
+    (himaginary : dot3 h v = -dcdt) :
+    normSq3 v =
+      normSq3 (finiteNodalNormalVelocity g h dbdt dcdt) +
+        (finiteNodalTangentialCoefficient g h v) ^ 2 *
+          normSq3 (cross3 g h) := by
+  have hdecomp := finiteNodalVelocity_decomposition
+    g h v dbdt dcdt hg hindependent hreal himaginary
+  have hnorm_add (a b : Vec3) :
+      normSq3 (a + b) =
+        normSq3 a + normSq3 b + 2 * dot3 a b := by
+    simp [normSq3, dot3]
+    ring
+  have hnorm_smul (r : ℝ) (a : Vec3) :
+      normSq3 (r • a) = r ^ 2 * normSq3 a := by
+    simp [normSq3, dot3]
+    ring
+  have hdot_smul (a b : Vec3) (r : ℝ) :
+      dot3 a (r • b) = r * dot3 a b := by
+    simp [dot3]
+    ring
+  have horth :
+      dot3 (finiteNodalNormalVelocity g h dbdt dcdt)
+        (cross3 g h) = 0 := by
+    rw [dot3_comm]
+    exact finiteNodalNormalVelocity_orthogonal g h dbdt dcdt
+  calc
+    normSq3 v =
+        normSq3 (finiteNodalNormalVelocity g h dbdt dcdt +
+          finiteNodalTangentialCoefficient g h v • cross3 g h) := by
+            rw [hdecomp]
+    _ = normSq3 (finiteNodalNormalVelocity g h dbdt dcdt) +
+          normSq3 (finiteNodalTangentialCoefficient g h v • cross3 g h) +
+          2 * dot3 (finiteNodalNormalVelocity g h dbdt dcdt)
+            (finiteNodalTangentialCoefficient g h v • cross3 g h) :=
+          hnorm_add _ _
+    _ = normSq3 (finiteNodalNormalVelocity g h dbdt dcdt) +
+          (finiteNodalTangentialCoefficient g h v) ^ 2 *
+            normSq3 (cross3 g h) := by
+          rw [hnorm_smul, hdot_smul, horth]
+          ring
+
 end
 
 end CRPCRD.SpatialClosure
