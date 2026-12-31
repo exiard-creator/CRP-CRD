@@ -855,4 +855,69 @@ theorem finiteCovariantCirculationFrom_perturbation_nondecreasing_all_intervals_
     exact sub_nonneg.mp hdiff
 
 
+/-- Strict decrease of the perturbed finite covariant circulation on
+every nonempty finite interval is equivalent to strict negativity of
+each local phase/connection imbalance. The forward implication tests
+single-edge intervals; the converse sums the strictly negative local
+defects over an arbitrary nonempty finite interval.
+
+**Assumptions:** arbitrary real constants and phase, connection, and
+perturbation profiles on the natural-number path. The interval length
+is required to be positive. No nonzero-mass, sign, periodicity, or
+endpoint-balance assumption is imposed. -/
+theorem finiteCovariantCirculationFrom_strictly_decreasing_all_nonempty_intervals_iff_pointwise_negative
+    (hbar mass : ℝ) (θ A δ B : ℕ → ℝ) :
+    (∀ start length, 0 < length →
+      finiteCovariantCirculationFrom hbar mass
+          (fun i => θ i + δ i)
+          (fun i => A i + B i) start length <
+        finiteCovariantCirculationFrom hbar mass θ A start length) ↔
+      (∀ i,
+        (hbar / mass) * (δ (i + 1) - δ i) - B i < 0) := by
+  constructor
+  · intro hglobal i
+    have hstep := hglobal i 1 (by omega)
+    have hsum :
+        (∑ j ∈ Finset.range 1,
+          ((hbar / mass) *
+            (δ (i + j + 1) - δ (i + j)) - B (i + j))) < 0 := by
+      rw [← finiteCovariantCirculationFrom_perturbation_response_eq_sum_local_defect]
+      exact sub_neg.mpr hstep
+    simpa using hsum
+  · intro hpoint start length hlength
+    have hsumneg :
+        (∑ i ∈ Finset.range length,
+          ((hbar / mass) *
+            (δ (start + i + 1) - δ (start + i)) - B (start + i))) < 0 := by
+      have hpositive :
+          0 < ∑ i ∈ Finset.range length,
+            -((hbar / mass) *
+              (δ (start + i + 1) - δ (start + i)) - B (start + i)) := by
+        apply Finset.sum_pos
+        · intro i hi
+          exact neg_pos.mpr (hpoint (start + i))
+        · exact ⟨0, Finset.mem_range.mpr hlength⟩
+      have hneg :
+          (∑ i ∈ Finset.range length,
+            -((hbar / mass) *
+              (δ (start + i + 1) - δ (start + i)) - B (start + i))) =
+          -(∑ i ∈ Finset.range length,
+            ((hbar / mass) *
+              (δ (start + i + 1) - δ (start + i)) - B (start + i))) := by
+        exact Finset.sum_neg_distrib
+      rw [hneg] at hpositive
+      linarith
+    have hresponse :=
+      finiteCovariantCirculationFrom_perturbation_response_eq_sum_local_defect
+        hbar mass θ A δ B start length
+    have hdiff :
+        finiteCovariantCirculationFrom hbar mass
+            (fun i => θ i + δ i)
+            (fun i => A i + B i) start length -
+          finiteCovariantCirculationFrom hbar mass θ A start length < 0 := by
+      rw [hresponse]
+      exact hsumneg
+    exact sub_neg.mp hdiff
+
+
 end CRPCRD
