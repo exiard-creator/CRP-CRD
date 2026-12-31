@@ -1902,7 +1902,7 @@ theorem finiteWeightedCrossCovariance_mixing_preserves_nonzero_gram_iff
         (d a - (∑ b, α b * d b) / (∑ b, α b))) *
       (∑ a, α a *
         (d a - (∑ b, α b * d b) / (∑ b, α b)) *
-        (c a - (∑ b, α b * c b) / (∑ b, α b)) > 0) :
+        (c a - (∑ b, α b * c b) / (∑ b, α b))) > 0) :
     (let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun x y =>
       ∑ a, α a *
         (x a - (∑ b, α b * x b) / (∑ b, α b)) *
@@ -1917,10 +1917,35 @@ theorem finiteWeightedCrossCovariance_mixing_preserves_nonzero_gram_iff
        (fun a => p * c a + q * d a) > 0) ↔
       p * s - q * r ≠ 0 := by
   classical
-  intro cov
+  let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun x y =>
+    ∑ a, α a *
+      (x a - (∑ b, α b * x b) / (∑ b, α b)) *
+      (y a - (∑ b, α b * y b) / (∑ b, α b))
+  show (cov (fun a => p * c a + q * d a)
+        (fun a => p * c a + q * d a) *
+      cov (fun a => r * c a + s * d a)
+        (fun a => r * c a + s * d a) -
+      cov (fun a => p * c a + q * d a)
+        (fun a => r * c a + s * d a) *
+      cov (fun a => r * c a + s * d a)
+        (fun a => p * c a + q * d a) > 0) ↔
+    p * s - q * r ≠ 0
   have hbase' :
       cov c c * cov d d - cov c d * cov d c > 0 := by
-    simpa [cov] using hbase
+    have hcc : cov c c =
+        ∑ a, α a * (c a - (∑ b, α b * c b) / (∑ b, α b)) ^ 2 := by
+      dsimp [cov]
+      apply Finset.sum_congr rfl
+      intro a ha
+      ring
+    have hdd : cov d d =
+        ∑ a, α a * (d a - (∑ b, α b * d b) / (∑ b, α b)) ^ 2 := by
+      dsimp [cov]
+      apply Finset.sum_congr rfl
+      intro a ha
+      ring
+    rw [hcc, hdd]
+    exact hbase
   have hscale := finiteWeightedCrossCovariance_mixing_determinant_scaling
     c d α p q r s hmass
   rw [hscale]
