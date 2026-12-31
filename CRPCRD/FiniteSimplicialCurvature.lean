@@ -363,6 +363,71 @@ theorem discreteFanCurvature_boundary_subdivision_defect
             simpa [List.append_assoc] 
 
 
+/-- Boundary subdivision defect for a finite fan does not require
+antisymmetry of the edge cochain. Replacing one boundary edge by two
+edges changes the fan curvature by exactly the curvature of the
+inserted triangle, even for a completely arbitrary real edge function.
+
+**Assumptions:** an arbitrary vertex type, an arbitrary real edge
+connection, an anchor, finite prefix and suffix lists, and three
+boundary vertices. No antisymmetry, injectivity, or geometric
+nondegeneracy is required. -/
+theorem discreteFanCurvature_boundary_subdivision_defect_without_antisymmetry
+    {V : Type*} (A : DiscreteConnection V)
+    (anchor : V) (xs : List V) (u w v : V) (ys : List V) :
+    discreteFanCurvature A anchor (xs ++ [u, w, v] ++ ys) =
+      discreteFanCurvature A anchor (xs ++ [u, v] ++ ys) +
+        discreteTriangleCurvature A u w v := by
+  have htriangle :
+      discreteTriangleCurvature A anchor u w +
+          discreteTriangleCurvature A anchor w v =
+        discreteTriangleCurvature A anchor u v +
+          discreteTriangleCurvature A u w v := by
+    simp only [discreteTriangleCurvature]
+    ring
+  have hnew := discreteFanCurvature_concat_split
+    A anchor xs u (w :: v :: ys)
+  have hold := discreteFanCurvature_concat_split
+    A anchor xs u (v :: ys)
+  have hnewTail :
+      discreteFanCurvature A anchor (w :: v :: ys) =
+        discreteTriangleCurvature A anchor w v +
+          discreteFanCurvature A anchor (v :: ys) := by
+    simp [discreteFanCurvature]
+  have hOldTail :
+      discreteFanCurvature A anchor (u :: v :: ys) =
+        discreteTriangleCurvature A anchor u v +
+          discreteFanCurvature A anchor (v :: ys) := by
+    simp [discreteFanCurvature]
+  calc
+    discreteFanCurvature A anchor (xs ++ [u, w, v] ++ ys) =
+        discreteFanCurvature A anchor (xs ++ [u]) +
+          discreteFanCurvature A anchor (u :: w :: v :: ys) := by
+            simpa [List.append_assoc] using hnew
+    _ = discreteFanCurvature A anchor (xs ++ [u]) +
+          (discreteTriangleCurvature A anchor u w +
+            discreteFanCurvature A anchor (w :: v :: ys)) := by
+            simp only [discreteFanCurvature]
+    _ = discreteFanCurvature A anchor (xs ++ [u]) +
+          (discreteTriangleCurvature A anchor u w +
+            (discreteTriangleCurvature A anchor w v +
+              discreteFanCurvature A anchor (v :: ys))) := by
+            rw [hnewTail]
+    _ = discreteFanCurvature A anchor (xs ++ [u]) +
+          (discreteTriangleCurvature A anchor u v +
+            discreteFanCurvature A anchor (v :: ys)) +
+          discreteTriangleCurvature A u w v := by
+            linarith [htriangle]
+    _ = discreteFanCurvature A anchor (xs ++ [u]) +
+          discreteFanCurvature A anchor (u :: v :: ys) +
+          discreteTriangleCurvature A u w v := by
+            rw [← hOldTail]
+    _ = discreteFanCurvature A anchor (xs ++ [u, v] ++ ys) +
+          discreteTriangleCurvature A u w v := by
+            rw [← hold]
+            simpa [List.append_assoc]
+
+
 /-- Finite fan curvature is bilinear in the edge connection:
 a real linear combination of two edge cochains induces the same
 linear combination of their total fan curvatures.
