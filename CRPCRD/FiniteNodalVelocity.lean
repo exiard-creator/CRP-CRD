@@ -1407,9 +1407,10 @@ theorem finiteWeightedCrossCovariance_cauchy_schwarz
 
 
 /-- Equality in the finite positive-weight covariance Cauchy--Schwarz
-inequality occurs exactly when one centered profile vanishes or the
-two centered profiles are linearly dependent. This characterizes
-degeneracy of the two-profile weighted covariance Gram matrix.
+inequality occurs exactly when the two centered profiles are linearly
+dependent. This includes either profile being identically zero and
+characterizes degeneracy of the two-profile weighted covariance Gram
+matrix.
 
 **Assumptions:** a finite index type, two arbitrary real profiles,
 and strictly positive real weights. -/
@@ -1423,15 +1424,17 @@ theorem finiteWeightedCrossCovariance_cauchy_schwarz_eq_iff_dependent
       (c a - (∑ b, α b * c b) / (∑ b, α b)) ^ 2) *
     (∑ a, α a *
       (d a - (∑ b, α b * d b) / (∑ b, α b)) ^ 2) ↔
-    (∀ a, c a - (∑ b, α b * c b) / (∑ b, α b) = 0) ∨
-    ∃ r : ℝ, ∀ a,
+    (∃ r : ℝ, ∀ a,
       c a - (∑ b, α b * c b) / (∑ b, α b) =
-        r * (d a - (∑ b, α b * d b) / (∑ b, α b)) := by
+        r * (d a - (∑ b, α b * d b) / (∑ b, α b))) ∨
+    (∃ r : ℝ, ∀ a,
+      d a - (∑ b, α b * d b) / (∑ b, α b) =
+        r * (c a - (∑ b, α b * c b) / (∑ b, α b)) := by
   classical
-  let x : Fin k → ℝ :=
-    fun a => c a - (∑ b, α b * c b) / (∑ b, α b)
-  let y : Fin k → ℝ :=
-    fun a => d a - (∑ b, α b * d b) / (∑ b, α b)
+  let x : Fin k → ℝ := fun a =>
+    c a - (∑ b, α b * c b) / (∑ b, α b)
+  let y : Fin k → ℝ := fun a =>
+    d a - (∑ b, α b * d b) / (∑ b, α b)
   let A : ℝ := ∑ a, α a * (x a) ^ 2
   let B : ℝ := ∑ a, α a * x a * y a
   let C : ℝ := ∑ a, α a * (y a) ^ 2
@@ -1440,34 +1443,53 @@ theorem finiteWeightedCrossCovariance_cauchy_schwarz_eq_iff_dependent
     apply Finset.sum_nonneg
     intro a ha
     exact mul_nonneg (le_of_lt (hpositive a)) (sq_nonneg (x a))
+  have hC : 0 ≤ C := by
+    dsimp [C]
+    apply Finset.sum_nonneg
+    intro a ha
+    exact mul_nonneg (le_of_lt (hpositive a)) (sq_nonneg (y a))
   constructor
   · intro heq
-    have hdet' : B ^ 2 = A * C := by
+    have hdet : B ^ 2 = A * C := by
       simpa [A, B, C, x, y] using heq
     by_cases hAzero : A = 0
     · left
       have hterms : ∀ a, α a * (x a) ^ 2 = 0 := by
-        have hnonneg : ∀ a ∈ (Finset.univ : Finset (Fin k)),
+        have hn : ∀ a ∈ (Finset.univ : Finset (Fin k)),
             0 ≤ α a * (x a) ^ 2 := by
           intro a ha
-          exact mul_nonneg (le_of_lt (hpositive a)) (sq_nonneg (x a))
-        have hz := (Finset.sum_eq_zero_iff_of_nonneg hnonneg).mp hAzero
-        intro a
-        exact hz a (Finset.mem_univ a)
+          exact mul_nonneg (le_of_lt (hpositive a)) (sq_nonneg _)
+        exact (Finset.sum_eq_zero_iff_of_nonneg hn).mp hAzero
+      refine ⟨0, ?_⟩
       intro a
-      have hsquare : (x a) ^ 2 = 0 := by
+      have hs : (x a) ^ 2 = 0 := by
         rcases mul_eq_zero.mp (hterms a) with hα | hs
         · exact False.elim ((ne_of_gt (hpositive a)) hα)
         · exact hs
-      exact (sq_eq_zero_iff.mp hsquare)
-    · right
-      have hApos : 0 < A := lt_of_le_of_ne hA (Ne.symm hAzero)
-      let t : ℝ := -B / A
-      have hpoly : A + 2 * t * B + t ^ 2 * C = 0 := by
-        dsimp [t]
-        field_simp [ne_of_gt hApos]
-        nlinarith [hdet']
-      have hsumzero : ∑ a, α a * (x a + t * y a) ^ 2 = 0 := by
+      simp [sq_eq_zero_iff.mp hs]
+    · have hApos : 0 < A := lt_of_le_of_ne hA (Ne.symm hAzero)
+      by_cases hCzero : C = 0
+      · right
+        have hterms : ∀ a, α a * (y a) ^ 2 = 0 := by
+          have hn : ∀ a ∈ (Finset.univ : Finset (Fin k)),
+              0 ≤ α a * (y a) ^ 2 := by
+            intro a ha
+            exact mul_nonneg (le_of_lt (hpositive a)) (sq_nonneg _)
+          exact (Finset.sum_eq_zero_iff_of_nonneg hn).mp hCzero
+        refine ⟨0, ?_⟩
+        intro a
+        have hs : (y a) ^ 2 = 0 := by
+          rcases mul_eq_zero.mp (hterms a) with hα | hs
+          · exact False.elim ((ne_of_gt (hpositive a)) hα)
+          · exact hs
+        simp [sq_eq_zero_iff.mp hs]
+      · left
+        have hCpos : 0 < C := lt_of_le_of_ne hC (Ne.symm hCzero)
+        let t : ℝ := -B / C
+        have hpoly : A + 2 * t * B + t ^ 2 * C = 0 := by
+          dsimp [t]
+          field_simp [ne_of_gt hCpos]
+          nlinarith [hdet]
         have hexpand :
             (∑ a, α a * (x a + t * y a) ^ 2) =
               A + 2 * t * B + t ^ 2 * C := by
@@ -1485,38 +1507,25 @@ theorem finiteWeightedCrossCovariance_cauchy_schwarz_eq_iff_dependent
                   t ^ 2 * (∑ a, α a * y a ^ 2) := by
                     simp only [Finset.sum_add_distrib]
                     rw [← Finset.mul_sum, ← Finset.mul_sum]
-        calc
-          (∑ a, α a * (x a + t * y a) ^ 2) =
-              A + 2 * t * B + t ^ 2 * C := hexpand
-          _ = 0 := hpoly
-      have hterms : ∀ a, α a * (x a + t * y a) ^ 2 = 0 := by
-        have hnonneg : ∀ a ∈ (Finset.univ : Finset (Fin k)),
-            0 ≤ α a * (x a + t * y a) ^ 2 := by
-          intro a ha
-          exact mul_nonneg (le_of_lt (hpositive a)) (sq_nonneg _)
-        exact (Finset.sum_eq_zero_iff_of_nonneg hnonneg).mp hsumzero
-      refine ⟨-t, ?_⟩
-      intro a
-      have hsquare : (x a + t * y a) ^ 2 = 0 := by
-        rcases mul_eq_zero.mp (hterms a) with hα | hs
-        · exact False.elim ((ne_of_gt (hpositive a)) hα)
-        · exact hs
-      have hzero : x a + t * y a = 0 :=
-        (sq_eq_zero_iff.mp hsquare)
-      linarith
-  · rintro (hxzero | ⟨r, hr⟩)
-    · change B ^ 2 = A * C
-      have hBzero : B = 0 := by
-        dsimp [B]
-        apply Finset.sum_eq_zero
-        intro a ha
-        simp [x, hxzero a]
-      have hAzero : A = 0 := by
-        dsimp [A]
-        apply Finset.sum_eq_zero
-        intro a ha
-        simp [x, hxzero a]
-      simp [hBzero, hAzero]
+        have hsumzero : ∑ a, α a * (x a + t * y a) ^ 2 = 0 := by
+          calc
+            _ = A + 2 * t * B + t ^ 2 * C := hexpand
+            _ = 0 := hpoly
+        have hterms : ∀ a, α a * (x a + t * y a) ^ 2 = 0 := by
+          have hn : ∀ a ∈ (Finset.univ : Finset (Fin k)),
+              0 ≤ α a * (x a + t * y a) ^ 2 := by
+            intro a ha
+            exact mul_nonneg (le_of_lt (hpositive a)) (sq_nonneg _)
+          exact (Finset.sum_eq_zero_iff_of_nonneg hn).mp hsumzero
+        refine ⟨-t, ?_⟩
+        intro a
+        have hs : (x a + t * y a) ^ 2 = 0 := by
+          rcases mul_eq_zero.mp (hterms a) with hα | hs
+          · exact False.elim ((ne_of_gt (hpositive a)) hα)
+          · exact hs
+        have hz : x a + t * y a = 0 := sq_eq_zero_iff.mp hs
+        linarith
+  · rintro (⟨r, hr⟩ | ⟨r, hr⟩)
     · change B ^ 2 = A * C
       have hAeq : A = r ^ 2 * C := by
         dsimp [A, C]
@@ -1538,6 +1547,28 @@ theorem finiteWeightedCrossCovariance_cauchy_schwarz_eq_iff_dependent
                 intro a ha
                 ring
       rw [hAeq, hBeq]
+      ring
+    · change B ^ 2 = A * C
+      have hBeq : B = r * A := by
+        dsimp [A, B]
+        calc
+          (∑ a, α a * x a * y a) =
+              ∑ a, α a * x a * (r * x a) := by
+                apply Finset.sum_congr rfl
+                intro a ha
+                rw [hr a]
+          _ = r * ∑ a, α a * (x a) ^ 2 := by
+                rw [← Finset.mul_sum]
+                apply Finset.sum_congr rfl
+                intro a ha
+                ring
+      have hCeq : C = r ^ 2 * A := by
+        dsimp [C, A]
+        apply Finset.sum_congr rfl
+        intro a ha
+        rw [hr a]
+        ring
+      rw [hBeq, hCeq]
       ring
 
 end CRPCRD.SpatialClosure
