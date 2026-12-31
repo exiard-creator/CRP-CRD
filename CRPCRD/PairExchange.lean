@@ -1279,4 +1279,36 @@ theorem pairExchangeFlow_finite_rate_time_schedule_displacement_bilinear_decompo
   ring
 
 
+
+/-- Every finite heterogeneous rate-time schedule preserves the
+Euclidean separation between any two initial pair states. This
+establishes that the complete schedule acts as a rigid isometry, not
+merely that it preserves distances from the origin. The result is
+independent of the order, signs, and values of the individual rates
+and durations.
+
+**Assumptions:** an arbitrary finite list of real rate-time pairs and
+two arbitrary real pair states. No nonzero, positivity, or
+normalization condition is imposed. -/
+theorem pairExchangeFlow_finite_rate_time_schedule_pairwise_distance_invariant
+    (schedule : List (ℝ × ℝ)) (x y : RealPair) :
+    pairNormSq
+        (schedule.foldr
+          (fun p state => pairExchangeFlow p.1 p.2 state) x -
+         schedule.foldr
+          (fun p state => pairExchangeFlow p.1 p.2 state) y) =
+      pairNormSq (x - y) := by
+  rw [pairExchangeFlow_finite_rate_time_schedule schedule x,
+    pairExchangeFlow_finite_rate_time_schedule schedule y]
+  let θ := (schedule.map (fun p : ℝ × ℝ => p.1 * p.2)).sum
+  have hlinear :
+      pairRotation (Real.cos θ) (Real.sin θ) x -
+          pairRotation (Real.cos θ) (Real.sin θ) y =
+        pairRotation (Real.cos θ) (Real.sin θ) (x - y) := by
+    ext <;> simp [pairRotation] <;> ring
+  rw [hlinear]
+  exact pairRotation_normSq (Real.cos θ) (Real.sin θ)
+    (Real.cos_sq_add_sin_sq θ) (x - y)
+
+
 end CRPCRD
