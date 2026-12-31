@@ -7612,13 +7612,13 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_vertexwise_energy_bound_eq_
       · exact Or.inr hx
       · left
         by_contra hsat
+        have hgap_nonneg : 0 ≤ c + G.potential i - δ i :=
+          sub_nonneg.mpr (hdiag i)
         have hgap : 0 < c + G.potential i - δ i := by
-          have hle := hdiag i
-          have hne : c + G.potential i - δ i ≠ 0 := by
-            intro hz
-            apply hsat
+          rcases lt_or_eq_of_le hgap_nonneg with hpos | heq
+          · exact hpos
+          · apply hsat
             linarith
-          exact lt_of_le_of_ne (sub_nonneg.mpr hle) (Ne.symm hne)
         have hsquare : (x i) ^ 2 ≠ 0 := pow_ne_zero 2 hx
         have hprod : (c + G.potential i - δ i) * (x i) ^ 2 ≠ 0 :=
           mul_ne_zero (ne_of_gt hgap) hsquare
