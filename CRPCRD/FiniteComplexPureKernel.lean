@@ -1289,4 +1289,51 @@ theorem finiteComplexPureKernelOperator_nonzero_eigenvector_mem_range_line
   exact Submodule.smul_mem _ _ hmem
 
 
+
+/-- A finite rank-one pure-kernel operator has a nonzero eigenvalue
+if and only if its defining feature is nonzero, and that eigenvalue
+must equal the squared norm of the feature.
+
+**Assumptions:** a finite complex feature vector and a nonzero complex
+eigenvalue. The existence side quantifies over a nonzero eigenvector;
+no normalization or coordinatewise nonvanishing assumption is
+imposed. -/
+theorem finiteComplexPureKernelOperator_nonzero_eigenvalue_exists_iff_feature_nonzero
+    {N : ℕ} (ψ : Fin N → ℂ) (lam : ℂ) (hlam : lam ≠ 0) :
+    (∃ f : Fin N → ℂ, f ≠ 0 ∧
+      finiteComplexPureKernelOperator ψ f = lam • f) ↔
+      ψ ≠ 0 ∧
+        lam = ((∑ i, Complex.normSq (ψ i) : ℝ) : ℂ) := by
+  constructor
+  · rintro ⟨f, hf, heigen⟩
+    have hvalue :=
+      finiteComplexPureKernelOperator_nonzero_eigenvalue_eq_normSq_sum
+        ψ f lam hf hlam heigen
+    refine ⟨?_, hvalue⟩
+    intro hψzero
+    subst ψ
+    simp [finiteComplexPureKernelOperator, finiteComplexPureKernel] at heigen
+    exact hf ((smul_eq_zero.mp heigen.symm).resolve_left hlam)
+  · rintro ⟨hψ, hvalue⟩
+    refine ⟨(fun i => star (ψ i)), ?_, ?_⟩
+    · intro hzero
+      apply hψ
+      funext i
+      have hi := congrFun hzero i
+      simpa using congrArg star hi
+    · rw [finiteComplexPureKernelOperator_factorization]
+      have hpair :
+          (∑ j, ψ j * star (ψ j)) =
+            ((∑ j, Complex.normSq (ψ j) : ℝ) : ℂ) := by
+        calc
+          (∑ j, ψ j * star (ψ j)) =
+              ∑ j, (Complex.normSq (ψ j) : ℂ) := by
+                apply Finset.sum_congr rfl
+                intro j hj
+                rw [complexMulStar_eq_normSq]
+          _ = ((∑ j, Complex.normSq (ψ j) : ℝ) : ℂ) := by
+                exact (Complex.ofReal_sum Finset.univ
+                  (fun j : Fin N => Complex.normSq (ψ j))).symm
+      rw [hpair, hvalue]
+
 end CRPCRD.Omnidirectional
