@@ -2956,7 +2956,7 @@ theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_total_variation_interva
   congr 1
   apply Finset.sum_congr rfl
   intro j hj
-  congr 1
-  omega
+  have hidx : m + (k - m + j) = k + j := by omega
+  rw [hidx]
 
 end CRPCRD
