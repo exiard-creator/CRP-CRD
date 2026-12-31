@@ -7314,4 +7314,62 @@ theorem finiteWeightedGraphP123Laplacian_strong_minimum_principle
   linarith
 
 
+/-- Pointwise diagonal saturation criterion for equality in the
+vertex-dependent finite weighted-graph Schrödinger energy bound.
+The diagonal part of the energy defect vanishes exactly when every
+vertex carrying a nonzero solution value saturates its prescribed
+lower envelope; the remaining graph Dirichlet defect must also vanish.
+
+**Assumptions:** a finite undirected weighted graph with symmetric
+nonnegative edge weights, an arbitrary real shift and potential, a
+vertexwise lower-bound function for the shifted diagonal coefficient,
+and a real solution of the coordinatewise inhomogeneous resolvent
+equation. No connectedness or strict positivity of edge weights is
+assumed. -/
+theorem finiteWeightedGraphP123Schrodinger_resolvent_vertexwise_energy_bound_eq_iff_pointwise_diagonal_saturation
+    {n : ℕ} (G : FiniteWeightedGraphP123 n) (c : ℝ)
+    (δ : Fin n → ℝ)
+    (hdiag : ∀ i : Fin n, δ i ≤ c + G.potential i)
+    (f x : Fin n → ℝ)
+    (hsolve : ∀ i,
+      c * x i +
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i) = f i) :
+    (∑ i, δ i * (x i) ^ 2) = ∑ i, f i * x i ↔
+      (∀ i, (c + G.potential i - δ i) * (x i) ^ 2 = 0) ∧
+        (1 / 2 : ℝ) *
+          ∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2 = 0 := by
+  have hbase :=
+    finiteWeightedGraphP123Schrodinger_resolvent_vertexwise_energy_bound_eq_iff_remainders_zero
+      G c δ hdiag f x hsolve
+  have hterm_nonneg : ∀ i,
+      0 ≤ (c + G.potential i - δ i) * (x i) ^ 2 := by
+    intro i
+    exact mul_nonneg (sub_nonneg.mpr (hdiag i)) (sq_nonneg (x i))
+  constructor
+  · intro heq
+    have hremainders := hbase.mp heq
+    constructor
+    · intro i
+      have hle :
+          (c + G.potential i - δ i) * (x i) ^ 2 ≤
+            ∑ j, (c + G.potential j - δ j) * (x j) ^ 2 :=
+        Finset.single_le_sum
+          (fun j hj => hterm_nonneg j) (Finset.mem_univ i)
+      rw [hremainders.1] at hle
+      exact le_antisymm hle (hterm_nonneg i)
+    · exact hremainders.2
+  · rintro ⟨hpointwise, hedge⟩
+    apply hbase.mpr
+    constructor
+    · calc
+        (∑ i, (c + G.potential i - δ i) * (x i) ^ 2) =
+            ∑ i, 0 := by
+              apply Finset.sum_congr rfl
+              intro i hi
+              exact hpointwise i
+        _ = 0 := by simp
+    · exact hedge
+
+
 end CRPCRD
