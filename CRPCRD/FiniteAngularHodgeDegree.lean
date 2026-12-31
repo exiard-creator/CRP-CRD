@@ -221,6 +221,9 @@ theorem indexedHodgeDegree_bounded_involution_bijective
     exact indexedHodgeDegree_double_complement n l.1 l.2 q
 
 
+noncomputable local instance (n : ℕ) : Fintype {d : ℕ // d ≤ n} :=
+  Set.Finite.fintype (Set.finite_le_nat n)
+
 /-- The finite Hodge-degree complement merely reindexes the complete
 bounded degree spectrum: summing any real- or complex-valued observable
 over all admissible input degrees gives the same result when evaluated
