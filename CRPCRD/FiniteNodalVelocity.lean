@@ -1886,12 +1886,12 @@ destroys it. Thus, when the original centered profiles are
 nondegenerate, the mixed pair is nondegenerate exactly when the
 two-dimensional mixing matrix is invertible.
 
-**Assumptions:** a finite index type, two real profiles, strictly
-positive real weights, and a strictly positive original covariance
+**Assumptions:** a finite index type, two real profiles, real weights
+with nonzero total mass, and a strictly positive original covariance
 Gram determinant. -/
 theorem finiteWeightedCrossCovariance_mixing_preserves_nonzero_gram_iff
     {k : ℕ} (c d : Fin k → ℝ) (α : Fin k → ℝ)
-    (p q r s : ℝ) (hpositive : ∀ a, 0 < α a)
+    (p q r s : ℝ) (hmass : (∑ a, α a) ≠ 0)
     (hbase :
       (∑ a, α a *
         (c a - (∑ b, α b * c b) / (∑ b, α b)) ^ 2) *
@@ -1899,7 +1899,10 @@ theorem finiteWeightedCrossCovariance_mixing_preserves_nonzero_gram_iff
         (d a - (∑ b, α b * d b) / (∑ b, α b)) ^ 2) -
       (∑ a, α a *
         (c a - (∑ b, α b * c b) / (∑ b, α b)) *
-        (d a - (∑ b, α b * d b)) / (∑ b, α b)) ^ 2 > 0) :
+        (d a - (∑ b, α b * d b) / (∑ b, α b))) *
+      (∑ a, α a *
+        (d a - (∑ b, α b * d b) / (∑ b, α b)) *
+        (c a - (∑ b, α b * c b) / (∑ b, α b)) > 0) :
     (let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun x y =>
       ∑ a, α a *
         (x a - (∑ b, α b * x b) / (∑ b, α b)) *
@@ -1916,7 +1919,7 @@ theorem finiteWeightedCrossCovariance_mixing_preserves_nonzero_gram_iff
   classical
   intro cov
   have hscale := finiteWeightedCrossCovariance_mixing_determinant_scaling
-    c d α p q r s (ne_of_gt (Finset.sum_pos (fun a ha => hpositive a)))
+    c d α p q r s hmass
   rw [hscale]
   constructor
   · intro h hz
