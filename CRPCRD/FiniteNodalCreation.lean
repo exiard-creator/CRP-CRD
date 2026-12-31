@@ -478,6 +478,7 @@ theorem quadraticNode_branch_jacobian_secant_cross_inner
   have hbp := quadraticNode_positive_branch_secant hs ht hst
   have hbn := quadraticNode_negative_branch_secant hs ht hst
   rw [hjp, hjn, hbp, hbn]
+  field_simp [ne_of_gt (add_pos (Real.sqrt_pos.2 ht) (Real.sqrt_pos.2 hs))]
   ring
 
 end CRPCRD.SpatialClosure
