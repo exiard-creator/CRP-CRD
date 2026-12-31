@@ -7141,4 +7141,56 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_positive_pairing_iff_nonzer
     rw [hf] at hi
     simpa using hi
 
+
+/-- Vertex-dependent coercive energy bound for the finite weighted-graph
+Schrödinger resolvent. Unlike the uniform-baseline estimate, each vertex
+may have its own lower envelope for the shifted on-site coefficient.
+The graph Dirichlet contribution remains nonnegative and supplies the
+remaining part of the source-solution pairing.
+
+**Assumptions:** a finite undirected weighted graph with symmetric
+nonnegative edge weights, an arbitrary real potential and shift, an
+arbitrary real lower-bound function on vertices satisfying the
+pointwise shifted-potential inequalities, and a real solution of the
+coordinatewise inhomogeneous resolvent equation. The lower-bound
+function need not be constant or positive. No connectedness or strict
+positivity of individual edge weights is required. -/
+theorem finiteWeightedGraphP123Schrodinger_resolvent_vertexwise_energy_bound
+    {n : ℕ} (G : FiniteWeightedGraphP123 n) (c : ℝ)
+    (δ : Fin n → ℝ)
+    (hdiag : ∀ i : Fin n, δ i ≤ c + G.potential i)
+    (f x : Fin n → ℝ)
+    (hsolve : ∀ i,
+      c * x i +
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i) = f i) :
+    (∑ i, δ i * (x i) ^ 2) ≤ ∑ i, f i * x i := by
+  have hdecomp :=
+    finiteWeightedGraphP123Schrodinger_resolvent_energy_identity
+      G c x f hsolve
+  have hdiag_bound :
+      (∑ i, δ i * (x i) ^ 2) ≤
+        ∑ i, (c + G.potential i) * (x i) ^ 2 := by
+    exact Finset.sum_le_sum (fun i hi =>
+      mul_le_mul_of_nonneg_right (hdiag i) (sq_nonneg (x i)))
+  have hedge_nonneg :
+      0 ≤ (1 / 2 : ℝ) *
+        ∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2 := by
+    apply mul_nonneg
+    · norm_num
+    · apply Finset.sum_nonneg
+      intro i hi
+      apply Finset.sum_nonneg
+      intro j hj
+      exact mul_nonneg (G.kappa_nonneg i j) (sq_nonneg (x i - x j))
+  calc
+    (∑ i, δ i * (x i) ^ 2) ≤
+        ∑ i, (c + G.potential i) * (x i) ^ 2 := hdiag_bound
+    _ ≤ (∑ i, (c + G.potential i) * (x i) ^ 2) +
+          (1 / 2 : ℝ) *
+            ∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2 :=
+      le_add_of_nonneg_right hedge_nonneg
+    _ = ∑ i, f i * x i := hdecomp.symm
+
+
 end CRPCRD
