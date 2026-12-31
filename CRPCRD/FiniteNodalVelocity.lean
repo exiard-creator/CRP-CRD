@@ -568,4 +568,73 @@ theorem finiteNodalVelocity_difference_inner_product
 
 end
 
+/-- A finite weighted ensemble of velocities satisfying the same two
+differentiated nodal constraints has an exact centered tangential
+variance law. The center is the common normal velocity plus the
+weighted mean of the individual tangential coefficients. Thus all
+ensemble dispersion is carried by the one-dimensional nodal tangent,
+with scale equal to its squared length.
+
+**Assumptions:** a finite ensemble, arbitrary real ensemble weights
+with nonzero total mass, nonzero linearly independent real and
+imaginary gradients, and the same two differentiated nodal constraints
+for every ensemble member. The weights need not be nonnegative. -/
+theorem finiteNodalVelocity_weighted_ensemble_variance_decomposition
+    {k : ℕ} (g h : Vec3) (v : Fin k → Vec3)
+    (α : Fin k → ℝ) (dbdt dcdt : ℝ)
+    (hg : g ≠ 0)
+    (hindependent : ¬ ∃ r : ℝ, h = r • g)
+    (hreal : ∀ a, dot3 g (v a) = -dbdt)
+    (himaginary : ∀ a, dot3 h (v a) = -dcdt)
+    (hmass : (∑ a, α a) ≠ 0) :
+    let normal := finiteNodalNormalVelocity g h dbdt dcdt
+    let tangent := cross3 g h
+    let coefficient := fun a =>
+      finiteNodalTangentialCoefficient g h (v a)
+    let meanCoefficient := (∑ a, α a * coefficient a) / (∑ a, α a)
+    (∑ a, α a *
+      normSq3 (v a - (normal + meanCoefficient • tangent))) =
+      normSq3 tangent *
+        ∑ a, α a * (coefficient a - meanCoefficient) ^ 2 := by
+  classical
+  dsimp
+  let normal := finiteNodalNormalVelocity g h dbdt dcdt
+  let tangent := cross3 g h
+  let coefficient := fun a =>
+    finiteNodalTangentialCoefficient g h (v a)
+  let mass := ∑ a, α a
+  let meanCoefficient := (∑ a, α a * coefficient a) / mass
+  have hdecomp (a : Fin k) :
+      v a = normal + coefficient a • tangent :=
+    finiteNodalVelocity_decomposition g h (v a) dbdt dcdt
+      hg hindependent (hreal a) (himaginary a)
+  have hcenter (a : Fin k) :
+      v a - (normal + meanCoefficient • tangent) =
+        (coefficient a - meanCoefficient) • tangent := by
+    rw [hdecomp a]
+    ext i
+    simp [tangent]
+    ring
+  have hnorm (a : Fin k) :
+      normSq3 (v a - (normal + meanCoefficient • tangent)) =
+        (coefficient a - meanCoefficient) ^ 2 * normSq3 tangent := by
+    rw [hcenter a]
+    simp [normSq3, dot3, Pi.smul_apply]
+    ring
+  calc
+    (∑ a, α a *
+        normSq3 (v a - (normal + meanCoefficient • tangent))) =
+      ∑ a, α a *
+        ((coefficient a - meanCoefficient) ^ 2 * normSq3 tangent) := by
+          apply Finset.sum_congr rfl
+          intro a ha
+          rw [hnorm a]
+    _ = normSq3 tangent *
+        ∑ a, α a * (coefficient a - meanCoefficient) ^ 2 := by
+          rw [Finset.mul_sum]
+          apply Finset.sum_congr rfl
+          intro a ha
+          ring
+
+
 end CRPCRD.SpatialClosure
