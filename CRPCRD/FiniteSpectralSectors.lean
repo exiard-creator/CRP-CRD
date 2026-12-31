@@ -4528,4 +4528,83 @@ theorem finiteDiagonalSchrodingerEvolution_real_time_preserves_cross_spectral_co
       tLeft eigenvalueLeft f g i)
 
 
+
+/-- Two implicit-midpoint trajectories driven by the same coupling
+preserve their diagonal weighted bilinear pairing whenever the
+coupling is skew-adjoint in that weighted pairing. This is stronger
+than separate conservation of their weighted quadratic energies:
+it preserves the cross-correlation between distinct solutions.
+
+**Assumptions:** a finite coordinate type, arbitrary real coordinate
+weights, two state transitions satisfying the same implicit-midpoint
+coupling equation, and weighted skew-symmetry
+w_i V_ij = -w_j V_ji. No positivity or nondegeneracy of the weights,
+or restriction on the step size, is required. -/
+theorem finiteModeCoupling_implicitMidpoint_weightedPairing_eq
+    {n : ℕ} (w : Fin n → ℝ)
+    (x xNext y yNext : Fin n → ℝ)
+    (V : Fin n → Fin n → ℝ) (τ : ℝ)
+    (hweightedSkew : ∀ i j, w i * V i j = -(w j * V j i))
+    (hstepX : ∀ i,
+      xNext i - x i =
+        τ * finiteModeCoupling V (fun j => (xNext j + x j) / 2) i)
+    (hstepY : ∀ i,
+      yNext i - y i =
+        τ * finiteModeCoupling V (fun j => (yNext j + y j) / 2) i) :
+    (∑ i : Fin n, w i * xNext i * yNext i) =
+      ∑ i : Fin n, w i * x i * y i := by
+  have hstepSum : ∀ i,
+      (xNext i + yNext i) - (x i + y i) =
+        τ * finiteModeCoupling V
+          (fun j => ((xNext j + yNext j) + (x j + y j)) / 2) i := by
+    intro i
+    rw [hstepX i, hstepY i]
+    congr 1
+    unfold finiteModeCoupling
+    rw [Finset.mul_sum]
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro j hj
+    ring
+  have hsum :=
+    finiteModeCoupling_implicitMidpoint_weightedEnergy_eq
+      w (fun i => x i + y i) (fun i => xNext i + yNext i)
+      V τ hweightedSkew hstepSum
+  have hx :=
+    finiteModeCoupling_implicitMidpoint_weightedEnergy_eq
+      w x xNext V τ hweightedSkew hstepX
+  have hy :=
+    finiteModeCoupling_implicitMidpoint_weightedEnergy_eq
+      w y yNext V τ hweightedSkew hstepY
+  have hpolar :
+      (∑ i : Fin n, w i * (xNext i + yNext i) ^ 2) -
+        (∑ i : Fin n, w i * xNext i ^ 2) -
+        (∑ i : Fin n, w i * yNext i ^ 2) =
+      (∑ i : Fin n, w i * (x i + y i) ^ 2) -
+        (∑ i : Fin n, w i * x i ^ 2) -
+        (∑ i : Fin n, w i * y i ^ 2) := by
+    rw [hsum, hx, hy]
+  have hcross :
+      2 * (∑ i : Fin n, w i * xNext i * yNext i) =
+        2 * (∑ i : Fin n, w i * x i * y i) := by
+    calc
+      2 * (∑ i : Fin n, w i * xNext i * yNext i) =
+          (∑ i : Fin n, w i * (xNext i + yNext i) ^ 2) -
+            (∑ i : Fin n, w i * xNext i ^ 2) -
+            (∑ i : Fin n, w i * yNext i ^ 2) := by
+              rw [← Finset.sum_sub_distrib]
+              apply Finset.sum_congr rfl
+              intro i hi
+              ring
+      _ = (∑ i : Fin n, w i * (x i + y i) ^ 2) -
+            (∑ i : Fin n, w i * x i ^ 2) -
+            (∑ i : Fin n, w i * y i ^ 2) := hpolar
+      _ = 2 * (∑ i : Fin n, w i * x i * y i) := by
+              rw [← Finset.sum_sub_distrib]
+              apply Finset.sum_congr rfl
+              intro i hi
+              ring
+  linarith
+
+
 end CRPCRD.Omnidirectional
