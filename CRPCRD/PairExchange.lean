@@ -173,6 +173,35 @@ theorem pairRotation_normSq_iff_unit_determinant
   · intro h x
     exact pairRotation_normSq c s h x
 
+/-- A planar pair rotation preserves the Euclidean inner product
+of every ordered pair of vectors if and only if its determinant
+factor is one. This characterizes orthogonality through the full
+bilinear pairing, rather than only through diagonal norm values.
+
+**Assumptions:** arbitrary real rotation coefficients and all pairs
+of vectors in the finite real pair plane; no normalization is assumed. -/
+theorem pairRotation_innerProduct_iff_unit_determinant
+    (c s : ℝ) :
+    (∀ x y : RealPair,
+      (pairRotation c s x).1 * (pairRotation c s y).1 +
+          (pairRotation c s x).2 * (pairRotation c s y).2 =
+        x.1 * y.1 + x.2 * y.2) ↔
+      c ^ 2 + s ^ 2 = 1 := by
+  constructor
+  · intro h
+    have hdiag := h (1, 0) (1, 0)
+    simp [pairRotation] at hdiag
+    exact hdiag
+  · intro h x y
+    have hscale :
+        (pairRotation c s x).1 * (pairRotation c s y).1 +
+            (pairRotation c s x).2 * (pairRotation c s y).2 =
+          (c ^ 2 + s ^ 2) * (x.1 * y.1 + x.2 * y.2) := by
+      simp [pairRotation]
+      ring
+    rw [hscale, h]
+    ring
+
 /-- Composition law for two real planar rotations. -/
 theorem pairRotation_compose
     (c₁ s₁ c₂ s₂ : ℝ) (x : RealPair) :
