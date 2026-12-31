@@ -2016,86 +2016,7 @@ No sign, positivity, spectral-gap, or small-step assumption is
 imposed on the parameters.
 -/
 
-/-- Each physical contribution in the fully varying finite
-curvature-energy budget is separately additive across an arbitrary
-intermediate time: damping, source injection, and the quadratic
-Euler correction obey three independent interval composition laws.
-This is stronger than additivity of their combined energy change,
-since it identifies the contribution of each mechanism on each
-subinterval without cancellation between mechanisms.
 
-**Assumptions:** real inner-product spaces with the specified
-curvature/codifferential adjunction, an explicit-Euler trajectory,
-arbitrary time-dependent real step sizes, damping parameters, and
-source couplings, and ordered endpoints m ≤ k ≤ n. No sign,
-positivity, spectral-gap, or small-step assumption is imposed. -/
-theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_separated_ledgers_additive
-    {A F : Type*}
-    [NormedAddCommGroup A] [InnerProductSpace ℝ A]
-    [NormedAddCommGroup F] [InnerProductSpace ℝ F]
-    (D : FiniteCurvatureAdjunction A F)
-    (m k n : ℕ) (τ η coupling : ℕ → ℝ)
-    (curvature : ℕ → F) (source : ℕ → A)
-    (hupdate : ∀ j,
-      curvature (j + 1) =
-        curvature j + τ j •
-          D.d (finiteConnectionVelocity D (η j) (coupling j)
-            (curvature j) (source j)))
-    (hmk : m ≤ k) (hkn : k ≤ n) :
-    ((∑ j in Finset.range (n - m),
-        (-2 * τ (m + j) * η (m + j)) *
-          ‖D.codifferential (curvature (m + j))‖ ^ 2) =
-      (∑ j in Finset.range (k - m),
-        (-2 * τ (m + j) * η (m + j)) *
-          ‖D.codifferential (curvature (m + j))‖ ^ 2) +
-      (∑ j in Finset.range (n - k),
-        (-2 * τ (k + j) * η (k + j)) *
-          ‖D.codifferential (curvature (k + j))‖ ^ 2)) ∧
-    ((∑ j in Finset.range (n - m),
-        (2 * τ (m + j) * coupling (m + j)) *
-          (inner (D.codifferential (curvature (m + j)))
-            (source (m + j)) : ℝ)) =
-      (∑ j in Finset.range (k - m),
-        (2 * τ (m + j) * coupling (m + j)) *
-          (inner (D.codifferential (curvature (m + j)))
-            (source (m + j)) : ℝ)) +
-      (∑ j in Finset.range (n - k),
-        (2 * τ (k + j) * coupling (k + j)) *
-          (inner (D.codifferential (curvature (k + j)))
-            (source (k + j)) : ℝ))) ∧
-    ((∑ j in Finset.range (n - m),
-        (τ (m + j)) ^ 2 *
-          ‖D.d (finiteConnectionVelocity D (η (m + j)) (coupling (m + j))
-            (curvature (m + j)) (source (m + j)))‖ ^ 2) =
-      (∑ j in Finset.range (k - m),
-        (τ (m + j)) ^ 2 *
-          ‖D.d (finiteConnectionVelocity D (η (m + j)) (coupling (m + j))
-            (curvature (m + j)) (source (m + j)))‖ ^ 2) +
-      (∑ j in Finset.range (n - k),
-        (τ (k + j)) ^ 2 *
-          ‖D.d (finiteConnectionVelocity D (η (k + j)) (coupling (k + j))
-            (curvature (k + j)) (source (k + j)))‖ ^ 2)) := by
-  have hsplit (f : ℕ → ℝ) :
-      (∑ j in Finset.range (n - m), f (m + j)) =
-        (∑ j in Finset.range (k - m), f (m + j)) +
-          (∑ j in Finset.range (n - k), f (k + j)) := by
-    have hlen : n - m = (k - m) + (n - k) := by omega
-    rw [hlen, Finset.sum_range_add]
-    congr 1
-    apply Finset.sum_congr rfl
-    intro j hj
-    congr 1
-    omega
-  refine ⟨?_, ?_, ?_⟩
-  · exact hsplit (fun j =>
-      (-2 * τ j * η j) * ‖D.codifferential (curvature j)‖ ^ 2)
-  · exact hsplit (fun j =>
-      (2 * τ j * coupling j) *
-        (inner (D.codifferential (curvature j)) (source j) : ℝ))
-  · exact hsplit (fun j =>
-      (τ j) ^ 2 *
-        ‖D.d (finiteConnectionVelocity D (η j) (coupling j)
-          (curvature j) (source j))‖ ^ 2)
 
 theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_window_nondecreasing_iff_each_step_balance_nonnegative
     {A F : Type*}
@@ -2743,5 +2664,86 @@ theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_window_strict_maximum_i
       rw [hbalance]
       linarith
 
+
+/-- Each physical contribution in the fully varying finite
+curvature-energy budget is separately additive across an arbitrary
+intermediate time: damping, source injection, and the quadratic
+Euler correction obey three independent interval composition laws.
+This is stronger than additivity of their combined energy change,
+since it identifies the contribution of each mechanism on each
+subinterval without cancellation between mechanisms.
+
+**Assumptions:** real inner-product spaces with the specified
+curvature/codifferential adjunction, an explicit-Euler trajectory,
+arbitrary time-dependent real step sizes, damping parameters, and
+source couplings, and ordered endpoints m ≤ k ≤ n. No sign,
+positivity, spectral-gap, or small-step assumption is imposed. -/
+theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_separated_ledgers_additive
+    {A F : Type*}
+    [NormedAddCommGroup A] [InnerProductSpace ℝ A]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    (D : FiniteCurvatureAdjunction A F)
+    (m k n : ℕ) (τ η coupling : ℕ → ℝ)
+    (curvature : ℕ → F) (source : ℕ → A)
+    (hupdate : ∀ j,
+      curvature (j + 1) =
+        curvature j + τ j •
+          D.d (finiteConnectionVelocity D (η j) (coupling j)
+            (curvature j) (source j)))
+    (hmk : m ≤ k) (hkn : k ≤ n) :
+    ((∑ j in Finset.range (n - m),
+        (-2 * τ (m + j) * η (m + j)) *
+          ‖D.codifferential (curvature (m + j))‖ ^ 2) =
+      (∑ j in Finset.range (k - m),
+        (-2 * τ (m + j) * η (m + j)) *
+          ‖D.codifferential (curvature (m + j))‖ ^ 2) +
+      (∑ j in Finset.range (n - k),
+        (-2 * τ (k + j) * η (k + j)) *
+          ‖D.codifferential (curvature (k + j))‖ ^ 2)) ∧
+    ((∑ j in Finset.range (n - m),
+        (2 * τ (m + j) * coupling (m + j)) *
+          (inner (D.codifferential (curvature (m + j)))
+            (source (m + j)) : ℝ)) =
+      (∑ j in Finset.range (k - m),
+        (2 * τ (m + j) * coupling (m + j)) *
+          (inner (D.codifferential (curvature (m + j)))
+            (source (m + j)) : ℝ)) +
+      (∑ j in Finset.range (n - k),
+        (2 * τ (k + j) * coupling (k + j)) *
+          (inner (D.codifferential (curvature (k + j)))
+            (source (k + j)) : ℝ))) ∧
+    ((∑ j in Finset.range (n - m),
+        (τ (m + j)) ^ 2 *
+          ‖D.d (finiteConnectionVelocity D (η (m + j)) (coupling (m + j))
+            (curvature (m + j)) (source (m + j)))‖ ^ 2) =
+      (∑ j in Finset.range (k - m),
+        (τ (m + j)) ^ 2 *
+          ‖D.d (finiteConnectionVelocity D (η (m + j)) (coupling (m + j))
+            (curvature (m + j)) (source (m + j)))‖ ^ 2) +
+      (∑ j in Finset.range (n - k),
+        (τ (k + j)) ^ 2 *
+          ‖D.d (finiteConnectionVelocity D (η (k + j)) (coupling (k + j))
+            (curvature (k + j)) (source (k + j)))‖ ^ 2)) := by
+  have hsplit (f : ℕ → ℝ) :
+      (∑ j in Finset.range (n - m), f (m + j)) =
+        (∑ j in Finset.range (k - m), f (m + j)) +
+          (∑ j in Finset.range (n - k), f (k + j)) := by
+    have hlen : n - m = (k - m) + (n - k) := by omega
+    rw [hlen, Finset.sum_range_add]
+    congr 1
+    apply Finset.sum_congr rfl
+    intro j hj
+    congr 1
+    omega
+  refine ⟨?_, ?_, ?_⟩
+  · exact hsplit (fun j =>
+      (-2 * τ j * η j) * ‖D.codifferential (curvature j)‖ ^ 2)
+  · exact hsplit (fun j =>
+      (2 * τ j * coupling j) *
+        (inner (D.codifferential (curvature j)) (source j) : ℝ))
+  · exact hsplit (fun j =>
+      (τ j) ^ 2 *
+        ‖D.d (finiteConnectionVelocity D (η j) (coupling j)
+          (curvature j) (source j))‖ ^ 2)
 
 end CRPCRD
