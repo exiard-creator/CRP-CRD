@@ -559,6 +559,37 @@ theorem finiteDensityDerivative_region_constant_shift_invariant_iff_cutFlux_zero
             rw [finiteDensityDerivative_sum_eq_neg_cutFlux J hanti S, hflux]
             ring
 
+
+/-- For an arbitrary finite directed current, invariance of every
+regional weighted density-rate pairing under adding a constant to the
+test function is equivalent to vanishing of the total density rate
+inside that region. Unlike the boundary-flux criterion above, this
+statement does not assume antisymmetry; it isolates exactly the
+algebraic condition needed for constant-mode cancellation.
+
+**Assumptions:** a finite vertex type, an arbitrary real directed edge
+current, and a finite vertex region. The test function and real
+constant are universally quantified. No antisymmetry, sign, or
+nonvanishing condition is imposed. -/
+theorem finiteDensityDerivative_region_constant_shift_invariant_iff_zero_total
+    {n : ℕ} (J : Fin n → Fin n → ℝ) (S : Finset (Fin n)) :
+    (∀ (φ : Fin n → ℝ) (c : ℝ),
+      (∑ i ∈ S, (φ i + c) * finiteDensityDerivative J i) =
+        ∑ i ∈ S, φ i * finiteDensityDerivative J i) ↔
+      (∑ i ∈ S, finiteDensityDerivative J i) = 0 := by
+  constructor
+  · intro hinvariant
+    have h := hinvariant (fun _ => 0) 1
+    simpa using h
+  · intro htotal φ c
+    calc
+      (∑ i ∈ S, (φ i + c) * finiteDensityDerivative J i) =
+          (∑ i ∈ S, φ i * finiteDensityDerivative J i) +
+            c * (∑ i ∈ S, finiteDensityDerivative J i) := by
+              simp [add_mul, Finset.sum_add_distrib, Finset.mul_sum]
+      _ = ∑ i ∈ S, φ i * finiteDensityDerivative J i := by
+            simp [htotal]
+
 end CRPCRD
 
 
