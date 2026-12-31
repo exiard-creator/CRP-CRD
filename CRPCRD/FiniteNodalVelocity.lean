@@ -2017,4 +2017,84 @@ theorem finiteWeightedCrossCovariance_affine_mixing_determinant_scaling
         (cov c c * cov d d - cov c d * cov d c)
   rw [hxx, hyy, hxy, hyx, hmix']
 
+
+/-- Strict nondegeneracy criterion for an arbitrary affine mixing of
+two finite weighted profiles. Under a strictly positive original
+covariance Gram determinant, the independently translated mixed
+profiles have positive Gram determinant exactly when the linear
+mixing matrix is invertible. The translation offsets do not affect
+this criterion.
+
+**Assumptions:** a finite index type, two real profiles, real weights
+with nonzero total mass, four real mixing coefficients, two real
+translation offsets, and a strictly positive original covariance
+Gram determinant. No positivity assumption on the individual weights
+is required. -/
+theorem finiteWeightedCrossCovariance_affine_mixing_preserves_nonzero_gram_iff
+    {k : ℕ} (c d : Fin k → ℝ) (α : Fin k → ℝ)
+    (p q r s u v : ℝ) (hmass : (∑ a, α a) ≠ 0)
+    (hbase :
+      (∑ a, α a *
+        (c a - (∑ b, α b * c b) / (∑ b, α b)) ^ 2) *
+      (∑ a, α a *
+        (d a - (∑ b, α b * d b) / (∑ b, α b)) ^ 2) -
+      (∑ a, α a *
+        (c a - (∑ b, α b * c b) / (∑ b, α b)) *
+        (d a - (∑ b, α b * d b) / (∑ b, α b))) *
+      (∑ a, α a *
+        (d a - (∑ b, α b * d b) / (∑ b, α b)) *
+        (c a - (∑ b, α b * c b) / (∑ b, α b))) > 0) :
+    (let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun x y =>
+      ∑ a, α a *
+        (x a - (∑ b, α b * x b) / (∑ b, α b)) *
+        (y a - (∑ b, α b * y b) / (∑ b, α b))
+     cov (fun a => p * c a + q * d a + u)
+       (fun a => p * c a + q * d a + u) *
+       cov (fun a => r * c a + s * d a + v)
+       (fun a => r * c a + s * d a + v) -
+       cov (fun a => p * c a + q * d a + u)
+       (fun a => r * c a + s * d a + v) *
+       cov (fun a => r * c a + s * d a + v)
+       (fun a => p * c a + q * d a + u) > 0) ↔
+      p * s - q * r ≠ 0 := by
+  classical
+  let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun x y =>
+    ∑ a, α a *
+      (x a - (∑ b, α b * x b) / (∑ b, α b)) *
+      (y a - (∑ b, α b * y b) / (∑ b, α b))
+  have hbase' :
+      cov c c * cov d d - cov c d * cov d c > 0 := by
+    have hcc : cov c c =
+        ∑ a, α a * (c a - (∑ b, α b * c b) / (∑ b, α b)) ^ 2 := by
+      dsimp [cov]
+      apply Finset.sum_congr rfl
+      intro a ha
+      ring
+    have hdd : cov d d =
+        ∑ a, α a * (d a - (∑ b, α b * d b) / (∑ b, α b)) ^ 2 := by
+      dsimp [cov]
+      apply Finset.sum_congr rfl
+      intro a ha
+      ring
+    rw [hcc, hdd]
+    exact hbase
+  have hscale :=
+    finiteWeightedCrossCovariance_affine_mixing_determinant_scaling
+      c d α p q r s u v hmass
+  change cov (fun a => p * c a + q * d a + u)
+      (fun a => p * c a + q * d a + u) *
+      cov (fun a => r * c a + s * d a + v)
+        (fun a => r * c a + s * d a + v) -
+      cov (fun a => p * c a + q * d a + u)
+        (fun a => r * c a + s * d a + v) *
+      cov (fun a => r * c a + s * d a + v)
+        (fun a => p * c a + q * d a + u) > 0 ↔
+      p * s - q * r ≠ 0
+  rw [hscale]
+  constructor
+  · intro h hz
+    simp [hz] at h
+  · intro hdet
+    exact mul_pos (sq_pos_of_ne_zero hdet) hbase'
+
 end CRPCRD.SpatialClosure
