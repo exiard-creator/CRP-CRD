@@ -27,6 +27,12 @@ def finiteComplexKernelQuadratic {N : ℕ}
     (K : Fin N → Fin N → ℂ) (c : Fin N → ℂ) : ℂ :=
   ∑ i, ∑ j, star (c i) * K i j * c j
 
+/-- The sesquilinear pairing associated with a finite complex kernel,
+with conjugate-linearity in the first coefficient vector. -/
+def finiteComplexKernelSesquilinear {N : ℕ}
+    (K : Fin N → Fin N → ℂ) (c d : Fin N → ℂ) : ℂ :=
+  ∑ i, ∑ j, star (c i) * K i j * d j
+
 /-- A finite Hermitian positive kernel, using the sesquilinear convention. -/
 structure FiniteComplexPositiveKernel (N : ℕ) where
   kernel : Fin N → Fin N → ℂ
@@ -637,6 +643,36 @@ theorem finiteWeightedSamplePositiveKernelChain_kernel_eq_product_sample
                  mul_nonneg (w.nonneg x) (hprod_nonneg ws x) } :
               FiniteNonnegativeWeights N) i j
       rw [finiteWeightedSampleKernel_compose]
+
+/-- The sesquilinear pairing of a finitely sampled kernel is the
+original pairing with the cumulative square-root sampling factors
+inserted independently at its two endpoints. This extends the
+quadratic-form sampling identity to two distinct coefficient vectors
+and therefore retains mixed interference terms.
+
+**Assumptions:** a finite Hermitian positive-semidefinite kernel,
+a finite list of coordinatewise nonnegative sampling profiles, and
+two arbitrary complex coefficient vectors. Empty lists and zero
+weights are allowed. -/
+theorem finiteWeightedSampleKernelChain_sesquilinear_eq_cumulative_profile
+    {N : ℕ} (K : FiniteComplexPositiveKernel N)
+    (weights : List (FiniteNonnegativeWeights N))
+    (c d : Fin N → ℂ) :
+    finiteComplexKernelSesquilinear
+        (finiteWeightedSamplePositiveKernelChain K weights).kernel c d =
+      ∑ i, ∑ j,
+        star (c i) *
+          (Real.sqrt ((weights.map (fun w => w.value i)).prod) : ℂ) *
+          K.kernel i j *
+          (Real.sqrt ((weights.map (fun w => w.value j)).prod) : ℂ) *
+          d j := by
+  rw [finiteWeightedSamplePositiveKernelChain_kernel_eq_product_sample]
+  unfold finiteComplexKernelSesquilinear finiteWeightedSampleKernel
+  apply Finset.sum_congr rfl
+  intro i hi
+  apply Finset.sum_congr rfl
+  intro j hj
+  ring
 
 /--
 An entry of a finitely sampled positive kernel survives exactly when
