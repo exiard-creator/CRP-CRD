@@ -1163,4 +1163,68 @@ theorem finiteComplexRelationalDirichlet_affine_mixture_identity
     Finset.mul_sum]
   simp_rw [← Finset.mul_sum]
   ring
+
+
+/-- Strict convexity of the finite complex relational Dirichlet
+energy along an interior affine mixture is characterized exactly by
+a positively weighted edge on which the profile difference changes.
+This permits arbitrary sparse directed support; symmetry and
+connectivity are not required.
+
+**Assumptions:** a finite complex amplitude space, positive real
+coupling, nonnegative directed edge weights, two complex profiles,
+and a mixing coefficient strictly between zero and one. -/
+theorem finiteComplexRelationalDirichlet_affine_mixture_strict_iff_positive_edge_difference
+    {n : ℕ} (γ : ℝ) (W : Fin n → Fin n → ℝ)
+    (ψ φ : Fin n → ℂ) (t : ℝ)
+    (hγ : 0 < γ) (hW : ∀ i j, 0 ≤ W i j)
+    (ht₀ : 0 < t) (ht₁ : t < 1) :
+    finiteComplexRelationalDirichlet γ W
+        (fun i => (t : ℂ) * ψ i + ((1 - t : ℝ) : ℂ) * φ i) <
+      t * finiteComplexRelationalDirichlet γ W ψ +
+        (1 - t) * finiteComplexRelationalDirichlet γ W φ ↔
+      ∃ i j, 0 < W i j ∧
+        ψ i - φ i ≠ ψ j - φ j := by
+  have hdiff_nonneg :=
+    finiteComplexRelationalDirichlet_nonneg γ W
+      (fun i => ψ i - φ i) (le_of_lt hγ) hW
+  have htpos : 0 < t * (1 - t) :=
+    mul_pos ht₀ (by linarith)
+  have hidentity :=
+    finiteComplexRelationalDirichlet_affine_mixture_identity
+      γ W ψ φ t
+  constructor
+  · intro hstrict
+    have hdiff_ne :
+        finiteComplexRelationalDirichlet γ W
+          (fun i => ψ i - φ i) ≠ 0 := by
+      intro hzero
+      rw [hzero] at hidentity
+      linarith
+    by_contra hnone
+    push_neg at hnone
+    have hedge : ∀ i j, 0 < W i j →
+        ψ i - φ i = ψ j - φ j := by
+      intro i j hij
+      by_contra hneq
+      exact hnone i j ⟨hij, hneq⟩
+    have hzero :=
+      (finiteComplexRelationalDirichlet_eq_zero_iff_positive_edge_agreement
+        γ W (fun i => ψ i - φ i) hγ hW).2 hedge
+    exact hdiff_ne hzero
+  · rintro ⟨i, j, hwij, hneq⟩
+    have hdiff_ne :
+        finiteComplexRelationalDirichlet γ W
+          (fun k => ψ k - φ k) ≠ 0 := by
+      intro hzero
+      have hagree :=
+        (finiteComplexRelationalDirichlet_eq_zero_iff_positive_edge_agreement
+          γ W (fun k => ψ k - φ k) hγ hW).mp hzero
+      exact hneq (hagree i j hwij)
+    have hdiff_pos :
+        0 < finiteComplexRelationalDirichlet γ W
+          (fun k => ψ k - φ k) :=
+      lt_of_le_of_ne hdiff_nonneg (Ne.symm hdiff_ne)
+    nlinarith
+
 end CRPCRD.Omnidirectional
