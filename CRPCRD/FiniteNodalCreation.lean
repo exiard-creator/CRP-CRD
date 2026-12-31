@@ -378,4 +378,54 @@ theorem quadraticNode_abs_jacobian_product_eq_separation_sq
   rw [hpos, hneg, quadraticNode_branch_separation]
   nlinarith [Real.sq_sqrt (le_of_lt ht)]
 
+
+/-- The signed transverse Jacobians on the two regular nodal branches
+have an exact paired finite-secant response. Their changes per unit
+control-parameter change are opposite, with magnitude twice the
+reciprocal sum of the endpoint square-root scales; the squared norm
+of the two-component response is therefore eight times the inverse
+square of that scale sum.
+
+**Assumptions:** two distinct positive control parameters in the
+finite quadratic-node normal form. -/
+theorem quadraticNode_pair_jacobian_secant_response_normSq
+    {s t : ℝ} (hs : 0 < s) (ht : 0 < t) (hst : s ≠ t) :
+    ((quadraticNodeJacobian (Real.sqrt t) -
+        quadraticNodeJacobian (Real.sqrt s)) / (t - s) =
+      2 / (Real.sqrt t + Real.sqrt s)) ∧
+    ((quadraticNodeJacobian (-Real.sqrt t) -
+        quadraticNodeJacobian (-Real.sqrt s)) / (t - s) =
+      -(2 / (Real.sqrt t + Real.sqrt s))) ∧
+    (((quadraticNodeJacobian (Real.sqrt t) -
+        quadraticNodeJacobian (Real.sqrt s)) / (t - s)) ^ 2 +
+      ((quadraticNodeJacobian (-Real.sqrt t) -
+        quadraticNodeJacobian (-Real.sqrt s)) / (t - s)) ^ 2 =
+      8 / (Real.sqrt t + Real.sqrt s) ^ 2) := by
+  have hpos :
+      (quadraticNodeJacobian (Real.sqrt t) -
+        quadraticNodeJacobian (Real.sqrt s)) / (t - s) =
+          2 / (Real.sqrt t + Real.sqrt s) := by
+    change (2 * Real.sqrt t - 2 * Real.sqrt s) / (t - s) =
+      2 / (Real.sqrt t + Real.sqrt s)
+    calc
+      (2 * Real.sqrt t - 2 * Real.sqrt s) / (t - s) =
+          2 * ((Real.sqrt t - Real.sqrt s) / (t - s)) := by ring
+      _ = 2 / (Real.sqrt t + Real.sqrt s) := by
+        rw [quadraticNode_positive_branch_secant hs ht hst]
+  have hneg :
+      (quadraticNodeJacobian (-Real.sqrt t) -
+        quadraticNodeJacobian (-Real.sqrt s)) / (t - s) =
+          -(2 / (Real.sqrt t + Real.sqrt s)) := by
+    change (2 * (-Real.sqrt t) - 2 * (-Real.sqrt s)) / (t - s) =
+      -(2 / (Real.sqrt t + Real.sqrt s))
+    calc
+      (2 * (-Real.sqrt t) - 2 * (-Real.sqrt s)) / (t - s) =
+          -2 * ((Real.sqrt t - Real.sqrt s) / (t - s)) := by ring
+      _ = -(2 / (Real.sqrt t + Real.sqrt s)) := by
+        rw [quadraticNode_positive_branch_secant hs ht hst]
+        ring
+  refine ⟨hpos, hneg, ?_⟩
+  rw [hpos, hneg]
+  ring
+
 end CRPCRD.SpatialClosure
