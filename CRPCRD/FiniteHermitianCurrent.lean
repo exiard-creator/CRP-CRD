@@ -917,6 +917,44 @@ theorem finiteHermitianCurrent_cutFlux_commonScalar_scale
   simp only [← Finset.mul_sum]
 
 
+/-- A simultaneous local phase transformation and common amplitude
+rescaling act independently on the finite control-volume flux: the
+vertexwise phases cancel exactly, while the common scalar contributes
+its squared modulus. This is a combined covariance law for arbitrary
+finite regions.
+
+**Assumptions:** a finite vertex type, an arbitrary complex coupling
+matrix and amplitude, a vertexwise unit-modulus complex factor, an
+arbitrary common complex scalar, and a finite vertex region. -/
+theorem finiteHermitianCurrent_cutFlux_localPhaseGauge_commonScalar_covariant
+    {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ g : Fin n → ℂ)
+    (hg : ∀ i, star (g i) * g i = 1)
+    (c : ℂ) (S : Finset (Fin n)) :
+    finiteCutFlux
+        (finiteHermitianEdgeCurrent
+          (fun i j => g i * H i j * star (g j))
+          (fun i => c * (g i * ψ i))) S =
+      (star c * c).re *
+        finiteCutFlux (finiteHermitianEdgeCurrent H ψ) S := by
+  calc
+    finiteCutFlux
+        (finiteHermitianEdgeCurrent
+          (fun i j => g i * H i j * star (g j))
+          (fun i => c * (g i * ψ i))) S =
+      (star c * c).re *
+        finiteCutFlux
+          (finiteHermitianEdgeCurrent
+            (fun i j => g i * H i j * star (g j))
+            (fun i => g i * ψ i)) S := by
+              exact finiteHermitianCurrent_cutFlux_commonScalar_scale
+                (fun i j => g i * H i j * star (g j))
+                (fun i => g i * ψ i) c S
+    _ = (star c * c).re *
+        finiteCutFlux (finiteHermitianEdgeCurrent H ψ) S := by
+          rw [finiteHermitianCurrent_cutFlux_localPhaseGauge_invariant
+            H ψ g hg S]
+
+
 /-- Vanishing of the finite density-rate pairing against every real
 test function is equivalent to pointwise vanishing of the density rate.
 This is the finite-dimensional separation principle for weak
