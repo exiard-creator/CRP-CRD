@@ -1091,4 +1091,76 @@ theorem finiteNonlinearUnresolvedErrorEnvelope_add_sources
       simp only [finiteNonlinearUnresolvedErrorEnvelope, ih]
       ring
 
+/-- Sharp finite-horizon positivity criterion for a nonautonomous
+nonlinear-memory error envelope. A positive final envelope occurs
+exactly when the initial discrepancy or at least one injected
+input-error contribution remains positive after all subsequent
+feedback steps. Feedback coefficients may vanish at arbitrary times,
+so earlier positive sources are counted only when their later
+propagator is nonzero.
+
+**Assumptions:** pointwise nonnegative feedback coefficients, input
+gains and input-error bounds, a nonnegative initial error bound, and
+a finite horizon. No strict positivity, contraction, or
+time-independence assumption is required. -/
+theorem finiteNonlinearUnresolvedErrorEnvelope_positive_iff_surviving_source
+    (r c δ : ℕ → ℝ) (D₀ : ℝ) (n : ℕ)
+    (hr : ∀ k, 0 ≤ r k)
+    (hc : ∀ k, 0 ≤ c k)
+    (hδ : ∀ k, 0 ≤ δ k)
+    (hD₀ : 0 ≤ D₀) :
+    0 < finiteNonlinearUnresolvedErrorEnvelope r c δ D₀ n ↔
+      0 < finiteNonlinearUnresolvedPropagator r 0 n * D₀ ∨
+        ∃ k, k < n ∧
+          0 < c k * δ k *
+            finiteNonlinearUnresolvedPropagator r (k + 1) (n - 1 - k) := by
+  have hprop : ∀ k m,
+      0 ≤ finiteNonlinearUnresolvedPropagator r k m := by
+    intro k m
+    induction m with
+    | zero => simp [finiteNonlinearUnresolvedPropagator]
+    | succ m ih =>
+        rw [finiteNonlinearUnresolvedPropagator_succ]
+        exact mul_nonneg (hr (k + m)) ih
+  have hbase :
+      0 ≤ finiteNonlinearUnresolvedPropagator r 0 n * D₀ :=
+    mul_nonneg (hprop 0 n) hD₀
+  have hterms : ∀ k ∈ Finset.range n,
+      0 ≤ c k * δ k *
+        finiteNonlinearUnresolvedPropagator r (k + 1) (n - 1 - k) := by
+    intro k hk
+    exact mul_nonneg
+      (mul_nonneg (hc k) (hδ k))
+      (hprop (k + 1) (n - 1 - k))
+  rw [finiteNonlinearUnresolvedErrorEnvelope_eq_propagator_sum]
+  constructor
+  · intro hp
+    by_cases hbasepos :
+        0 < finiteNonlinearUnresolvedPropagator r 0 n * D₀
+    · exact Or.inl hbasepos
+    · right
+      have hbaseeq :
+          finiteNonlinearUnresolvedPropagator r 0 n * D₀ = 0 :=
+        le_antisymm (le_of_not_gt hbasepos) hbase
+      have hsumpos :
+          0 < ∑ k ∈ Finset.range n,
+            c k * δ k *
+              finiteNonlinearUnresolvedPropagator r (k + 1) (n - 1 - k) := by
+        rw [hbaseeq, zero_add] at hp
+        exact hp
+      obtain ⟨k, hk, hkpos⟩ :=
+        (Finset.sum_pos_iff_of_nonneg hterms).mp hsumpos
+      exact ⟨k, Finset.mem_range.mp hk, hkpos⟩
+  · rintro (hbasepos | ⟨k, hk, hkpos⟩)
+    · exact add_pos_of_pos_of_nonneg hbasepos
+        (Finset.sum_nonneg hterms)
+    · have hsumpos :
+          0 < ∑ k ∈ Finset.range n,
+            c k * δ k *
+              finiteNonlinearUnresolvedPropagator r (k + 1) (n - 1 - k) :=
+        (Finset.sum_pos_iff_of_nonneg hterms).mpr
+          ⟨k, Finset.mem_range.mpr hk, hkpos⟩
+      exact add_pos_of_nonneg_of_pos hbase hsumpos
+
+
 end CRPCRD.Omnidirectional
