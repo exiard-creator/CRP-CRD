@@ -1358,3 +1358,43 @@ theorem finiteDirectionalTemporalKernelResponse_union_intersection
     (f := fun d => K d k * u d k)
 
 end CRPCRD.Omnidirectional
+
+
+/-- Exact decomposition of a finite direction-time response into the
+two exclusive direction channels and their common channel. The
+exclusive parts are the symmetric difference of the direction sets;
+the overlap is counted twice on the right and therefore appears with
+coefficient two on the left.
+
+**Assumptions:** a finite direction type, two arbitrary finite
+direction subsets, an arbitrary real direction-time kernel and input,
+and a finite time horizon. No disjointness, positivity, separability,
+symmetry, stationarity, or contraction assumption is imposed. -/
+theorem finiteDirectionalTemporalKernelResponse_symmetric_difference_decomposition
+    {D : Type*} [DecidableEq D]
+    (left right : Finset D) (K u : D → ℕ → ℝ) (N : ℕ) :
+    finiteDirectionalTemporalKernelResponse (left \ right) K u N +
+        finiteDirectionalTemporalKernelResponse (right \ left) K u N +
+        2 * finiteDirectionalTemporalKernelResponse (left ∩ right) K u N =
+      finiteDirectionalTemporalKernelResponse left K u N +
+        finiteDirectionalTemporalKernelResponse right K u N := by
+  unfold finiteDirectionalTemporalKernelResponse
+  apply Finset.sum_congr rfl
+  intro k hk
+  have hleft : left = (left \\ right) ∪ (left ∩ right) := by
+    ext d
+    simp [and_left_comm, and_assoc]
+  have hright : right = (right \\ left) ∪ (left ∩ right) := by
+    ext d
+    simp [and_left_comm, and_assoc]
+  have hdisjLeft : Disjoint (left \\ right) (left ∩ right) := by
+    apply Finset.disjoint_left.mpr
+    intro d hdl hdi
+    exact hdl.2 hdi.2
+  have hdisjRight : Disjoint (right \\ left) (left ∩ right) := by
+    apply Finset.disjoint_left.mpr
+    intro d hdr hdi
+    exact hdr.2 hdi.1
+  rw [hleft, Finset.sum_union hdisjLeft,
+    hright, Finset.sum_union hdisjRight]
+  ring
