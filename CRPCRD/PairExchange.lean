@@ -868,4 +868,30 @@ theorem pairExchangeFlow_finite_rate_time_schedule_inverse_right
   exact hcancel
 
 
+/-- Concatenating two finite heterogeneous rate-time schedules adds
+their accumulated phases exactly. Equivalently, applying the second
+schedule and then the first is a single pair-exchange flow whose phase
+is the sum of the two segment phase totals. This gives an exact
+finite-horizon composition law independent of how the schedule is
+partitioned into segments.
+
+**Assumptions:** two arbitrary finite lists of real angular-rate/time
+pairs and an arbitrary initial vector in the real balance--contrast
+plane. Rates and elapsed times may vary independently and may be
+zero, negative, or repeated; no sign or nondegeneracy condition is
+required. -/
+theorem pairExchangeFlow_finite_rate_time_schedule_append_phase_additive
+    (schedule tail : List (ℝ × ℝ)) (x : RealPair) :
+    schedule.foldr
+        (fun p state => pairExchangeFlow p.1 p.2 state)
+        (tail.foldr
+          (fun p state => pairExchangeFlow p.1 p.2 state) x) =
+      pairExchangeFlow 1
+        ((schedule.map (fun p : ℝ × ℝ => p.1 * p.2)).sum +
+          (tail.map (fun p : ℝ × ℝ => p.1 * p.2)).sum) x := by
+  rw [← List.foldr_append,
+    pairExchangeFlow_finite_rate_time_schedule]
+  simp only [List.map_append, List.sum_append]
+
+
 end CRPCRD
