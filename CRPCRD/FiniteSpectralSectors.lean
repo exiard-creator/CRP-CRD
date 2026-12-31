@@ -5756,7 +5756,7 @@ theorem finiteDiagonalSchrodingerEvolution_real_time_common_spectral_shift_cross
               finiteDiagonalSchrodingerEvolution (tRight : ℂ)
                 eigenvalueRight g i))) := by
   rw [finiteDiagonalSchrodingerEvolution_real_time_common_spectral_shift_cross_pairing_phase_covariant]
-  rw [← Complex.exp_add]
+  conv_rhs => rw [← mul_assoc, ← Complex.exp_add]
   congr 1
   simp only [Complex.ofReal_add, mul_add, star_add]
   simp only [Complex.star_def, map_mul, map_neg, Complex.conj_I,
