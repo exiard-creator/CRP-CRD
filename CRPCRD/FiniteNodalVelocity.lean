@@ -783,4 +783,80 @@ theorem finiteNodalVelocity_weighted_ensemble_cross_covariance
           ring
 
 
+/-- With strictly positive ensemble weights, the centered nodal
+velocity variance vanishes exactly when every admissible velocity has
+the same tangential coefficient. Since the normal component is common,
+this is also the condition that the entire finite ensemble consists
+of one identical velocity.
+
+**Assumptions:** a finite ensemble, strictly positive real weights,
+nonzero total weight, nonzero linearly independent real and imaginary
+gradients, and common differentiated nodal constraints. -/
+theorem finiteNodalVelocity_weighted_ensemble_variance_zero_iff_constant
+    {k : ℕ} (g h : Vec3) (v : Fin k → Vec3)
+    (α : Fin k → ℝ) (dbdt dcdt : ℝ)
+    (hg : g ≠ 0)
+    (hindependent : ¬ ∃ r : ℝ, h = r • g)
+    (hreal : ∀ a, dot3 g (v a) = -dbdt)
+    (himaginary : ∀ a, dot3 h (v a) = -dcdt)
+    (hpositive : ∀ a, 0 < α a)
+    (hmass : (∑ a, α a) ≠ 0) :
+    (∑ a, α a *
+      normSq3 (v a -
+        (finiteNodalNormalVelocity g h dbdt dcdt +
+          ((∑ b, α b *
+              finiteNodalTangentialCoefficient g h (v b)) /
+            (∑ b, α b)) • cross3 g h))) = 0 ↔
+      ∀ a, finiteNodalTangentialCoefficient g h (v a) =
+        (∑ b, α b *
+            finiteNodalTangentialCoefficient g h (v b)) /
+          (∑ b, α b) := by
+  classical
+  let coefficient := fun a =>
+    finiteNodalTangentialCoefficient g h (v a)
+  let mean := (∑ a, α a * coefficient a) / (∑ a, α a)
+  let tangent := cross3 g h
+  have hT : tangent ≠ 0 :=
+    finiteNodalDirection_ne_zero g h hg hindependent
+  have hnormT : normSq3 tangent ≠ 0 := by
+    intro hz
+    exact hT ((normSq3_eq_zero_iff tangent).mp hz)
+  have hvariance :=
+    finiteNodalVelocity_weighted_ensemble_variance_decomposition
+      g h v α dbdt dcdt hg hindependent hreal himaginary hmass
+  dsimp [coefficient, mean, tangent] at hvariance
+  change (∑ a, α a *
+      normSq3 (v a -
+        (finiteNodalNormalVelocity g h dbdt dcdt +
+          ((∑ b, α b *
+              finiteNodalTangentialCoefficient g h (v b)) /
+            (∑ b, α b)) • cross3 g h))) = 0 ↔
+      ∀ a, coefficient a = mean
+  rw [hvariance]
+  constructor
+  · intro hzero
+    have hsum :
+        (∑ a, α a * (coefficient a - mean) ^ 2) = 0 := by
+      exact (mul_eq_zero.mp hzero).resolve_left hnormT
+    have hterms : ∀ a, α a * (coefficient a - mean) ^ 2 = 0 := by
+      have hnonneg : ∀ a ∈ (Finset.univ : Finset (Fin k)),
+          0 ≤ α a * (coefficient a - mean) ^ 2 := by
+        intro a ha
+        exact mul_nonneg (le_of_lt (hpositive a)) (sq_nonneg _)
+      have hzeroTerms :=
+        (Finset.sum_eq_zero_iff_of_nonneg hnonneg).mp hsum
+      intro a
+      exact hzeroTerms a (Finset.mem_univ a)
+    intro a
+    have hsq : (coefficient a - mean) ^ 2 = 0 := by
+      rcases mul_eq_zero.mp (hterms a) with hα | hsq
+      · exact False.elim ((ne_of_gt (hpositive a)) hα)
+      · exact hsq
+    nlinarith [sq_eq_zero_iff.mp hsq]
+  · intro hall
+    apply Finset.sum_eq_zero
+    intro a ha
+    simp [hall a]
+
+
 end CRPCRD.SpatialClosure
