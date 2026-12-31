@@ -6621,6 +6621,7 @@ theorem finiteDiagonalSchrodingerEvolution_real_time_preserves_phase_synchronize
   apply Finset.sum_congr rfl
   intro i hi
   congr 1
+  congr 1
   apply Finset.prod_congr rfl
   intro l hl
   have hnorm :
