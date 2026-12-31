@@ -209,4 +209,39 @@ theorem finiteCross3_mixed_finite_difference_normSq_eq_scaled_interaction
   simp [normSq3, dot3, Pi.smul_apply]
   ring
 
+
+/-- The Euclidean pairing of two mixed finite shear responses factors
+exactly into the product of their four perturbation increments and the
+pairing of their cross-coupled interaction vectors. Thus correlations
+between two independently generated mixed responses are determined
+entirely by the interaction vectors, with no residual background-state
+or first-order contribution.
+
+**Assumptions:** arbitrary real three-vectors and arbitrary real
+increments for both perturbation pairs. No nonzero-step,
+regularity, positivity, or nondegeneracy assumption is required. -/
+theorem finiteCross3_mixed_finite_difference_inner_eq_scaled_interaction
+    (gradρ dGradρ₁ dGradρ₂ phase dPhase₁ dPhase₂ : Vec3)
+    (gradσ dGradσ₁ dGradσ₂ potential dPotential₁ dPotential₂ : Vec3)
+    (s t u v : ℝ) :
+    dot3
+        (cross3 (gradρ + s • dGradρ₁ + t • dGradρ₂)
+            (phase + s • dPhase₁ + t • dPhase₂)
+          - cross3 (gradρ + s • dGradρ₁) (phase + s • dPhase₁)
+          - cross3 (gradρ + t • dGradρ₂) (phase + t • dPhase₂)
+          + cross3 gradρ phase)
+        (cross3 (gradσ + u • dGradσ₁ + v • dGradσ₂)
+            (potential + u • dPotential₁ + v • dPotential₂)
+          - cross3 (gradσ + u • dGradσ₁) (potential + u • dPotential₁)
+          - cross3 (gradσ + v • dGradσ₂) (potential + v • dPotential₂)
+          + cross3 gradσ potential) =
+      (s * t) * (u * v) *
+        dot3
+          (cross3 dGradρ₁ dPhase₂ + cross3 dGradρ₂ dPhase₁)
+          (cross3 dGradσ₁ dPotential₂ + cross3 dGradσ₂ dPotential₁) := by
+  rw [finiteCross3_mixed_finite_difference_eq_interaction,
+    finiteCross3_mixed_finite_difference_eq_interaction]
+  simp [dot3, Pi.smul_apply]
+  ring
+
 end CRPCRD.SpatialClosure
