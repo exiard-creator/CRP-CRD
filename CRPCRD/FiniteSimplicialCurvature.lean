@@ -789,4 +789,43 @@ theorem discreteFanCurvature_two_vertex_subdivision_defect
           discreteTriangleCurvature A u b v := by
             ring
 
+
+
+/-- A finite fan is invariant under every single-edge boundary
+subdivision if and only if every local triangle has zero curvature.
+This is a local-to-global flatness criterion: the universal
+subdivision defect detects precisely the triangle-curvature
+obstruction, even when the edge cochain has no antisymmetry.
+
+**Assumptions:** an arbitrary vertex type and an arbitrary real edge
+cochain. The forward implication uses the empty-prefix/empty-suffix
+test fan; the reverse implication holds for all finite contexts.
+No antisymmetry, injectivity, surjectivity, or nondegeneracy
+assumption is required. -/
+theorem discreteFanCurvature_subdivision_invariant_iff_triangle_flat
+    {V : Type*} (A : DiscreteConnection V) :
+    (∀ (anchor : V) (xs : List V) (u w v : V) (ys : List V),
+      discreteFanCurvature A anchor (xs ++ [u, w, v] ++ ys) =
+        discreteFanCurvature A anchor (xs ++ [u, v] ++ ys)) ↔
+      (∀ u w v : V, discreteTriangleCurvature A u w v = 0) := by
+  constructor
+  · intro h u w v
+    have hcontext := h u [] u w v []
+    have hdefect :=
+      discreteFanCurvature_boundary_subdivision_defect_without_antisymmetry
+        A u [] u w v []
+    have hcontext' :
+        discreteFanCurvature A u [u, w, v] =
+          discreteFanCurvature A u [u, v] := by
+      simpa using hcontext
+    have hdefect' :
+        discreteFanCurvature A u [u, w, v] =
+          discreteFanCurvature A u [u, v] +
+            discreteTriangleCurvature A u w v := by
+      simpa using hdefect
+    linarith
+  · intro h anchor xs u w v ys
+    rw [discreteFanCurvature_boundary_subdivision_defect_without_antisymmetry]
+    simp [h u w v]
+
 end CRPCRD.Omnidirectional
