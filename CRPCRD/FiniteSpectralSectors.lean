@@ -4871,4 +4871,61 @@ theorem finiteDiagonalSchrodingerEvolution_real_time_pointwise_relative_phase_tr
           rw [← Complex.exp_add]
 
 
+
+/-- Independent real-time diagonal Schrödinger evolutions preserve
+the magnitude of each coordinate's cross-coherence, even when the
+two states use different spectral profiles and different durations.
+The relative phase may rotate the complex coherence, but cannot
+change its magnitude.
+
+**Assumptions:** a finite coordinate type, two arbitrary real
+diagonal spectral profiles, two arbitrary real evolution times,
+arbitrary complex initial amplitudes, and one selected coordinate.
+No positivity, spectral nondegeneracy, or normalization assumption
+is required. -/
+theorem finiteDiagonalSchrodingerEvolution_real_time_preserves_pointwise_coherence_magnitude
+    {n : ℕ} (tLeft tRight : ℝ)
+    (eigenvalueLeft eigenvalueRight : Fin n → ℝ)
+    (f g : Fin n → ℂ) (i : Fin n) :
+    ‖star (finiteDiagonalSchrodingerEvolution (tLeft : ℂ)
+        eigenvalueLeft f i) *
+      finiteDiagonalSchrodingerEvolution (tRight : ℂ)
+        eigenvalueRight g i‖ =
+    ‖star (f i) * g i‖ := by
+  have hleft :
+      ‖finiteDiagonalSchrodingerEvolution (tLeft : ℂ)
+          eigenvalueLeft f i‖ = ‖f i‖ := by
+    simp only [finiteDiagonalSchrodingerEvolution, norm_mul,
+      Complex.norm_exp]
+    have hreal :
+        (((tLeft : ℂ) *
+          (-Complex.I * (eigenvalueLeft i : ℂ))).re) = 0 := by
+      simp
+    rw [hreal]
+    simp
+  have hright :
+      ‖finiteDiagonalSchrodingerEvolution (tRight : ℂ)
+          eigenvalueRight g i‖ = ‖g i‖ := by
+    simp only [finiteDiagonalSchrodingerEvolution, norm_mul,
+      Complex.norm_exp]
+    have hreal :
+        (((tRight : ℂ) *
+          (-Complex.I * (eigenvalueRight i : ℂ))).re) = 0 := by
+      simp
+    rw [hreal]
+    simp
+  calc
+    ‖star (finiteDiagonalSchrodingerEvolution (tLeft : ℂ)
+        eigenvalueLeft f i) *
+      finiteDiagonalSchrodingerEvolution (tRight : ℂ)
+        eigenvalueRight g i‖ =
+      ‖finiteDiagonalSchrodingerEvolution (tLeft : ℂ)
+          eigenvalueLeft f i‖ *
+        ‖finiteDiagonalSchrodingerEvolution (tRight : ℂ)
+          eigenvalueRight g i‖ := by
+            rw [norm_mul, norm_star]
+    _ = ‖f i‖ * ‖g i‖ := by rw [hleft, hright]
+    _ = ‖star (f i) * g i‖ := by simp [norm_mul]
+
+
 end CRPCRD.Omnidirectional
