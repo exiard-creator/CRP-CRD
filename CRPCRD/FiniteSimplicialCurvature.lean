@@ -915,7 +915,12 @@ theorem discreteFanCurvature_finite_boundary_refinement_defect
                     rw [hrec']
             _ = discreteFanCurvature A anchor (xs ++ [u, v] ++ ys) +
                   discreteFanCurvature A u (w :: z :: rest ++ [v]) := by
-                    simp only [discreteFanCurvature]
+                    show discreteFanCurvature A anchor (xs ++ [u, v] ++ ys) +
+                          discreteFanCurvature A u (z :: rest ++ [v]) +
+                          discreteTriangleCurvature A u w z =
+                        discreteFanCurvature A anchor (xs ++ [u, v] ++ ys) +
+                          (discreteTriangleCurvature A u w z +
+                            discreteFanCurvature A u (z :: rest ++ [v]))
                     ring
 
 end CRPCRD.Omnidirectional
