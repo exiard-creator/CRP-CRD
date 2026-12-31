@@ -166,9 +166,8 @@ theorem halfAngleLift_shift_periodicity
 /-- Repeated physical frame turns obey an exact integer-parity law.
 An arbitrary natural number of full 2π turns multiplies the lifted
 spinor by the scalar (-1)^n, uniformly for every starting angle.
-This strengthens the one-turn sign flip and four-turn? no: the
-statement determines every finite number of turns, not only the
-first two return values.
+This strengthens the one-turn sign flip and two-turn return
+statements by determining the result for every finite number of turns.
 
 **Assumptions:** a real-linear complex structure on the finite
 two-component spinor space with square equal to minus the identity,
