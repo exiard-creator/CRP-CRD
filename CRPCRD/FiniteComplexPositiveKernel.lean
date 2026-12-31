@@ -780,6 +780,51 @@ theorem finiteWeightedSamplePositiveKernelChain_kernel_nonzero_iff
       (finiteWeightedSamplePositiveKernelChain_entry_ne_zero_iff
         K weights i j).mpr ⟨hK, hi, hj⟩⟩
 
+
+/-- Two finite nonnegative diagonal-sampling histories leave exactly
+the same support graph on a fixed original kernel if and only if they
+activate the same pairs of endpoints along every nonzero original
+kernel entry. This criterion allows the histories to have different
+lengths and different positive weights: only whether each endpoint's
+cumulative weight is positive matters for survival of an edge.
+
+**Assumptions:** a finite Hermitian positive-semidefinite kernel and
+two finite lists of coordinatewise nonnegative sampling profiles.
+Empty lists and zero weights are allowed. -/
+theorem finiteWeightedSamplePositiveKernelChain_support_iff_cumulative_active_edges
+    {N : ℕ} (K : FiniteComplexPositiveKernel N)
+    (weights weights' : List (FiniteNonnegativeWeights N)) :
+    (∀ i j,
+      (finiteWeightedSamplePositiveKernelChain K weights).kernel i j ≠ 0 ↔
+        (finiteWeightedSamplePositiveKernelChain K weights').kernel i j ≠ 0) ↔
+    (∀ i j, K.kernel i j ≠ 0 →
+      ((0 < (weights.map (fun w => w.value i)).prod ∧
+        0 < (weights.map (fun w => w.value j)).prod) ↔
+       (0 < (weights'.map (fun w => w.value i)).prod ∧
+        0 < (weights'.map (fun w => w.value j)).prod)) := by
+  constructor
+  · intro h i j hK
+    have hentry := h i j
+    rw [finiteWeightedSamplePositiveKernelChain_entry_ne_zero_iff,
+      finiteWeightedSamplePositiveKernelChain_entry_ne_zero_iff] at hentry
+    constructor
+    · rintro ⟨hi, hj⟩
+      have hresult := hentry.mp ⟨hK, hi, hj⟩
+      exact ⟨hresult.2.1, hresult.2.2⟩
+    · rintro ⟨hi, hj⟩
+      have hresult := hentry.mpr ⟨hK, hi, hj⟩
+      exact ⟨hresult.2.1, hresult.2.2⟩
+  · intro h i j
+    rw [finiteWeightedSamplePositiveKernelChain_entry_ne_zero_iff,
+      finiteWeightedSamplePositiveKernelChain_entry_ne_zero_iff]
+    constructor
+    · rintro ⟨hK, hi, hj⟩
+      exact ⟨hK, (h i j hK).mp ⟨hi, hj⟩ |>.1,
+        (h i j hK).mp ⟨hi, hj⟩ |>.2⟩
+    · rintro ⟨hK, hi, hj⟩
+      exact ⟨hK, (h i j hK).mpr ⟨hi, hj⟩ |>.1,
+        (h i j hK).mpr ⟨hi, hj⟩ |>.2⟩
+
 /-- The trace after any finite sequence of nonnegative diagonal
 samplings is the original diagonal trace weighted by the coordinatewise
 product of all sampling profiles.
