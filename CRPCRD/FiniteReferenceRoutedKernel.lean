@@ -751,6 +751,76 @@ theorem finiteWeightedReferenceRoutedKernel_trace_route_scale
 
 
 
+/-- Global trace preservation under arbitrary endpoint route rescaling
+is equivalent to exact cancellation of the weighted local population
+defects. Unlike pointwise diagonal invariance, this criterion permits
+compensation between endpoints whose route factors amplify or attenuate
+their original populations.
+
+**Assumptions:** finite endpoint and feature sets, arbitrary complex
+features and route factors, and nonnegative endpoint sampling weights.
+No normalization, unit-modulus, or nonzero-population assumption is
+imposed. -/
+theorem finiteWeightedReferenceRoutedKernel_trace_preserved_iff_weighted_defect_balance
+    {N M : ℕ} (φ : Fin N → Fin M → ℂ)
+    (τ ρ : Fin N → ℂ) (w : FiniteNonnegativeWeights N) :
+    (∑ i,
+      finiteWeightedSampleKernel
+        (finiteReferenceRoutedKernel φ (fun k => ρ k * τ k)) w i i) =
+      ∑ i,
+        finiteWeightedSampleKernel
+          (finiteReferenceRoutedKernel φ τ) w i i
+    ↔
+    (∑ i,
+      ((Complex.normSq (ρ i) : ℂ) - 1) *
+        finiteWeightedSampleKernel
+          (finiteReferenceRoutedKernel φ τ) w i i) = 0 := by
+  have hscale :=
+    finiteWeightedReferenceRoutedKernel_trace_route_scale φ τ ρ w
+  have hdefect :
+      (∑ i, (Complex.normSq (ρ i) : ℂ) *
+          finiteWeightedSampleKernel
+            (finiteReferenceRoutedKernel φ τ) w i i) -
+        (∑ i,
+          finiteWeightedSampleKernel
+            (finiteReferenceRoutedKernel φ τ) w i i) =
+      ∑ i,
+        ((Complex.normSq (ρ i : Fin N) : ℂ) - 1) *
+          finiteWeightedSampleKernel
+            (finiteReferenceRoutedKernel φ τ) w i i := by
+    rw [Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl
+    intro i hi
+    ring
+  constructor
+  · intro h
+    rw [hscale] at h
+    have hz :
+        (∑ i, (Complex.normSq (ρ i) : ℂ) *
+            finiteWeightedSampleKernel
+              (finiteReferenceRoutedKernel φ τ) w i i) -
+          (∑ i,
+            finiteWeightedSampleKernel
+              (finiteReferenceRoutedKernel φ τ) w i i) = 0 :=
+      sub_eq_zero.mpr h
+    rw [hdefect] at hz
+    exact hz
+  · intro h
+    have hz :
+        (∑ i, (Complex.normSq (ρ i) : ℂ) *
+            finiteWeightedSampleKernel
+              (finiteReferenceRoutedKernel φ τ) w i i) -
+          (∑ i,
+            finiteWeightedSampleKernel
+              (finiteReferenceRoutedKernel φ τ) w i i) = 0 := by
+      rw [hdefect]
+      exact h
+    have heq := sub_eq_zero.mp hz
+    rw [← hscale]
+    exact heq
+
+
+
 /-- The finite trace of a weighted reference-routed Gram kernel is
 the total squared feature magnitude after incorporating both the
 endpoint route factor and the square-root sampling weight. This gives
