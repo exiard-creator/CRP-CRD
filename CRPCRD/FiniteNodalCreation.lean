@@ -500,12 +500,13 @@ theorem quadraticNode_branch_secant_weighted_gram
         β * ((quadraticNodeJacobian (-Real.sqrt t) -
           quadraticNodeJacobian (-Real.sqrt s)) / (t - s)) ) ^ 2 =
       2 * (α + 2 * β) ^ 2 / (Real.sqrt t + Real.sqrt s) ^ 2 := by
-  rw [quadraticNode_positive_branch_secant hs ht hst,
-    quadraticNode_negative_branch_secant hs ht hst,
-    quadraticNode_pair_jacobian_secant_response_normSq hs ht hst]
+  have hbp := quadraticNode_positive_branch_secant hs ht hst
+  have hbn := quadraticNode_negative_branch_secant hs ht hst
+  rcases quadraticNode_pair_jacobian_secant_response_normSq hs ht hst
+    with ⟨hjp, hjn, _⟩
+  rw [hbp, hbn, hjp, hjn]
   have hden : Real.sqrt t + Real.sqrt s ≠ 0 :=
     ne_of_gt (add_pos (Real.sqrt_pos.2 ht) (Real.sqrt_pos.2 hs))
-  field_simp [hden]
-  <|> ring
+  field_simp [hden] <;> ring
 
 end CRPCRD.SpatialClosure
