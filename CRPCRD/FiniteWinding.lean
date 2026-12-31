@@ -953,8 +953,8 @@ theorem finiteCovariantCirculationFrom_perturbation_response_eq_iff_all_local_de
     by_contra hne
     have hneg :
         (hbar / mass) *
-          (δ (start + i + 1) - δ (start + i)) - B (start + i) < 0 :=
-      lt_of_le_of_ne (hlocal i hi) (Ne.symm hne)
+          (δ (start + i + 1) - δ (start + i)) - B (start + i) < 0 := by
+      linarith [hlocal i hi, hne]
     have hlt := hstrict.mpr ⟨i, hi, hneg⟩
     linarith
   · intro hzero
