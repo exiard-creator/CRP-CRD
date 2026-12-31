@@ -1403,4 +1403,51 @@ theorem finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normal
   simp
 
 
+/-- Background-normalized holonomy over a finite family of overlapping
+channel blocks is functorial under two successive channel relabelings.
+Transporting every channel in every block first along e and then
+along f gives the same normalized product as transporting once along
+the composite equivalence. Block overlaps and their incidence
+multiplicities are preserved.
+
+**Assumptions:** a finite channel type with decidable equality, two
+channel equivalences, an arbitrary finite family of finite channel
+blocks, a common finite path and background connection, and arbitrary
+real channel parameters and edge cochains. -/
+theorem finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normalized_reindex_comp
+    {V ι : Type*} [DecidableEq ι]
+    (A₀ : DiscreteConnection V)
+    (damping returned : ι → DiscreteConnection V)
+    (Φ : DiscreteGaugeParameter V)
+    (start : V) (vertices : List V)
+    (τ η coupling : ι → ℝ)
+    (e f : ι ≃ ι) (blocks : Finset (Finset ι)) :
+    (∏ b ∈ blocks,
+      ∏ k ∈ b,
+        (discretePathHolonomy
+          (finiteAffineConnection A₀
+            (finiteHolonomyFeedbackVelocity (η k) (coupling k)
+              (damping k) (returned k) Φ) (τ k))
+          start vertices /
+          discretePathHolonomy A₀ start vertices)) =
+    (∏ b ∈ blocks,
+      ∏ k ∈ b.map (e.trans f).toEmbedding,
+        (discretePathHolonomy
+          (finiteAffineConnection A₀
+            (finiteHolonomyFeedbackVelocity
+              (η ((e.trans f).symm k)) (coupling ((e.trans f).symm k))
+              (damping ((e.trans f).symm k))
+              (returned ((e.trans f).symm k)) Φ)
+            (τ ((e.trans f).symm k)))
+          start vertices /
+          discretePathHolonomy A₀ start vertices)) := by
+  classical
+  apply Finset.prod_congr rfl
+  intro b hb
+  rw [Finset.prod_map]
+  apply Finset.prod_congr rfl
+  intro k hk
+  simp
+
+
 end CRPCRD.Omnidirectional
