@@ -1440,7 +1440,9 @@ theorem finiteWeightedCrossCovariance_cauchy_schwarz_eq_iff_dependent
     apply Finset.sum_nonneg
     intro a ha
     exact mul_nonneg (le_of_lt (hpositive a)) (sq_nonneg (x a))
-  have hdet' : B ^ 2 = A * C := by
+  constructor
+  · intro heq
+    have hdet' : B ^ 2 = A * C := by
       simpa [A, B, C, x, y] using heq
     by_cases hAzero : A = 0
     · left
