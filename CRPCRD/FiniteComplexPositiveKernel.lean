@@ -2470,12 +2470,12 @@ theorem finiteWeightedSamplePositiveKernelChain_normalized_coherence_invariant
     (hdiag_j : 0 < (K.kernel j j).re)
     (hprod_i : 0 < (weights.map (fun w => w.value i)).prod)
     (hprod_j : 0 < (weights.map (fun w => w.value j)).prod) :
-    ‖(finiteWeightedSamplePositiveKernelChain K weights).kernel i j‖ ^ 2 /
+    (‖(finiteWeightedSamplePositiveKernelChain K weights).kernel i j‖ ^ 2) /
         ((finiteWeightedSamplePositiveKernelChain K weights).kernel i i).re /
-        (((finiteWeightedSamplePositiveKernelChain K weights).kernel j j).re =
-      ‖K.kernel i j‖ ^ 2 / (K.kernel i i).re / (K.kernel j j).re := by
+        ((finiteWeightedSamplePositiveKernelChain K weights).kernel j j).re =
+      (‖K.kernel i j‖ ^ 2) / (K.kernel i i).re / (K.kernel j j).re := by
   have hdi :
-      (finiteWeightedSamplePositiveKernelChain K weights).kernel i i).re =
+      ((finiteWeightedSamplePositiveKernelChain K weights).kernel i i).re =
         (weights.map (fun w => w.value i)).prod * (K.kernel i i).re := by
     rw [finiteWeightedSamplePositiveKernelChain_kernel_eq_product_sample]
     exact finiteWeightedSampleKernel_diagonal_re K
@@ -2487,7 +2487,7 @@ theorem finiteWeightedSamplePositiveKernelChain_normalized_coherence_invariant
           obtain ⟨w, -, rfl⟩ := List.mem_map.mp hy
           exact w.nonneg x } i
   have hdj :
-      (finiteWeightedSamplePositiveKernelChain K weights).kernel j j).re =
+      ((finiteWeightedSamplePositiveKernelChain K weights).kernel j j).re =
         (weights.map (fun w => w.value j)).prod * (K.kernel j j).re := by
     rw [finiteWeightedSamplePositiveKernelChain_kernel_eq_product_sample]
     exact finiteWeightedSampleKernel_diagonal_re K
