@@ -7449,9 +7449,7 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_vertexwise_energy_bound_str
     · exact Or.inl hdiagpos
     · exact Or.inr (by linarith)
   · rintro (hdiagpos | hedgepos)
-    · rw [hgap]
-      linarith
-    · rw [hgap]
-      linarith
+    · linarith [hgap]
+    · linarith [hgap]
 
 end CRPCRD
