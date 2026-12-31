@@ -302,4 +302,48 @@ theorem finiteVectorDivergenceGeneral_finiteCurlGeneral_operator_norm_stability
             (hzx F.2.1)
     _ = Cxy * ‖F.2.2‖ + Cyz * ‖F.1‖ + Czx * ‖F.2.1‖ := by ring
 
+
+/--
+The global weighted stability estimate for the finite divergence-curl
+residual holds for every three-component field exactly when each
+pairwise commutator separately satisfies its corresponding uniform
+operator bound. Testing fields with only one nonzero component proves
+necessity, while the commutator-defect identity proves sufficiency.
+Thus the three constants characterize the componentwise stability
+criterion, rather than merely providing a sufficient estimate.
+
+**Assumptions:** a real normed vector space, three real-linear
+difference operators, and three nonnegative real bounds. No
+commutativity or finite-dimensionality assumption is imposed.
+-/
+theorem finiteVectorDivergenceGeneral_finiteCurlGeneral_operator_norm_stability_iff_commutator_bounds
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (D : FiniteLinearDifferenceTriple V)
+    (Cxy Cyz Czx : ℝ)
+    (hCxy : 0 ≤ Cxy) (hCyz : 0 ≤ Cyz) (hCzx : 0 ≤ Czx) :
+    (∀ F : V × V × V,
+      ‖finiteVectorDivergenceGeneral D (finiteCurlGeneral D F)‖ ≤
+        Cxy * ‖F.2.2‖ + Cyz * ‖F.1‖ + Czx * ‖F.2.1‖) ↔
+    ( (∀ v : V,
+        ‖D.dx (D.dy v) - D.dy (D.dx v)‖ ≤ Cxy * ‖v‖) ∧
+      (∀ v : V,
+        ‖D.dy (D.dz v) - D.dz (D.dy v)‖ ≤ Cyz * ‖v‖) ∧
+      (∀ v : V,
+        ‖D.dz (D.dx v) - D.dx (D.dz v)‖ ≤ Czx * ‖v‖) ) := by
+  constructor
+  · intro h
+    refine ⟨?_, ?_, ?_⟩
+    · intro v
+      have hv := h (0, 0, v)
+      simpa [finiteVectorDivergenceGeneral, finiteCurlGeneral] using hv
+    · intro v
+      have hv := h (v, 0, 0)
+      simpa [finiteVectorDivergenceGeneral, finiteCurlGeneral] using hv
+    · intro v
+      have hv := h (0, v, 0)
+      simpa [finiteVectorDivergenceGeneral, finiteCurlGeneral] using hv
+  · rintro ⟨hxy, hyz, hzx⟩ F
+    exact finiteVectorDivergenceGeneral_finiteCurlGeneral_operator_norm_stability
+      D Cxy Cyz Czx hCxy hCyz hCzx hxy hyz hzx F
+
 end CRPCRD
