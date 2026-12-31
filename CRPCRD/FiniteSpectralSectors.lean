@@ -4206,4 +4206,36 @@ theorem finiteDiagonalSchrodingerEvolution_real_time_compose
   push_cast
   ring
 
+
+/-- Real-time finite diagonal Schrödinger evolution preserves the
+coordinatewise sesquilinear transition pairing of any two amplitude
+families. Thus it preserves not only each state's norm and diagonal
+populations, but also the complex relative coherence between arbitrary
+pairs of states.
+
+**Assumptions:** a finite coordinate type, arbitrary real diagonal
+spectral values, two arbitrary complex amplitude families, and
+arbitrary real time. No positivity, spectral nondegeneracy, or
+normalization assumption is required. -/
+theorem finiteDiagonalSchrodingerEvolution_real_time_preserves_pairing
+    {n : ℕ} (t : ℝ) (eigenvalue : Fin n → ℝ)
+    (f g : Fin n → ℂ) :
+    (∑ i : Fin n,
+      star (finiteDiagonalSchrodingerEvolution (t : ℂ) eigenvalue f i) *
+        finiteDiagonalSchrodingerEvolution (t : ℂ) eigenvalue g i) =
+    ∑ i : Fin n, star (f i) * g i := by
+  classical
+  apply Finset.sum_congr rfl
+  intro i hi
+  simp only [finiteDiagonalSchrodingerEvolution, map_mul,
+    Complex.conj_exp]
+  have harg :
+      star ((t : ℂ) * (-Complex.I * (eigenvalue i : ℂ))) +
+        (t : ℂ) * (-Complex.I * (eigenvalue i : ℂ)) = 0 := by
+    simp
+    ring
+  rw [← Complex.exp_add, harg]
+  simp
+  ring
+
 end CRPCRD.Omnidirectional
