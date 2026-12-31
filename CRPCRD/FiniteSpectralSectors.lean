@@ -5355,4 +5355,112 @@ theorem finiteDiagonalSchrodingerEvolution_real_time_cross_pairing_uniform_phase
 
 
 
+
+
+/-- Two-interval stability estimate for a finite complex weighted
+cross-pairing under independent real-time diagonal Schrödinger
+evolutions. The total change over the combined intervals is bounded
+by the first interval's coordinatewise phase-defect budget plus the
+second interval's budget transported by the first relative phase.
+This gives a compositional error estimate without requiring phase
+matching, positivity, or normalization.
+
+**Assumptions:** a finite coordinate type, two arbitrary real
+diagonal spectral profiles, four arbitrary real interval durations,
+arbitrary complex coordinate weights and initial amplitudes. -/
+theorem finiteDiagonalSchrodingerEvolution_real_time_cross_pairing_two_interval_stability_bound
+    {n : ℕ} (tLeft sLeft tRight sRight : ℝ)
+    (eigenvalueLeft eigenvalueRight : Fin n → ℝ)
+    (weight f g : Fin n → ℂ) :
+    let phase (a b : ℝ) (i : Fin n) :=
+      Complex.exp
+        (star ((a : ℂ) * (-Complex.I * (eigenvalueLeft i : ℂ))) +
+          (b : ℂ) * (-Complex.I * (eigenvalueRight i : ℂ)))
+    ‖(∑ i : Fin n, weight i *
+        (star (finiteDiagonalSchrodingerEvolution
+            ((tLeft + sLeft : ℝ) : ℂ) eigenvalueLeft f i) *
+          finiteDiagonalSchrodingerEvolution
+            ((tRight + sRight : ℝ) : ℂ) eigenvalueRight g i)) -
+      (∑ i : Fin n, weight i * (star (f i) * g i))‖ ≤
+      (∑ i : Fin n,
+        ‖weight i‖ * ‖phase tLeft tRight i - 1‖ *
+          ‖f i‖ * ‖g i‖) +
+      (∑ i : Fin n,
+        ‖weight i‖ * ‖phase tLeft tRight i‖ *
+          ‖phase sLeft sRight i - 1‖ *
+          ‖f i‖ * ‖g i‖) := by
+  intro phase
+  have hfirst :
+      ‖(∑ i : Fin n, weight i *
+          (star (finiteDiagonalSchrodingerEvolution (tLeft : ℂ)
+              eigenvalueLeft f i) *
+            finiteDiagonalSchrodingerEvolution (tRight : ℂ)
+              eigenvalueRight g i)) -
+        (∑ i : Fin n, weight i * (star (f i) * g i))‖ ≤
+        ∑ i : Fin n,
+          ‖weight i‖ * ‖phase tLeft tRight i - 1‖ *
+            ‖f i‖ * ‖g i‖ := by
+    simpa [phase] using
+      finiteDiagonalSchrodingerEvolution_real_time_cross_pairing_phase_defect_norm_bound
+        tLeft tRight eigenvalueLeft eigenvalueRight weight f g
+  have hsecond :
+      ‖∑ i : Fin n, weight i *
+          phase tLeft tRight i *
+          (phase sLeft sRight i - 1) *
+          (star (f i) * g i)‖ ≤
+        ∑ i : Fin n,
+          ‖weight i‖ * ‖phase tLeft tRight i‖ *
+            ‖phase sLeft sRight i - 1‖ *
+            ‖f i‖ * ‖g i‖ := by
+    calc
+      ‖∑ i : Fin n, weight i *
+          phase tLeft tRight i *
+          (phase sLeft sRight i - 1) *
+          (star (f i) * g i)‖ ≤
+        ∑ i : Fin n, ‖weight i *
+          phase tLeft tRight i *
+          (phase sLeft sRight i - 1) *
+          (star (f i) * g i)‖ :=
+        norm_sum_le _ _
+      _ = ∑ i : Fin n,
+          ‖weight i‖ * ‖phase tLeft tRight i‖ *
+            ‖phase sLeft sRight i - 1‖ *
+            ‖f i‖ * ‖g i‖ := by
+        apply Finset.sum_congr rfl
+        intro i hi
+        simp only [norm_mul, norm_star]
+        ring
+  rw [finiteDiagonalSchrodingerEvolution_real_time_cross_pairing_phase_defect_cocycle]
+  calc
+    ‖((∑ i : Fin n, weight i *
+          (star (finiteDiagonalSchrodingerEvolution (tLeft : ℂ)
+              eigenvalueLeft f i) *
+            finiteDiagonalSchrodingerEvolution (tRight : ℂ)
+              eigenvalueRight g i)) -
+        (∑ i : Fin n, weight i * (star (f i) * g i))) +
+        (∑ i : Fin n, weight i *
+          phase tLeft tRight i *
+          (phase sLeft sRight i - 1) *
+          (star (f i) * g i))‖ ≤
+      ‖(∑ i : Fin n, weight i *
+          (star (finiteDiagonalSchrodingerEvolution (tLeft : ℂ)
+              eigenvalueLeft f i) *
+            finiteDiagonalSchrodingerEvolution (tRight : ℂ)
+              eigenvalueRight g i)) -
+        (∑ i : Fin n, weight i * (star (f i) * g i))‖ +
+      ‖∑ i : Fin n, weight i *
+          phase tLeft tRight i *
+          (phase sLeft sRight i - 1) *
+          (star (f i) * g i)‖ := norm_add_le _ _
+    _ ≤
+      (∑ i : Fin n,
+        ‖weight i‖ * ‖phase tLeft tRight i - 1‖ *
+          ‖f i‖ * ‖g i‖) +
+      (∑ i : Fin n,
+        ‖weight i‖ * ‖phase tLeft tRight i‖ *
+          ‖phase sLeft sRight i - 1‖ *
+          ‖f i‖ * ‖g i‖) :=
+      add_le_add hfirst hsecond
+
+
 end CRPCRD.Omnidirectional
