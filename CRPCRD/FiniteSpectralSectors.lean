@@ -4106,4 +4106,30 @@ theorem finiteModeHeatEvolution_compose_distinct_spectra_iff_exposure_eq
         rw [← Real.exp_add]
       _ = Real.exp (-κ₃ * t₃ * eigenvalue₃ i) * f i := by rw [harg]
 
+
+/-- Real-time finite diagonal Schrödinger evolution preserves the total
+squared amplitude norm. This is a finite-dimensional probability-norm
+conservation law, obtained without requiring distinct eigenvalues,
+positive spectrum, or normalization of the initial amplitude.
+
+**Assumptions:** a finite coordinate type, arbitrary real diagonal
+spectral values, arbitrary complex initial amplitudes, and arbitrary
+real time. -/
+theorem finiteDiagonalSchrodingerEvolution_real_time_preserves_total_norm
+    {n : ℕ} (t : ℝ) (eigenvalue : Fin n → ℝ)
+    (f : Fin n → ℂ) :
+    (∑ i : Fin n,
+      ‖finiteDiagonalSchrodingerEvolution (t : ℂ) eigenvalue f i‖ ^ 2) =
+    ∑ i : Fin n, ‖f i‖ ^ 2 := by
+  classical
+  apply Finset.sum_congr rfl
+  intro i hi
+  simp only [finiteDiagonalSchrodingerEvolution, norm_mul,
+    Complex.norm_exp]
+  have hreal :
+      (((t : ℂ) * (-Complex.I * (eigenvalue i : ℂ))).re) = 0 := by
+    simp
+  rw [hreal]
+  simp
+
 end CRPCRD.Omnidirectional
