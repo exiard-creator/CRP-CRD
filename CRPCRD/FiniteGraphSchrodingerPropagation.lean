@@ -7193,4 +7193,78 @@ theorem finiteWeightedGraphP123Schrodinger_resolvent_vertexwise_energy_bound
     _ = ∑ i, f i * x i := hdecomp.symm
 
 
+
+
+
+/-- Equality characterization for the vertex-dependent finite
+weighted-graph Schrödinger resolvent energy bound. Equality holds
+exactly when the sum of the vertexwise diagonal excess energies and
+the graph Dirichlet energy both vanish.
+
+**Assumptions:** a finite undirected weighted graph with symmetric
+nonnegative edge weights, an arbitrary real potential and shift, a
+real lower-bound function satisfying the pointwise shifted-potential
+inequalities, and a real solution of the coordinatewise inhomogeneous
+resolvent equation. The lower-bound function need not be constant or
+positive; no connectedness or strict edge positivity is assumed. -/
+theorem finiteWeightedGraphP123Schrodinger_resolvent_vertexwise_energy_bound_eq_iff_remainders_zero
+    {n : ℕ} (G : FiniteWeightedGraphP123 n) (c : ℝ)
+    (δ : Fin n → ℝ)
+    (hdiag : ∀ i : Fin n, δ i ≤ c + G.potential i)
+    (f x : Fin n → ℝ)
+    (hsolve : ∀ i,
+      c * x i +
+        (G.potential i * x i +
+          finiteWeightedGraphP123LaplacianAction G x i) = f i) :
+    (∑ i, δ i * (x i) ^ 2) = ∑ i, f i * x i ↔
+      (∑ i, (c + G.potential i - δ i) * (x i) ^ 2) = 0 ∧
+        (1 / 2 : ℝ) *
+          ∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2 = 0 := by
+  have hdecomp :=
+    finiteWeightedGraphP123Schrodinger_resolvent_energy_identity
+      G c x f hsolve
+  have hgap :
+      (∑ i, f i * x i) - (∑ i, δ i * (x i) ^ 2) =
+        (∑ i, (c + G.potential i - δ i) * (x i) ^ 2) +
+          (1 / 2 : ℝ) *
+            ∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2 := by
+    rw [hdecomp]
+    rw [← Finset.sum_sub_distrib]
+    congr 1
+    · apply Finset.sum_congr rfl
+      intro i hi
+      ring
+    · ring
+  have hdiag_nonneg :
+      0 ≤ ∑ i, (c + G.potential i - δ i) * (x i) ^ 2 := by
+    apply Finset.sum_nonneg
+    intro i hi
+    exact mul_nonneg (sub_nonneg.mpr (hdiag i)) (sq_nonneg (x i))
+  have hedge_nonneg :
+      0 ≤ (1 / 2 : ℝ) *
+        ∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2 := by
+    apply mul_nonneg
+    · norm_num
+    · apply Finset.sum_nonneg
+      intro i hi
+      apply Finset.sum_nonneg
+      intro j hj
+      exact mul_nonneg (G.kappa_nonneg i j) (sq_nonneg (x i - x j))
+  constructor
+  · intro heq
+    have hzero :
+        (∑ i, (c + G.potential i - δ i) * (x i) ^ 2) +
+          (1 / 2 : ℝ) *
+            ∑ i, ∑ j, G.kappa i j * (x i - x j) ^ 2 = 0 := by
+      rw [← hgap]
+      linarith
+    constructor <;> linarith
+  · rintro ⟨hdiag_zero, hedge_zero⟩
+    have hzero :
+        (∑ i, f i * x i) - (∑ i, δ i * (x i) ^ 2) = 0 := by
+      rw [hgap, hdiag_zero, hedge_zero]
+      ring
+    linarith
+
+
 end CRPCRD
