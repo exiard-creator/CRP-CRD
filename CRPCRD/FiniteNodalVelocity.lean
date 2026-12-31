@@ -1179,6 +1179,9 @@ theorem finiteWeightedCrossCovariance_self_nonnegative
   classical
   apply Finset.sum_nonneg
   intro a ha
-  exact mul_nonneg (le_of_lt (hpositive a)) (sq_nonneg _)
+  have h := mul_nonneg (le_of_lt (hpositive a))
+    (sq_nonneg (c a - (∑ b, α b * c b) / (∑ b, α b)))
+  convert h using 1
+  ring
 
 end CRPCRD.SpatialClosure
