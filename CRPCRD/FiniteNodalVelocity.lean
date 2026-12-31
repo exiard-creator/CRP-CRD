@@ -1029,7 +1029,7 @@ theorem finiteWeightedCrossCovariance_centered_eq_raw_moment
     calc
       (∑ a, α a * (c a - meanC)) =
           (∑ a, α a * c a) - mass * meanC := by
-            rw [Finset.sum_sub_distrib]
+            simp only [mul_sub, Finset.sum_sub_distrib]
             congr 1
             rw [← Finset.sum_mul]
       _ = 0 := by rw [hmassC]; ring
@@ -1038,7 +1038,7 @@ theorem finiteWeightedCrossCovariance_centered_eq_raw_moment
     calc
       (∑ a, α a * (d a - meanD)) =
           (∑ a, α a * d a) - mass * meanD := by
-            rw [Finset.sum_sub_distrib]
+            simp only [mul_sub, Finset.sum_sub_distrib]
             congr 1
             rw [← Finset.sum_mul]
       _ = 0 := by rw [hmassD]; ring
@@ -1062,9 +1062,26 @@ theorem finiteWeightedCrossCovariance_centered_eq_raw_moment
             meanC * (∑ a, α a * d a) +
             meanC * meanD * mass := by
               simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib]
-              rw [← Finset.sum_mul, ← Finset.mul_sum,
-                ← Finset.mul_sum, ← Finset.sum_mul]
-              ring
+              have h0 : (∑ x, α x * c x * meanD) =
+                  meanD * (∑ a, α a * c a) := by
+                rw [Finset.mul_sum]
+                apply Finset.sum_congr rfl
+                intro a ha
+                ring
+              have h1 : (∑ x, α x * meanC * d x) =
+                  meanC * (∑ a, α a * d a) := by
+                rw [Finset.mul_sum]
+                apply Finset.sum_congr rfl
+                intro a ha
+                ring
+              have h2 : (∑ x, α x * meanC * meanD) =
+                  meanC * meanD * mass := by
+                simp_rw [show ∀ x, α x * meanC * meanD =
+                    α x * (meanC * meanD) from fun x => by ring]
+                rw [← Finset.sum_mul]
+                dsimp only [mass]
+                ring
+              rw [h0, h1, h2]
   dsimp [mass, meanC, meanD] at hmassC hmassD hcenterC hcenterD hexpanded ⊢
   rw [hexpanded, hmassC, hmassD]
   field_simp [hmass]
