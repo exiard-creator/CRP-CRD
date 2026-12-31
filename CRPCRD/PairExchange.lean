@@ -988,6 +988,55 @@ theorem pairExchangeFlow_finite_rate_time_schedule_append_phase_additive
 
 
 
+/-- Any two finite heterogeneous rate-time schedules commute as
+transformations of the real pair plane. Each block may contain
+arbitrarily many independently chosen rates and elapsed times; the
+order of the two complete blocks does not affect the resulting state.
+
+**Assumptions:** two arbitrary finite lists of real rate-time pairs
+and an arbitrary initial real pair. No sign, nonzero, or
+equal-rate condition is required. -/
+theorem pairExchangeFlow_finite_rate_time_schedule_block_commute
+    (schedule tail : List (ℝ × ℝ)) (x : RealPair) :
+    schedule.foldr
+        (fun p state => pairExchangeFlow p.1 p.2 state)
+        (tail.foldr
+          (fun p state => pairExchangeFlow p.1 p.2 state) x) =
+      tail.foldr
+        (fun p state => pairExchangeFlow p.1 p.2 state)
+        (schedule.foldr
+          (fun p state => pairExchangeFlow p.1 p.2 state) x) := by
+  rw [pairExchangeFlow_finite_rate_time_schedule,
+    pairExchangeFlow_finite_rate_time_schedule]
+  calc
+    pairExchangeFlow 1
+        (schedule.map (fun p : ℝ × ℝ => p.1 * p.2)).sum
+        (pairExchangeFlow 1
+          (tail.map (fun p : ℝ × ℝ => p.1 * p.2)).sum x) =
+      pairExchangeFlow 1
+        ((schedule.map (fun p : ℝ × ℝ => p.1 * p.2)).sum +
+          (tail.map (fun p : ℝ × ℝ => p.1 * p.2)).sum) x :=
+      pairExchangeFlow_compose_as_single_phase
+        1 1
+        (schedule.map (fun p : ℝ × ℝ => p.1 * p.2)).sum
+        (tail.map (fun p : ℝ × ℝ => p.1 * p.2)).sum x
+    _ =
+      pairExchangeFlow 1
+        ((tail.map (fun p : ℝ × ℝ => p.1 * p.2)).sum +
+          (schedule.map (fun p : ℝ × ℝ => p.1 * p.2)).sum) x := by
+          rw [add_comm]
+    _ =
+      pairExchangeFlow 1
+        (tail.map (fun p : ℝ × ℝ => p.1 * p.2)).sum
+        (pairExchangeFlow 1
+          (schedule.map (fun p : ℝ × ℝ => p.1 * p.2)).sum x) :=
+      (pairExchangeFlow_compose_as_single_phase
+        1 1
+        (tail.map (fun p : ℝ × ℝ => p.1 * p.2)).sum
+        (schedule.map (fun p : ℝ × ℝ => p.1 * p.2)).sum x).symm
+
+
+
 /-- Two finite heterogeneous rate-time schedules induce the same
 transformation on every real pair exactly when their accumulated
 phases have equal cosine and equal sine. This characterizes equality
