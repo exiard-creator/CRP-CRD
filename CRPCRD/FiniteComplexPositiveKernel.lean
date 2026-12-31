@@ -2230,7 +2230,7 @@ theorem finiteWeightedSamplePositiveKernelChain_diagonal_loss_append_additive
         ((finiteWeightedSamplePositiveKernelChain K
           (weights ++ later)).kernel i i).re =
       ((K.kernel i i).re -
-        ((finiteWeightedSamplePositiveKernelChain K weights).kernel i i).re) +
+        (((finiteWeightedSamplePositiveKernelChain K weights).kernel i i).re) +
       (((finiteWeightedSamplePositiveKernelChain K weights).kernel i i).re -
         ((finiteWeightedSamplePositiveKernelChain
           (finiteWeightedSamplePositiveKernelChain K weights) later).kernel i i).re) := by
@@ -2472,7 +2472,7 @@ theorem finiteWeightedSamplePositiveKernelChain_normalized_coherence_invariant
     (hprod_j : 0 < (weights.map (fun w => w.value j)).prod) :
     ‖(finiteWeightedSamplePositiveKernelChain K weights).kernel i j‖ ^ 2 /
         ((finiteWeightedSamplePositiveKernelChain K weights).kernel i i).re /
-        ((finiteWeightedSamplePositiveKernelChain K weights).kernel j j).re =
+        (((finiteWeightedSamplePositiveKernelChain K weights).kernel j j).re =
       ‖K.kernel i j‖ ^ 2 / (K.kernel i i).re / (K.kernel j j).re := by
   have hdi :
       (finiteWeightedSamplePositiveKernelChain K weights).kernel i i).re =
