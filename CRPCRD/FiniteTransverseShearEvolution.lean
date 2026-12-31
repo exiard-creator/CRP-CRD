@@ -397,4 +397,77 @@ theorem finiteCross3_mixed_response_orthogonal_iff_interactions_orthogonal
     simp [h]
 
 
+/-- The Gram determinant of two mixed finite shear responses is
+strictly positive exactly when their interaction vectors span a
+genuine two-dimensional plane. This strengthens the zero-determinant
+criterion by identifying the precise nondegeneracy condition for
+strictly positive response area.
+
+**Assumptions:** arbitrary real three-vectors and four nonzero real
+increments. No regularity, positivity, or nondegeneracy assumption is
+imposed on the background vectors; the necessary nonzero condition
+on the first interaction vector is stated explicitly. -/
+theorem finiteCross3_mixed_response_gram_determinant_pos_iff_interactions_independent
+    (gradρ dGradρ₁ dGradρ₂ phase dPhase₁ dPhase₂ : Vec3)
+    (gradσ dGradσ₁ dGradσ₂ potential dPotential₁ dPotential₂ : Vec3)
+    (s t u v : ℝ) (hs : s ≠ 0) (ht : t ≠ 0)
+    (hu : u ≠ 0) (hv : v ≠ 0) :
+    let response₁ :=
+      cross3 (gradρ + s • dGradρ₁ + t • dGradρ₂)
+          (phase + s • dPhase₁ + t • dPhase₂)
+        - cross3 (gradρ + s • dGradρ₁) (phase + s • dPhase₁)
+        - cross3 (gradρ + t • dGradρ₂) (phase + t • dPhase₂)
+        + cross3 gradρ phase
+    let response₂ :=
+      cross3 (gradσ + u • dGradσ₁ + v • dGradσ₂)
+          (potential + u • dPotential₁ + v • dPotential₂)
+        - cross3 (gradσ + u • dGradσ₁) (potential + u • dPotential₁)
+        - cross3 (gradσ + v • dGradσ₂) (potential + v • dPotential₂)
+        + cross3 gradσ potential
+    let interaction₁ :=
+      cross3 dGradρ₁ dPhase₂ + cross3 dGradρ₂ dPhase₁
+    let interaction₂ :=
+      cross3 dGradσ₁ dPotential₂ + cross3 dGradσ₂ dPotential₁
+    0 < normSq3 response₁ * normSq3 response₂ -
+        (dot3 response₁ response₂) ^ 2 ↔
+      interaction₁ ≠ 0 ∧
+        ¬ ∃ c : ℝ, interaction₂ = c • interaction₁ := by
+  dsimp
+  rw [finiteCross3_mixed_response_gram_determinant_eq_scaled_interaction_area]
+  let scale : ℝ := (s * t) * (u * v)
+  have hscale : scale ≠ 0 := by
+    dsimp [scale]
+    exact mul_ne_zero (mul_ne_zero hs ht) (mul_ne_zero hu hv)
+  have hscale_pos : 0 < scale ^ 2 := sq_pos_of_ne_zero hscale
+  constructor
+  · intro hdet
+    have hnorm : 0 < normSq3
+        (cross3
+          (cross3 dGradρ₁ dPhase₂ + cross3 dGradρ₂ dPhase₁)
+          (cross3 dGradσ₁ dPotential₂ + cross3 dGradσ₂ dPotential₁)) :=
+      (mul_pos_iff_of_pos_left hscale_pos).mp hdet
+    have hcross :
+        cross3
+          (cross3 dGradρ₁ dPhase₂ + cross3 dGradρ₂ dPhase₁)
+          (cross3 dGradσ₁ dPotential₂ + cross3 dGradσ₂ dPotential₁) ≠ 0 := by
+      intro hz
+      have hz' := (normSq3_eq_zero_iff _).2 hz
+      exact (ne_of_gt hnorm) hz'
+    rcases (cross3_eq_zero_iff_parallel
+      (cross3 dGradρ₁ dPhase₂ + cross3 dGradρ₂ dPhase₁)
+      (cross3 dGradσ₁ dPotential₂ + cross3 dGradσ₂ dPotential₁)).not.mpr hcross with
+      | intro h =>
+        exact ⟨h.1, h.2⟩
+  · rintro ⟨hinteraction, hnotparallel⟩
+    have hnorm : 0 < normSq3
+        (cross3
+          (cross3 dGradρ₁ dPhase₂ + cross3 dGradρ₂ dPhase₁)
+          (cross3 dGradσ₁ dPotential₂ + cross3 dGradσ₂ dPotential₁)) :=
+      cross3_normSq_pos_of_independent_pair
+        (cross3 dGradρ₁ dPhase₂ + cross3 dGradρ₂ dPhase₁)
+        (cross3 dGradσ₁ dPotential₂ + cross3 dGradσ₂ dPotential₁)
+        hinteraction hnotparallel
+    exact mul_pos hscale_pos hnorm
+
+
 end CRPCRD.SpatialClosure
