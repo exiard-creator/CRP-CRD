@@ -2624,4 +2624,49 @@ theorem finiteWeightedSamplePositiveKernelChain_complex_coherence_append
     hlater_i hlater_j
 
 
+/-- Any two finite nonnegative diagonal-sampling histories produce
+the same normalized complex coherence on a pair of coordinates,
+provided both histories retain positive cumulative weight at those
+coordinates. Thus the normalized complex coherence depends only on
+the original kernel, not on which admissible finite sampling history
+is used.
+
+**Assumptions:** a finite Hermitian positive-semidefinite kernel,
+two finite lists of coordinatewise nonnegative sampling profiles,
+strictly positive original diagonal populations at the selected
+coordinates, and strictly positive cumulative sampling products at
+both coordinates for each history. -/
+theorem finiteWeightedSamplePositiveKernelChain_complex_coherence_history_independent
+    {N : ℕ} (K : FiniteComplexPositiveKernel N)
+    (weights weights' : List (FiniteNonnegativeWeights N))
+    (i j : Fin N)
+    (hdiag_i : 0 < (K.kernel i i).re)
+    (hdiag_j : 0 < (K.kernel j j).re)
+    (hweights_i : 0 < (weights.map (fun w => w.value i)).prod)
+    (hweights_j : 0 < (weights.map (fun w => w.value j)).prod)
+    (hweights'_i : 0 < (weights'.map (fun w => w.value i)).prod)
+    (hweights'_j : 0 < (weights'.map (fun w => w.value j)).prod) :
+    (finiteWeightedSamplePositiveKernelChain K weights).kernel i j /
+        ((Real.sqrt ((finiteWeightedSamplePositiveKernelChain K weights).kernel i i).re : ℂ) *
+         (Real.sqrt ((finiteWeightedSamplePositiveKernelChain K weights).kernel j j).re : ℂ)) =
+      (finiteWeightedSamplePositiveKernelChain K weights').kernel i j /
+        ((Real.sqrt ((finiteWeightedSamplePositiveKernelChain K weights').kernel i i).re : ℂ) *
+         (Real.sqrt ((finiteWeightedSamplePositiveKernelChain K weights').kernel j j).re : ℂ)) := by
+  calc
+    (finiteWeightedSamplePositiveKernelChain K weights).kernel i j /
+        ((Real.sqrt ((finiteWeightedSamplePositiveKernelChain K weights).kernel i i).re : ℂ) *
+         (Real.sqrt ((finiteWeightedSamplePositiveKernelChain K weights).kernel j j).re : ℂ)) =
+      K.kernel i j /
+        ((Real.sqrt (K.kernel i i).re : ℂ) *
+         (Real.sqrt (K.kernel j j).re : ℂ)) :=
+      finiteWeightedSamplePositiveKernelChain_complex_coherence_invariant
+        K weights i j hdiag_i hdiag_j hweights_i hweights_j
+    _ =
+      (finiteWeightedSamplePositiveKernelChain K weights').kernel i j /
+        ((Real.sqrt ((finiteWeightedSamplePositiveKernelChain K weights').kernel i i).re : ℂ) *
+         (Real.sqrt ((finiteWeightedSamplePositiveKernelChain K weights').kernel j j).re : ℂ)) :=
+      (finiteWeightedSamplePositiveKernelChain_complex_coherence_invariant
+        K weights' i j hdiag_i hdiag_j hweights'_i hweights'_j).symm
+
+
 end CRPCRD.Omnidirectional
