@@ -360,6 +360,7 @@ theorem quadraticNode_pair_branch_secant_response_normSq
   constructor
   · rw [quadraticNode_positive_branch_secant hs ht hst,
       quadraticNode_negative_branch_secant hs ht hst]
+    simp only [neg_sq, div_pow, one_pow]
     ring
   · rw [quadraticNode_positive_branch_secant hs ht hst,
       quadraticNode_negative_branch_secant hs ht hst]
