@@ -4049,6 +4049,41 @@ theorem finiteModeDiscardedTailEnergy_heat_strict_iff_exists_active_positive_mod
   exact finiteModeRetainedEnergy_heat_strict_iff_exists_active_positive_mode
     κ t₁ t₂ eigenvalue f (fun i => ¬ P i) hκ ht heigenvalue
 
+/-- Strict decay of the discarded finite spectral tail is equivalent
+to an initially active discarded mode with a nonzero spectral value.
+Unlike the nonnegative-spectrum criterion, this allows arbitrary
+signed spectral values: negative modes also contribute strictly
+positive signed-energy loss under positive damping.
+
+**Assumptions:** a finite coordinate type, a decidable mode-selection
+predicate, strictly positive damping, strictly ordered times, and
+arbitrary real spectral values and initial amplitudes. -/
+theorem finiteModeDiscardedTailEnergy_heat_strict_iff_exists_active_nonzero_mode
+    {n : ℕ} (κ t₁ t₂ : ℝ) (eigenvalue f : Fin n → ℝ)
+    (P : Fin n → Prop) [DecidablePred P]
+    (hκ : 0 < κ) (ht : t₁ < t₂) :
+    finiteModeDiscardedTailEnergy eigenvalue
+        (finiteModeHeatEvolution κ t₂ eigenvalue f) P <
+      finiteModeDiscardedTailEnergy eigenvalue
+        (finiteModeHeatEvolution κ t₁ eigenvalue f) P ↔
+      ∃ i, ¬ P i ∧ eigenvalue i ≠ 0 ∧ f i ≠ 0 := by
+  classical
+  let g : Fin n → ℝ := fun i => if P i then 0 else f i
+  have htail (u : ℝ) :
+      finiteModeDiscardedTailEnergy eigenvalue
+          (finiteModeHeatEvolution κ u eigenvalue f) P =
+        finiteModeDirichletEnergy eigenvalue
+          (finiteModeHeatEvolution κ u eigenvalue g) := by
+    unfold finiteModeDiscardedTailEnergy finiteModeDirichletEnergy
+    apply Finset.sum_congr rfl
+    intro i hi
+    by_cases hP : P i <;> simp [finiteModeHeatEvolution, g, hP]
+  rw [htail t₂, htail t₁]
+  simpa [g] using
+    (finiteModeDirichletEnergy_heat_strict_iff_exists_active_nonzero_mode
+      κ t₁ t₂ eigenvalue g hκ ht)
+
+
 
 /--
 Two successive finite diagonal heat evolutions with possibly distinct
