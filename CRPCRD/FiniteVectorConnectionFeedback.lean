@@ -1462,7 +1462,6 @@ theorem finiteCoupledConnectionForcedTrajectory_affine_shift_covariant
         finiteCoupledConnectionForcedStep]
       rw [ih]
       simp only [mul_add, Finset.sum_add_distrib]
-      rw [hbalance i]
-      ring
+      linear_combination hbalance i
 
 end CRPCRD.Omnidirectional
