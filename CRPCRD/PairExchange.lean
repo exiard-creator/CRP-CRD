@@ -1420,4 +1420,54 @@ theorem pairExchangeFlow_finite_rate_time_schedule_complex_pairing_invariant
       pairExchangeFlow_finite_rate_time_schedule_orientedArea_invariant
         schedule x y
 
+
+/--
+A finite heterogeneous rate-time schedule is an involution on the
+entire balance--contrast plane exactly when its accumulated phase,
+doubled by applying the schedule twice, has identity rotation
+coefficients. This characterizes genuine order-two schedule actions,
+including the identity as a degenerate involution, without imposing
+conditions on any individual rate or duration.
+
+**Assumptions:** an arbitrary finite list of real rate-time pairs.
+Rates and durations may be zero, negative, or vary independently;
+the equivalence concerns the action on every real pair state.
+-/
+theorem pairExchangeFlow_finite_rate_time_schedule_involution_iff_double_phase_identity
+    (schedule : List (ℝ × ℝ)) :
+    (∀ x : RealPair,
+      schedule.foldr
+          (fun p state => pairExchangeFlow p.1 p.2 state)
+          (schedule.foldr
+            (fun p state => pairExchangeFlow p.1 p.2 state) x) = x) ↔
+      Real.cos (2 * (schedule.map
+        (fun p : ℝ × ℝ => p.1 * p.2)).sum) = 1 ∧
+        Real.sin (2 * (schedule.map
+          (fun p : ℝ × ℝ => p.1 * p.2)).sum) = 0 := by
+  let phase := (schedule.map
+    (fun p : ℝ × ℝ => p.1 * p.2)).sum
+  simp only [pairExchangeFlow_finite_rate_time_schedule]
+  have hcompose (x : RealPair) :
+      pairExchangeFlow 1 phase (pairExchangeFlow 1 phase x) =
+        pairExchangeFlow 1 (2 * phase) x := by
+    simpa [two_mul] using
+      pairExchangeFlow_compose_as_single_phase 1 1 phase phase x
+  constructor
+  · intro h
+    have hpoint : ∀ x : RealPair,
+        pairRotation (Real.cos (2 * phase))
+          (Real.sin (2 * phase)) x =
+        pairRotation 1 0 x := by
+      intro x
+      have hx := h x
+      rw [hcompose] at hx
+      simpa [pairExchangeFlow] using hx
+    have hcoeff :=
+      (pairRotation_pointwise_eq_iff_coefficients_eq
+        (Real.cos (2 * phase)) (Real.sin (2 * phase)) 1 0).mp hpoint
+    simpa using hcoeff
+  · rintro ⟨hcos, hsin⟩ x
+    rw [hcompose]
+    simp [pairExchangeFlow, pairRotation, hcos, hsin]
+
 end CRPCRD
