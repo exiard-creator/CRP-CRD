@@ -2959,4 +2959,52 @@ theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_total_variation_interva
   have hidx : m + (k - m + j) = k + j := by omega
   rw [hidx]
 
+
+/-- Every intermediate squared-energy excursion from the beginning of
+a finite observation window is bounded by the total variation budget
+of the entire window. The estimate is pathwise: it requires neither
+an Euler update law nor monotonicity, and therefore remains valid when
+the trajectory oscillates and later returns toward its initial value.
+
+**Assumptions:** an arbitrary real-valued trajectory on the natural
+numbers and finite endpoints m ≤ t ≤ n. -/
+theorem finiteCurvatureEnergy_finite_window_excursion_bounded_by_total_variation
+    (curvature : ℕ → ℝ) (m t n : ℕ)
+    (hmt : m ≤ t) (htn : t ≤ n) :
+    |curvature t ^ 2 - curvature m ^ 2| ≤
+      ∑ j in Finset.range (n - m),
+        |curvature (m + j + 1) ^ 2 - curvature (m + j) ^ 2| := by
+  let f : ℕ → ℝ := fun j => curvature (m + j) ^ 2
+  have htel : ∀ q : ℕ,
+      (∑ j in Finset.range q, (f (j + 1) - f j)) = f q - f 0 := by
+    intro q
+    induction q with
+    | zero => simp
+    | succ q ih =>
+        rw [Finset.sum_range_succ, ih]
+        ring
+  have htel' :
+      (∑ j in Finset.range (t - m), (f (j + 1) - f j)) =
+        curvature t ^ 2 - curvature m ^ 2 := by
+    rw [htel]
+    simp [f, Nat.add_sub_of_le hmt]
+  have hprefix :
+      (∑ j in Finset.range (t - m), |f (j + 1) - f j|) ≤
+        ∑ j in Finset.range (n - m), |f (j + 1) - f j| := by
+    apply Finset.sum_le_sum_of_subset_of_nonneg
+    · exact Finset.range_subset_range.mpr (by omega)
+    · intro j hj
+      exact abs_nonneg _
+  calc
+    |curvature t ^ 2 - curvature m ^ 2| =
+        |∑ j in Finset.range (t - m), (f (j + 1) - f j)| := by
+          rw [htel']
+    _ ≤ ∑ j in Finset.range (t - m), |f (j + 1) - f j| :=
+      Finset.abs_sum_le_sum_abs _ _
+    _ ≤ ∑ j in Finset.range (n - m), |f (j + 1) - f j| :=
+      hprefix
+    _ = ∑ j in Finset.range (n - m),
+          |curvature (m + j + 1) ^ 2 - curvature (m + j) ^ 2| := by
+        simp [f, Nat.add_assoc]
+
 end CRPCRD
