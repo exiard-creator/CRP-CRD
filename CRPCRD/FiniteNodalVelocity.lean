@@ -1184,4 +1184,38 @@ theorem finiteWeightedCrossCovariance_self_nonnegative
   convert h using 1
   ring
 
+
+
+/-- A finite weighted Cauchy--Schwarz inequality for a strictly
+positive ensemble measure. The determinant of the weighted zeroth
+and second moments dominates the square of the weighted first moment.
+
+**Assumptions:** a finite index type, an arbitrary real profile,
+strictly positive real weights, and nonzero total weight. -/
+theorem finiteWeightedCauchySchwarz_of_positive_weights
+    {k : ℕ} (c : Fin k → ℝ) (α : Fin k → ℝ)
+    (hpositive : ∀ a, 0 < α a)
+    (hmass : (∑ a, α a) ≠ 0) :
+    0 ≤ (∑ a, α a) * (∑ a, α a * c a * c a) -
+      (∑ a, α a * c a) ^ 2 := by
+  classical
+  have hmass_nonneg : 0 ≤ ∑ a, α a := by
+    apply Finset.sum_nonneg
+    intro a ha
+    exact le_of_lt (hpositive a)
+  have hmass_pos : 0 < ∑ a, α a :=
+    lt_of_le_of_ne hmass_nonneg (Ne.symm hmass)
+  have hcov :
+      0 ≤ ∑ a, α a *
+        (c a - (∑ b, α b * c b) / (∑ b, α b)) *
+        (c a - (∑ b, α b * c b) / (∑ b, α b)) :=
+    finiteWeightedCrossCovariance_self_nonnegative
+      (c := c) (α := α) hpositive hmass
+  rw [finiteWeightedCrossCovariance_centered_eq_raw_moment
+    (c := c) (d := c) (α := α) hmass] at hcov
+  have hscaled := mul_nonneg (le_of_lt hmass_pos) hcov
+  convert hscaled using 1
+  field_simp [hmass]
+  <;> ring
+
 end CRPCRD.SpatialClosure
