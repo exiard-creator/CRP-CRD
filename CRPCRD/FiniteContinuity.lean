@@ -1698,5 +1698,36 @@ theorem finiteComplexCutFlux_union_intersection
     ← finiteComplexDivergence_sum_eq_cutFlux J hanti T]
   exact Finset.sum_union_inter
 
+/-- Under antisymmetry of the complex edge current, the weighted
+regional density rate splits exactly into internal antisymmetric
+transport and weighted outward boundary flux; the symmetric-current
+defect in the unrestricted complex identity vanishes.
+
+**Assumptions:** a finite vertex type, an arbitrary complex directed
+edge current satisfying pairwise antisymmetry, a complex vertex test
+function, and a finite vertex region. No Hermiticity, positivity,
+connectedness, or nonvanishing assumption is required. -/
+theorem finiteComplexWeightedDensityDerivative_region_antisymmetric_internal_boundary_split
+    {n : ℕ} (J : Fin n → Fin n → ℂ)
+    (hanti : ∀ i j, J j i = -J i j)
+    (φ : Fin n → ℂ) (S : Finset (Fin n)) :
+    (∑ i ∈ S, φ i * _root_.finiteComplexDensityDerivative J i) =
+      -(1 / 2 : ℂ) *
+        (∑ i ∈ S, ∑ j ∈ S, (φ i - φ j) * J i j) -
+      (∑ i ∈ S, φ i * (∑ j ∈ Sᶜ, J i j)) := by
+  classical
+  have hdefect :
+      (∑ i ∈ S, ∑ j ∈ S, φ i * (J i j + J j i)) = 0 := by
+    apply Finset.sum_eq_zero
+    intro i hi
+    apply Finset.sum_eq_zero
+    intro j hj
+    rw [hanti i j]
+    ring
+  rw [_root_.finiteComplexWeightedDensityDerivative_region_nonHermitian_internal_defect_split
+    J φ S]
+  rw [hdefect]
+  ring
+
 end CRPCRD
 
