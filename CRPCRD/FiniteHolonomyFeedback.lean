@@ -1450,4 +1450,47 @@ theorem finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normal
   simp
 
 
+
+/-- Additive inclusion-exclusion for the accumulated feedback phase
+of two arbitrary finite families of possibly overlapping channel
+blocks. The phase assigned to their union, plus the phase of their
+intersection, equals the sum of the two individual family phases.
+This is the real-valued ledger counterpart of the multiplicative
+background-normalized holonomy inclusion-exclusion law.
+
+**Assumptions:** a finite channel type with decidable equality, two
+arbitrary finite families of finite channel blocks, a finite path,
+and arbitrary real channel parameters and edge cochains. No
+disjointness, positivity, or nonvanishing assumption is required. -/
+theorem finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normalized_phase_inclusion_exclusion
+    {V ι : Type*} [DecidableEq ι]
+    (damping returned : ι → DiscreteConnection V)
+    (start : V) (vertices : List V)
+    (τ η coupling : ι → ℝ)
+    (left right : Finset (Finset ι)) :
+    (∑ b ∈ left ∪ right, ∑ k ∈ b,
+      τ k *
+        (-η k * discretePathIntegral (damping k) start vertices +
+          coupling k * discretePathIntegral (returned k) start vertices)) +
+    (∑ b ∈ left ∩ right, ∑ k ∈ b,
+      τ k *
+        (-η k * discretePathIntegral (damping k) start vertices +
+          coupling k * discretePathIntegral (returned k) start vertices)) =
+    (∑ b ∈ left, ∑ k ∈ b,
+      τ k *
+        (-η k * discretePathIntegral (damping k) start vertices +
+          coupling k * discretePathIntegral (returned k) start vertices)) +
+    (∑ b ∈ right, ∑ k ∈ b,
+      τ k *
+        (-η k * discretePathIntegral (damping k) start vertices +
+          coupling k * discretePathIntegral (returned k) start vertices)) := by
+  classical
+  let phase : Finset ι → ℝ := fun b =>
+    ∑ k ∈ b,
+      τ k *
+        (-η k * discretePathIntegral (damping k) start vertices +
+          coupling k * discretePathIntegral (returned k) start vertices)
+  simpa [phase] using
+    (Finset.sum_union_inter (s₁ := left) (s₂ := right) (f := phase))
+
 end CRPCRD.Omnidirectional
