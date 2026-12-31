@@ -682,6 +682,23 @@ theorem discreteFanCurvature_two_stage_pullback_gauge_comp
           (discretePullbackConnection q A))
         anchor xs := by
       rw [discretePullbackConnection_gauge]
+      have hconn :
+          discreteGaugeTransform
+              (discretePullbackConnection p
+                (discretePullbackConnection q A))
+              (discretePullbackScalar p
+                (discretePullbackScalar q χ)) =
+            fun x y =>
+              discretePullbackConnection p
+                  (discretePullbackConnection q A) x y +
+                discretePullbackScalar p
+                    (discretePullbackScalar q χ) y -
+                  discretePullbackScalar p
+                    (discretePullbackScalar q χ) x := by
+        funext x y
+        simp [discreteGaugeTransform, discreteGaugeDifferential]
+        ring
+      rw [hconn]
       exact discreteFanCurvature_gauge_invariant
         (discretePullbackConnection p
           (discretePullbackConnection q A))
