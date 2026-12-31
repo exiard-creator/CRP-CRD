@@ -6205,4 +6205,88 @@ theorem finiteDiagonalSchrodingerEvolution_real_time_preserves_complex_weighted_
   rw [← mul_sub, hmag]
 
 
+
+/--
+A finite complex-weighted mixed moment formed from two independently
+chosen cross-coherence profile differences is invariant under the
+same pair of real diagonal Schrödinger evolutions. Each difference may
+use its own coordinatewise natural exponent, so this couples two
+heterogeneous dispersion profiles without requiring equal moment
+orders or real weights.
+
+**Assumptions:** a finite coordinate type, two arbitrary natural
+moment-order functions, arbitrary complex coordinate weights, two
+arbitrary real diagonal spectra, two arbitrary real evolution times,
+and eight arbitrary complex initial amplitude profiles. No positivity,
+spectral nondegeneracy, or normalization is required.
+-/
+theorem finiteDiagonalSchrodingerEvolution_real_time_preserves_complex_weighted_coherence_profile_mixed_moment
+    {n : ℕ} (p q : Fin n → ℕ) (tLeft tRight : ℝ)
+    (eigenvalueLeft eigenvalueRight : Fin n → ℝ)
+    (weight : Fin n → ℂ)
+    (f g u v a b c d : Fin n → ℂ) :
+    (∑ i : Fin n, weight i *
+      ‖(star (finiteDiagonalSchrodingerEvolution (tLeft : ℂ)
+            eigenvalueLeft f i) *
+          finiteDiagonalSchrodingerEvolution (tRight : ℂ)
+            eigenvalueRight g i) -
+        (star (finiteDiagonalSchrodingerEvolution (tLeft : ℂ)
+            eigenvalueLeft u i) *
+          finiteDiagonalSchrodingerEvolution (tRight : ℂ)
+            eigenvalueRight v i)‖ ^ (p i) *
+      ‖(star (finiteDiagonalSchrodingerEvolution (tLeft : ℂ)
+            eigenvalueLeft a i) *
+          finiteDiagonalSchrodingerEvolution (tRight : ℂ)
+            eigenvalueRight b i) -
+        (star (finiteDiagonalSchrodingerEvolution (tLeft : ℂ)
+            eigenvalueLeft c i) *
+          finiteDiagonalSchrodingerEvolution (tRight : ℂ)
+            eigenvalueRight d i)‖ ^ (q i)) =
+    ∑ i : Fin n, weight i *
+      ‖(star (f i) * g i) - (star (u i) * v i)‖ ^ (p i) *
+      ‖(star (a i) * b i) - (star (c i) * d i)‖ ^ (q i) := by
+  apply Finset.sum_congr rfl
+  intro i hi
+  have hphase :
+      ‖Complex.exp
+          (star ((tLeft : ℂ) *
+              (-Complex.I * (eigenvalueLeft i : ℂ))) +
+            (tRight : ℂ) *
+              (-Complex.I * (eigenvalueRight i : ℂ)))‖ = 1 := by
+    rw [Complex.norm_exp]
+    have hreal :
+        (star ((tLeft : ℂ) *
+            (-Complex.I * (eigenvalueLeft i : ℂ))) +
+          (tRight : ℂ) *
+            (-Complex.I * (eigenvalueRight i : ℂ))).re = 0 := by
+      simp
+    rw [hreal]
+    simp
+  rw [finiteDiagonalSchrodingerEvolution_real_time_pointwise_relative_phase_transport,
+    finiteDiagonalSchrodingerEvolution_real_time_pointwise_relative_phase_transport,
+    finiteDiagonalSchrodingerEvolution_real_time_pointwise_relative_phase_transport,
+    finiteDiagonalSchrodingerEvolution_real_time_pointwise_relative_phase_transport]
+  have hmag₁ :
+      ‖Complex.exp
+          (star ((tLeft : ℂ) *
+              (-Complex.I * (eigenvalueLeft i : ℂ))) +
+            (tRight : ℂ) *
+              (-Complex.I * (eigenvalueRight i : ℂ))) *
+          ((star (f i) * g i) - (star (u i) * v i))‖ =
+        ‖(star (f i) * g i) - (star (u i) * v i)‖ := by
+    rw [norm_mul, hphase]
+    simp
+  have hmag₂ :
+      ‖Complex.exp
+          (star ((tLeft : ℂ) *
+              (-Complex.I * (eigenvalueLeft i : ℂ))) +
+            (tRight : ℂ) *
+              (-Complex.I * (eigenvalueRight i : ℂ))) *
+          ((star (a i) * b i) - (star (c i) * d i))‖ =
+        ‖(star (a i) * b i) - (star (c i) * d i)‖ := by
+    rw [norm_mul, hphase]
+    simp
+  rw [← mul_sub, ← mul_sub, hmag₁, hmag₂]
+
+
 end CRPCRD.Omnidirectional
