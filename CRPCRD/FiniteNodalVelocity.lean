@@ -1160,4 +1160,25 @@ theorem finiteWeightedCrossCovariance_symmetric
   rw [hsum]
   ring
 
+
+
+/-- The self cross-covariance of a finite real profile is nonnegative
+when every ensemble weight is strictly positive. In particular, the
+centered weighted quadratic moment is positive semidefinite even
+without any restriction on the profile values.
+
+**Assumptions:** a finite index type, an arbitrary real profile,
+strictly positive real weights, and nonzero total weight. -/
+theorem finiteWeightedCrossCovariance_self_nonnegative
+    {k : ℕ} (c : Fin k → ℝ) (α : Fin k → ℝ)
+    (hpositive : ∀ a, 0 < α a)
+    (hmass : (∑ a, α a) ≠ 0) :
+    0 ≤ ∑ a, α a *
+      (c a - (∑ b, α b * c b) / (∑ b, α b)) *
+      (c a - (∑ b, α b * c b) / (∑ b, α b)) := by
+  classical
+  apply Finset.sum_nonneg
+  intro a ha
+  exact mul_nonneg (le_of_lt (hpositive a)) (sq_nonneg _)
+
 end CRPCRD.SpatialClosure
