@@ -412,6 +412,7 @@ theorem quadraticNode_pair_jacobian_secant_response_normSq
           2 * ((Real.sqrt t - Real.sqrt s) / (t - s)) := by ring
       _ = 2 / (Real.sqrt t + Real.sqrt s) := by
         rw [quadraticNode_positive_branch_secant hs ht hst]
+        ring
   have hneg :
       (quadraticNodeJacobian (-Real.sqrt t) -
         quadraticNodeJacobian (-Real.sqrt s)) / (t - s) =
@@ -426,6 +427,7 @@ theorem quadraticNode_pair_jacobian_secant_response_normSq
         ring
   refine ⟨hpos, hneg, ?_⟩
   rw [hpos, hneg]
+  simp only [neg_sq, div_pow]
   ring
 
 end CRPCRD.SpatialClosure
