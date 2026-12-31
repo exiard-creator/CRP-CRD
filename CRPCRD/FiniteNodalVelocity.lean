@@ -990,22 +990,9 @@ theorem finiteWeightedCrossCovariance_independent_affine_covariant
             <;> ring
   simp only [mass] at hmeanC hmeanD ⊢
   rw [hmeanC, hmeanD]
-  calc
-    (∑ a, α a *
-      (p * (c a - (∑ b, α b * c b) / (∑ b, α b))) *
-      (q * (d a - (∑ b, α b * d b) / (∑ b, α b)))) =
-      ∑ a, (p * q) *
-        (α a *
-          (c a - (∑ b, α b * c b) / (∑ b, α b)) *
-          (d a - (∑ b, α b * d b) / (∑ b, α b))) := by
-            apply Finset.sum_congr rfl
-            intro a ha
-            ring
-    _ = (p * q) *
-        ∑ a, α a *
-          (c a - (∑ b, α b * c b) / (∑ b, α b)) *
-          (d a - (∑ b, α b * d b) / (∑ b, α b)) := by
-            rw [Finset.mul_sum]
-
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro a ha
+  ring
 
 end CRPCRD.SpatialClosure
