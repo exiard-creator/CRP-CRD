@@ -1429,7 +1429,7 @@ theorem finiteWeightedCrossCovariance_cauchy_schwarz_eq_iff_dependent
         r * (d a - (∑ b, α b * d b) / (∑ b, α b))) ∨
     (∃ r : ℝ, ∀ a,
       d a - (∑ b, α b * d b) / (∑ b, α b) =
-        r * (c a - (∑ b, α b * c b) / (∑ b, α b)) := by
+        r * (c a - (∑ b, α b * c b) / (∑ b, α b))) := by
   classical
   let x : Fin k → ℝ := fun a =>
     c a - (∑ b, α b * c b) / (∑ b, α b)
@@ -1459,14 +1459,17 @@ theorem finiteWeightedCrossCovariance_cauchy_schwarz_eq_iff_dependent
             0 ≤ α a * (x a) ^ 2 := by
           intro a ha
           exact mul_nonneg (le_of_lt (hpositive a)) (sq_nonneg _)
-        exact (Finset.sum_eq_zero_iff_of_nonneg hn).mp hAzero
+        intro a
+        exact (Finset.sum_eq_zero_iff_of_nonneg hn).mp hAzero a (Finset.mem_univ a)
       refine ⟨0, ?_⟩
       intro a
       have hs : (x a) ^ 2 = 0 := by
         rcases mul_eq_zero.mp (hterms a) with hα | hs
         · exact False.elim ((ne_of_gt (hpositive a)) hα)
         · exact hs
-      simp [sq_eq_zero_iff.mp hs]
+      have hx : x a = 0 := sq_eq_zero_iff.mp hs
+      dsimp [x] at hx
+      simp [hx]
     · have hApos : 0 < A := lt_of_le_of_ne hA (Ne.symm hAzero)
       by_cases hCzero : C = 0
       · right
@@ -1475,14 +1478,17 @@ theorem finiteWeightedCrossCovariance_cauchy_schwarz_eq_iff_dependent
               0 ≤ α a * (y a) ^ 2 := by
             intro a ha
             exact mul_nonneg (le_of_lt (hpositive a)) (sq_nonneg _)
-          exact (Finset.sum_eq_zero_iff_of_nonneg hn).mp hCzero
+          intro a
+          exact (Finset.sum_eq_zero_iff_of_nonneg hn).mp hCzero a (Finset.mem_univ a)
         refine ⟨0, ?_⟩
         intro a
         have hs : (y a) ^ 2 = 0 := by
           rcases mul_eq_zero.mp (hterms a) with hα | hs
           · exact False.elim ((ne_of_gt (hpositive a)) hα)
           · exact hs
-        simp [sq_eq_zero_iff.mp hs]
+        have hy : y a = 0 := sq_eq_zero_iff.mp hs
+        dsimp [y] at hy
+        simp [hy]
       · left
         have hCpos : 0 < C := lt_of_le_of_ne hC (Ne.symm hCzero)
         let t : ℝ := -B / C
@@ -1516,7 +1522,8 @@ theorem finiteWeightedCrossCovariance_cauchy_schwarz_eq_iff_dependent
               0 ≤ α a * (x a + t * y a) ^ 2 := by
             intro a ha
             exact mul_nonneg (le_of_lt (hpositive a)) (sq_nonneg _)
-          exact (Finset.sum_eq_zero_iff_of_nonneg hn).mp hsumzero
+          intro a
+          exact (Finset.sum_eq_zero_iff_of_nonneg hn).mp hsumzero a (Finset.mem_univ a)
         refine ⟨-t, ?_⟩
         intro a
         have hs : (x a + t * y a) ^ 2 = 0 := by
@@ -1524,49 +1531,42 @@ theorem finiteWeightedCrossCovariance_cauchy_schwarz_eq_iff_dependent
           · exact False.elim ((ne_of_gt (hpositive a)) hα)
           · exact hs
         have hz : x a + t * y a = 0 := sq_eq_zero_iff.mp hs
+        dsimp [x, y] at hz
         linarith
   · rintro (⟨r, hr⟩ | ⟨r, hr⟩)
     · change B ^ 2 = A * C
+      have hx : ∀ a, x a = r * y a := hr
       have hAeq : A = r ^ 2 * C := by
         dsimp [A, C]
+        rw [Finset.mul_sum]
         apply Finset.sum_congr rfl
         intro a ha
-        rw [hr a]
+        rw [hx a]
         ring
       have hBeq : B = r * C := by
         dsimp [B, C]
-        calc
-          (∑ a, α a * x a * y a) =
-              ∑ a, α a * (r * y a) * y a := by
-                apply Finset.sum_congr rfl
-                intro a ha
-                rw [hr a]
-          _ = r * ∑ a, α a * (y a) ^ 2 := by
-                rw [← Finset.mul_sum]
-                apply Finset.sum_congr rfl
-                intro a ha
-                ring
+        rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro a ha
+        rw [hx a]
+        ring
       rw [hAeq, hBeq]
       ring
     · change B ^ 2 = A * C
+      have hy : ∀ a, y a = r * x a := hr
       have hBeq : B = r * A := by
         dsimp [A, B]
-        calc
-          (∑ a, α a * x a * y a) =
-              ∑ a, α a * x a * (r * x a) := by
-                apply Finset.sum_congr rfl
-                intro a ha
-                rw [hr a]
-          _ = r * ∑ a, α a * (x a) ^ 2 := by
-                rw [← Finset.mul_sum]
-                apply Finset.sum_congr rfl
-                intro a ha
-                ring
-      have hCeq : C = r ^ 2 * A := by
-        dsimp [C, A]
+        rw [Finset.mul_sum]
         apply Finset.sum_congr rfl
         intro a ha
-        rw [hr a]
+        rw [hy a]
+        ring
+      have hCeq : C = r ^ 2 * A := by
+        dsimp [C, A]
+        rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro a ha
+        rw [hy a]
         ring
       rw [hBeq, hCeq]
       ring
