@@ -4079,9 +4079,17 @@ theorem finiteModeDiscardedTailEnergy_heat_strict_iff_exists_active_nonzero_mode
     intro i hi
     by_cases hP : P i <;> simp [finiteModeHeatEvolution, g, hP]
   rw [htail t₂, htail t₁]
-  simpa [g] using
-    (finiteModeDirichletEnergy_heat_strict_iff_exists_active_nonzero_mode
-      κ t₁ t₂ eigenvalue g hκ ht)
+  have h :
+      finiteModeDirichletEnergy eigenvalue
+          (finiteModeHeatEvolution κ t₂ eigenvalue g) <
+        finiteModeDirichletEnergy eigenvalue
+          (finiteModeHeatEvolution κ t₁ eigenvalue g) ↔
+        ∃ i, eigenvalue i ≠ 0 ∧ ¬ P i ∧ f i ≠ 0 := by
+    simpa [g] using
+      (finiteModeDirichletEnergy_heat_strict_iff_exists_active_nonzero_mode
+        κ t₁ t₂ eigenvalue g hκ ht)
+  refine h.trans ?_
+  constructor <;> rintro ⟨i, h1, h2, h3⟩ <;> exact ⟨i, h2, h1, h3⟩
 
 
 
