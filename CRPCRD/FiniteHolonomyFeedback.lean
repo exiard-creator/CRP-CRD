@@ -1354,6 +1354,6 @@ theorem finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normal
             (damping k) (returned k) Φ) (τ k))
         start vertices /
         discretePathHolonomy A₀ start vertices)
-  simpa [factor] using (Finset.prod_union_inter left right factor)
+  simpa [factor] using (Finset.prod_union_inter (s₁ := left) (s₂ := right) (f := factor))
 
 end CRPCRD.Omnidirectional
