@@ -1069,16 +1069,16 @@ theorem finiteCovariantCirculationFrom_perturbation_response_abs_bound_sharp_of_
     rw [abs_of_nonneg hsum]
     apply Finset.sum_congr rfl
     intro i hi
-    exact abs_of_nonneg (hnonneg i hi)
+    exact (abs_of_nonneg (hnonneg i hi)).symm
   · have hsum :
         (∑ i ∈ Finset.range length,
           ((hbar / mass) *
             (δ (start + i + 1) - δ (start + i)) - B (start + i))) ≤ 0 :=
       Finset.sum_nonpos hnonpos
-    rw [abs_of_nonpos hsum]
+    rw [abs_of_nonpos hsum, ← Finset.sum_neg_distrib]
     apply Finset.sum_congr rfl
     intro i hi
-    exact abs_of_nonpos (hnonpos i hi)
+    exact (abs_of_nonpos (hnonpos i hi)).symm
 
 
 
