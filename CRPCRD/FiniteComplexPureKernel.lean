@@ -1280,7 +1280,7 @@ theorem finiteComplexPureKernelOperator_nonzero_eigenvector_mem_range_line
     calc
       f = 1 • f := by simp
       _ = (lam⁻¹ * lam) • f := by
-        rw [inv_mul_cancel₀ hlam]
+        simp [inv_mul_cancel₀ hlam]
       _ = lam⁻¹ • (lam • f) := by
         rw [smul_smul]
       _ = lam⁻¹ • finiteComplexPureKernelOperator ψ f := by
