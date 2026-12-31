@@ -5224,4 +5224,64 @@ theorem finiteDiagonalSchrodingerEvolution_real_time_cross_pairing_phase_defect_
   rw [hphase i]
   ring
 
+/-- Quantitative stability bound for the finite complex weighted
+cross-pairing under two independent real-time diagonal Schrödinger
+evolutions. The absolute change is bounded by the sum of the absolute
+coordinatewise phase defects weighted by the initial coherence
+magnitudes. In particular, cancellations can only improve this bound.
+
+**Assumptions:** a finite coordinate type, two arbitrary real diagonal
+spectral profiles, two arbitrary real evolution times, arbitrary complex
+coordinate weights, and arbitrary complex initial amplitudes. No
+positivity, phase matching, or normalization assumption is required. -/
+theorem finiteDiagonalSchrodingerEvolution_real_time_cross_pairing_phase_defect_norm_bound
+    {n : ℕ} (tLeft tRight : ℝ)
+    (eigenvalueLeft eigenvalueRight : Fin n → ℝ)
+    (weight f g : Fin n → ℂ) :
+    ‖(∑ i : Fin n, weight i *
+        (star (finiteDiagonalSchrodingerEvolution (tLeft : ℂ)
+            eigenvalueLeft f i) *
+          finiteDiagonalSchrodingerEvolution (tRight : ℂ)
+            eigenvalueRight g i)) -
+      (∑ i : Fin n, weight i * (star (f i) * g i))‖ ≤
+    ∑ i : Fin n,
+      ‖weight i‖ *
+        ‖Complex.exp
+            (star ((tLeft : ℂ) *
+                (-Complex.I * (eigenvalueLeft i : ℂ))) +
+              (tRight : ℂ) *
+                (-Complex.I * (eigenvalueRight i : ℂ))) - 1‖ *
+        ‖f i‖ * ‖g i‖ := by
+  rw [finiteDiagonalSchrodingerEvolution_real_time_cross_pairing_exact_phase_defect_balance]
+  calc
+    ‖∑ i : Fin n, weight i *
+        ((Complex.exp
+            (star ((tLeft : ℂ) *
+                (-Complex.I * (eigenvalueLeft i : ℂ))) +
+              (tRight : ℂ) *
+                (-Complex.I * (eigenvalueRight i : ℂ))) - 1) *
+          (star (f i) * g i))‖ ≤
+        ∑ i : Fin n,
+          ‖weight i *
+            ((Complex.exp
+                (star ((tLeft : ℂ) *
+                    (-Complex.I * (eigenvalueLeft i : ℂ))) +
+                  (tRight : ℂ) *
+                    (-Complex.I * (eigenvalueRight i : ℂ))) - 1) *
+              (star (f i) * g i))‖ := by
+      exact norm_sum_le (Finset.univ) _
+    _ = ∑ i : Fin n,
+          ‖weight i‖ *
+            ‖Complex.exp
+                (star ((tLeft : ℂ) *
+                    (-Complex.I * (eigenvalueLeft i : ℂ))) +
+                  (tRight : ℂ) *
+                    (-Complex.I * (eigenvalueRight i : ℂ))) - 1‖ *
+            ‖f i‖ * ‖g i‖ := by
+      apply Finset.sum_congr rfl
+      intro i hi
+      simp only [norm_mul, norm_star]
+      ring
+
+
 end CRPCRD.Omnidirectional
