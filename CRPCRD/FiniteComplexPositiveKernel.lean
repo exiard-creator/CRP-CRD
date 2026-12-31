@@ -2281,4 +2281,36 @@ theorem finiteWeightedSamplePositiveKernelChain_entry_normSq_eq_cumulative_produ
         Real.sqrt pi ^ 2 * Real.sqrt pj ^ 2 * ‖K.kernel i j‖ ^ 2 := by
     ring
   rw [hfactor, Real.sq_sqrt hpi, Real.sq_sqrt hpj]
+
+
+/-- Every two-by-two minor of a finite kernel is scaled by the
+product of the four cumulative endpoint amplitudes under a finite
+chain of nonnegative diagonal samplings. In particular, whenever
+that common factor is nonzero, vanishing of a two-by-two minor is
+preserved in both directions; the identity also remains valid when
+some cumulative weights vanish.
+
+**Assumptions:** a finite Hermitian positive-semidefinite kernel,
+a finite list of coordinatewise nonnegative sampling profiles,
+and four (not necessarily distinct) finite coordinates. -/
+theorem finiteWeightedSamplePositiveKernelChain_minor2_scaling
+    {N : ℕ} (K : FiniteComplexPositiveKernel N)
+    (weights : List (FiniteNonnegativeWeights N))
+    (i j k l : Fin N) :
+    let pi := (weights.map (fun w => w.value i)).prod
+    let pj := (weights.map (fun w => w.value j)).prod
+    let pk := (weights.map (fun w => w.value k)).prod
+    let pl := (weights.map (fun w => w.value l)).prod
+    (finiteWeightedSamplePositiveKernelChain K weights).kernel i j *
+        (finiteWeightedSamplePositiveKernelChain K weights).kernel k l -
+      (finiteWeightedSamplePositiveKernelChain K weights).kernel i l *
+        (finiteWeightedSamplePositiveKernelChain K weights).kernel k j =
+      ((Real.sqrt pi : ℂ) * (Real.sqrt pj : ℂ) *
+        (Real.sqrt pk : ℂ) * (Real.sqrt pl : ℂ)) *
+        (K.kernel i j * K.kernel k l - K.kernel i l * K.kernel k j) := by
+  dsimp
+  rw [finiteWeightedSamplePositiveKernelChain_kernel_eq_product_sample]
+  simp only [finiteWeightedSampleKernel]
+  ring
+
 end CRPCRD.Omnidirectional
