@@ -1300,4 +1300,28 @@ theorem finiteDirectionalTemporalKernelResponse_channel_pair_ledger
   simp_rw [Finset.sum_comm (s := Finset.range N)]
   simp_rw [mul_left_comm (K _ _ _)]
 
+
+/-- Exact inclusion-exclusion law for finite direction-time responses.
+When two direction families overlap, their combined response is the
+sum of the separate responses with the common-direction response
+counted exactly once. The kernel and input remain arbitrary and may
+depend jointly on direction and time.
+
+**Assumptions:** a finite direction type, two finite direction
+subsets, arbitrary real direction-time kernel and input, and a finite
+time horizon. No disjointness, positivity, separability, symmetry,
+stationarity, or contraction assumption is imposed. -/
+theorem finiteDirectionalTemporalKernelResponse_union_intersection
+    {D : Type*} [DecidableEq D]
+    (left right : Finset D) (K u : D → ℕ → ℝ) (N : ℕ) :
+    finiteDirectionalTemporalKernelResponse (left ∪ right) K u N +
+        finiteDirectionalTemporalKernelResponse (left ∩ right) K u N =
+      finiteDirectionalTemporalKernelResponse left K u N +
+        finiteDirectionalTemporalKernelResponse right K u N := by
+  unfold finiteDirectionalTemporalKernelResponse
+  apply Finset.sum_congr rfl
+  intro k hk
+  exact Finset.sum_union_inter (s₁ := left) (s₂ := right)
+    (f := fun d => K d k * u d k)
+
 end CRPCRD.Omnidirectional
