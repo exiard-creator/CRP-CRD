@@ -1458,4 +1458,84 @@ theorem finiteDirectionalTemporalKernelResponse_stability_bound
           exact hpoint d hd k (Finset.mem_range.mp hk)
 
 
+
+/-- Separate perturbation budget for a finite direction-time response.
+The change in the response is controlled by independent pointwise
+errors in the kernel and input, provided the unperturbed input and
+comparison kernel have finite uniform magnitude bounds. This separates
+kernel-model error from input-history error instead of assuming a
+bound on their product discrepancy.
+
+**Assumptions:** a finite direction type and direction set, arbitrary
+real direction-time kernels and inputs, nonnegative pointwise error
+budgets and magnitude bounds, and a finite time horizon. No
+separability, positivity of the kernels, symmetry, stationarity, or
+contraction assumption is imposed. -/
+theorem finiteDirectionalTemporalKernelResponse_separate_kernel_input_stability_bound
+    {D : Type*} [DecidableEq D]
+    (directions : Finset D)
+    (K₁ K₂ u₁ u₂ δK δu MK Mu : D → ℕ → ℝ) (N : ℕ)
+    (hK : ∀ d ∈ directions, ∀ k, k < N →
+      |K₁ d k - K₂ d k| ≤ δK d k)
+    (hu : ∀ d ∈ directions, ∀ k, k < N →
+      |u₁ d k - u₂ d k| ≤ δu d k)
+    (hMu : ∀ d ∈ directions, ∀ k, k < N →
+      |u₁ d k| ≤ Mu d k)
+    (hMK : ∀ d ∈ directions, ∀ k, k < N →
+      |K₂ d k| ≤ MK d k)
+    (hδK : ∀ d ∈ directions, ∀ k, k < N → 0 ≤ δK d k)
+    (hδu : ∀ d ∈ directions, ∀ k, k < N → 0 ≤ δu d k)
+    (hMu_nonneg : ∀ d ∈ directions, ∀ k, k < N → 0 ≤ Mu d k)
+    (hMK_nonneg : ∀ d ∈ directions, ∀ k, k < N → 0 ≤ MK d k) :
+    |finiteDirectionalTemporalKernelResponse directions K₁ u₁ N -
+        finiteDirectionalTemporalKernelResponse directions K₂ u₂ N| ≤
+      ∑ k ∈ Finset.range N, ∑ d ∈ directions,
+        (δK d k * Mu d k + MK d k * δu d k) := by
+  unfold finiteDirectionalTemporalKernelResponse
+  rw [← Finset.sum_sub_distrib]
+  simp_rw [← Finset.sum_sub_distrib]
+  calc
+    |∑ k ∈ Finset.range N, ∑ d ∈ directions,
+        (K₁ d k * u₁ d k - K₂ d k * u₂ d k)| ≤
+      ∑ k ∈ Finset.range N,
+        |∑ d ∈ directions,
+          (K₁ d k * u₁ d k - K₂ d k * u₂ d k)| := by
+            exact Finset.abs_sum_le_sum_abs _ _
+    _ ≤ ∑ k ∈ Finset.range N,
+          ∑ d ∈ directions,
+            |K₁ d k * u₁ d k - K₂ d k * u₂ d k| := by
+          apply Finset.sum_le_sum
+          intro k hk
+          exact Finset.abs_sum_le_sum_abs _ _
+    _ ≤ ∑ k ∈ Finset.range N, ∑ d ∈ directions,
+          (δK d k * Mu d k + MK d k * δu d k) := by
+          apply Finset.sum_le_sum
+          intro k hk
+          apply Finset.sum_le_sum
+          intro d hd
+          have hkl := hK d hd k (Finset.mem_range.mp hk)
+          have hul := hu d hd k (Finset.mem_range.mp hk)
+          have hmul := hMu d hd k (Finset.mem_range.mp hk)
+          have hmkl := hMK d hd k (Finset.mem_range.mp hk)
+          have hdk := hδK d hd k (Finset.mem_range.mp hk)
+          have hdu := hδu d hd k (Finset.mem_range.mp hk)
+          have hmu := hMu_nonneg d hd k (Finset.mem_range.mp hk)
+          have hmk := hMK_nonneg d hd k (Finset.mem_range.mp hk)
+          have hfactor :
+              K₁ d k * u₁ d k - K₂ d k * u₂ d k =
+                (K₁ d k - K₂ d k) * u₁ d k +
+                  K₂ d k * (u₁ d k - u₂ d k) := by ring
+          rw [hfactor]
+          calc
+            |(K₁ d k - K₂ d k) * u₁ d k +
+                K₂ d k * (u₁ d k - u₂ d k)| ≤
+              |(K₁ d k - K₂ d k) * u₁ d k| +
+                |K₂ d k * (u₁ d k - u₂ d k)| := abs_add _ _
+            _ ≤ δK d k * Mu d k + MK d k * δu d k := by
+              rw [abs_mul, abs_mul]
+              exact add_le_add
+                (mul_le_mul hkl hmul hmu hdk)
+                (mul_le_mul hmkl hul hdu hmk)
+
+
 end CRPCRD.Omnidirectional
