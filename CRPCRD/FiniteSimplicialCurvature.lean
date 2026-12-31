@@ -850,8 +850,8 @@ theorem discreteFanCurvature_stokes_identity_iff_antisymmetric
   constructor
   · intro h x y
     have hxy := h x [y]
-    simpa [discreteFanCurvature, discreteFanBoundaryCirculation] using
-      (show A y x = -A x y by linarith [hxy])
+    simp only [discreteFanCurvature, discreteFanBoundaryCirculation] at hxy
+    linarith
   · intro h anchor xs
     exact discreteFanCurvature_eq_boundary A h anchor xs
 
