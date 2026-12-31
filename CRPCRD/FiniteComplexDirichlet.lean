@@ -1162,10 +1162,5 @@ theorem finiteComplexRelationalDirichlet_affine_mixture_identity
   simp only [Finset.sum_sub_distrib, Finset.sum_add_distrib,
     Finset.mul_sum]
   simp_rw [← Finset.mul_sum]
-  ring        _ = _ := by
-              simp only [Finset.sum_sub_distrib, Finset.sum_add_distrib,
-                Finset.mul_sum]
-              ring]
   ring
-
 end CRPCRD.Omnidirectional
