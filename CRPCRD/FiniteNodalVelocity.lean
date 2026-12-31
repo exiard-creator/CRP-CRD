@@ -686,12 +686,11 @@ theorem finiteNodalVelocity_affine_ensemble_preserves_constraints
           simp [hmass, meanCoefficient]
   rw [hbary]
   exact finiteNodalVelocity_add_tangent_satisfies_constraints
-    g h normal dbdt dcdt
+    g h normal dbdt dcdt meanCoefficient
     (finiteNodalNormalVelocity_satisfies_real_constraint
       g h dbdt dcdt hg hindependent)
     (finiteNodalNormalVelocity_satisfies_imaginary_constraint
       g h dbdt dcdt hg hindependent)
-    meanCoefficient
 
 
 end CRPCRD.SpatialClosure
