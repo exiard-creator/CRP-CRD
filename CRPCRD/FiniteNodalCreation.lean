@@ -455,4 +455,29 @@ theorem quadraticNode_pair_jacobian_secant_normSq_eq_four_branch_secant_normSq
   rw [hjac, hbranch]
   ring
 
+
+/-- The paired finite secant responses of branch position and signed
+transverse Jacobian have an exact cross-Gram pairing. The two branch
+contributions reinforce rather than cancel, and their inner product
+is four times the inverse square of the sum of endpoint square-root
+scales.
+
+**Assumptions:** two distinct positive control parameters in the
+finite quadratic-node normal form. -/
+theorem quadraticNode_branch_jacobian_secant_cross_inner
+    {s t : ℝ} (hs : 0 < s) (ht : 0 < t) (hst : s ≠ t) :
+    ((quadraticNodeJacobian (Real.sqrt t) -
+        quadraticNodeJacobian (Real.sqrt s)) / (t - s)) *
+        ((Real.sqrt t - Real.sqrt s) / (t - s)) +
+      ((quadraticNodeJacobian (-Real.sqrt t) -
+        quadraticNodeJacobian (-Real.sqrt s)) / (t - s)) *
+        (((-Real.sqrt t) - (-Real.sqrt s)) / (t - s)) =
+      4 / (Real.sqrt t + Real.sqrt s) ^ 2 := by
+  rcases quadraticNode_pair_jacobian_secant_response_normSq hs ht hst
+    with ⟨hjp, hjn, _⟩
+  have hbp := quadraticNode_positive_branch_secant hs ht hst
+  have hbn := quadraticNode_negative_branch_secant hs ht hst
+  rw [hjp, hjn, hbp, hbn]
+  ring
+
 end CRPCRD.SpatialClosure
