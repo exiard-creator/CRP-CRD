@@ -191,6 +191,7 @@ theorem halfAngleLift_integer_turn_parity
       have hneg (φ : ℝ) (χ : Spinor2) :
           halfAngleLift J φ (-χ) = -halfAngleLift J φ χ := by
         simp [halfAngleLift]
+        abel
       rw [hneg, ih, pow_succ]
       simp [smul_smul]
 
