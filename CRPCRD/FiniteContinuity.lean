@@ -489,6 +489,39 @@ theorem finiteWeightedDensityDerivative_region_nonHermitian_internal_defect_spli
   rw [hbase]
   ring
 
+
+/-- A weighted density-rate observable is exactly additive over any
+finite partition of a region into pairwise disjoint subregions. The
+partition may be indexed by an arbitrary finite type; the result does
+not require an antisymmetric current or a Hermitian coupling.
+
+**Assumptions:** a finite vertex type and finite partition-index type,
+an arbitrary real directed edge current, a real vertex test function,
+a finite target region, subregions contained in the target, exhaustive
+coverage of the target, and pairwise disjointness of distinct pieces.
+No sign, symmetry, or nonvanishing condition is imposed. -/
+theorem finiteDensityDerivative_weighted_partition_additive
+    {n m : ℕ} (J : Fin n → Fin n → ℝ)
+    (φ : Fin n → ℝ) (S : Finset (Fin n))
+    (A : Finset (Fin m)) (R : Fin m → Finset (Fin n))
+    (hcontained : ∀ a ∈ A, R a ⊆ S)
+    (hcover : ∀ i ∈ S, ∃ a ∈ A, i ∈ R a)
+    (hdisj : ∀ a ∈ A, ∀ b ∈ A, a ≠ b → Disjoint (R a) (R b)) :
+    (∑ i ∈ S, φ i * finiteDensityDerivative J i) =
+      ∑ a ∈ A, ∑ i ∈ R a, φ i * finiteDensityDerivative J i := by
+  classical
+  have hunion : A.biUnion R = S := by
+    ext i
+    simp only [Finset.mem_biUnion]
+    constructor
+    · rintro ⟨a, ha, hi⟩
+      exact hcontained a ha hi
+    · intro hi
+      obtain ⟨a, ha, hiR⟩ := hcover i hi
+      exact ⟨a, ha, hiR⟩
+  rw [← hunion]
+  exact Finset.sum_biUnion hdisj (fun i => φ i * finiteDensityDerivative J i)
+
 end CRPCRD
 
 
