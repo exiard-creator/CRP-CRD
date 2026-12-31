@@ -717,13 +717,6 @@ theorem finiteWeightedSamplePositiveKernelChain_nonzero_row_iff
       (finiteWeightedSamplePositiveKernelChain_entry_ne_zero_iff
         K weights i j).mpr ⟨hK, hi, hj⟩⟩
 
-/-- The trace after any finite sequence of nonnegative diagonal
-samplings is the original diagonal trace weighted by the coordinatewise
-product of all sampling profiles.
-
-**Assumptions:** a finite Hermitian positive-semidefinite kernel and
-a finite list of nonnegative sampling weights. Zero weights and the
-empty sampling list are allowed. -/
 /-- The entire finitely sampled kernel is nonzero exactly when
 the original kernel has at least one nonzero entry whose two endpoint
 coordinates both retain strictly positive cumulative sampling weight.
@@ -751,6 +744,13 @@ theorem finiteWeightedSamplePositiveKernelChain_kernel_nonzero_iff
       (finiteWeightedSamplePositiveKernelChain_entry_ne_zero_iff
         K weights i j).mpr ⟨hK, hi, hj⟩⟩
 
+/-- The trace after any finite sequence of nonnegative diagonal
+samplings is the original diagonal trace weighted by the coordinatewise
+product of all sampling profiles.
+
+**Assumptions:** a finite Hermitian positive-semidefinite kernel and
+a finite list of nonnegative sampling weights. Zero weights and the
+empty sampling list are allowed. -/
 theorem finiteWeightedSamplePositiveKernelChain_trace_eq
     {N : ℕ} (K : FiniteComplexPositiveKernel N)
     (weights : List (FiniteNonnegativeWeights N)) :
