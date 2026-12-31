@@ -1605,7 +1605,7 @@ theorem finiteComplexCutFlux_complement_defect
     rw [Finset.sum_comm]
   rw [hswap]
   simp_rw [Finset.sum_add_distrib]
-  rfl
+  ring
 
 /-- For an antisymmetric finite complex edge current, the sum of
 divergences over a region is exactly its outward complex cut flux.
