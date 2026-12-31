@@ -546,6 +546,85 @@ theorem finiteVectorConnectionTrajectory_diagonal_damping_energy_step
 
 
 
+
+
+/--
+Finite-dimensional squared-energy estimate for simultaneous initial-state
+and forcing perturbations in a genuinely coupled connection recurrence.
+The coordinatewise contraction estimate is aggregated into a global
+sum-of-squares bound with the finite dimension appearing explicitly.
+
+**Assumptions:** a finite real coordinate space, a nonnegative row-sum
+contraction factor r bounding every absolute row sum of the coupling
+matrix, nonnegative initial and forcing discrepancy bounds M and D,
+and the corresponding coordinatewise initial-state and uniform
+forcing-history bounds. No symmetry or positivity of the coupling
+entries is required.
+-/
+theorem finiteCoupledConnectionForcedTrajectory_joint_perturbation_energy_bound
+    {m : ℕ} (A : Fin m → Fin m → ℝ) (r lam M D : ℝ)
+    (hr0 : 0 ≤ r)
+    (hrow : ∀ i, (∑ j : Fin m, |A i j|) ≤ r)
+    (hM : 0 ≤ M) (hD : 0 ≤ D)
+    (a b : Fin m → ℝ)
+    (f g : ℕ → Fin m → ℝ)
+    (hinit : ∀ i, |a i - b i| ≤ M)
+    (hforce : ∀ k i, |f k i - g k i| ≤ D) :
+    ∀ n,
+      finiteConnectionEnergy
+        (fun i =>
+          finiteCoupledConnectionForcedTrajectory A lam a f n i -
+            finiteCoupledConnectionForcedTrajectory A lam b g n i) ≤
+      (m : ℝ) *
+        (r ^ n * M +
+          |lam| * D * finiteConnectionMemoryFactor r n) ^ 2 := by
+  intro n
+  have hmem : 0 ≤ finiteConnectionMemoryFactor r n := by
+    induction n with
+    | zero =>
+        simp [finiteConnectionMemoryFactor]
+    | succ n ih =>
+        simp [finiteConnectionMemoryFactor]
+        positivity
+  let B : ℝ :=
+    r ^ n * M + |lam| * D * finiteConnectionMemoryFactor r n
+  have hB : 0 ≤ B := by
+    dsimp [B]
+    positivity
+  have hcoord : ∀ i,
+      |finiteCoupledConnectionForcedTrajectory A lam a f n i -
+        finiteCoupledConnectionForcedTrajectory A lam b g n i| ≤ B := by
+    intro i
+    simpa [B] using
+      finiteCoupledConnectionForcedTrajectory_joint_initial_forcing_perturbation_bound
+        A r lam M D hr0 hrow hM hD a b f g hinit hforce n i
+  unfold finiteConnectionEnergy
+  calc
+    (∑ i : Fin m,
+        (finiteCoupledConnectionForcedTrajectory A lam a f n i -
+          finiteCoupledConnectionForcedTrajectory A lam b g n i) ^ 2) ≤
+        ∑ i : Fin m, B ^ 2 := by
+      apply Finset.sum_le_sum
+      intro i hi
+      have hbound := hcoord i
+      have hproduct :
+          0 ≤
+            (B -
+                |finiteCoupledConnectionForcedTrajectory A lam a f n i -
+                  finiteCoupledConnectionForcedTrajectory A lam b g n i|) *
+              (B +
+                |finiteCoupledConnectionForcedTrajectory A lam a f n i -
+                  finiteCoupledConnectionForcedTrajectory A lam b g n i|) :=
+        mul_nonneg (sub_nonneg.mpr hbound)
+          (add_nonneg hB (abs_nonneg _))
+      nlinarith [sq_abs
+        (finiteCoupledConnectionForcedTrajectory A lam a f n i -
+          finiteCoupledConnectionForcedTrajectory A lam b g n i), hproduct]
+    _ = (m : ℝ) *
+        (r ^ n * M +
+          |lam| * D * finiteConnectionMemoryFactor r n) ^ 2 := by
+      simp [Finset.sum_const, nsmul_eq_mul, Fintype.card_fin, B]
+
 end CRPCRD.Omnidirectional
 
 /-!
