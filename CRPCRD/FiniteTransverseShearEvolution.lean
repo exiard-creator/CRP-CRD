@@ -453,11 +453,18 @@ theorem finiteCross3_mixed_response_gram_determinant_pos_iff_interactions_indepe
       intro hz
       have hz' := (normSq3_eq_zero_iff _).2 hz
       exact (ne_of_gt hnorm) hz'
-    rcases (cross3_eq_zero_iff_parallel
-      (cross3 dGradρ₁ dPhase₂ + cross3 dGradρ₂ dPhase₁)
-      (cross3 dGradσ₁ dPotential₂ + cross3 dGradσ₂ dPotential₁)).not.mpr hcross with
-      | intro h =>
-        exact ⟨h.1, h.2⟩
+    have hnot :
+        ¬ ((cross3 dGradρ₁ dPhase₂ + cross3 dGradρ₂ dPhase₁) = 0 ∨
+          ∃ c : ℝ,
+            cross3 dGradσ₁ dPotential₂ + cross3 dGradσ₂ dPotential₁ =
+              c • (cross3 dGradρ₁ dPhase₂ + cross3 dGradρ₂ dPhase₁)) := by
+      intro h
+      exact hcross
+        ((cross3_eq_zero_iff_parallel
+          (cross3 dGradρ₁ dPhase₂ + cross3 dGradρ₂ dPhase₁)
+          (cross3 dGradσ₁ dPotential₂ + cross3 dGradσ₂ dPotential₁)).2 h)
+    exact ⟨fun hzero => hnot (Or.inl hzero),
+      fun hparallel => hnot (Or.inr hparallel)⟩
   · rintro ⟨hinteraction, hnotparallel⟩
     have hnorm : 0 < normSq3
         (cross3
