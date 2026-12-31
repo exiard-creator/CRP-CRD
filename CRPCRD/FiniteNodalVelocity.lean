@@ -1877,6 +1877,6 @@ theorem finiteWeightedCrossCovariance_gram_determinant_pos_iff_centered_independ
       apply hnot
       apply heq.mp
       nlinarith [hz]
-    nlinarith [hcs]
+    exact lt_of_le_of_ne (by linarith [hcs]) (Ne.symm hne)
 
 end CRPCRD.SpatialClosure
