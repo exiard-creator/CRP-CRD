@@ -1541,6 +1541,70 @@ theorem finiteWeightedSamplePositiveKernelChain_kernel_eq_of_cumulative_profile
         (finiteWeightedSamplePositiveKernelChain_kernel_eq_product_sample
           K weights')
 
+/--
+Two finite sampling histories produce the same complex kernel if and
+only if their cumulative coordinate weights agree, provided every
+original diagonal population is strictly positive. The positivity
+assumption makes the cumulative profile identifiable from the
+sampled diagonal; no equality of schedule lengths or ordering is
+required.
+
+**Assumptions:** a finite Hermitian positive-semidefinite kernel with
+strictly positive real diagonal at every coordinate, and two finite
+lists of coordinatewise nonnegative sampling profiles. Empty lists
+and zero cumulative weights are allowed.
+-/
+theorem finiteWeightedSamplePositiveKernelChain_kernel_eq_iff_cumulative_profile_of_positive_diagonal
+    {N : ℕ} (K : FiniteComplexPositiveKernel N)
+    (weights weights' : List (FiniteNonnegativeWeights N))
+    (hdiag : ∀ i, 0 < (K.kernel i i).re) :
+    (finiteWeightedSamplePositiveKernelChain K weights).kernel =
+      (finiteWeightedSamplePositiveKernelChain K weights').kernel ↔
+    ∀ i,
+      (weights.map (fun w => w.value i)).prod =
+        (weights'.map (fun w => w.value i)).prod := by
+  constructor
+  · intro h i
+    let W : FiniteNonnegativeWeights N :=
+      { value := fun j => (weights.map (fun w => w.value j)).prod
+        nonneg := by
+          intro j
+          apply List.prod_nonneg
+          intro x hx
+          simp only [List.mem_map] at hx
+          obtain ⟨w, -, rfl⟩ := hx
+          exact w.nonneg j }
+    let W' : FiniteNonnegativeWeights N :=
+      { value := fun j => (weights'.map (fun w => w.value j)).prod
+        nonneg := by
+          intro j
+          apply List.prod_nonneg
+          intro x hx
+          simp only [List.mem_map] at hx
+          obtain ⟨w, -, rfl⟩ := hx
+          exact w.nonneg j }
+    have hkernel := h
+    rw [finiteWeightedSamplePositiveKernelChain_kernel_eq_product_sample
+          K weights,
+        finiteWeightedSamplePositiveKernelChain_kernel_eq_product_sample
+          K weights'] at hkernel
+    have hentry :
+        (finiteWeightedSampleKernel K.kernel W i i).re =
+          (finiteWeightedSampleKernel K.kernel W' i i).re :=
+      congrArg (fun z : ℂ => z.re)
+        (congrFun (congrFun hkernel i) i)
+    have hmul :
+        W.value i * (K.kernel i i).re =
+          W'.value i * (K.kernel i i).re := by
+      simpa only [finiteWeightedSampleKernel_diagonal_re] using hentry
+    have hcancel :=
+      mul_right_cancel₀ (ne_of_gt (hdiag i))
+        (by simpa [mul_comm] using hmul)
+    exact hcancel
+  · intro hprofile
+    exact finiteWeightedSamplePositiveKernelChain_kernel_eq_of_cumulative_profile
+      K weights weights' hprofile
+
 /-- The order of finitely many nonnegative diagonal samplings does
 not affect the resulting positive kernel. This follows from the
 commutativity of coordinatewise multiplication, and holds even when
