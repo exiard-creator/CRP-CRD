@@ -1382,7 +1382,9 @@ theorem pairExchangeFlow_finite_rate_time_schedule_weighted_sum
             (fun q state => pairExchangeFlow q.1 q.2 state) p.2)).sum := by
   induction samples with
   | nil =>
-      simp
+      simp only [List.map_nil, List.sum_nil]
+      rw [pairExchangeFlow_finite_rate_time_schedule]
+      simp [pairExchangeFlow, pairRotation]
   | cons p ps ih =>
       simp only [List.map_cons, List.sum_cons]
       rw [pairExchangeFlow_finite_rate_time_schedule_additive,
