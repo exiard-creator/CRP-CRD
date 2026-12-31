@@ -2414,12 +2414,15 @@ theorem finiteWeightedSamplePositiveKernelChain_kernel_eq_iff_trace_eq_of_ordere
         (finiteWeightedSamplePositiveKernelChain K weights') := by
   constructor
   · intro hkernel
-    exact congrArg finiteComplexPositiveKernelTrace hkernel
+    unfold finiteComplexPositiveKernelTrace
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [hkernel]
   · intro htrace
     have hprofile_eq :=
       (finiteWeightedSamplePositiveKernelChain_trace_order_eq_iff_profile_eq_on_positive_diagonal
         K weights weights' hprofile).2.mp htrace
     exact finiteWeightedSamplePositiveKernelChain_kernel_eq_of_cumulative_profile
-      K weights weights' hprofile_eq
+      K weights weights' (fun i => hprofile_eq i (hdiag i))
 
 end CRPCRD.Omnidirectional
