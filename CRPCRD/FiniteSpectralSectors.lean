@@ -4246,4 +4246,45 @@ theorem finiteDiagonalSchrodingerEvolution_real_time_preserves_pairing
     simp
   linear_combination (star (f i) * g i) * hprod
 
+
+
+/-- Real-time finite diagonal Schrödinger evolution preserves every
+real-weighted sesquilinear pairing between two amplitude profiles.
+This extends unweighted transition-pairing conservation to arbitrary
+coordinate-dependent real observables, including signed weights.
+
+**Assumptions:** a finite coordinate type, arbitrary real diagonal
+spectral values, arbitrary real coordinate weights, two arbitrary
+complex amplitude profiles, and arbitrary real time. -/
+theorem finiteDiagonalSchrodingerEvolution_real_time_preserves_weighted_pairing
+    {n : ℕ} (t : ℝ) (eigenvalue weight : Fin n → ℝ)
+    (f g : Fin n → ℂ) :
+    (∑ i : Fin n, (weight i : ℂ) *
+      (star (finiteDiagonalSchrodingerEvolution (t : ℂ) eigenvalue f i) *
+        finiteDiagonalSchrodingerEvolution (t : ℂ) eigenvalue g i)) =
+    ∑ i : Fin n, (weight i : ℂ) * (star (f i) * g i) := by
+  classical
+  apply Finset.sum_congr rfl
+  intro i hi
+  have hentry :
+      star (finiteDiagonalSchrodingerEvolution (t : ℂ) eigenvalue f i) *
+        finiteDiagonalSchrodingerEvolution (t : ℂ) eigenvalue g i =
+      star (f i) * g i := by
+    simp only [finiteDiagonalSchrodingerEvolution]
+    have hexp : star (Complex.exp ((t : ℂ) * (-Complex.I * (eigenvalue i : ℂ)))) =
+        Complex.exp (star ((t : ℂ) * (-Complex.I * (eigenvalue i : ℂ)))) := by
+      simp only [Complex.star_def]
+      exact (Complex.exp_conj _).symm
+    rw [star_mul, hexp]
+    have harg :
+        star ((t : ℂ) * (-Complex.I * (eigenvalue i : ℂ))) +
+          (t : ℂ) * (-Complex.I * (eigenvalue i : ℂ)) = 0 := by
+      simp
+    have hprod :
+        Complex.exp (star ((t : ℂ) * (-Complex.I * (eigenvalue i : ℂ)))) *
+          Complex.exp ((t : ℂ) * (-Complex.I * (eigenvalue i : ℂ))) = 1 := by
+      rw [← Complex.exp_add, harg]
+      simp
+    linear_combination (star (f i) * g i) * hprod
+  rw [hentry]
 end CRPCRD.Omnidirectional
