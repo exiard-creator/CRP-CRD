@@ -244,4 +244,45 @@ theorem finiteCross3_mixed_finite_difference_inner_eq_scaled_interaction
   simp [dot3, Pi.smul_apply]
   ring
 
+
+/-- The Gram determinant of two mixed finite shear responses is the
+square of the product of their four perturbation increments times the
+squared norm of the cross product of their interaction vectors.
+Consequently, the response Gram determinant is nonnegative, and its
+magnitude is controlled exactly by the oriented area spanned by the
+two interaction vectors.
+
+**Assumptions:** arbitrary real three-vectors and arbitrary real
+increments for both perturbation pairs. No nonzero-step,
+regularity, positivity, or nondegeneracy assumption is required. -/
+theorem finiteCross3_mixed_response_gram_determinant_eq_scaled_interaction_area
+    (gradρ dGradρ₁ dGradρ₂ phase dPhase₁ dPhase₂ : Vec3)
+    (gradσ dGradσ₁ dGradσ₂ potential dPotential₁ dPotential₂ : Vec3)
+    (s t u v : ℝ) :
+    let response₁ :=
+      cross3 (gradρ + s • dGradρ₁ + t • dGradρ₂)
+          (phase + s • dPhase₁ + t • dPhase₂)
+        - cross3 (gradρ + s • dGradρ₁) (phase + s • dPhase₁)
+        - cross3 (gradρ + t • dGradρ₂) (phase + t • dPhase₂)
+        + cross3 gradρ phase
+    let response₂ :=
+      cross3 (gradσ + u • dGradσ₁ + v • dGradσ₂)
+          (potential + u • dPotential₁ + v • dPotential₂)
+        - cross3 (gradσ + u • dGradσ₁) (potential + u • dPotential₁)
+        - cross3 (gradσ + v • dGradσ₂) (potential + v • dPotential₂)
+        + cross3 gradσ potential
+    let interaction₁ :=
+      cross3 dGradρ₁ dPhase₂ + cross3 dGradρ₂ dPhase₁
+    let interaction₂ :=
+      cross3 dGradσ₁ dPotential₂ + cross3 dGradσ₂ dPotential₁
+    normSq3 response₁ * normSq3 response₂ -
+        (dot3 response₁ response₂) ^ 2 =
+      ((s * t) * (u * v)) ^ 2 *
+        normSq3 (cross3 interaction₁ interaction₂) := by
+  dsimp
+  rw [finiteCross3_mixed_finite_difference_eq_interaction,
+    finiteCross3_mixed_finite_difference_eq_interaction]
+  simp [normSq3, dot3, Pi.smul_apply, cross3]
+  ring
+
 end CRPCRD.SpatialClosure
