@@ -788,6 +788,39 @@ theorem finiteNonautonomousVectorResolvedMemory_impulse_response
     exact False.elim (hj (Finset.mem_range.mpr hN))
 
 
+/-- Sparse-support form of the nonautonomous finite-memory convolution.
+If the unresolved input history vanishes outside a prescribed finite
+set S before the observation horizon, then the memory is exactly the
+sum of the propagated contributions indexed by S intersected with
+that horizon. This removes all inactive time indices without changing
+the response.
+
+**Assumptions:** finite resolved and unresolved dimensions r and s;
+arbitrary time-dependent real matrices A and B; an arbitrary input
+history; a finite support set S; and vanishing of the input at every
+time k < N outside S. No symmetry, positivity, invertibility,
+commutativity, stationarity, or contraction assumption is imposed. -/
+theorem finiteNonautonomousVectorResolvedMemory_sparse_support_restriction
+    (A : ℕ → Matrix (Fin r) (Fin r) ℝ)
+    (B : ℕ → Matrix (Fin r) (Fin s) ℝ)
+    (y : ℕ → Fin s → ℝ) (S : Finset ℕ) (N : ℕ)
+    (hsupport : ∀ k, k < N → k ∉ S → y k = 0) :
+    finiteNonautonomousVectorResolvedMemory A B y N =
+      ∑ k ∈ S ∩ Finset.range N,
+        (finiteNonautonomousResolvedPropagator A k (N - 1 - k)).mulVec
+          ((B k).mulVec (y k)) := by
+  rw [finiteNonautonomousVectorResolvedMemory_eq_finite_convolution]
+  symm
+  apply Finset.sum_subset Finset.inter_subset_right
+  intro k hk hknot
+  have hkN : k < N := Finset.mem_range.mp hk
+  have hkS : k ∉ S := by
+    intro hmem
+    exact hknot (Finset.mem_inter.mpr ⟨hmem, hk⟩)
+  rw [hsupport k hkN hkS]
+  simp
+
+
 /-- Finite-horizon causality of the nonautonomous resolved memory:
 the state at horizon N depends only on the coefficient matrices and
 unresolved inputs at indices strictly smaller than N. In particular,
