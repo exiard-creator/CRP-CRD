@@ -92,6 +92,53 @@ theorem finiteVectorConnectionTrajectory_finite_forcing_convolution
 
 /-- Coordinatewise finite-time stability for a vector connection
 with diagonal damping and bounded modewise readout. -/
+
+
+/--
+Exact finite input-sensitivity formula for a diagonal vector connection.
+For two arbitrary time-dependent forcing histories with the same initial
+state, the difference of the resulting trajectories is the finite
+convolution of the forcing difference. This identifies the complete
+coordinatewise response to a forcing perturbation, without stability,
+positivity, or boundedness assumptions.
+
+**Assumptions:** a finite real coordinate type, arbitrary real modewise
+damping factors and feedback gain, a common arbitrary initial vector, and
+two arbitrary real-valued forcing histories.
+-/
+theorem finiteVectorConnectionTrajectory_forcing_difference_convolution
+    {m : ℕ} (r : Fin m → ℝ) (lam : ℝ)
+    (a₀ : Fin m → ℝ)
+    (j₁ j₂ : ℕ → Fin m → ℝ)
+    (n : ℕ) (i : Fin m) :
+    finiteVectorConnectionTrajectory r lam a₀ j₁ n i -
+        finiteVectorConnectionTrajectory r lam a₀ j₂ n i =
+      lam * (∑ k ∈ Finset.range n,
+        r i ^ (n - 1 - k) * (j₁ k i - j₂ k i)) := by
+  rw [finiteVectorConnectionTrajectory_finite_forcing_convolution,
+    finiteVectorConnectionTrajectory_finite_forcing_convolution]
+  calc
+    (r i ^ n * a₀ i +
+        lam * (∑ k ∈ Finset.range n,
+          r i ^ (n - 1 - k) * j₁ k i)) -
+      (r i ^ n * a₀ i +
+        lam * (∑ k ∈ Finset.range n,
+          r i ^ (n - 1 - k) * j₂ k i))
+        = lam * ((∑ k ∈ Finset.range n,
+            r i ^ (n - 1 - k) * j₁ k i) -
+          (∑ k ∈ Finset.range n,
+            r i ^ (n - 1 - k) * j₂ k i)) := by ring
+    _ = lam * (∑ k ∈ Finset.range n,
+          (r i ^ (n - 1 - k) * j₁ k i -
+            r i ^ (n - 1 - k) * j₂ k i)) := by
+          rw [← Finset.sum_sub_distrib]
+    _ = lam * (∑ k ∈ Finset.range n,
+          r i ^ (n - 1 - k) * (j₁ k i - j₂ k i)) := by
+          congr 1
+          apply Finset.sum_congr rfl
+          intro k hk
+          ring
+
 theorem finiteVectorConnectionTrajectory_coordinate_bound
     {m : ℕ} (r : Fin m → ℝ) (lam : ℝ)
     (a₀ C : Fin m → ℝ) (j : ℕ → Fin m → ℝ)
