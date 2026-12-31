@@ -1076,4 +1076,51 @@ theorem pairExchangeFlow_finite_rate_time_schedule_pointwise_eq_iff_trigonometri
         (fun p : ℝ × ℝ => p.1 * p.2)).sum))
 
 
+
+/-- A finite heterogeneous rate-time schedule that fixes one nonzero
+pair must act as the identity on the entire real pair plane. In two
+dimensions a nontrivial rotation has no nonzero fixed vector, so a
+single nonzero stationary state characterizes trivial total holonomy.
+
+**Assumptions:** an arbitrary finite list of real rate-time pairs.
+Rates and times may be zero, negative, or vary independently. The
+fixed vector is required to be nonzero; no assumptions are made on
+the individual schedule entries. -/
+theorem pairExchangeFlow_finite_rate_time_schedule_nonzero_fixed_point_iff_identity
+    (schedule : List (ℝ × ℝ)) :
+    (∃ x : RealPair, x ≠ (0, 0) ∧
+      schedule.foldr
+        (fun p state => pairExchangeFlow p.1 p.2 state) x = x) ↔
+    ∀ x : RealPair,
+      schedule.foldr
+        (fun p state => pairExchangeFlow p.1 p.2 state) x = x := by
+  rw [pairExchangeFlow_finite_rate_time_schedule]
+  constructor
+  · rintro ⟨⟨a, b⟩, hx, hfix⟩ x
+    have hfirst := congrArg Prod.fst hfix
+    have hsecond := congrArg Prod.snd hfix
+    simp only [pairExchangeFlow, pairRotation] at hfirst hsecond
+    have hnorm : a ^ 2 + b ^ 2 ≠ 0 := by
+      intro hzero
+      apply hx
+      apply Prod.ext <;> nlinarith
+    have hscale :
+        (Real.cos (schedule.map
+          (fun p : ℝ × ℝ => p.1 * p.2)).sum - 1) *
+          (a ^ 2 + b ^ 2) = 0 := by
+      nlinarith [hfirst, hsecond]
+    have hcos :
+        Real.cos (schedule.map
+          (fun p : ℝ × ℝ => p.1 * p.2)).sum = 1 :=
+      sub_eq_zero.mp ((mul_eq_zero.mp hscale).resolve_right hnorm)
+    have hsin :
+        Real.sin (schedule.map
+          (fun p : ℝ × ℝ => p.1 * p.2)).sum = 0 := by
+      nlinarith [Real.sin_sq_add_cos_sq
+        (schedule.map (fun p : ℝ × ℝ => p.1 * p.2)).sum]
+    simp [pairExchangeFlow, pairRotation, hcos, hsin]
+  · intro h
+    exact ⟨(1, 0), by norm_num, h (1, 0)⟩
+
+
 end CRPCRD
