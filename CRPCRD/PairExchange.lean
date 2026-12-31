@@ -638,4 +638,34 @@ theorem pairExchangeFlow_finite_phase_schedule_permutation_invariant
   have hsum : phases.sum = phases'.sum := hperm.sum_eq
   rw [hsum]
 
+
+
+/-- A finite schedule of pair-exchange flows with independently
+varying angular rates and elapsed times is exactly one unit-rate
+flow whose phase is the sum of the individual rate-time products.
+This extends phase-list composition to heterogeneous time/rate
+schedules and makes explicit that the action depends only on the
+accumulated phase, not on how each phase was generated.
+
+**Assumptions:** an arbitrary finite list of pairs of real angular
+rates and elapsed times, and an arbitrary initial vector in the
+finite real balance--contrast plane. No sign, nonzero-rate, or
+equal-time condition is required. -/
+theorem pairExchangeFlow_finite_rate_time_schedule
+    (schedule : List (ℝ × ℝ)) (x : RealPair) :
+    schedule.foldr
+        (fun p state => pairExchangeFlow p.1 p.2 state) x =
+      pairExchangeFlow 1
+        (schedule.map (fun p => p.1 * p.2)).sum x := by
+  induction schedule generalizing x with
+  | nil =>
+      simp [pairExchangeFlow, pairRotation]
+  | cons p rest ih =>
+      simp only [List.foldr_cons, List.map_cons, List.sum_cons]
+      rw [ih]
+      simpa using
+        (pairExchangeFlow_compose_as_single_phase
+          p.1 1 p.2
+          (List.map (fun q : ℝ × ℝ => q.1 * q.2) rest).sum x)
+
 end CRPCRD
