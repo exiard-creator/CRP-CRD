@@ -752,4 +752,41 @@ theorem discreteFanCurvature_linear_combination_boundary_subdivision_defect
           β * discreteTriangleCurvature B u w v) := by
           ring
 
+
+/-- Inserting two successive boundary vertices into one fan edge
+produces the sum of the two local triangle curvatures. This is the
+finite two-step refinement law: the total defect is independent of
+whether it is computed as one refined chain or as the two successive
+edge subdivisions.
+
+**Assumptions:** an arbitrary vertex type, an arbitrary real edge
+cochain, an anchor, finite prefix and suffix lists, and four boundary
+vertices. No antisymmetry or nondegeneracy assumption is required. -/
+theorem discreteFanCurvature_two_vertex_subdivision_defect
+    {V : Type*} (A : DiscreteConnection V)
+    (anchor : V) (xs : List V) (u a b v : V) (ys : List V) :
+    discreteFanCurvature A anchor (xs ++ [u, a, b, v] ++ ys) =
+      discreteFanCurvature A anchor (xs ++ [u, v] ++ ys) +
+        discreteTriangleCurvature A u a b +
+        discreteTriangleCurvature A u b v := by
+  have hfirst :=
+    discreteFanCurvature_boundary_subdivision_defect_without_antisymmetry
+      A anchor (xs ++ [u]) u a b (v :: ys)
+  have hsecond :=
+    discreteFanCurvature_boundary_subdivision_defect_without_antisymmetry
+      A anchor xs u b v ys
+  calc
+    discreteFanCurvature A anchor (xs ++ [u, a, b, v] ++ ys) =
+        discreteFanCurvature A anchor (xs ++ [u, b, v] ++ ys) +
+          discreteTriangleCurvature A u a b := by
+            simpa [List.append_assoc] using hfirst
+    _ = discreteFanCurvature A anchor (xs ++ [u, v] ++ ys) +
+          discreteTriangleCurvature A u b v +
+          discreteTriangleCurvature A u a b := by
+            rw [hsecond]
+    _ = discreteFanCurvature A anchor (xs ++ [u, v] ++ ys) +
+          discreteTriangleCurvature A u a b +
+          discreteTriangleCurvature A u b v := by
+            ring
+
 end CRPCRD.Omnidirectional
