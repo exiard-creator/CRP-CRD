@@ -4424,8 +4424,11 @@ theorem finiteDiagonalSchrodingerEvolution_real_time_preserves_cross_spectral_we
       have harg :
           (tRight : ℂ) * (-Complex.I * (eigenvalueRight i : ℂ)) =
             (tLeft : ℂ) * (-Complex.I * (eigenvalueLeft i : ℂ)) := by
-        rw [← Complex.ofReal_mul, ← Complex.ofReal_mul]
-        rw [heq]
+        have heqC : ((tLeft * eigenvalueLeft i : ℝ) : ℂ) =
+            ((tRight * eigenvalueRight i : ℝ) : ℂ) := by
+          exact_mod_cast heq
+        push_cast at heqC
+        linear_combination (-Complex.I) * heqC.symm
       simp only [finiteDiagonalSchrodingerEvolution]
       rw [harg]
   rw [hrewrite]
