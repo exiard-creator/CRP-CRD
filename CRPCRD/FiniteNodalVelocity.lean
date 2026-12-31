@@ -1115,8 +1115,20 @@ theorem finiteWeightedCrossCovariance_additive_left
       (c := c) (d := d) (α := α) hmass,
     finiteWeightedCrossCovariance_centered_eq_raw_moment
       (c := e) (d := d) (α := α) hmass]
-  simp only [add_mul, Finset.sum_add_distrib]
   field_simp [hmass]
-  <;> ring
+  have h1 : (∑ a, α a * (c a + e a) * d a) =
+      (∑ a, α a * c a * d a) + (∑ a, α a * e a * d a) := by
+    rw [← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro a ha
+    ring
+  have h2 : (∑ a, α a * (c a + e a)) =
+      (∑ a, α a * c a) + (∑ a, α a * e a) := by
+    rw [← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro a ha
+    ring
+  rw [h1, h2]
+  ring
 
 end CRPCRD.SpatialClosure
