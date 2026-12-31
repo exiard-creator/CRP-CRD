@@ -285,4 +285,72 @@ theorem finiteCross3_mixed_response_gram_determinant_eq_scaled_interaction_area
   simp [normSq3, dot3, Pi.smul_apply, cross3]
   ring
 
+
+/-- With all four perturbation increments nonzero, the Gram determinant
+of the two mixed finite shear responses vanishes exactly when their
+cross-coupled interaction vectors are linearly dependent. This gives
+a necessary and sufficient finite criterion for loss of two-dimensional
+response area, rather than merely a numerical area identity.
+
+**Assumptions:** arbitrary real three-vectors and four nonzero real
+increments. No regularity, positivity, or nondegeneracy assumption is
+imposed on the background or perturbation vectors. -/
+theorem finiteCross3_mixed_response_gram_determinant_zero_iff_interactions_parallel
+    (gradρ dGradρ₁ dGradρ₂ phase dPhase₁ dPhase₂ : Vec3)
+    (gradσ dGradσ₁ dGradσ₂ potential dPotential₁ dPotential₂ : Vec3)
+    (s t u v : ℝ) (hs : s ≠ 0) (ht : t ≠ 0)
+    (hu : u ≠ 0) (hv : v ≠ 0) :
+    let response₁ :=
+      cross3 (gradρ + s • dGradρ₁ + t • dGradρ₂)
+          (phase + s • dPhase₁ + t • dPhase₂)
+        - cross3 (gradρ + s • dGradρ₁) (phase + s • dPhase₁)
+        - cross3 (gradρ + t • dGradρ₂) (phase + t • dPhase₂)
+        + cross3 gradρ phase
+    let response₂ :=
+      cross3 (gradσ + u • dGradσ₁ + v • dGradσ₂)
+          (potential + u • dPotential₁ + v • dPotential₂)
+        - cross3 (gradσ + u • dGradσ₁) (potential + u • dPotential₁)
+        - cross3 (gradσ + v • dGradσ₂) (potential + v • dPotential₂)
+        + cross3 gradσ potential
+    let interaction₁ :=
+      cross3 dGradρ₁ dPhase₂ + cross3 dGradρ₂ dPhase₁
+    let interaction₂ :=
+      cross3 dGradσ₁ dPotential₂ + cross3 dGradσ₂ dPotential₁
+    normSq3 response₁ * normSq3 response₂ -
+        (dot3 response₁ response₂) ^ 2 = 0 ↔
+      interaction₁ = 0 ∨ ∃ c : ℝ, interaction₂ = c • interaction₁ := by
+  dsimp
+  rw [finiteCross3_mixed_response_gram_determinant_eq_scaled_interaction_area]
+  have hscale : ((s * t) * (u * v)) ^ 2 ≠ 0 := by
+    apply pow_ne_zero
+    exact mul_ne_zero (mul_ne_zero hs ht) (mul_ne_zero hu hv)
+  constructor
+  · intro hdet
+    have hprod :
+        ((s * t) * (u * v)) ^ 2 *
+          normSq3 (cross3
+            (cross3 dGradρ₁ dPhase₂ + cross3 dGradρ₂ dPhase₁)
+            (cross3 dGradσ₁ dPotential₂ + cross3 dGradσ₂ dPotential₁)) = 0 := by
+      linarith
+    have hnorm :
+        normSq3 (cross3
+          (cross3 dGradρ₁ dPhase₂ + cross3 dGradρ₂ dPhase₁)
+          (cross3 dGradσ₁ dPotential₂ + cross3 dGradσ₂ dPotential₁)) = 0 :=
+      (mul_eq_zero.mp hprod).resolve_left hscale
+    exact (cross3_eq_zero_iff_parallel _ _).mp
+      ((normSq3_eq_zero_iff _).mp hnorm)
+  · intro hparallel
+    have hcross :
+        cross3
+          (cross3 dGradρ₁ dPhase₂ + cross3 dGradρ₂ dPhase₁)
+          (cross3 dGradσ₁ dPotential₂ + cross3 dGradσ₂ dPotential₁) = 0 :=
+      (cross3_eq_zero_iff_parallel _ _).mpr hparallel
+    have hnorm : normSq3
+        (cross3
+          (cross3 dGradρ₁ dPhase₂ + cross3 dGradρ₂ dPhase₁)
+          (cross3 dGradσ₁ dPotential₂ + cross3 dGradσ₂ dPotential₁)) = 0 :=
+      (normSq3_eq_zero_iff _).2 hcross
+    rw [hnorm]
+    ring
+
 end CRPCRD.SpatialClosure
