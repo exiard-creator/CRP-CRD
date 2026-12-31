@@ -1094,16 +1094,18 @@ theorem pairExchangeFlow_finite_rate_time_schedule_nonzero_fixed_point_iff_ident
     ∀ x : RealPair,
       schedule.foldr
         (fun p state => pairExchangeFlow p.1 p.2 state) x = x := by
-  rw [pairExchangeFlow_finite_rate_time_schedule]
+  simp only [pairExchangeFlow_finite_rate_time_schedule]
   constructor
   · rintro ⟨⟨a, b⟩, hx, hfix⟩ x
     have hfirst := congrArg Prod.fst hfix
     have hsecond := congrArg Prod.snd hfix
-    simp only [pairExchangeFlow, pairRotation] at hfirst hsecond
+    simp only [pairExchangeFlow, pairRotation, one_mul] at hfirst hsecond
     have hnorm : a ^ 2 + b ^ 2 ≠ 0 := by
       intro hzero
       apply hx
-      apply Prod.ext <;> nlinarith
+      have ha : a ^ 2 = 0 := by nlinarith [sq_nonneg a, sq_nonneg b]
+      have hb : b ^ 2 = 0 := by nlinarith [sq_nonneg a, sq_nonneg b]
+      exact Prod.ext (pow_eq_zero ha) (pow_eq_zero hb)
     have hfirst_mul :
         (Real.cos (schedule.map
           (fun p : ℝ × ℝ => p.1 * p.2)).sum * a -
