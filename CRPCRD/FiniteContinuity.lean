@@ -1069,7 +1069,7 @@ theorem finiteComplexDensityDerivative_partition_nonHermitian_coarse_grained_bal
             intro b hb
             apply Finset.sum_congr rfl
             intro a ha
-            congr 2
+            congr 1
             rw [Finset.sum_comm]
       _ = ∑ a ∈ A, ∑ b ∈ A,
           c a * (∑ i ∈ R a, ∑ j ∈ R b, J j i) := by
@@ -1087,10 +1087,9 @@ theorem finiteComplexDensityDerivative_partition_nonHermitian_coarse_grained_bal
           (∑ i ∈ R a, ∑ j ∈ S, J i j)) =
         ∑ a ∈ A, ∑ b ∈ A,
           c a * (∑ i ∈ R a, ∑ j ∈ R b, J i j) := by
-      congr 1
       apply Finset.sum_congr rfl
       intro a ha
-      rw [← Finset.mul_sum, ← hblock a]
+      rw [hblock a, Finset.mul_sum]
     rw [hmul]
     simp only [sub_mul, mul_add, Finset.sum_sub_distrib,
       Finset.sum_add_distrib]
@@ -1113,8 +1112,8 @@ theorem finiteComplexDensityDerivative_partition_nonHermitian_coarse_grained_bal
     simp only [Finset.sum_add_distrib, mul_add, mul_neg, neg_add,
       Finset.sum_neg_distrib, Finset.sum_sub_distrib]
     ring
-  rw [hrate, hsymm]
-  ring
+  rw [hrate]
+  linear_combination (1 / 2 : ℂ) * hsymm
 
 end CRPCRD
 
