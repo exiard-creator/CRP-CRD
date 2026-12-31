@@ -442,13 +442,14 @@ theorem finiteNodalVelocity_normSq_decomposition
   have horth :
       dot3 (finiteNodalNormalVelocity g h dbdt dcdt)
         (cross3 g h) = 0 := by
-    rw [dot3_comm]
-    exact finiteNodalNormalVelocity_orthogonal g h dbdt dcdt
+    have h := finiteNodalNormalVelocity_orthogonal g h dbdt dcdt
+    simp only [dot3] at h ⊢
+    linarith
   calc
     normSq3 v =
         normSq3 (finiteNodalNormalVelocity g h dbdt dcdt +
-          finiteNodalTangentialCoefficient g h v • cross3 g h) := by
-            rw [hdecomp]
+          finiteNodalTangentialCoefficient g h v • cross3 g h) :=
+            congrArg normSq3 hdecomp
     _ = normSq3 (finiteNodalNormalVelocity g h dbdt dcdt) +
           normSq3 (finiteNodalTangentialCoefficient g h v • cross3 g h) +
           2 * dot3 (finiteNodalNormalVelocity g h dbdt dcdt)
