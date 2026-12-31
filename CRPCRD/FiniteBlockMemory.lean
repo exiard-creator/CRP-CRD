@@ -1357,7 +1357,6 @@ theorem finiteDirectionalTemporalKernelResponse_union_intersection
   exact Finset.sum_union_inter (s₁ := left) (s₂ := right)
     (f := fun d => K d k * u d k)
 
-end CRPCRD.Omnidirectional
 
 
 /-- Exact decomposition of a finite direction-time response into the
@@ -1381,13 +1380,13 @@ theorem finiteDirectionalTemporalKernelResponse_symmetric_difference_decompositi
   unfold finiteDirectionalTemporalKernelResponse
   apply Finset.sum_congr rfl
   intro k hk
-  have hleft : left = (left \\ right) ∪ (left ∩ right) := by
+  have hleft : left = (left \ right) ∪ (left ∩ right) := by
     ext d
     simp [and_left_comm, and_assoc]
   have hright : right = (right \\ left) ∪ (left ∩ right) := by
     ext d
     simp [and_left_comm, and_assoc]
-  have hdisjLeft : Disjoint (left \\ right) (left ∩ right) := by
+  have hdisjLeft : Disjoint (left \ right) (left ∩ right) := by
     apply Finset.disjoint_left.mpr
     intro d hdl hdi
     exact hdl.2 hdi.2
@@ -1398,3 +1397,6 @@ theorem finiteDirectionalTemporalKernelResponse_symmetric_difference_decompositi
   rw [hleft, Finset.sum_union hdisjLeft,
     hright, Finset.sum_union hdisjRight]
   ring
+
+
+end CRPCRD.Omnidirectional
