@@ -5722,4 +5722,45 @@ theorem finiteDiagonalSchrodingerEvolution_real_time_common_spectral_shift_cross
     · rw [hpairing]
       simp
 
+
+/-- Composition law for common spectral-origin shifts of an
+independently timed finite complex cross-pairing. Shifting both
+diagonal spectra by the sum of two real offsets is equivalent to
+multiplying the original pairing by the two relative phase factors
+in succession. Thus common spectral shifts act compositionally even
+when the two states evolve for different times.
+
+**Assumptions:** a finite coordinate type, two arbitrary real
+diagonal spectral profiles, two arbitrary real evolution times, two
+arbitrary real common spectral offsets, and arbitrary complex
+coordinate weights and initial amplitudes. No positivity, support,
+or normalization assumption is imposed. -/
+theorem finiteDiagonalSchrodingerEvolution_real_time_common_spectral_shift_cross_pairing_compose
+    {n : ℕ} (tLeft tRight c₁ c₂ : ℝ)
+    (eigenvalueLeft eigenvalueRight : Fin n → ℝ)
+    (weight f g : Fin n → ℂ) :
+    (∑ i : Fin n, weight i *
+      (star (finiteDiagonalSchrodingerEvolution (tLeft : ℂ)
+          (fun j => eigenvalueLeft j + (c₁ + c₂)) f i) *
+        finiteDiagonalSchrodingerEvolution (tRight : ℂ)
+          (fun j => eigenvalueRight j + (c₁ + c₂)) g i)) =
+      Complex.exp
+          (star ((tLeft : ℂ) * (-Complex.I * (c₁ : ℂ))) +
+            (tRight : ℂ) * (-Complex.I * (c₁ : ℂ))) *
+        (Complex.exp
+            (star ((tLeft : ℂ) * (-Complex.I * (c₂ : ℂ))) +
+              (tRight : ℂ) * (-Complex.I * (c₂ : ℂ))) *
+          (∑ i : Fin n, weight i *
+            (star (finiteDiagonalSchrodingerEvolution (tLeft : ℂ)
+                eigenvalueLeft f i) *
+              finiteDiagonalSchrodingerEvolution (tRight : ℂ)
+                eigenvalueRight g i))) := by
+  rw [finiteDiagonalSchrodingerEvolution_real_time_common_spectral_shift_cross_pairing_phase_covariant]
+  rw [← Complex.exp_add]
+  congr 1
+  simp only [Complex.ofReal_add, mul_add, star_add]
+  simp only [Complex.star_def, map_mul, map_neg, Complex.conj_I,
+    Complex.conj_ofReal]
+  ring
+
 end CRPCRD.Omnidirectional
