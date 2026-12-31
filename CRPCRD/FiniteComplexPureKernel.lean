@@ -1021,4 +1021,35 @@ theorem finiteWeightedSampleComplexPureKernel_trace_coordinatewise_bounds_eq_iff
             ∑ i, actual.value i * Complex.normSq (ψ i) = 0 := hzero
       exact (sub_eq_zero.mp hdiff).symm
 
+
+/-- A coordinate-dependent unit phase acts on the finite pure kernel
+by the corresponding endpoint phase difference, while leaving every
+diagonal population unchanged. This is the finite local-gauge
+covariance law for a rank-one Hermitian relation kernel.
+
+**Assumptions:** a finite complex feature vector and a unit-modulus
+complex phase assigned independently to every coordinate. No
+nonvanishing assumption on the feature vector is required. -/
+theorem finiteComplexPureKernel_localPhase_covariant_and_diagonal_invariant
+    {N : ℕ} (ψ θ : Fin N → ℂ)
+    (hθ : ∀ i, Complex.normSq (θ i) = 1) (i j : Fin N) :
+    (finiteComplexPureKernel (fun k => θ k * ψ k) i j =
+        star (θ i) * θ j * finiteComplexPureKernel ψ i j) ∧
+      finiteComplexPureKernel (fun k => θ k * ψ k) i i =
+        finiteComplexPureKernel ψ i i := by
+  constructor
+  · unfold finiteComplexPureKernel
+    simp only [star_mul]
+    ring
+  · have hunit : star (θ i) * θ i = 1 := by
+      calc
+        star (θ i) * θ i =
+            (Complex.normSq (θ i) : ℂ) :=
+          Complex.normSq_eq_conj_mul_self.symm
+        _ = 1 := by exact_mod_cast hθ i
+    unfold finiteComplexPureKernel
+    simp only [star_mul]
+    rw [hunit]
+    ring
+
 end CRPCRD.Omnidirectional
