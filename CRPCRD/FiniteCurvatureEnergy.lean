@@ -4202,4 +4202,75 @@ theorem finiteCurvatureEnergy_finite_interval_total_variation_eq_endpoint_gap_if
         finiteCurvatureEnergy_finite_interval_nonincreasing_total_variation_eq_endpoint_gap
           curvature s t hst hdec
 
+
+/--
+The aggregate squared excursion from any anchor in a finite window is
+bounded directly by the window length times the window quadratic
+variation, with no factor-four loss. The estimate follows by controlling
+each anchor-to-time displacement with the sharp pairwise endpoint
+bound before summing over the observation window.
+
+**Assumptions:** an arbitrary real-valued curvature trajectory,
+finite endpoints m ≤ n, and an anchor r in [m,n]. No update law,
+monotonicity, or sign condition is required.
+-/
+theorem finiteCurvatureEnergy_finite_window_arbitrary_anchor_cumulative_squared_excursion_le_length_count_quadratic_variation
+    (curvature : ℕ → ℝ) (m n r : ℕ)
+    (hmn : m ≤ n) (hmr : m ≤ r) (hrn : r ≤ n) :
+    (∑ j in Finset.range (n - m + 1),
+      |curvature (m + j) ^ 2 - curvature r ^ 2| ^ 2) ≤
+    ((n - m + 1 : ℝ) * (n - m : ℝ)) *
+      (∑ i in Finset.range (n - m),
+        |curvature (m + i + 1) ^ 2 -
+          curvature (m + i) ^ 2| ^ 2) := by
+  let Q : ℝ :=
+    ∑ i in Finset.range (n - m),
+      |curvature (m + i + 1) ^ 2 -
+        curvature (m + i) ^ 2| ^ 2
+  have hQ : 0 ≤ Q := by
+    dsimp [Q]
+    exact Finset.sum_nonneg fun i hi => sq_nonneg _
+  have hpoint :
+      ∀ j ∈ Finset.range (n - m + 1),
+        |curvature (m + j) ^ 2 - curvature r ^ 2| ^ 2 ≤
+          (n - m : ℝ) * Q := by
+    intro j hj
+    have hjle : j ≤ n - m := by
+      have := Finset.mem_range.mp hj
+      omega
+    by_cases hleft : m + j ≤ r
+    · have hpair :=
+        finiteCurvatureEnergy_finite_window_pairwise_endpoint_gap_sq_le_global_quadratic_variation
+          curvature m (m + j) r n hmn (by omega) hrn
+      have hdist : (r - (m + j) : ℝ) ≤ (n - m : ℝ) := by
+        exact_mod_cast (show r - (m + j) ≤ n - m by omega)
+      have hscale := mul_le_mul_of_nonneg_right hdist hQ
+      have hlocal :
+          |curvature (m + j) ^ 2 - curvature r ^ 2| ^ 2 ≤
+            (r - (m + j) : ℝ) * Q := by
+        simpa [Q, abs_sub_comm] using hpair
+      exact le_trans hlocal hscale
+    · have hright : r ≤ m + j := by omega
+      have hpair :=
+        finiteCurvatureEnergy_finite_window_pairwise_endpoint_gap_sq_le_global_quadratic_variation
+          curvature m r (m + j) n hmn hright (by omega)
+      have hdist : (m + j - r : ℝ) ≤ (n - m : ℝ) := by
+        exact_mod_cast (show m + j - r ≤ n - m by omega)
+      have hscale := mul_le_mul_of_nonneg_right hdist hQ
+      have hlocal :
+          |curvature (m + j) ^ 2 - curvature r ^ 2| ^ 2 ≤
+            (m + j - r : ℝ) * Q := by
+        simpa [Q] using hpair
+      exact le_trans hlocal hscale
+  calc
+    (∑ j in Finset.range (n - m + 1),
+        |curvature (m + j) ^ 2 - curvature r ^ 2| ^ 2) ≤
+      ∑ j in Finset.range (n - m + 1), ((n - m : ℝ) * Q) := by
+        apply Finset.sum_le_sum
+        intro j hj
+        exact hpoint j hj
+    _ = (n - m + 1 : ℝ) * ((n - m : ℝ) * Q) := by
+        simp [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
+    _ = ((n - m + 1 : ℝ) * (n - m : ℝ)) * Q := by ring
+
 end CRPCRD
