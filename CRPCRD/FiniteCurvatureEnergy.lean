@@ -3020,7 +3020,7 @@ theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_total_variation_separat
     congr 1
     ring
   rw [hcancel]
-  exact hbound
+  simpa [pow_two] using hbound
 
 
 /-- The total variation of a finite curvature-energy trajectory is
@@ -3558,7 +3558,9 @@ theorem finiteCurvatureEnergy_finite_interval_quadratic_variation_le_total_varia
     intro j hj
     dsimp [V]
     exact Finset.single_le_sum
-      (fun i hi => abs_nonneg _) hj
+      (fun i hi => abs_nonneg _)
+      (f := fun j =>
+        |curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2|) hj
   have hbound :=
     finiteCurvatureEnergy_finite_interval_quadratic_variation_bound_of_uniform_step_bound
       curvature s t V hst hV hstep
