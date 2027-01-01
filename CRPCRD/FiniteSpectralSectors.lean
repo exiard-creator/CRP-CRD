@@ -8489,6 +8489,6 @@ theorem finiteModeHeatEvolution_two_distinct_spectra_weighted_cross_pairing_pres
     intro i hi
     rcases hexposure i with hw | hc
     · simp [hw]
-    · simp [hc]
+    · simp [combined, hc]
 
 end CRPCRD.Omnidirectional
