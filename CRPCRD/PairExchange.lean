@@ -1975,7 +1975,7 @@ theorem pairExchangeFlow_finite_rate_time_schedules_equal_total_phase_weighted_b
   apply Finset.sum_congr rfl
   intro w hw
   rw [pairExchangeFlow_finite_rate_time_schedule,
-    pairExchangeFlow_finite_rate_time_schedule, hphase]
+    pairExchangeFlow_finite_rate_time_schedule, ← hphase]
   have hpair :=
     pairExchangeFlow_finite_rate_time_schedule_complex_pairing_invariant
       [(1, phase)] (leftState v) (rightState w)
