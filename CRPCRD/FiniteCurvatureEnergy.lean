@@ -3527,5 +3527,43 @@ theorem finiteCurvatureEnergy_finite_interval_quadratic_variation_subinterval_le
             rw [hstSplit]
             linarith
 
+
+/-- The quadratic variation of squared-curvature energy is bounded by
+the square of its total variation on every finite interval. This
+removes the need for an externally supplied uniform step bound:
+each absolute increment is itself bounded by the full variation
+budget, so the quadratic budget is controlled intrinsically.
+
+**Assumptions:** an arbitrary real-valued curvature trajectory and
+ordered natural-number endpoints s ≤ t. No update law, monotonicity,
+or externally prescribed increment bound is required. -/
+theorem finiteCurvatureEnergy_finite_interval_quadratic_variation_le_total_variation_sq
+    (curvature : ℕ → ℝ) (s t : ℕ) (hst : s ≤ t) :
+    (∑ j in Finset.range (t - s),
+      |curvature (s + j + 1) ^ 2 -
+        curvature (s + j) ^ 2| ^ 2) ≤
+    (∑ j in Finset.range (t - s),
+      |curvature (s + j + 1) ^ 2 -
+        curvature (s + j) ^ 2|) ^ 2 := by
+  let V : ℝ :=
+    ∑ j in Finset.range (t - s),
+      |curvature (s + j + 1) ^ 2 -
+        curvature (s + j) ^ 2|
+  have hV : 0 ≤ V := by
+    dsimp [V]
+    exact Finset.sum_nonneg fun j hj => abs_nonneg _
+  have hstep : ∀ j ∈ Finset.range (t - s),
+      |curvature (s + j + 1) ^ 2 -
+        curvature (s + j) ^ 2| ≤ V := by
+    intro j hj
+    dsimp [V]
+    exact Finset.single_le_sum
+      (fun i hi => abs_nonneg _) hj
+  have hbound :=
+    finiteCurvatureEnergy_finite_interval_quadratic_variation_bound_of_uniform_step_bound
+      curvature s t V hst hV hstep
+  dsimp [V] at hbound ⊢
+  exact hbound
+
 end CRPCRD
 
