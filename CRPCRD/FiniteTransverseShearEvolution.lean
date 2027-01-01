@@ -565,4 +565,39 @@ theorem finiteCross3_opposite_increment_normSq_odd_interference_balance
       gradρ dGradρ phase dPhase (-t)]
   ring
 
+
+
+/-- Exact two-parameter polarization of finite transverse-shear
+responses. The inner product between responses at independent
+increments is a biquadratic polynomial whose coefficients separate
+the background, first variation, and quadratic interaction. This
+retains cross-increment interference that is not determined by the
+single-increment norm identity alone.
+
+**Assumptions:** arbitrary real three-dimensional background and
+perturbation vectors and two arbitrary real increment parameters.
+No zero-shear, nonzero-increment, regularity, or nondegeneracy
+assumption is required. -/
+theorem finiteCross3_two_increment_response_cross_inner_polarization
+    (gradρ dGradρ phase dPhase : Vec3) (t s : ℝ) :
+    dot3
+        (cross3 (gradρ + t • dGradρ) (phase + t • dPhase))
+        (cross3 (gradρ + s • dGradρ) (phase + s • dPhase)) =
+      normSq3 (cross3 gradρ phase) +
+        (t + s) *
+          dot3 (cross3 gradρ phase)
+            (finiteCross3FirstVariation gradρ dGradρ phase dPhase) +
+        (t ^ 2 + s ^ 2) *
+          dot3 (cross3 gradρ phase) (cross3 dGradρ dPhase) +
+        (t * s) *
+          normSq3 (finiteCross3FirstVariation gradρ dGradρ phase dPhase) +
+        (t * s ^ 2 + t ^ 2 * s) *
+          dot3 (finiteCross3FirstVariation gradρ dGradρ phase dPhase)
+            (cross3 dGradρ dPhase) +
+        (t ^ 2 * s ^ 2) * normSq3 (cross3 dGradρ dPhase) := by
+  rw [finiteCross3_exact_increment gradρ dGradρ phase dPhase t,
+    finiteCross3_exact_increment gradρ dGradρ phase dPhase s]
+  simp [dot3, normSq3, Pi.add_apply, Pi.smul_apply]
+  <;> ring
+
 end CRPCRD.SpatialClosure
