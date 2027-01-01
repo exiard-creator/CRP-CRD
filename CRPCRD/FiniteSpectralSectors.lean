@@ -8030,7 +8030,7 @@ theorem finiteDiagonalSchrodingerEvolution_real_time_preserves_coherence_profile
     {n : ℕ} (tLeft tRight : ℝ)
     (eigenvalueLeft eigenvalueRight : Fin n → ℝ)
     (f g u v : Fin n → ℂ) :
-    (Finset.univ.sup fun i : Fin n =>
+    (⨆ i : Fin n,
       ‖(star (finiteDiagonalSchrodingerEvolution (tLeft : ℂ)
             eigenvalueLeft f i) *
           finiteDiagonalSchrodingerEvolution (tRight : ℂ)
@@ -8039,10 +8039,10 @@ theorem finiteDiagonalSchrodingerEvolution_real_time_preserves_coherence_profile
             eigenvalueLeft u i) *
           finiteDiagonalSchrodingerEvolution (tRight : ℂ)
             eigenvalueRight v i)‖) =
-    Finset.univ.sup fun i : Fin n =>
+    ⨆ i : Fin n,
       ‖(star (f i) * g i) - (star (u i) * v i)‖ := by
-  apply Finset.sup_congr rfl
-  intro i hi
+  apply iSup_congr
+  intro i
   have hphase :
       ‖Complex.exp
           (star ((tLeft : ℂ) *
