@@ -1180,4 +1180,25 @@ theorem finiteCovariantCirculationFrom_perturbation_response_abs_bound_sharp_of_
 
 
 
+/--
+Reversing the order of the samples on an arbitrary finite interval
+negates its finite winding label. The reversed path is re-anchored
+at zero and traverses the original interval from its final sample
+back to its initial sample.
+
+**Assumptions:** an arbitrary real-valued phase path, starting index,
+finite interval length, and integer winding label. No nonzero-length
+or periodicity assumption is required.
+-/
+theorem finitePhaseWindingFrom_reverse_interval_negates_label
+    (θ : ℕ → ℝ) (start length : ℕ) (m : ℤ) :
+    HasFinitePhaseWindingFrom θ start length m ↔
+      HasFinitePhaseWindingFrom
+        (fun i => θ (start + length - i)) 0 length (-m) := by
+  unfold HasFinitePhaseWindingFrom
+  rw [finitePhaseIncrementSumFrom_eq_endpoint_difference,
+    finitePhaseIncrementSumFrom_eq_endpoint_difference]
+  simp only [Nat.zero_add, Nat.sub_zero, Nat.add_sub_cancel_right]
+  constructor <;> intro h <;> push_cast at h ⊢ <;> linarith
+
 end CRPCRD
