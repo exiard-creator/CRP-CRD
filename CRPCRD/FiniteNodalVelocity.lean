@@ -2606,6 +2606,58 @@ theorem finiteWeightedCrossCovariance_finite_affine_schedule_determinant_scaling
               ring
 
 
+/-- A finite affine mixing schedule cannot reverse the sign of the
+weighted covariance Gram determinant: the product of its initial
+and final Gram determinants is always nonnegative. This remains true
+for arbitrary signed weights and allows singular stages, in which
+case the final determinant may vanish.
+
+**Assumptions:** a finite profile index type, arbitrary real ensemble
+weights with nonzero total mass, two initial real profiles, and two
+profile histories satisfying the stated affine update at every step.
+No positivity assumption on the weights or invertibility assumption
+on any stage matrix is required. -/
+theorem finiteWeightedCrossCovariance_finite_affine_schedule_initial_final_gram_sign_coherence
+    {k : ℕ} (c d : Fin k → ℝ) (α : Fin k → ℝ)
+    (p q r s u v : ℕ → ℝ)
+    (x y : ℕ → Fin k → ℝ) (N : ℕ)
+    (hmass : (∑ a, α a) ≠ 0)
+    (hx0 : x 0 = c) (hy0 : y 0 = d)
+    (hxstep : ∀ t a,
+      x (t + 1) a = p t * x t a + q t * y t a + u t)
+    (hystep : ∀ t a,
+      y (t + 1) a = r t * x t a + s t * y t a + v t) :
+    (let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun f g =>
+      ∑ a, α a *
+        (f a - (∑ b, α b * f b) / (∑ b, α b)) *
+        (g a - (∑ b, α b * g b) / (∑ b, α b));
+     (cov (x N) (x N) * cov (y N) (y N) -
+       cov (x N) (y N) * cov (y N) (x N)) *
+     (cov c c * cov d d - cov c d * cov d c) ≥ 0 := by
+  classical
+  let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun f g =>
+    ∑ a, α a *
+      (f a - (∑ b, α b * f b) / (∑ b, α b)) *
+      (g a - (∑ b, α b * g b) / (∑ b, α b))
+  let gramDet : (Fin k → ℝ) → (Fin k → ℝ) → ℝ :=
+    fun f g => cov f f * cov g g - cov f g * cov g f
+  have hscale :
+      gramDet (x N) (y N) =
+        (∏ t ∈ Finset.range N, (p t * s t - q t * r t) ^ 2) *
+          gramDet c d := by
+    simpa [gramDet, cov] using
+      (finiteWeightedCrossCovariance_finite_affine_schedule_determinant_scaling
+        c d α p q r s u v x y N hmass hx0 hy0 hxstep hystep)
+  have hfactor :
+      0 ≤ ∏ t ∈ Finset.range N, (p t * s t - q t * r t) ^ 2 := by
+    apply Finset.prod_nonneg
+    intro t ht
+    exact sq_nonneg (p t * s t - q t * r t)
+  change gramDet (x N) (y N) * gramDet c d ≥ 0
+  rw [hscale]
+  exact mul_nonneg hfactor (sq_nonneg (gramDet c d))
+
+
 /-- A finite affine mixing schedule preserves strict positivity of the
 weighted covariance Gram determinant exactly when its cumulative
 determinant scale factor is nonzero. In particular, starting from a
