@@ -3640,4 +3640,61 @@ theorem finiteCurvatureEnergy_finite_interval_total_variation_sq_le_length_mul_q
       using hcs
   simpa [f, Nat.cast_sub hst] using hgeneral (t - s)
 
+
+/-- The aggregate squared excursion of the energy profile from the
+initial time is bounded directly by the product of the observation
+count, the interval length, and the quadratic variation budget. This
+combines a pathwise excursion estimate with the finite
+Cauchy--Schwarz comparison, yielding a bound that depends on quadratic
+variation rather than the square of total variation.
+
+**Assumptions:** an arbitrary real-valued curvature trajectory and
+finite natural-number endpoints m ≤ n. No update law, monotonicity,
+or sign condition is required. -/
+theorem finiteCurvatureEnergy_finite_window_cumulative_squared_excursion_le_length_count_mul_quadratic_variation
+    (curvature : ℕ → ℝ) (m n : ℕ)
+    (hmn : m ≤ n) :
+    (∑ j in Finset.range (n - m + 1),
+      |curvature (m + j) ^ 2 - curvature m ^ 2| ^ 2) ≤
+    ((n - m + 1 : ℝ) * (n - m : ℝ)) *
+      (∑ i in Finset.range (n - m),
+        |curvature (m + i + 1) ^ 2 - curvature (m + i) ^ 2| ^ 2) := by
+  let V : ℝ :=
+    ∑ i in Finset.range (n - m),
+      |curvature (m + i + 1) ^ 2 - curvature (m + i) ^ 2|
+  have hV : 0 ≤ V := by
+    dsimp [V]
+    exact Finset.sum_nonneg fun i hi => abs_nonneg _
+  have hbudget :=
+    finiteCurvatureEnergy_finite_window_cumulative_squared_excursion_budget
+      curvature m n hmn
+  have hbudget' :
+      (∑ j in Finset.range (n - m + 1),
+        |curvature (m + j) ^ 2 - curvature m ^ 2| ^ 2) ≤
+        (n - m + 1 : ℝ) * V ^ 2 := by
+    calc
+      (∑ j in Finset.range (n - m + 1),
+          |curvature (m + j) ^ 2 - curvature m ^ 2| ^ 2) ≤
+        ∑ j in Finset.range (n - m + 1), V ^ 2 := by
+          simpa [V] using hbudget
+      _ = (n - m + 1 : ℝ) * V ^ 2 := by
+          simp [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
+  have hlength :=
+    finiteCurvatureEnergy_finite_interval_total_variation_sq_le_length_mul_quadratic_variation
+      curvature m n hmn
+  have hlength' :
+      V ^ 2 ≤ (n - m : ℝ) *
+        (∑ i in Finset.range (n - m),
+          |curvature (m + i + 1) ^ 2 - curvature (m + i) ^ 2| ^ 2) := by
+    simpa [V] using hlength
+  calc
+    (∑ j in Finset.range (n - m + 1),
+        |curvature (m + j) ^ 2 - curvature m ^ 2| ^ 2) ≤
+      (n - m + 1 : ℝ) * V ^ 2 := hbudget'
+    _ ≤ ((n - m + 1 : ℝ) * (n - m : ℝ)) *
+        (∑ i in Finset.range (n - m),
+          |curvature (m + i + 1) ^ 2 - curvature (m + i) ^ 2| ^ 2) := by
+        have hmul := mul_le_mul_of_nonneg_left hlength' (by positivity : 0 ≤ (n - m + 1 : ℝ))
+        simpa [mul_assoc] using hmul
+
 end CRPCRD
