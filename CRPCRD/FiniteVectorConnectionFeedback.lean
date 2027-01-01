@@ -1756,7 +1756,8 @@ theorem finiteCoupledConnectionForcedTrajectory_time_varying_affine_shift_iff_ba
     have hcurr := h n
     simp only [finiteCoupledConnectionForcedTrajectory] at hnext
     rw [hcurr] at hnext
-    simp only [finiteCoupledConnectionForcedStep] at hnext
+    simp only [finiteCoupledConnectionForcedStep,
+      mul_add, Finset.sum_add_distrib] at hnext
     linear_combination hnext
   · intro h n
     induction n with
@@ -1768,8 +1769,8 @@ theorem finiteCoupledConnectionForcedTrajectory_time_varying_affine_shift_iff_ba
         simp only [finiteCoupledConnectionForcedTrajectory,
           finiteCoupledConnectionForcedStep]
         rw [ih]
-        simp only [finiteCoupledConnectionForcedStep]
-        exact h n i
+        simp only [mul_add, Finset.sum_add_distrib]
+        linear_combination h n i
 
 
 
