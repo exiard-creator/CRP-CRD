@@ -313,4 +313,19 @@ theorem indexedHodgeDegree_bounded_fixed_point_existsUnique_iff_even
       show k.1 = m
       omega
 
+/-- A bounded degree is fixed by the finite Hodge complement
+exactly when the physical dimension is twice that degree. This
+identifies the fixed degree itself, rather than merely asserting that
+some unique fixed degree exists.
+
+**Assumptions:** a natural physical dimension, an angular label, and
+a degree bounded by the physical dimension. No geometric Hodge
+operator or orientation is assumed. -/
+theorem indexedHodgeDegree_bounded_fixed_degree_iff_dimension_twice_degree
+    (n : ℕ) (q : AngularDomain) (k : {d : ℕ // d ≤ n}) :
+    indexedHodgeDegree n k.1 q = k.1 ↔ n = 2 * k.1 := by
+  change n - k.1 = k.1 ↔ n = 2 * k.1
+  omega
+
+
 end CRPCRD.Omnidirectional
