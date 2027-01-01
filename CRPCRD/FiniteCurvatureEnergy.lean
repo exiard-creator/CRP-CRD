@@ -3779,7 +3779,8 @@ theorem finiteCurvatureEnergy_finite_window_arbitrary_anchor_cumulative_squared_
             |curvature (m + i + 1) ^ 2 -
               curvature (m + i) ^ 2| ^ 2)) := by
         apply mul_le_mul_of_nonneg_left hlength'
-        positivity
+        have hmn' : (m : ℝ) ≤ n := by exact_mod_cast hmn
+        linarith
     _ = (4 * (n - m + 1 : ℝ) * (n - m : ℝ)) *
         (∑ i in Finset.range (n - m),
           |curvature (m + i + 1) ^ 2 -
