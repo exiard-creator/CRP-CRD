@@ -1990,7 +1990,12 @@ theorem finiteComplexCutFlux_disjoint_union_defect
           (∑ i ∈ T, finiteComplexDivergence J i) := by
     rw [Finset.sum_union hST]
   rw [hregion (S ∪ T), hregion S, hregion T, hinter] at hdiv
-  linear_combination hdiv
+  have hswap :
+      (∑ i ∈ S, ∑ j ∈ T, J j i) =
+        ∑ i ∈ T, ∑ j ∈ S, J i j :=
+    Finset.sum_comm
+  simp only [Finset.sum_add_distrib]
+  linear_combination hdiv + hswap
 
 
 /-- Under antisymmetry of the complex edge current, the weighted
