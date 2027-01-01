@@ -3678,7 +3678,7 @@ theorem finiteCurvatureEnergy_finite_window_cumulative_squared_excursion_le_leng
         ∑ j in Finset.range (n - m + 1), V ^ 2 := by
           simpa [V] using hbudget
       _ = (n - m + 1 : ℝ) * V ^ 2 := by
-          simp [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
+          simp [Finset.sum_const, Finset.card_range, nsmul_eq_mul, Nat.cast_sub hmn]
   have hlength :=
     finiteCurvatureEnergy_finite_interval_total_variation_sq_le_length_mul_quadratic_variation
       curvature m n hmn
@@ -3694,7 +3694,10 @@ theorem finiteCurvatureEnergy_finite_window_cumulative_squared_excursion_le_leng
     _ ≤ ((n - m + 1 : ℝ) * (n - m : ℝ)) *
         (∑ i in Finset.range (n - m),
           |curvature (m + i + 1) ^ 2 - curvature (m + i) ^ 2| ^ 2) := by
-        have hmul := mul_le_mul_of_nonneg_left hlength' (by positivity : 0 ≤ (n - m + 1 : ℝ))
+        have hnonneg : 0 ≤ (n - m + 1 : ℝ) := by
+          have hmn' : (m : ℝ) ≤ n := by exact_mod_cast hmn
+          linarith
+        have hmul := mul_le_mul_of_nonneg_left hlength' hnonneg
         simpa [mul_assoc] using hmul
 
 end CRPCRD
