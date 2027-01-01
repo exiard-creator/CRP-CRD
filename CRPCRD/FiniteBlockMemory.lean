@@ -1577,11 +1577,24 @@ theorem finiteNonautonomousVectorResolvedMemory_terminal_adjoint_pairing
             (N - 1 - k)).transpose.mulVec v) := by
   rw [finiteNonautonomousVectorResolvedMemory_eq_finite_convolution]
   unfold dotProduct
-  simp_rw [Finset.sum_mul]
+  simp_rw [Finset.sum_apply, Finset.sum_mul]
   rw [Finset.sum_comm]
   apply Finset.sum_congr rfl
   intro k hk
-  rw [← Matrix.dotProduct_mulVec]
-  simp [Matrix.mulVec_mulVec]
+  show dotProduct
+        ((finiteNonautonomousResolvedPropagator A k
+          (N - 1 - k)).mulVec ((B k).mulVec (y k))) v =
+      dotProduct ((B k).mulVec (y k))
+        ((finiteNonautonomousResolvedPropagator A k
+          (N - 1 - k)).transpose.mulVec v)
+  rw [Matrix.dotProduct_comm, Matrix.dotProduct_mulVec,
+    Matrix.dotProduct_comm]
+  congr 1
+  ext i
+  simp [Matrix.vecMul, Matrix.mulVec, dotProduct,
+    Matrix.transpose_apply]
+  apply Finset.sum_congr rfl
+  intro x hx
+  ring
 
 end CRPCRD.Omnidirectional
