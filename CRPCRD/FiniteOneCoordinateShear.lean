@@ -223,16 +223,9 @@ theorem regularNode_orthogonal_complement_normSq_factorization
     normSq3 candidate =
       (dot3 candidate (cross3 gradReal gradImag)) ^ 2 /
         normSq3 (cross3 gradReal gradImag) := by
-  have hpositive :
-      0 < normSq3 (cross3 gradReal gradImag) :=
-    cross3_normSq_pos_of_independent_pair
-      gradReal gradImag hreal hindependent
-  have hrepr :=
-    (regularNode_orthogonal_complement_explicit_coefficient
-      gradReal gradImag candidate hreal hindependent).mp horth
-  rw [hrepr]
-  simp [normSq3, dot3, Pi.smul_apply]
-  field_simp [ne_of_gt hpositive]
-  <;> ring
+  have h :=
+    regularNode_orthogonal_complement_inner_product_factorization
+      gradReal gradImag candidate candidate hreal hindependent horth horth
+  simpa [normSq3, pow_two] using h
 
 end CRPCRD.SpatialClosure
