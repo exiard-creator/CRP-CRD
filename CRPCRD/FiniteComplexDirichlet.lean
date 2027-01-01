@@ -1549,4 +1549,94 @@ theorem finiteComplexRelationalDirichlet_weighted_ensemble_barycenter_equality_i
     rw [hdecomp, hvariance]
     ring
 
+
+/-- Equality in the finite complex ensemble barycenter lower bound
+for a nonnegative directed graph holds exactly when every positively
+weighted ensemble member differs from the barycenter by a constant
+on each connected component of the undirected positive-weight support.
+Different support components may carry different offsets.
+
+**Assumptions:** finite vertex and ensemble types, strictly positive
+coupling, nonnegative directed edge weights, strictly positive ensemble
+coefficients, and positive total ensemble mass. No symmetry or global
+connectivity assumption is required. -/
+theorem finiteComplexRelationalDirichlet_weighted_ensemble_barycenter_equality_iff_componentwise_centered_profiles_constant
+    {n k : ℕ} (γ : ℝ) (W : Fin n → Fin n → ℝ)
+    (ψ : Fin k → Fin n → ℂ) (β : Fin k → ℝ)
+    (hγ : 0 < γ) (hW : ∀ i j, 0 ≤ W i j)
+    (hβ : ∀ a, 0 < β a)
+    (hmass : 0 < ∑ a, β a) :
+    (∑ a, β a) *
+        finiteComplexRelationalDirichlet γ W
+          (fun i => (∑ a, β a * ψ a i) / (∑ a, β a)) =
+      ∑ a, β a * finiteComplexRelationalDirichlet γ W (ψ a) ↔
+      ∀ a i j,
+        Relation.ReflTransGen
+          (fun u v : Fin n => 0 < W u v ∨ 0 < W v u) i j →
+        ψ a i - (∑ b, β b * ψ b i) / (∑ b, β b) =
+          ψ a j - (∑ b, β b * ψ b j) / (∑ b, β b) := by
+  have hdecomp :=
+    finiteComplexRelationalDirichlet_weighted_ensemble_variance_decomposition
+      γ W ψ β (ne_of_gt hmass)
+  have hWnonneg : ∀ i j, 0 ≤ W i j := hW
+  constructor
+  · intro heq
+    have hvariance :
+        (∑ a, β a *
+          finiteComplexRelationalDirichlet γ W
+            (fun i => ψ a i -
+              (∑ b, β b * ψ b i) / (∑ b, β b))) = 0 := by
+      linarith [hdecomp]
+    have hterm_nonneg : ∀ a ∈ Finset.univ,
+        0 ≤ β a *
+          finiteComplexRelationalDirichlet γ W
+            (fun i => ψ a i -
+              (∑ b, β b * ψ b i) / (∑ b, β b)) := by
+      intro a _
+      exact mul_nonneg (le_of_lt (hβ a))
+        (finiteComplexRelationalDirichlet_nonneg γ W
+          (fun i => ψ a i -
+            (∑ b, β b * ψ b i) / (∑ b, β b))
+          (le_of_lt hγ) hWnonneg)
+    have hterms :=
+      (Finset.sum_eq_zero_iff_of_nonneg hterm_nonneg).mp hvariance
+    intro a i j hpath
+    have henergy :
+        finiteComplexRelationalDirichlet γ W
+          (fun v => ψ a v -
+            (∑ b, β b * ψ b v) / (∑ b, β b)) = 0 := by
+      exact (mul_eq_zero.mp (hterms a (Finset.mem_univ a))).resolve_left
+        (ne_of_gt (hβ a))
+    exact
+      (finiteComplexRelationalDirichlet_eq_zero_iff_componentwise_constant
+        γ W
+        (fun v => ψ a v -
+          (∑ b, β b * ψ b v) / (∑ b, β b))
+        hγ hWnonneg).mp henergy i j hpath
+  · intro hconstant
+    have hdevzero : ∀ a,
+        finiteComplexRelationalDirichlet γ W
+          (fun i => ψ a i -
+            (∑ b, β b * ψ b i) / (∑ b, β b)) = 0 := by
+      intro a
+      apply
+        (finiteComplexRelationalDirichlet_eq_zero_iff_componentwise_constant
+          γ W
+          (fun i => ψ a i -
+            (∑ b, β b * ψ b i) / (∑ b, β b))
+          hγ hWnonneg).2
+      intro i j hpath
+      exact hconstant a i j hpath
+    have hvariance :
+        (∑ a, β a *
+          finiteComplexRelationalDirichlet γ W
+            (fun i => ψ a i -
+              (∑ b, β b * ψ b i) / (∑ b, β b))) = 0 := by
+      apply Finset.sum_eq_zero
+      intro a ha
+      rw [hdevzero a]
+      ring
+    rw [hdecomp, hvariance]
+    ring
+
 end CRPCRD.Omnidirectional
