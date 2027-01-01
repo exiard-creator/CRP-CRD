@@ -2157,4 +2157,65 @@ theorem finiteWeightedCrossCovariance_two_stage_affine_mixing_determinant_scalin
   ring
 
 
+/-- Any two displacements between velocities satisfying the same
+differentiated nodal constraints are parallel to the nodal tangent.
+Consequently, every finite collection of admissible velocities lies
+on one affine line, independently of the chosen tangential
+coefficients.
+
+**Assumptions:** nonzero, linearly independent real and imaginary
+gradients, and the same two differentiated nodal constraints for
+each of the four velocities. -/
+theorem finiteNodalVelocity_admissible_displacements_collinear
+    (g h v₁ v₂ v₃ v₄ : Vec3) (dbdt dcdt : ℝ)
+    (hg : g ≠ 0)
+    (hindependent : ¬ ∃ r : ℝ, h = r • g)
+    (hreal₁ : dot3 g v₁ = -dbdt)
+    (himaginary₁ : dot3 h v₁ = -dcdt)
+    (hreal₂ : dot3 g v₂ = -dbdt)
+    (himaginary₂ : dot3 h v₂ = -dcdt)
+    (hreal₃ : dot3 g v₃ = -dbdt)
+    (himaginary₃ : dot3 h v₃ = -dcdt)
+    (hreal₄ : dot3 g v₄ = -dbdt)
+    (himaginary₄ : dot3 h v₄ = -dcdt) :
+    cross3 (v₁ - v₂) (v₃ - v₄) = 0 := by
+  let T := cross3 g h
+  let a := finiteNodalTangentialCoefficient g h v₁
+  let b := finiteNodalTangentialCoefficient g h v₂
+  let c := finiteNodalTangentialCoefficient g h v₃
+  let d := finiteNodalTangentialCoefficient g h v₄
+  have h₁ := finiteNodalVelocity_decomposition
+    g h v₁ dbdt dcdt hg hindependent hreal₁ himaginary₁
+  have h₂ := finiteNodalVelocity_decomposition
+    g h v₂ dbdt dcdt hg hindependent hreal₂ himaginary₂
+  have h₃ := finiteNodalVelocity_decomposition
+    g h v₃ dbdt dcdt hg hindependent hreal₃ himaginary₃
+  have h₄ := finiteNodalVelocity_decomposition
+    g h v₄ dbdt dcdt hg hindependent hreal₄ himaginary₄
+  have hdiff₁ : v₁ - v₂ = (a - b) • T := by
+    calc
+      v₁ - v₂ =
+          (finiteNodalNormalVelocity g h dbdt dcdt + a • T) -
+            (finiteNodalNormalVelocity g h dbdt dcdt + b • T) := by
+              rw [h₁, h₂]
+      _ = (a - b) • T := by
+        ext i
+        simp
+        ring
+  have hdiff₂ : v₃ - v₄ = (c - d) • T := by
+    calc
+      v₃ - v₄ =
+          (finiteNodalNormalVelocity g h dbdt dcdt + c • T) -
+            (finiteNodalNormalVelocity g h dbdt dcdt + d • T) := by
+              rw [h₃, h₄]
+      _ = (c - d) • T := by
+        ext i
+        simp
+        ring
+  rw [hdiff₁, hdiff₂, cross3_smul_left, cross3_smul_right,
+    cross3_self]
+  simp
+
+
+
 end CRPCRD.SpatialClosure
