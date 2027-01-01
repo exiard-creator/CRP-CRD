@@ -2225,7 +2225,8 @@ theorem finiteComplexDensityDerivative_region_pointwise_zero_iff_all_subregion_f
   · intro hall i hi
     have hsingle := hall {i} (by
       intro j hj
-      simpa using hj ▸ hi)
+      have hji : j = i := Finset.mem_singleton.mp hj
+      simpa [hji] using hi)
     have hdiv := finiteComplexDivergence_sum_eq_cutFlux J hanti ({i} : Finset (Fin n))
     have hrate :
         (∑ j ∈ ({i} : Finset (Fin n)),
