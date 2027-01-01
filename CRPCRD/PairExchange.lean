@@ -1414,6 +1414,21 @@ than merely preserving norms or pairwise distances.
 pairs and two arbitrary real pair states. Rates and elapsed times may
 be zero, negative, or vary independently; no normalization or
 nondegeneracy condition is imposed. -/
+theorem pairExchangeFlow_finite_rate_time_schedule_additive
+    (schedule : List (ℝ × ℝ)) (x y : RealPair) :
+    schedule.foldr
+        (fun p state => pairExchangeFlow p.1 p.2 state) (x + y) =
+      schedule.foldr
+          (fun p state => pairExchangeFlow p.1 p.2 state) x +
+        schedule.foldr
+          (fun p state => pairExchangeFlow p.1 p.2 state) y := by
+  rw [pairExchangeFlow_finite_rate_time_schedule schedule (x + y),
+    pairExchangeFlow_finite_rate_time_schedule schedule x,
+    pairExchangeFlow_finite_rate_time_schedule schedule y]
+  simp only [pairExchangeFlow, one_mul]
+  ext <;> simp [pairRotation] <;> ring
+
+
 /-- A finite heterogeneous rate-time schedule preserves the
 weighted cross-inner-product between two independently indexed finite
 ensembles, even when the two ensembles have different vertex types,
@@ -1455,21 +1470,6 @@ theorem pairExchangeFlow_finite_rate_time_schedule_weighted_bipartite_cross_inne
   apply Finset.sum_congr rfl
   intro w hw
   rw [pairExchangeFlow_finite_rate_time_schedule_innerProduct_invariant]
-
-
-theorem pairExchangeFlow_finite_rate_time_schedule_additive
-    (schedule : List (ℝ × ℝ)) (x y : RealPair) :
-    schedule.foldr
-        (fun p state => pairExchangeFlow p.1 p.2 state) (x + y) =
-      schedule.foldr
-          (fun p state => pairExchangeFlow p.1 p.2 state) x +
-        schedule.foldr
-          (fun p state => pairExchangeFlow p.1 p.2 state) y := by
-  rw [pairExchangeFlow_finite_rate_time_schedule schedule (x + y),
-    pairExchangeFlow_finite_rate_time_schedule schedule x,
-    pairExchangeFlow_finite_rate_time_schedule schedule y]
-  simp only [pairExchangeFlow, one_mul]
-  ext <;> simp [pairRotation] <;> ring
 
 
 /-- Every finite heterogeneous rate-time schedule is homogeneous under
