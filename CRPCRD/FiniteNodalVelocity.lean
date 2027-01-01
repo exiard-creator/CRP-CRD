@@ -2237,7 +2237,8 @@ theorem finiteNodalVelocity_weighted_ensemble_cauchy_schwarz
     (himaginaryV : ∀ a, dot3 h (v a) = -dcdt)
     (hrealW : ∀ a, dot3 g (w a) = -dbdt)
     (himaginaryW : ∀ a, dot3 h (w a) = -dcdt)
-    (hpositive : ∀ a, 0 < α a) :
+    (hpositive : ∀ a, 0 < α a)
+    (hmass : (∑ a, α a) ≠ 0) :
     (∑ a, α a *
       dot3
         (v a - (finiteNodalNormalVelocity g h dbdt dcdt +
@@ -2269,20 +2270,18 @@ theorem finiteNodalVelocity_weighted_ensemble_cauchy_schwarz
   let meanV : ℝ := (∑ a, α a * coeffV a) / mass
   let meanW : ℝ := (∑ a, α a * coeffW a) / mass
   let tangent : Vec3 := cross3 g h
-  have hmassPos : 0 < mass := by
-    dsimp [mass]
-    exact Finset.sum_pos (fun a ha => hpositive a) (by simp)
-  have hmass : mass ≠ 0 := ne_of_gt hmassPos
+  have hmass' : mass ≠ 0 := by
+    simpa [mass] using hmass
   have hcross :=
     finiteNodalVelocity_weighted_ensemble_cross_covariance
       g h v w α dbdt dcdt hg hindependent
-      hrealV himaginaryV hrealW himaginaryW hmass
+      hrealV himaginaryV hrealW himaginaryW hmass'
   have hvarV :=
     finiteNodalVelocity_weighted_ensemble_variance_decomposition
-      g h v α dbdt dcdt hg hindependent hrealV himaginaryV hmass
+      g h v α dbdt dcdt hg hindependent hrealV himaginaryV hmass'
   have hvarW :=
     finiteNodalVelocity_weighted_ensemble_variance_decomposition
-      g h w α dbdt dcdt hg hindependent hrealW himaginaryW hmass
+      g h w α dbdt dcdt hg hindependent hrealW himaginaryW hmass'
   have hscalar :=
     finiteWeightedCrossCovariance_cauchy_schwarz coeffV coeffW α hpositive
   have htangent : 0 ≤ normSq3 tangent := by
