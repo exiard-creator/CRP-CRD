@@ -1765,6 +1765,14 @@ theorem finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normal
         P (left ∩ middle ∩ right ∩ fourth)
         =
       P (left ∪ middle ∪ right ∪ fourth) *
+        (P (left ∩ fourth) * P (middle ∩ fourth) *
+          P (right ∩ fourth) *
+          P (left ∩ middle ∩ right ∩ fourth)) *
+        (P (left ∩ middle) * P (left ∩ right) *
+          P (middle ∩ right)) := by
+            ring
+    _ =
+      P (left ∪ middle ∪ right ∪ fourth) *
         (P ((left ∩ fourth) ∪ (middle ∩ fourth) ∪
           (right ∩ fourth)) *
           P ((left ∩ fourth) ∩ (middle ∩ fourth)) *
@@ -1772,7 +1780,13 @@ theorem finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normal
           P ((middle ∩ fourth) ∩ (right ∩ fourth))) *
         (P (left ∩ middle) * P (left ∩ right) *
           P (middle ∩ right)) := by
-            rw [hthreeD]
+            rw [← hthreeD]
+    _ =
+      (P (left ∪ middle ∪ right ∪ fourth) *
+        P ((left ∩ fourth) ∪ (middle ∩ fourth) ∪
+          (right ∩ fourth))) *
+        (P (left ∩ middle) * P (left ∩ right) *
+          P (middle ∩ right)) := by
             ring
     _ =
       (P (left ∪ middle ∪ right) * P fourth) *
@@ -1780,12 +1794,21 @@ theorem finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normal
           P (middle ∩ right)) := by
             rw [hunionProduct]
     _ =
+      (P (left ∪ middle ∪ right) *
+        P (left ∩ middle) * P (left ∩ right) *
+        P (middle ∩ right)) * P fourth := by
+          ring
+    _ =
+      (P left * P middle * P right *
+        P (left ∩ middle ∩ right)) * P fourth := by
+          rw [hthree]
+    _ =
       P left * P middle * P right * P fourth *
         P (left ∩ middle ∩ right) *
         P (left ∩ middle ∩ fourth) *
         P (left ∩ right ∩ fourth) *
         P (middle ∩ right ∩ fourth) := by
-          rw [hthree]
+          rw [hquad]
           ring
 
 end CRPCRD.Omnidirectional
