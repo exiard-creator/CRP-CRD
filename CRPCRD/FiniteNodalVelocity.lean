@@ -3170,6 +3170,7 @@ theorem finiteWeightedCrossCovariance_finite_independent_affine_schedule_invaria
     simpa [scale, initial] using
       finiteWeightedCrossCovariance_finite_independent_affine_schedule_covariant
         c d α p q u v x y N hmass hx0 hy0 hxstep hystep
+  rw [htransport]
   change scale * initial = initial ↔ scale = 1 ∨ initial = 0
   constructor
   · intro h
@@ -3179,7 +3180,7 @@ theorem finiteWeightedCrossCovariance_finite_independent_affine_schedule_invaria
       linarith
     · exact Or.inr hi
   · rintro (hs | hi)
-    · rw [hs]
+    · rw [hs, one_mul]
     · rw [hi]
       ring
 
