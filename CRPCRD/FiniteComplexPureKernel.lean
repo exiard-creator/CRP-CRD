@@ -1526,7 +1526,7 @@ theorem finiteComplexPureKernelOperator_triple_compose_trace_cyclic_factorizatio
               _ = ((star (ψ i) * χ i) *
                     (ψ j * star (φ j))) *
                     (∑ k, φ k * star (χ k)) := by
-                      rw [Finset.mul_sum]
+                      rw [← Finset.mul_sum]
     _ = ∑ i,
         ((star (ψ i) * χ i) *
           (∑ k, φ k * star (χ k))) *
@@ -1548,7 +1548,7 @@ theorem finiteComplexPureKernelOperator_triple_compose_trace_cyclic_factorizatio
               _ = ((star (ψ i) * χ i) *
                     (∑ k, φ k * star (χ k))) *
                     (∑ j, ψ j * star (φ j)) := by
-                      rw [Finset.mul_sum]
+                      rw [← Finset.mul_sum]
     _ = (∑ i, star (ψ i) * χ i) *
         ((∑ j, ψ j * star (φ j)) *
           (∑ k, φ k * star (χ k))) := by
@@ -1567,7 +1567,7 @@ theorem finiteComplexPureKernelOperator_triple_compose_trace_cyclic_factorizatio
               _ = (∑ i, star (ψ i) * χ i) *
                     ((∑ j, ψ j * star (φ j)) *
                       (∑ k, φ k * star (χ k))) := by
-                        rw [Finset.sum_mul]
+                        rw [← Finset.sum_mul]
     _ = (∑ i, star (ψ i) * χ i) *
         (∑ j, ψ j * star (φ j)) *
           (∑ k, φ k * star (χ k)) := by ring
