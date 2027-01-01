@@ -3184,4 +3184,57 @@ theorem finiteWeightedCrossCovariance_finite_independent_affine_schedule_invaria
     · rw [hi]
       ring
 
+
+/--
+The weighted cross-covariance of two finite profile ensembles
+transforms over an arbitrary finite time interval by the product of
+the two cumulative scale factors restricted to that interval.
+Independent affine translations again disappear, and the starting
+profiles need not be specified at time zero.
+
+**Assumptions:** a finite profile index type, arbitrary real weights
+with nonzero total mass, two profile histories satisfying independent
+time-varying affine updates, and an ordered interval of natural times.
+No sign or nonzero condition is imposed on the stage scales.
+-/
+theorem finiteWeightedCrossCovariance_finite_independent_affine_interval_covariant
+    {k : ℕ} (α : Fin k → ℝ)
+    (p q u v : ℕ → ℝ)
+    (x y : ℕ → Fin k → ℝ) (a b : ℕ)
+    (hmass : (∑ i, α i) ≠ 0) (hab : a ≤ b)
+    (hxstep : ∀ t i, x (t + 1) i = p t * x t i + u t)
+    (hystep : ∀ t i, y (t + 1) i = q t * y t i + v t) :
+    (∑ i, α i *
+      (x b i - (∑ j, α j * x b j) / (∑ j, α j)) *
+      (y b i - (∑ j, α j * y b j) / (∑ j, α j))) =
+      (∏ t ∈ Finset.range (b - a), p (a + t)) *
+        (∏ t ∈ Finset.range (b - a), q (a + t)) *
+      (∑ i, α i *
+        (x a i - (∑ j, α j * x a j) / (∑ j, α j)) *
+        (y a i - (∑ j, α j * y a j) / (∑ j, α j))) := by
+  classical
+  let X : ℕ → Fin k → ℝ := fun n => x (a + n)
+  let Y : ℕ → Fin k → ℝ := fun n => y (a + n)
+  have hX0 : X 0 = x a := by simp [X]
+  have hY0 : Y 0 = y a := by simp [Y]
+  have hXstep : ∀ n i,
+      X (n + 1) i = p (a + n) * X n i + u (a + n) := by
+    intro n i
+    simpa [X, Nat.add_assoc] using hxstep (a + n) i
+  have hYstep : ∀ n i,
+      Y (n + 1) i = q (a + n) * Y n i + v (a + n) := by
+    intro n i
+    simpa [Y, Nat.add_assoc] using hystep (a + n) i
+  have htransport :=
+    finiteWeightedCrossCovariance_finite_independent_affine_schedule_covariant
+      (X 0) (Y 0) α
+      (fun n => p (a + n)) (fun n => q (a + n))
+      (fun n => u (a + n)) (fun n => v (a + n))
+      X Y (b - a) hmass hX0 hY0 hXstep hYstep
+  have hXend : X (b - a) = x b := by
+    simp [X, Nat.add_sub_of_le hab]
+  have hYend : Y (b - a) = y b := by
+    simp [Y, Nat.add_sub_of_le hab]
+  simpa [X, Y, hXend, hYend] using htransport
+
 end CRPCRD.SpatialClosure
