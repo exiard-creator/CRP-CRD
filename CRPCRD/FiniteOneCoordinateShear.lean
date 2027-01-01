@@ -146,7 +146,7 @@ theorem regularNode_orthogonal_complement_explicit_coefficient
             normSq3 (cross3 gradReal gradImag) := by
       rw [hinner]
       field_simp [ne_of_gt hpositive]
-    rw [hr, hcoeff]
+    conv_lhs => rw [hr, hcoeff]
   · intro hrepr
     exact
       (regularNode_orthogonal_complement_iff_parallel_to_direction
