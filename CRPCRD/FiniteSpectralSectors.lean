@@ -359,6 +359,35 @@ theorem finiteModeHeatEvolution_independent_exposure_weighted_cross_pairing
       congr 2
       ring
 
+
+
+/--
+The change in an independently damped finite weighted cross-pairing
+is exactly the finite sum of coordinatewise attenuation defects.
+This gives a signed, cancellation-sensitive balance law: the total
+pairing can be conserved even when individual coordinates change.
+
+**Assumptions:** a finite coordinate type, arbitrary real weights,
+two arbitrary real spectral profiles, two arbitrary real damping
+coefficients and times, and arbitrary real initial profiles. No
+positivity or nonzero assumptions are imposed.
+-/
+theorem finiteModeHeatEvolution_independent_exposure_weighted_cross_pairing_exact_defect
+    {n : ℕ} (κ₁ κ₂ t₁ t₂ : ℝ)
+    (eigenvalue₁ eigenvalue₂ weight f g : Fin n → ℝ) :
+    (∑ i : Fin n, weight i *
+      (finiteModeHeatEvolution κ₁ t₁ eigenvalue₁ f i *
+        finiteModeHeatEvolution κ₂ t₂ eigenvalue₂ g i)) -
+      (∑ i : Fin n, weight i * (f i * g i)) =
+    ∑ i : Fin n, weight i *
+      ((Real.exp (-(κ₁ * t₁ * eigenvalue₁ i +
+        κ₂ * t₂ * eigenvalue₂ i)) - 1) * (f i * g i)) := by
+  rw [finiteModeHeatEvolution_independent_exposure_weighted_cross_pairing]
+  rw [← Finset.sum_sub_distrib]
+  apply Finset.sum_congr rfl
+  intro i hi
+  ring
+
 /--
 The finite diagonal heat-evolution map is bijective for every real
 time, including negative time. Its inverse is the evolution at the
