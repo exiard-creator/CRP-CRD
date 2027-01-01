@@ -3859,4 +3859,42 @@ theorem finiteCurvatureEnergy_finite_interval_monotone_total_variation_eq_endpoi
     _ = curvature t ^ 2 - curvature s ^ 2 := by
         simp [f, Nat.add_sub_of_le hst]
 
+
+/-- The total variation of squared-curvature energy on a finite
+interval dominates the absolute net energy change between its
+endpoints. This is the finite path-length bound: intermediate
+oscillations can increase total variation, but cannot reduce it below
+the endpoint displacement.
+
+**Assumptions:** an arbitrary real-valued curvature trajectory on
+natural-number time and ordered endpoints s ≤ t. No update law,
+monotonicity, or sign condition is required. -/
+theorem finiteCurvatureEnergy_finite_interval_endpoint_gap_le_total_variation
+    (curvature : ℕ → ℝ) (s t : ℕ) (hst : s ≤ t) :
+    |curvature t ^ 2 - curvature s ^ 2| ≤
+      ∑ j in Finset.range (t - s),
+        |curvature (s + j + 1) ^ 2 -
+          curvature (s + j) ^ 2| := by
+  let f : ℕ → ℝ := fun j => curvature (s + j) ^ 2
+  have htel : ∀ q : ℕ,
+      (∑ j in Finset.range q, (f (j + 1) - f j)) =
+        f q - f 0 := by
+    intro q
+    induction q with
+    | zero => simp
+    | succ q ih =>
+        rw [Finset.sum_range_succ, ih]
+        ring
+  calc
+    |curvature t ^ 2 - curvature s ^ 2| =
+        |∑ j in Finset.range (t - s), (f (j + 1) - f j)| := by
+          rw [htel]
+          simp [f, Nat.add_sub_of_le hst]
+    _ ≤ ∑ j in Finset.range (t - s),
+          |curvature (s + j + 1) ^ 2 -
+            curvature (s + j) ^ 2| := by
+          simpa [f] using
+            (Finset.abs_sum_le_sum_abs (Finset.range (t - s))
+              (fun j => f (j + 1) - f j))
+
 end CRPCRD
