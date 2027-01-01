@@ -2986,8 +2986,8 @@ theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_total_variation_separat
     ‖D.d (finiteConnectionVelocity D (η (m + k))
       (coupling (m + k)) (curvature (m + k))
       (source (m + k)))‖ ^ 2
-  have habc :
-      (2 * τ (m + k) *
+  have hbound :
+      |(2 * τ (m + k) *
           (-(η (m + k)) * ‖D.codifferential (curvature (m + k))‖ ^ 2 +
             coupling (m + k) *
               (inner (D.codifferential (curvature (m + k)))
@@ -2995,17 +2995,32 @@ theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_total_variation_separat
         (τ (m + k)) ^ 2 *
           ‖D.d (finiteConnectionVelocity D (η (m + k))
             (coupling (m + k)) (curvature (m + k))
-            (source (m + k)))‖ ^ 2) = a + b + c := by
-    simp [a, b, c]
+            (source (m + k)))‖ ^ 2)| ≤ |a| + |b| + |c| := by
+    have heq :
+        (2 * τ (m + k) *
+            (-(η (m + k)) * ‖D.codifferential (curvature (m + k))‖ ^ 2 +
+              coupling (m + k) *
+                (inner (D.codifferential (curvature (m + k)))
+                  (source (m + k)) : ℝ)) +
+          (τ (m + k)) ^ 2 *
+            ‖D.d (finiteConnectionVelocity D (η (m + k))
+              (coupling (m + k)) (curvature (m + k))
+              (source (m + k)))‖ ^ 2) = a + b + c := by
+      simp [a, b, c]
+      ring
+    rw [heq]
+    calc
+      |a + b + c| = |(a + b) + c| := by congr 1 <;> ring
+      _ ≤ |a + b| + |c| := abs_add _ _
+      _ ≤ |a| + |b| + |c| := by
+        have h := abs_add a b
+        linarith
+  have hcancel : ∀ x y z : ℝ, |(x + y + z) - x| = |y + z| := by
+    intro x y z
+    congr 1
     ring
-  rw [habc]
-  calc
-    |a + b + c| = |(a + b) + c| := by congr 1 <;> ring
-    _ ≤ |a + b| + |c| := abs_add _ _
-    _ ≤ |a| + |b| + |c| := by
-      have h := abs_add a b
-      linarith
-
+  rw [hcancel]
+  exact hbound
 
 
 /-- The total variation of a finite curvature-energy trajectory is
