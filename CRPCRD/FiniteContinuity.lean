@@ -2601,4 +2601,39 @@ theorem finiteComplexCutFlux_coarsening_interface_correction
                 rw [mul_sub]
 
 
+/-- Under an antisymmetric complex edge current, grouping a finite
+family of pairwise disjoint blocks by an arbitrary finite label map
+does not change any coarse-label-weighted total cut flux. The identity
+holds label by label because all internal interfaces cancel.
+
+**Assumptions:** finite vertex, block-index, and coarse-label types;
+an arbitrary complex directed edge current satisfying pairwise
+antisymmetry; arbitrary block regions, an arbitrary label map, and
+arbitrary complex coarse-label weights. Distinct indexed blocks are
+assumed disjoint. No covering, Hermiticity, positivity, or
+nonvanishing assumption is required. -/
+theorem finiteComplexCutFlux_weighted_coarsening_additive_of_antisymmetric
+    {n m k : ℕ} (J : Fin n → Fin n → ℂ)
+    (hanti : ∀ i j, J j i = -J i j)
+    (A : Finset (Fin m)) (R : Fin m → Finset (Fin n))
+    (q : Fin m → Fin k) (d : Fin k → ℂ)
+    (hdisj : ∀ a ∈ A, ∀ b ∈ A, a ≠ b →
+      Disjoint (R a) (R b)) :
+    (∑ b ∈ A.image q,
+      d b * finiteComplexCutFlux J
+        ((A.filter (fun a => q a = b)).biUnion R)) =
+    (∑ b ∈ A.image q,
+      d b * (∑ a ∈ A.filter (fun a => q a = b),
+        finiteComplexCutFlux J (R a))) := by
+  classical
+  apply Finset.sum_congr rfl
+  intro b hb
+  rw [← finiteComplexCutFlux_finite_partition_additive
+    J hanti (A.filter (fun a => q a = b)) R
+    (by
+      intro a ha c hc hac
+      exact hdisj a (Finset.mem_filter.mp ha).1
+        c (Finset.mem_filter.mp hc).1 hac)]
+
+
 end CRPCRD
