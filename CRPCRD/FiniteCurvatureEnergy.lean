@@ -3441,5 +3441,40 @@ theorem finiteCurvatureEnergy_finite_interval_quadratic_variation_additive
   have hidx : m + (k - m + j) = k + j := by omega
   rw [hidx]
 
+
+/-- The quadratic variation of squared-curvature energy on a finite
+interval vanishes exactly when every adjacent energy increment
+vanishes. Thus the quadratic variation detects the same stepwise
+rigidity as total variation, while measuring increments quadratically.
+
+**Assumptions:** an arbitrary real-valued curvature trajectory on
+natural-number time and ordered finite endpoints s ≤ t. No update
+law or monotonicity assumption is required. -/
+theorem finiteCurvatureEnergy_interval_quadratic_variation_zero_iff_stepwise_energy_constant
+    (curvature : ℕ → ℝ) (s t : ℕ) (hst : s ≤ t) :
+    (∑ j in Finset.range (t - s),
+      |curvature (s + j + 1) ^ 2 -
+        curvature (s + j) ^ 2| ^ 2) = 0 ↔
+      ∀ j ∈ Finset.range (t - s),
+        curvature (s + j + 1) ^ 2 =
+          curvature (s + j) ^ 2 := by
+  constructor
+  · intro hsum j hj
+    have hterms :
+        ∀ i ∈ Finset.range (t - s),
+          |curvature (s + i + 1) ^ 2 -
+            curvature (s + i) ^ 2| ^ 2 = 0 :=
+      (Finset.sum_eq_zero_iff_of_nonneg
+        (fun i hi => sq_nonneg _)).mp hsum
+    have hzero :
+        |curvature (s + j + 1) ^ 2 -
+          curvature (s + j) ^ 2| = 0 := by
+      nlinarith [hterms j hj]
+    exact sub_eq_zero.mp (abs_eq_zero.mp hzero)
+  · intro hstep
+    apply Finset.sum_eq_zero
+    intro j hj
+    simp [hstep j hj]
+
 end CRPCRD
 
