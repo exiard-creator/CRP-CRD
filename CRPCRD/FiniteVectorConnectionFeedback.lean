@@ -2226,6 +2226,48 @@ theorem finiteCoupledConnectionForcedTrajectory_weighted_ensemble_energy_gram_id
                 rw [Finset.mul_sum]
 
 
+/-- Exact Gram expansion for the tail of a weighted finite ensemble
+after an arbitrary restart time. The aggregate trajectory over the
+combined horizon is represented by the double weighted sum of pairwise
+inner products of the individually restarted trajectories, with each
+forcing history shifted to the restart time. This retains all cross
+terms across the restarted interval.
+
+**Assumptions:** a finite real coordinate space and finite ensemble,
+an arbitrary real coupling matrix and feedback gain, arbitrary real
+weights, initial vectors and time-dependent forcing histories, and
+two finite interval lengths. No symmetry, positivity, contraction,
+or boundedness assumption is required. -/
+theorem finiteCoupledConnectionForcedTrajectory_weighted_ensemble_restart_interval_energy_gram_identity
+    {m ι : ℕ} (A : Fin m → Fin m → ℝ) (lam : ℝ)
+    (w : Fin ι → ℝ)
+    (a : Fin ι → Fin m → ℝ)
+    (f : Fin ι → ℕ → Fin m → ℝ) (n k : ℕ) :
+    finiteConnectionEnergy
+        (fun i =>
+          finiteCoupledConnectionForcedTrajectory A lam
+            (fun j => ∑ p : Fin ι, w p * a p j)
+            (fun t j => ∑ p : Fin ι, w p * f p t j) (n + k) i) =
+      ∑ p : Fin ι, ∑ q : Fin ι,
+        w p * w q *
+          (∑ i : Fin m,
+            finiteCoupledConnectionForcedTrajectory A lam
+              (finiteCoupledConnectionForcedTrajectory A lam (a p)
+                (fun t => f p t) n)
+              (fun t => f p (n + t)) k i *
+            finiteCoupledConnectionForcedTrajectory A lam
+              (finiteCoupledConnectionForcedTrajectory A lam (a q)
+                (fun t => f q t) n)
+              (fun t => f q (n + t)) k i) := by
+  rw [finiteCoupledConnectionForcedTrajectory_weighted_finite_sum_restart_interval]
+  exact finiteCoupledConnectionForcedTrajectory_weighted_ensemble_energy_gram_identity
+    A lam w
+    (fun p =>
+      finiteCoupledConnectionForcedTrajectory A lam (a p)
+        (fun t => f p t) n)
+    (fun p t => f p (n + t)) k
+
+
 /-- Affine-shift covariance for a finite coupled connection recurrence
 with time-dependent forcing. Translating every state by a fixed vector
 e preserves the recurrence exactly when the added constant forcing c
