@@ -1100,7 +1100,7 @@ criterion on an arbitrary finite control volume.
 
 **Assumptions:** a finite vertex type, an arbitrary complex coupling
 matrix and amplitude, and an arbitrary finite vertex region. -/
-theorem finiteComplexDensityDerivative_region_weak_zero_iff_pointwise_zero
+theorem finiteQuantumDensityDerivative_region_complex_weak_zero_iff_pointwise_zero
     {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ)
     (S : Finset (Fin n)) :
     (∀ φ : Fin n → ℂ,
