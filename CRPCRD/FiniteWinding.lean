@@ -1319,4 +1319,38 @@ theorem finitePhaseWindingFrom_all_labels_equiv_iff_endpoint_increment_eq
       finitePhaseIncrementSumFrom_eq_endpoint_difference, hend]
 
 
+/--
+A finite lifted phase path carries exactly one integer winding label
+if and only if its endpoint increment is an integer multiple of
+(2\pi). The theorem includes uniqueness, not merely existence:
+the nonzero period (2\pi) makes the integer label identifiable.
+
+**Assumptions:** an arbitrary real phase path and finite interval.
+No restrictions on intermediate samples or interval length.
+-/
+theorem finitePhaseWindingFrom_existsUnique_iff_endpoint_increment_integer_multiple
+    (θ : ℕ → ℝ) (start length : ℕ) :
+    (∃! m : ℤ, HasFinitePhaseWindingFrom θ start length m) ↔
+      ∃ m : ℤ,
+        θ (start + length) - θ start = 2 * Real.pi * (m : ℝ) := by
+  constructor
+  · rintro ⟨m, hm, _hunique⟩
+    unfold HasFinitePhaseWindingFrom at hm
+    rw [finitePhaseIncrementSumFrom_eq_endpoint_difference] at hm
+    exact ⟨m, hm⟩
+  · rintro ⟨m, hm⟩
+    refine ⟨m, ?_, ?_⟩
+    · unfold HasFinitePhaseWindingFrom
+      rw [finitePhaseIncrementSumFrom_eq_endpoint_difference]
+      exact hm
+    · intro k hk
+      unfold HasFinitePhaseWindingFrom at hk
+      rw [finitePhaseIncrementSumFrom_eq_endpoint_difference] at hk
+      have hcast : (m : ℝ) = (k : ℝ) :=
+        mul_left_cancel₀
+          (ne_of_gt (mul_pos (by norm_num : (0 : ℝ) < 2) Real.pi_pos))
+          (by linarith [hm, hk])
+      exact_mod_cast hcast
+
+
 end CRPCRD
