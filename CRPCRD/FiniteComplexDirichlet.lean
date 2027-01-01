@@ -1369,13 +1369,11 @@ theorem finiteComplexRelationalDirichlet_weighted_ensemble_variance_decompositio
               ((ψ a i - ψ a j) - (mean i - mean j)) := by
             rw [add_comm]
   have hcent (a : Fin k) (i j : Fin n) :
-      (ψ a i - ψ a j) - (mean i - mean j) =
-        ψ a i - ψ a j -
-          ((∑ b, β b * ψ b i) / (∑ b, β b) -
-            (∑ b, β b * ψ b j) / (∑ b, β b)) := by
+      (ψ a i - mean i) - (ψ a j - mean j) =
+        (ψ a i - ψ a j) - (mean i - mean j) := by
     dsimp [mean, mass]
     ring
-  have hpoint := fun i j => hedge i j
+  have hpoint (i j : Fin n) := hedge i j
   unfold finiteComplexRelationalDirichlet
   simp only [Finset.mul_sum, Finset.sum_add_distrib]
   rw [Finset.sum_comm (s := (Finset.univ : Finset (Fin k)))
@@ -1395,9 +1393,56 @@ theorem finiteComplexRelationalDirichlet_weighted_ensemble_variance_decompositio
   intro j hj
   have hpoint' := hpoint i j
   simp_rw [hcent] at hpoint'
-  -- The remaining scalar factor is distributed over the finite ensemble sum.
-  simp only [Finset.mul_sum]
-  rw [hpoint']
+  have hleft :
+      (∑ a, β a * ((γ / 2) *
+        (W i j * Complex.normSq (ψ a i - ψ a j)))) =
+        (γ / 2 * W i j) *
+          (∑ a, β a * Complex.normSq (ψ a i - ψ a j)) := by
+    calc
+      (∑ a, β a * ((γ / 2) *
+          (W i j * Complex.normSq (ψ a i - ψ a j)))) =
+        ∑ a, (γ / 2 * W i j) *
+          (β a * Complex.normSq (ψ a i - ψ a j)) := by
+            apply Finset.sum_congr rfl
+            intro a ha
+            ring
+      _ = (γ / 2 * W i j) *
+          (∑ a, β a * Complex.normSq (ψ a i - ψ a j)) := by
+            rw [Finset.mul_sum]
+  have hright :
+      mass * ((γ / 2) *
+          (W i j * Complex.normSq (mean i - mean j))) +
+        ∑ a, β a * ((γ / 2) *
+          (W i j * Complex.normSq
+            ((ψ a i - mean i) - (ψ a j - mean j)))) =
+      (γ / 2 * W i j) *
+        (mass * Complex.normSq (mean i - mean j) +
+          ∑ a, β a * Complex.normSq
+            ((ψ a i - mean i) - (ψ a j - mean j))) := by
+    calc
+      mass * ((γ / 2) *
+          (W i j * Complex.normSq (mean i - mean j))) +
+        ∑ a, β a * ((γ / 2) *
+          (W i j * Complex.normSq
+            ((ψ a i - mean i) - (ψ a j - mean j)))) =
+        mass * ((γ / 2 * W i j) *
+            Complex.normSq (mean i - mean j)) +
+          ∑ a, (γ / 2 * W i j) *
+            (β a * Complex.normSq
+              ((ψ a i - mean i) - (ψ a j - mean j))) := by
+                congr 1
+                · ring
+                · apply Finset.sum_congr rfl
+                  intro a ha
+                  ring
+      _ = (γ / 2 * W i j) *
+          (mass * Complex.normSq (mean i - mean j) +
+            ∑ a, β a * Complex.normSq
+              ((ψ a i - mean i) - (ψ a j - mean j))) := by
+                rw [Finset.mul_sum]
+                congr 1
+                ring
+  rw [hleft, hright, hpoint']
   ring
 
 end CRPCRD.Omnidirectional
