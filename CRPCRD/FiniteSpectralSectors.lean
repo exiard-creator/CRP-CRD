@@ -7021,7 +7021,7 @@ theorem finiteModeCoupling_implicitMidpoint_weightedEnergy_finite_schedule_balan
     (hstep : ∀ k i,
       x (k + 1) i - x k i =
         τ k * finiteModeCoupling (V k)
-          (fun j => (x (k + 1) j + x k j) / 2)) :
+          (fun j => (x (k + 1) j + x k j) / 2) i) :
     (∑ i : Fin n, w i * x N i ^ 2) -
         ∑ i : Fin n, w i * x 0 i ^ 2 =
       ∑ k ∈ Finset.range N,
@@ -7029,7 +7029,7 @@ theorem finiteModeCoupling_implicitMidpoint_weightedEnergy_finite_schedule_balan
           (∑ i : Fin n,
             w i * ((x (k + 1) i + x k i) / 2) *
               finiteModeCoupling (V k)
-                (fun j => (x (k + 1) j + x k j) / 2)) := by
+                (fun j => (x (k + 1) j + x k j) / 2) i) := by
   let energy : ℕ → ℝ := fun k =>
     ∑ i : Fin n, w i * x k i ^ 2
   let power : ℕ → ℝ := fun k =>
@@ -7037,27 +7037,28 @@ theorem finiteModeCoupling_implicitMidpoint_weightedEnergy_finite_schedule_balan
       (∑ i : Fin n,
         w i * ((x (k + 1) i + x k i) / 2) *
           finiteModeCoupling (V k)
-            (fun j => (x (k + 1) j + x k j) / 2))
+            (fun j => (x (k + 1) j + x k j) / 2) i)
   have hbalance : ∀ k, energy (k + 1) - energy k = power k := by
     intro k
     dsimp [energy, power]
     exact finiteModeCoupling_implicitMidpoint_weightedEnergy_balance
       w (x k) (x (k + 1)) (V k) (τ k) (hstep k)
-  change energy N - energy 0 =
-    ∑ k ∈ Finset.range N, power k
-  induction N with
-  | zero =>
-      simp [energy]
-  | succ N ih =>
-      rw [Finset.sum_range_succ]
-      calc
-        energy (N + 1) - energy 0 =
-            (energy (N + 1) - energy N) +
-              (energy N - energy 0) := by ring
-        _ = power N +
-              ∑ k ∈ Finset.range N, power k := by
-              rw [hbalance N, ih]
-        _ = ∑ k ∈ Finset.range N, power k + power N := by ring
-
+  have hsum : ∀ N : ℕ, energy N - energy 0 =
+      ∑ k ∈ Finset.range N, power k := by
+    intro N
+    induction N with
+    | zero =>
+        simp [energy]
+    | succ N ih =>
+        rw [Finset.sum_range_succ]
+        calc
+          energy (N + 1) - energy 0 =
+              (energy (N + 1) - energy N) +
+                (energy N - energy 0) := by ring
+          _ = power N +
+                ∑ k ∈ Finset.range N, power k := by
+                rw [hbalance N, ih]
+          _ = ∑ k ∈ Finset.range N, power k + power N := by ring
+  exact hsum N
 
 end CRPCRD.Omnidirectional
