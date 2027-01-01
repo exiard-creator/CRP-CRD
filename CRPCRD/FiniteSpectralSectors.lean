@@ -6690,7 +6690,7 @@ theorem finiteDiagonalSchrodingerEvolution_real_time_preserves_phase_synchronize
         ‖(star (finiteDiagonalSchrodingerEvolution
               (tF l : ℂ) (eigF l) (f l) i) *
             finiteDiagonalSchrodingerEvolution
-              (tG l : ℂ) (eigG l) (g l i)) -
+              (tG l : ℂ) (eigG l) (g l) i) -
           (star (finiteDiagonalSchrodingerEvolution
               (tU l : ℂ) (eigU l) (u l) i) *
             finiteDiagonalSchrodingerEvolution
@@ -6727,7 +6727,7 @@ theorem finiteDiagonalSchrodingerEvolution_real_time_preserves_phase_synchronize
         ‖(star (finiteDiagonalSchrodingerEvolution
               (tF l : ℂ) (eigF l) (f l) i) *
             finiteDiagonalSchrodingerEvolution
-              (tG l : ℂ) (eigG l) (g l i)) -
+              (tG l : ℂ) (eigG l) (g l) i) -
           (star (finiteDiagonalSchrodingerEvolution
               (tU l : ℂ) (eigU l) (u l) i) *
             finiteDiagonalSchrodingerEvolution
