@@ -1057,7 +1057,7 @@ theorem finiteComplexCutFlux_coarsening_interface_correction
               ∑ i ∈ R a, ∑ j ∈ R c, J i j) -
            (∑ a ∈ A.filter (fun a => q a = b),
               ∑ i ∈ R a, ∑ j ∈ R a, J i j)) := by
-                rw [Finset.sum_sub_distrib]
+                rw [← Finset.sum_sub_distrib]
                 apply Finset.sum_congr rfl
                 intro b hb
                 rw [mul_sub]
