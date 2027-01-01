@@ -3602,7 +3602,13 @@ theorem finiteCurvatureEnergy_finite_interval_total_variation_sq_le_length_mul_q
           intro j hj
           exact abs_nonneg _
         have hterm : 0 ≤ f q := abs_nonneg _
-        nlinarith [sq_nonneg ((∑ j in Finset.range q, f j) - f q)]
+        have hcross :
+            2 * (q : ℝ) * (∑ j in Finset.range q, f j) * f q ≤
+              (∑ j in Finset.range q, f j) ^ 2 +
+                (q : ℝ) ^ 2 * (f q) ^ 2 := by
+          nlinarith [
+            sq_nonneg ((∑ j in Finset.range q, f j) - (q : ℝ) * f q)]
+        nlinarith [ih, hcross]
   simpa [f] using hgeneral (t - s)
 
 end CRPCRD
