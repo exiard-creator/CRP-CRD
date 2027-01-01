@@ -1824,6 +1824,46 @@ theorem pairExchangeFlow_finite_rate_time_schedule_identity_iff_phase_identity
 
 
 /--
+The fixed-point set of a finite heterogeneous rate-time schedule is
+exactly the zero state, unless its accumulated phase is an identity
+rotation, in which case every state is fixed. This gives a complete
+pointwise classification, not merely existence of a nonzero fixed
+state.
+
+**Assumptions:** an arbitrary finite list of real rate-time pairs
+and an arbitrary real pair state. Rates and times may be zero,
+negative, or vary independently.
+-/
+theorem pairExchangeFlow_finite_rate_time_schedule_fixed_point_iff_zero_or_identity_phase
+    (schedule : List (ℝ × ℝ)) (x : RealPair) :
+    schedule.foldr
+        (fun p state => pairExchangeFlow p.1 p.2 state) x = x ↔
+      x = (0, 0) ∨
+        (Real.cos (schedule.map
+          (fun p : ℝ × ℝ => p.1 * p.2)).sum = 1 ∧
+         Real.sin (schedule.map
+          (fun p : ℝ × ℝ => p.1 * p.2)).sum = 0) := by
+  constructor
+  · intro hfix
+    by_cases hx : x = (0, 0)
+    · exact Or.inl hx
+    · right
+      have hglobal :=
+        (pairExchangeFlow_finite_rate_time_schedule_nonzero_fixed_point_iff_identity
+          schedule).mp ⟨x, hx, hfix⟩
+      exact
+        (pairExchangeFlow_finite_rate_time_schedule_identity_iff_phase_identity
+          schedule).mp hglobal
+  · rintro (hx | hphase)
+    · subst x
+      simp [pairExchangeFlow_finite_rate_time_schedule,
+        pairExchangeFlow, pairRotation]
+    · exact
+        (pairExchangeFlow_finite_rate_time_schedule_identity_iff_phase_identity
+          schedule).mpr hphase x
+
+
+/--
 A finite heterogeneous rate-time schedule preserves the total
 real-weighted oriented area of an arbitrary finite directed graph
 whose vertices carry pair states. Each edge contributes the oriented
