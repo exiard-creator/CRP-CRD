@@ -3372,4 +3372,49 @@ theorem finiteCurvatureEnergy_interval_total_variation_zero_iff_stepwise_energy_
     intro j hj
     simp [hstep j hj]
 
+
+/-- A uniform bound on every one-step squared-energy increment controls
+the quadratic variation of the energy profile by the same bound times
+its total variation.
+
+**Assumptions:** an arbitrary real-valued curvature trajectory on
+natural-number time, ordered finite endpoints s ≤ t, a nonnegative
+constant B, and a pointwise bound B on every absolute squared-energy
+increment in the interval. No update law or monotonicity is assumed. -/
+theorem finiteCurvatureEnergy_finite_interval_quadratic_variation_bound_of_uniform_step_bound
+    (curvature : ℕ → ℝ) (s t : ℕ) (B : ℝ)
+    (hst : s ≤ t) (hB : 0 ≤ B)
+    (hstep : ∀ j ∈ Finset.range (t - s),
+      |curvature (s + j + 1) ^ 2 -
+        curvature (s + j) ^ 2| ≤ B) :
+    (∑ j in Finset.range (t - s),
+      |curvature (s + j + 1) ^ 2 -
+        curvature (s + j) ^ 2| ^ 2) ≤
+      B * (∑ j in Finset.range (t - s),
+        |curvature (s + j + 1) ^ 2 -
+          curvature (s + j) ^ 2|) := by
+  calc
+    (∑ j in Finset.range (t - s),
+        |curvature (s + j + 1) ^ 2 -
+          curvature (s + j) ^ 2| ^ 2) ≤
+      ∑ j in Finset.range (t - s),
+        B * |curvature (s + j + 1) ^ 2 -
+          curvature (s + j) ^ 2| := by
+            apply Finset.sum_le_sum
+            intro j hj
+            have h := hstep j hj
+            have habs : 0 ≤
+                |curvature (s + j + 1) ^ 2 -
+                  curvature (s + j) ^ 2| := abs_nonneg _
+            nlinarith [mul_nonneg
+              (B - |curvature (s + j + 1) ^ 2 -
+                curvature (s + j) ^ 2|)
+              |curvature (s + j + 1) ^ 2 -
+                curvature (s + j) ^ 2|]
+    _ = B * (∑ j in Finset.range (t - s),
+          |curvature (s + j + 1) ^ 2 -
+            curvature (s + j) ^ 2|) := by
+          rw [Finset.mul_sum]
+
 end CRPCRD
+
