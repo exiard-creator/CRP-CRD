@@ -465,6 +465,33 @@ opposite time, by the additive-time semigroup law.
 arbitrary real spectral values, and arbitrary real time. No
 nonnegativity, nonzero-mode, or normalization assumption is required.
 -/
+theorem finiteModeHeatEvolution_bijective
+    {n : ℕ} (κ t : ℝ) (eigenvalue : Fin n → ℝ) :
+    Function.Bijective
+      (fun f : Fin n → ℝ =>
+        finiteModeHeatEvolution κ t eigenvalue f) := by
+  have hzero : ∀ u : Fin n → ℝ,
+      finiteModeHeatEvolution κ 0 eigenvalue u = u := by
+    intro u
+    funext i
+    simp [finiteModeHeatEvolution]
+  constructor
+  · intro f g hfg
+    have hcancel :=
+      congrArg
+        (fun u : Fin n → ℝ =>
+          finiteModeHeatEvolution κ (-t) eigenvalue u) hfg
+    simp only [] at hcancel
+    rw [finiteModeHeatEvolution_semigroup,
+      finiteModeHeatEvolution_semigroup] at hcancel
+    simpa [hzero] using hcancel
+  · intro g
+    refine ⟨finiteModeHeatEvolution κ (-t) eigenvalue g, ?_⟩
+    show finiteModeHeatEvolution κ t eigenvalue
+        (finiteModeHeatEvolution κ (-t) eigenvalue g) = g
+    rw [finiteModeHeatEvolution_semigroup]
+    simpa [hzero]
+
 /--
 The weighted quadratic energy strictly decreases under a finite
 diagonal heat evolution exactly when at least one positively weighted,
@@ -502,11 +529,8 @@ theorem finiteModeHeatEvolution_weighted_quadratic_energy_strict_iff_exists_acti
       · have hwi_pos : 0 < weight i := lt_of_le_of_ne (hweight i) (Ne.symm hwi)
         by_cases hfi : f i = 0
         · simp [hfi]
-        · have hnot : ¬ (0 < weight i ∧ f i ≠ 0 ∧ 0 < eigenvalue i) :=
-            hnone i
-          have hei : eigenvalue i = 0 := by
-            by_contra hne
-            exact hnot ⟨hwi_pos, hfi, lt_of_le_of_ne (heigenvalue i) (Ne.symm hne)⟩
+        · have hei : eigenvalue i = 0 :=
+            le_antisymm (hnone i hwi_pos hfi) (heigenvalue i)
           simp [hei]
     have hsum : ∑ i : Fin n,
         weight i *
@@ -547,33 +571,6 @@ theorem finiteModeHeatEvolution_weighted_quadratic_energy_strict_iff_exists_acti
         ⟨i, Finset.mem_univ _, hstrict⟩
       simpa using hlt
     linarith [hbalance]
-
-theorem finiteModeHeatEvolution_bijective
-    {n : ℕ} (κ t : ℝ) (eigenvalue : Fin n → ℝ) :
-    Function.Bijective
-      (fun f : Fin n → ℝ =>
-        finiteModeHeatEvolution κ t eigenvalue f) := by
-  have hzero : ∀ u : Fin n → ℝ,
-      finiteModeHeatEvolution κ 0 eigenvalue u = u := by
-    intro u
-    funext i
-    simp [finiteModeHeatEvolution]
-  constructor
-  · intro f g hfg
-    have hcancel :=
-      congrArg
-        (fun u : Fin n → ℝ =>
-          finiteModeHeatEvolution κ (-t) eigenvalue u) hfg
-    simp only [] at hcancel
-    rw [finiteModeHeatEvolution_semigroup,
-      finiteModeHeatEvolution_semigroup] at hcancel
-    simpa [hzero] using hcancel
-  · intro g
-    refine ⟨finiteModeHeatEvolution κ (-t) eigenvalue g, ?_⟩
-    show finiteModeHeatEvolution κ t eigenvalue
-        (finiteModeHeatEvolution κ (-t) eigenvalue g) = g
-    rw [finiteModeHeatEvolution_semigroup]
-    simpa [hzero]
 
 /-- A selected finite spectral sector, represented by a coordinate
 projection. -/
