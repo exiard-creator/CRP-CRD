@@ -253,4 +253,33 @@ theorem indexedHodgeDegree_bounded_finite_sum_invariant
   simpa [e] using
     (Equiv.sum_comp e (fun k : {d : ℕ // d ≤ n} => F k))
 
+
+/-- The finite Hodge-degree complement also preserves the product of
+an arbitrary complex-valued observable over the complete bounded
+degree spectrum. This is the multiplicative counterpart of the finite
+sum invariance and gives a determinant-like aggregate invariant under
+the degree-reversing involution.
+
+**Assumptions:** a natural physical dimension, an angular label, and
+an arbitrary complex-valued function on the bounded degree subtype.
+No nonvanishing, positivity, or geometric Hodge-operator assumption
+is required. -/
+theorem indexedHodgeDegree_bounded_finite_product_invariant
+    (n : ℕ) (q : AngularDomain)
+    (F : {d : ℕ // d ≤ n} → ℂ) :
+    (∏ k : {d : ℕ // d ≤ n},
+      F ⟨indexedHodgeDegree n k.1 q, by
+        simp [indexedHodgeDegree, physicalHodgeDegree]⟩) =
+      ∏ k : {d : ℕ // d ≤ n}, F k := by
+  classical
+  let e : {d : ℕ // d ≤ n} ≃ {d : ℕ // d ≤ n} :=
+    Equiv.ofBijective
+      (fun k : {d : ℕ // d ≤ n} =>
+        (⟨indexedHodgeDegree n k.1 q, by
+          simp [indexedHodgeDegree, physicalHodgeDegree]⟩ :
+          {d : ℕ // d ≤ n}))
+      (indexedHodgeDegree_bounded_involution_bijective n q)
+  simpa [e] using
+    (Equiv.prod_comp e (fun k : {d : ℕ // d ≤ n} => F k))
+
 end CRPCRD.Omnidirectional
