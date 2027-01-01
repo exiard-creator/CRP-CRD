@@ -2269,7 +2269,7 @@ theorem finiteCoupledConnectionForcedTrajectory_weighted_ensemble_restart_interv
     (fun p t => f p (n + t)) k
 
 
-/**
+/--
 Exact cross-Gram expansion for two independently weighted finite
 ensembles of coupled forced trajectories after a common restart time.
 The inner product of the two aggregate restarted states is the double
