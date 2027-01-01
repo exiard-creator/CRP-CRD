@@ -3120,4 +3120,67 @@ theorem finiteWeightedCrossCovariance_finite_independent_affine_schedule_covaria
         ring
   simpa [cov] using htransport N
 
+
+
+
+/--
+The finite cross-covariance is unchanged by two independent
+time-varying affine schedules exactly when either the product of
+their cumulative scale factors is one or the initial cross-covariance
+vanishes. This distinguishes genuine covariance-preserving transport
+from the degenerate zero-covariance case, without requiring any
+individual stage scale to be nonzero.
+
+**Assumptions:** a finite profile index type, arbitrary real weights
+with nonzero total mass, two profile histories satisfying independent
+affine updates, and arbitrary real stage scales and translations.
+-/
+theorem finiteWeightedCrossCovariance_finite_independent_affine_schedule_invariant_iff_unit_scale_or_zero
+    {k : ℕ} (c d : Fin k → ℝ) (α : Fin k → ℝ)
+    (p q u v : ℕ → ℝ)
+    (x y : ℕ → Fin k → ℝ) (N : ℕ)
+    (hmass : (∑ i, α i) ≠ 0)
+    (hx0 : x 0 = c) (hy0 : y 0 = d)
+    (hxstep : ∀ t i, x (t + 1) i = p t * x t i + u t)
+    (hystep : ∀ t i, y (t + 1) i = q t * y t i + v t) :
+    (∑ i, α i *
+      (x N i - (∑ j, α j * x N j) / (∑ j, α j)) *
+      (y N i - (∑ j, α j * y N j) / (∑ j, α j))) =
+      (∑ i, α i *
+        (c i - (∑ j, α j * c j) / (∑ j, α j)) *
+        (d i - (∑ j, α j * d j) / (∑ j, α j))) ↔
+      (∏ t ∈ Finset.range N, p t) *
+        (∏ t ∈ Finset.range N, q t) = 1 ∨
+      (∑ i, α i *
+        (c i - (∑ j, α j * c j) / (∑ j, α j)) *
+        (d i - (∑ j, α j * d j) / (∑ j, α j))) = 0 := by
+  classical
+  let initial : ℝ :=
+    ∑ i, α i *
+      (c i - (∑ j, α j * c j) / (∑ j, α j)) *
+      (d i - (∑ j, α j * d j) / (∑ j, α j))
+  let scale : ℝ :=
+    (∏ t ∈ Finset.range N, p t) *
+      (∏ t ∈ Finset.range N, q t)
+  have htransport :
+      (∑ i, α i *
+        (x N i - (∑ j, α j * x N j) / (∑ j, α j)) *
+        (y N i - (∑ j, α j * y N j) / (∑ j, α j))) =
+        scale * initial := by
+    simpa [scale, initial] using
+      finiteWeightedCrossCovariance_finite_independent_affine_schedule_covariant
+        c d α p q u v x y N hmass hx0 hy0 hxstep hystep
+  change scale * initial = initial ↔ scale = 1 ∨ initial = 0
+  constructor
+  · intro h
+    have hzero : (scale - 1) * initial = 0 := by nlinarith
+    rcases mul_eq_zero.mp hzero with hs | hi
+    · left
+      linarith
+    · exact Or.inr hi
+  · rintro (hs | hi)
+    · rw [hs]
+    · rw [hi]
+      ring
+
 end CRPCRD.SpatialClosure
