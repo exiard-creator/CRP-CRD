@@ -1670,8 +1670,7 @@ theorem finiteDirectionalTemporalKernelResponse_sparse_rectangular_support_restr
     directions selectedDirections K u N hdirection]
   rw [finiteDirectionalTemporalKernelResponse_sparse_time_restriction
     (directions ∩ selectedDirections) selectedTimes K u N]
-  · rfl
-  · intro k hk hnot d hd
-    exact htime k hk hnot d (Finset.mem_inter.mp hd).1
+  intro k hk hnot d hd
+  exact htime k hk hnot d (Finset.mem_inter.mp hd).1
 
 end CRPCRD.Omnidirectional
