@@ -792,4 +792,41 @@ theorem finiteMultiviewObjective_two_sided_residual_certificate
         H b xstar x m hm hself hcoercive hnormal⟩
 
 
+/-- Under coercivity, the objective gap above a normal-equation
+solution is strictly positive exactly at every distinct candidate.
+Thus the solution is not merely a global minimizer: every other
+finite reconstruction has a strictly larger objective value.
+
+**Assumptions:** a self-adjoint real-linear information operator on
+the finite three-dimensional coordinate space, a normal-equation
+solution H xstar = b, and a uniform coercivity constant m > 0.
+No operator-norm upper bound or spectral decomposition is required. -/
+theorem finiteMultiviewObjective_gap_positive_iff_distinct_from_solution
+    (H : Vec3 →ₗ[ℝ] Vec3) (b xstar x : Vec3)
+    (m : ℝ) (hm : 0 < m)
+    (hself : ∀ u v, dot3 (H u) v = dot3 u (H v))
+    (hcoercive : ∀ e, m * normSq3 e ≤ dot3 (H e) e)
+    (hnormal : H xstar = b) :
+    0 < finiteMultiviewObjective H b x -
+      finiteMultiviewObjective H b xstar ↔ x ≠ xstar := by
+  have hgap := finiteMultiviewObjective_difference
+    H b xstar x hself hnormal
+  rw [hgap]
+  constructor
+  · intro hpos hEq
+    subst x
+    simp [normSq3, dot3] at hpos
+  · intro hne
+    have he : x - xstar ≠ 0 := sub_ne_zero.mpr hne
+    have hnormne : normSq3 (x - xstar) ≠ 0 := by
+      intro hz
+      exact he ((normSq3_eq_zero_iff (x - xstar)).mp hz)
+    have hnormpos : 0 < normSq3 (x - xstar) :=
+      lt_of_le_of_ne
+        (multiview_normSq3_nonneg (x - xstar)) (Ne.symm hnormne)
+    have hlower := hcoercive (x - xstar)
+    exact lt_of_lt_of_le (mul_pos hm hnormpos) hlower
+
+
+
 end CRPCRD.Omnidirectional
