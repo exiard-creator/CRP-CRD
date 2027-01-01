@@ -307,7 +307,7 @@ theorem anisotropicMemoryResponse_split_weighted_envelope_bound
               ‖K k‖ * ‖f (m + n - 1 - k)‖ := norm_mul_le _ _
           _ ≤ (c * q ^ k) * b (m + n - 1 - k) :=
             mul_le_mul (hK k) (hf _ hindex)
-              (norm_nonneg _) (hb _ hindex)
+              (by positivity) (hb _ hindex)
   have hsuffix :
       ‖∑ j ∈ Finset.range n,
           K (m + j) * f (n - 1 - j)‖ ≤
@@ -329,7 +329,7 @@ theorem anisotropicMemoryResponse_split_weighted_envelope_bound
               ‖K (m + j)‖ * ‖f (n - 1 - j)‖ := norm_mul_le _ _
           _ ≤ (c * q ^ (m + j)) * b (n - 1 - j) :=
             mul_le_mul (hK (m + j)) (hf _ hindex)
-              (norm_nonneg _) (hb _ hindex)
+              (by positivity) (hb _ hindex)
   calc
     ‖(∑ k ∈ Finset.range m,
         K k * f (m + n - 1 - k)) +
