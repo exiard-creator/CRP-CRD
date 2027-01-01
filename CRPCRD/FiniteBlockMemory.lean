@@ -1901,3 +1901,51 @@ theorem finiteNonautonomousVectorResolvedMemory_sparse_support_adjoint_pairing
   simp
 
 end CRPCRD.Omnidirectional
+
+
+namespace CRPCRD.Omnidirectional
+
+variable {r s : ℕ}
+
+/-- Sparse-support interval adjoint Green identity for nonautonomous
+finite resolved memory. If the unresolved input vanishes outside a
+prescribed finite set of interval offsets, the response accumulated
+only over the interval [N, N + L), paired with a terminal observable,
+reduces to the active offsets and their backward-transferred
+observables. This combines interval localization with sparse temporal
+support without requiring a stationary propagator.
+
+**Assumptions:** finite resolved and unresolved coordinate dimensions
+r and s; arbitrary time-dependent real resolved and coupling matrices;
+an arbitrary unresolved input history; a natural-number interval start
+N and length L; a finite set of interval offsets; an arbitrary terminal
+resolved observable; and pointwise vanishing of the input outside that
+set for offsets below L. No symmetry, positivity, invertibility,
+commutativity, stationarity, or contraction assumption is imposed. -/
+theorem finiteNonautonomousVectorResolvedMemory_interval_sparse_support_adjoint_pairing
+    (A : ℕ → Matrix (Fin r) (Fin r) ℝ)
+    (B : ℕ → Matrix (Fin r) (Fin s) ℝ)
+    (y : ℕ → Fin s → ℝ) (N L : ℕ) (S : Finset ℕ)
+    (v : Fin r → ℝ)
+    (hsupport : ∀ j, j < L → j ∉ S → y (N + j) = 0) :
+    dotProduct
+        (∑ j ∈ Finset.range L,
+          (finiteNonautonomousResolvedPropagator A (N + j)
+            (L - 1 - j)).mulVec
+              ((B (N + j)).mulVec (y (N + j)))) v =
+      ∑ j ∈ S ∩ Finset.range L,
+        dotProduct ((B (N + j)).mulVec (y (N + j)))
+          ((finiteNonautonomousResolvedPropagator A (N + j)
+            (L - 1 - j)).transpose.mulVec v) := by
+  rw [finiteNonautonomousVectorResolvedMemory_interval_adjoint_pairing]
+  symm
+  apply Finset.sum_subset Finset.inter_subset_right
+  intro j hj hjnot
+  have hjL : j < L := Finset.mem_range.mp hj
+  have hjS : j ∉ S := by
+    intro hmem
+    exact hjnot (Finset.mem_inter.mpr ⟨hmem, hj⟩)
+  rw [hsupport j hjL hjS]
+  simp
+
+end CRPCRD.Omnidirectional
