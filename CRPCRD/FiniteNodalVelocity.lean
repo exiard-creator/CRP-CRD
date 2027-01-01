@@ -693,6 +693,33 @@ theorem finiteNodalVelocity_affine_ensemble_preserves_constraints
       g h dbdt dcdt hg hindependent)
 
 
+/-- Normalizing an arbitrary finite signed weight family by its
+nonzero total mass produces an admissible weighted barycenter of
+nodal velocities. This extends the unit-mass affine closure law to
+arbitrary nonzero-mass weights without requiring positivity.
+
+**Assumptions:** a finite ensemble, arbitrary real weights with
+nonzero total mass, nonzero linearly independent real and imaginary
+gradients, and the same two differentiated nodal constraints for
+every ensemble member. -/
+theorem finiteNodalVelocity_normalized_weighted_ensemble_preserves_constraints
+    {k : ℕ} (g h : Vec3) (v : Fin k → Vec3)
+    (α : Fin k → ℝ) (dbdt dcdt : ℝ)
+    (hg : g ≠ 0)
+    (hindependent : ¬ ∃ r : ℝ, h = r • g)
+    (hreal : ∀ a, dot3 g (v a) = -dbdt)
+    (himaginary : ∀ a, dot3 h (v a) = -dcdt)
+    (hmass : (∑ a, α a) ≠ 0) :
+    dot3 g (∑ a, (α a / (∑ b, α b)) • v a) = -dbdt ∧
+      dot3 h (∑ a, (α a / (∑ b, α b)) • v a) = -dcdt := by
+  have hnormalized : (∑ a, α a / (∑ b, α b)) = 1 := by
+    rw [← Finset.sum_div]
+    exact div_self hmass
+  exact finiteNodalVelocity_affine_ensemble_preserves_constraints
+    g h v (fun a => α a / (∑ b, α b)) dbdt dcdt
+    hg hindependent hreal himaginary hnormalized
+
+
 /-- Two finite ensembles of admissible nodal velocities obey an exact
 weighted cross-covariance law after centering at their respective
 weighted barycenters. Their centered velocity pairing is entirely
