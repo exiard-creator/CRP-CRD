@@ -1201,4 +1201,36 @@ theorem finitePhaseWindingFrom_reverse_interval_negates_label
   simp only [Nat.zero_add, Nat.sub_zero, Nat.add_sub_cancel_right]
   constructor <;> intro h <;> push_cast at h ⊢ <;> linarith
 
+/--
+For a phase path already carrying a fixed finite winding label,
+an arbitrary additive phase perturbation preserves that same label
+if and only if its endpoint values agree. This is the exact converse
+to endpoint-balanced perturbation invariance.
+
+**Assumptions:** an arbitrary real phase path and perturbation,
+finite interval, and integer winding label already realized by the
+unperturbed phase path. No sign, periodicity on intermediate
+vertices, or nonzero interval-length assumption is required.
+-/
+theorem finitePhaseWindingFrom_preserved_iff_endpoint_balanced_perturbation
+    (θ δ : ℕ → ℝ) (start length : ℕ) (m : ℤ)
+    (hwinding : HasFinitePhaseWindingFrom θ start length m) :
+    HasFinitePhaseWindingFrom
+        (fun i => θ i + δ i) start length m ↔
+      δ (start + length) = δ start := by
+  unfold HasFinitePhaseWindingFrom at *
+  rw [finitePhaseIncrementSumFrom_eq_endpoint_difference] at hwinding ⊢
+  constructor
+  · intro h
+    have hcancel :
+        θ (start + length) - θ start +
+            (δ (start + length) - δ start) =
+          θ (start + length) - θ start := by
+      linarith
+    linarith
+  · intro h
+    rw [h]
+    linarith
+
+
 end CRPCRD
