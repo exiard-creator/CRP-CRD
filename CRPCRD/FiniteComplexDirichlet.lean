@@ -1497,12 +1497,12 @@ theorem finiteComplexRelationalDirichlet_weighted_ensemble_barycenter_equality_i
             (fun i => ψ a i -
               (∑ b, β b * ψ b i) / (∑ b, β b))) = 0 := by
       linarith [hdecomp]
-    have hterm_nonneg : ∀ a,
+    have hterm_nonneg : ∀ a ∈ Finset.univ,
         0 ≤ β a *
           finiteComplexRelationalDirichlet γ W
             (fun i => ψ a i -
               (∑ b, β b * ψ b i) / (∑ b, β b)) := by
-      intro a
+      intro a _
       exact mul_nonneg (le_of_lt (hβ a))
         (finiteComplexRelationalDirichlet_nonneg γ W
           (fun i => ψ a i -
