@@ -1226,4 +1226,112 @@ theorem finiteComplexRelationalDirichlet_affine_mixture_strict_iff_positive_edge
       lt_of_le_of_ne hdiff_nonneg (Ne.symm hdiff_ne)
     nlinarith
 
+
+/-- The weighted mean energy of a finite ensemble of complex amplitude
+fields splits exactly into the energy of its weighted barycenter and
+the weighted energy of the centered deviations. This is the
+Dirichlet-form variance decomposition: it quantifies the relational
+energy carried by ensemble disagreement, not merely the energy of the
+mean field.
+
+**Assumptions:** a finite vertex set and finite ensemble, arbitrary
+real directed edge weights, arbitrary real coupling, arbitrary real
+ensemble coefficients, and nonzero total ensemble mass. No positivity,
+symmetry, connectivity, or normalization of the weights is required. -/
+theorem finiteComplexRelationalDirichlet_weighted_ensemble_variance_decomposition
+    {n k : ℕ} (γ : ℝ) (W : Fin n → Fin n → ℝ)
+    (ψ : Fin k → Fin n → ℂ) (β : Fin k → ℝ)
+    (hmass : (∑ a, β a) ≠ 0) :
+    (∑ a, β a * finiteComplexRelationalDirichlet γ W (ψ a)) =
+      (∑ a, β a) *
+          finiteComplexRelationalDirichlet γ W
+            (fun i => (∑ a, β a * ψ a i) / (∑ a, β a)) +
+        ∑ a, β a *
+          finiteComplexRelationalDirichlet γ W
+            (fun i => ψ a i -
+              (∑ b, β b * ψ b i) / (∑ b, β b)) := by
+  classical
+  let mass : ℝ := ∑ a, β a
+  let mean : Fin n → ℂ := fun i =>
+    (∑ a, β a * ψ a i) / mass
+  have hcenter (i : Fin n) :
+      (∑ a, β a * (ψ a i - mean i)) = 0 := by
+    calc
+      (∑ a, β a * (ψ a i - mean i)) =
+          (∑ a, β a * ψ a i) - mass * mean i := by
+            rw [Finset.sum_sub_distrib]
+            congr 1
+            rw [← Finset.sum_mul]
+      _ = 0 := by
+        dsimp [mean, mass]
+        field_simp [hmass]
+  have hcenterDiff (i j : Fin n) :
+      (∑ a, β a *
+        ((ψ a i - ψ a j) - (mean i - mean j))) = 0 := by
+    calc
+      (∑ a, β a *
+          ((ψ a i - ψ a j) - (mean i - mean j))) =
+        (∑ a, β a * (ψ a i - mean i)) -
+          ∑ a, β a * (ψ a j - mean j) := by
+            apply Finset.sum_congr rfl
+            intro a ha
+            ring
+      _ = 0 := by rw [hcenter i, hcenter j]; ring
+  have hedge (i j : Fin n) :
+      (∑ a, β a * Complex.normSq (ψ a i - ψ a j)) =
+        mass * Complex.normSq (mean i - mean j) +
+          ∑ a, β a *
+            Complex.normSq
+              ((ψ a i - ψ a j) - (mean i - mean j)) := by
+    have hcross :
+        (∑ a, β a *
+          (((ψ a i - ψ a j) - (mean i - mean j)) *
+            star (mean i - mean j)).re) = 0 := by
+      calc
+        (∑ a, β a *
+            (((ψ a i - ψ a j) - (mean i - mean j)) *
+              star (mean i - mean j)).re) =
+          ((∑ a, β a *
+            ((ψ a i - ψ a j) - (mean i - mean j))) *
+              star (mean i - mean j)).re := by
+                rw [← Finset.sum_mul]
+                congr 1
+                funext a
+                ring
+        _ = 0 := by rw [hcenterDiff i j]; simp
+    calc
+      (∑ a, β a * Complex.normSq (ψ a i - ψ a j)) =
+          ∑ a, β a *
+            (Complex.normSq
+                ((ψ a i - ψ a j) - (mean i - mean j)) +
+              Complex.normSq (mean i - mean j) +
+              2 * (((ψ a i - ψ a j) - (mean i - mean j)) *
+                star (mean i - mean j)).re) := by
+                  apply Finset.sum_congr rfl
+                  intro a ha
+                  rw [show ψ a i - ψ a j =
+                    ((ψ a i - ψ a j) - (mean i - mean j)) +
+                      (mean i - mean j) by ring]
+                  rw [Complex.normSq_add]
+      _ = (∑ a, β a *
+            Complex.normSq
+              ((ψ a i - ψ a j) - (mean i - mean j))) +
+          mass * Complex.normSq (mean i - mean j) := by
+            rw [Finset.sum_add_distrib, Finset.sum_add_distrib]
+            rw [hcross]
+            simp only [mul_zero, add_zero]
+            rw [← Finset.sum_mul]
+            dsimp [mass]
+            ring
+  dsimp [mass, mean]
+  unfold finiteComplexRelationalDirichlet
+  simp_rw [hedge]
+  simp only [Finset.sum_add_distrib, Finset.mul_sum]
+  rw [Finset.sum_comm (s := (Finset.univ : Finset (Fin n)))
+      (t := (Finset.univ : Finset (Fin k)))]
+  rw [Finset.sum_comm (s := (Finset.univ : Finset (Fin n)))
+      (t := (Finset.univ : Finset (Fin n)))]
+  simp only [Finset.mul_sum]
+  ring
+
 end CRPCRD.Omnidirectional
