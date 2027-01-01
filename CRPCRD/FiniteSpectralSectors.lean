@@ -4319,6 +4319,61 @@ theorem finiteModeDiscardedTailEnergy_heat_strict_iff_exists_active_positive_mod
   exact finiteModeRetainedEnergy_heat_strict_iff_exists_active_positive_mode
     κ t₁ t₂ eigenvalue f (fun i => ¬ P i) hκ ht heigenvalue
 
+
+/--
+The discarded finite spectral tail is unchanged between two strictly
+ordered heat times exactly when every discarded mode with nonzero
+initial amplitude has zero spectral value. Retained modes impose no
+condition, and nonnegative spectral values prevent cancellation.
+
+**Assumptions:** a finite coordinate type, a decidable mode-selection
+predicate, strictly positive damping, strictly ordered times, and
+nonnegative spectral values.
+-/
+theorem finiteModeDiscardedTailEnergy_heat_equal_iff_no_active_positive_mode
+    {n : ℕ} (κ t₁ t₂ : ℝ) (eigenvalue f : Fin n → ℝ)
+    (P : Fin n → Prop) [DecidablePred P]
+    (hκ : 0 < κ) (ht : t₁ < t₂)
+    (heigenvalue : ∀ i, 0 ≤ eigenvalue i) :
+    finiteModeDiscardedTailEnergy eigenvalue
+        (finiteModeHeatEvolution κ t₂ eigenvalue f) P =
+      finiteModeDiscardedTailEnergy eigenvalue
+        (finiteModeHeatEvolution κ t₁ eigenvalue f) P ↔
+      ∀ i, ¬ P i → f i = 0 ∨ eigenvalue i = 0 := by
+  have hstrict :=
+    finiteModeDiscardedTailEnergy_heat_strict_iff_exists_active_positive_mode
+      κ t₁ t₂ eigenvalue f P hκ ht heigenvalue
+  have hmono :=
+    finiteModeDiscardedTailEnergy_heat_antitone
+      κ t₁ t₂ eigenvalue f P hκ.le heigenvalue ht.le
+  constructor
+  · intro heq i hdiscard
+    by_cases hfi : f i = 0
+    · exact Or.inl hfi
+    · right
+      by_contra he
+      have hpos : 0 < eigenvalue i :=
+        lt_of_le_of_ne (heigenvalue i) (Ne.symm he)
+      have hexists : ∃ j, ¬ P j ∧ 0 < eigenvalue j ∧ f j ≠ 0 :=
+        ⟨i, hdiscard, hpos, hfi⟩
+      have hdec := hstrict.mpr hexists
+      linarith
+  · intro hzero
+    have hnot : ¬ (∃ i, ¬ P i ∧ 0 < eigenvalue i ∧ f i ≠ 0) := by
+      rintro ⟨i, hdiscard, hepos, hfi⟩
+      rcases hzero i hdiscard with hf | he
+      · exact hfi hf
+      · linarith
+    have hnotlt :
+        ¬ (finiteModeDiscardedTailEnergy eigenvalue
+          (finiteModeHeatEvolution κ t₂ eigenvalue f) P <
+          finiteModeDiscardedTailEnergy eigenvalue
+          (finiteModeHeatEvolution κ t₁ eigenvalue f) P) := by
+      intro hlt
+      exact hnot (hstrict.mp hlt)
+    linarith
+
+
 /-- Strict decay of the discarded finite spectral tail is equivalent
 to an initially active discarded mode with a nonzero spectral value.
 Unlike the nonnegative-spectrum criterion, this allows arbitrary
