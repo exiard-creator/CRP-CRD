@@ -1166,6 +1166,48 @@ theorem finiteHolonomyFeedback_fullyVarying_channel_product_background_normalize
       A₀ damping returned Φ start vertices τ η coupling s hclosed]
   field_simp [hbase]
 
+/-- The aggregate background-normalized holonomy of any finite
+heterogeneous channel family has unit modulus. Thus arbitrary
+channelwise damping, source coupling, and time variation can change
+the accumulated phase but cannot change the magnitude of the
+background-normalized closed-loop holonomy.
+
+**Assumptions:** a finite channel type, a common closed finite path,
+a common initial connection and temporal-gauge potential, and
+arbitrary real channel parameters and edge cochains. No positivity,
+nonvanishing of individual channel holonomies, or restrictions on
+the channel parameters are required. -/
+theorem finiteHolonomyFeedback_fullyVarying_channel_product_background_normalized_unit_norm
+    {V ι : Type*} [DecidableEq ι]
+    (A₀ : DiscreteConnection V)
+    (damping returned : ι → DiscreteConnection V)
+    (Φ : DiscreteGaugeParameter V)
+    (start : V) (vertices : List V)
+    (τ η coupling : ι → ℝ)
+    (s : Finset ι)
+    (hclosed : discretePathEndpoint start vertices = start) :
+    ‖(∏ k ∈ s,
+      (discretePathHolonomy
+        (finiteAffineConnection A₀
+          (finiteHolonomyFeedbackVelocity (η k) (coupling k)
+            (damping k) (returned k) Φ) (τ k))
+        start vertices /
+        discretePathHolonomy A₀ start vertices))‖ = 1 := by
+  rw [finiteHolonomyFeedback_fullyVarying_channel_product_background_normalized
+    A₀ damping returned Φ start vertices τ η coupling s hclosed]
+  rw [Complex.norm_exp]
+  have hre :
+      (Complex.I *
+        (((∑ k ∈ s,
+          τ k *
+            (-η k * discretePathIntegral (damping k) start vertices +
+              coupling k * discretePathIntegral (returned k) start vertices)) :
+          ℝ) : ℂ)).re = 0 := by
+    simp
+  rw [hre]
+  norm_num
+
+
 
 /-- Background-normalized aggregation for an arbitrary finite family
 of possibly overlapping channel blocks. Every channel occurrence is
