@@ -1288,4 +1288,35 @@ theorem finitePhaseWindingFrom_two_perturbations_preserved_iff_endpoint_defects_
   constructor <;> intro h <;> dsimp at h ⊢ <;> linarith
 
 
+/--
+Two finite phase paths realize exactly the same set of integer winding
+labels on a fixed interval if and only if their endpoint increments
+agree. The realizability assumption rules out vacuous agreement when
+neither path has any integer winding label.
+
+**Assumptions:** arbitrary real phase paths, a finite interval, and
+existence of at least one winding label for the first path. No
+restriction is imposed on intermediate samples or on interval length.
+-/
+theorem finitePhaseWindingFrom_all_labels_equiv_iff_endpoint_increment_eq
+    (θ φ : ℕ → ℝ) (start length : ℕ)
+    (hreal : ∃ m : ℤ, HasFinitePhaseWindingFrom θ start length m) :
+    (∀ m : ℤ,
+      HasFinitePhaseWindingFrom θ start length m ↔
+        HasFinitePhaseWindingFrom φ start length m) ↔
+      φ (start + length) - φ start =
+        θ (start + length) - θ start := by
+  constructor
+  · intro hall
+    obtain ⟨m, hm⟩ := hreal
+    have hφ := (hall m).mp hm
+    unfold HasFinitePhaseWindingFrom at hm hφ
+    rw [finitePhaseIncrementSumFrom_eq_endpoint_difference] at hm hφ
+    linarith
+  · intro hend m
+    unfold HasFinitePhaseWindingFrom
+    rw [finitePhaseIncrementSumFrom_eq_endpoint_difference,
+      finitePhaseIncrementSumFrom_eq_endpoint_difference, hend]
+
+
 end CRPCRD
