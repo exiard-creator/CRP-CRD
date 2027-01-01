@@ -1674,3 +1674,40 @@ theorem finiteDirectionalTemporalKernelResponse_sparse_rectangular_support_restr
   exact htime k hk hnot d (Finset.mem_inter.mp hd).1
 
 end CRPCRD.Omnidirectional
+
+
+namespace CRPCRD.Omnidirectional
+
+/-- Inclusion-exclusion for the union of two finite direction-time
+rectangles. The two rectangles may overlap in both their direction
+and time coordinates; the common product support is counted exactly
+once. This gives an exact ledger identity for combining independently
+selected direction-time windows, without requiring either rectangle
+to contain the other.
+
+**Assumptions:** a finite direction type with decidable equality,
+two arbitrary finite direction sets, two arbitrary finite time sets,
+and arbitrary real direction-time kernel and input functions. No
+disjointness, positivity, separability, symmetry, or stationarity
+assumption is imposed. -/
+theorem finiteDirectionalTemporalKernelResponse_rectangular_union_intersection
+    {D : Type*} [DecidableEq D]
+    (leftDirections rightDirections : Finset D)
+    (leftTimes rightTimes : Finset ℕ)
+    (K u : D → ℕ → ℝ) :
+    (∑ p ∈ (leftTimes.product leftDirections) ∪
+        (rightTimes.product rightDirections),
+        K p.2 p.1 * u p.2 p.1) +
+      ∑ p ∈ (leftTimes.product leftDirections) ∩
+        (rightTimes.product rightDirections),
+        K p.2 p.1 * u p.2 p.1 =
+    (∑ p ∈ leftTimes.product leftDirections,
+        K p.2 p.1 * u p.2 p.1) +
+      ∑ p ∈ rightTimes.product rightDirections,
+        K p.2 p.1 * u p.2 p.1 := by
+  exact Finset.sum_union_inter
+    (s₁ := leftTimes.product leftDirections)
+    (s₂ := rightTimes.product rightDirections)
+    (f := fun p : ℕ × D => K p.2 p.1 * u p.2 p.1)
+
+end CRPCRD.Omnidirectional
