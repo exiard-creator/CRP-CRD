@@ -1856,8 +1856,8 @@ theorem pairExchangeFlow_finite_rate_time_schedule_fixed_point_iff_zero_or_ident
           schedule).mp hglobal
   · rintro (hx | hphase)
     · subst x
-      simp [pairExchangeFlow_finite_rate_time_schedule,
-        pairExchangeFlow, pairRotation]
+      rw [pairExchangeFlow_finite_rate_time_schedule]
+      simp [pairExchangeFlow, pairRotation]
     · exact
         (pairExchangeFlow_finite_rate_time_schedule_identity_iff_phase_identity
           schedule).mpr hphase x
