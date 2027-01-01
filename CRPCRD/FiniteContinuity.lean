@@ -1923,6 +1923,76 @@ theorem finiteComplexCutFlux_union_intersection
     ← finiteComplexDivergence_sum_eq_cutFlux J hanti T]
   exact Finset.sum_union_inter
 
+/-- For an arbitrary finite complex directed edge current, the
+outward flux of a disjoint union is the sum of the two individual
+outward fluxes minus the symmetric current defect across their
+shared interface. This identifies exactly why ordinary flux
+additivity can fail without antisymmetry.
+
+**Assumptions:** a finite vertex type, an arbitrary complex directed
+edge current, and two disjoint finite vertex regions. No
+antisymmetry, Hermiticity, positivity, or nonvanishing assumption
+is imposed. -/
+theorem finiteComplexCutFlux_disjoint_union_defect
+    {n : ℕ} (J : Fin n → Fin n → ℂ)
+    (S T : Finset (Fin n)) (hST : Disjoint S T) :
+    finiteComplexCutFlux J (S ∪ T) +
+        (∑ i ∈ S, ∑ j ∈ T, (J i j + J j i)) =
+      finiteComplexCutFlux J S + finiteComplexCutFlux J T := by
+  classical
+  have hregion (R : Finset (Fin n)) :
+      (∑ i ∈ R, finiteComplexDivergence J i) =
+        finiteComplexCutFlux J R +
+          ∑ i ∈ R, ∑ j ∈ R, J i j := by
+    unfold finiteComplexDivergence finiteComplexCutFlux
+    calc
+      (∑ i ∈ R, ∑ j, J i j) =
+          ∑ i ∈ R,
+            ((∑ j ∈ R, J i j) + (∑ j ∈ Rᶜ, J i j)) := by
+              apply Finset.sum_congr rfl
+              intro i hi
+              exact (Finset.sum_add_sum_compl
+                (s := R) (f := fun j => J i j)).symm
+      _ = (∑ i ∈ R, ∑ j ∈ R, J i j) +
+          (∑ i ∈ R, ∑ j ∈ Rᶜ, J i j) := by
+            rw [Finset.sum_add_distrib]
+      _ = (∑ i ∈ R, ∑ j ∈ Rᶜ, J i j) +
+          (∑ i ∈ R, ∑ j ∈ R, J i j) := by ring
+  have hinter :
+      (∑ i ∈ S ∪ T, ∑ j ∈ S ∪ T, J i j) =
+        (∑ i ∈ S, ∑ j ∈ S, J i j) +
+          (∑ i ∈ S, ∑ j ∈ T, J i j) +
+          (∑ i ∈ T, ∑ j ∈ S, J i j) +
+          (∑ i ∈ T, ∑ j ∈ T, J i j) := by
+    have hinner (i : Fin n) :
+        (∑ j ∈ S ∪ T, J i j) =
+          (∑ j ∈ S, J i j) + (∑ j ∈ T, J i j) :=
+      Finset.sum_union hST
+    calc
+      (∑ i ∈ S ∪ T, ∑ j ∈ S ∪ T, J i j) =
+          (∑ i ∈ S, ∑ j ∈ S ∪ T, J i j) +
+            (∑ i ∈ T, ∑ j ∈ S ∪ T, J i j) := by
+              rw [Finset.sum_union hST]
+      _ = (∑ i ∈ S,
+            ((∑ j ∈ S, J i j) + (∑ j ∈ T, J i j))) +
+          (∑ i ∈ T,
+            ((∑ j ∈ S, J i j) + (∑ j ∈ T, J i j))) := by
+              simp_rw [hinner]
+      _ = (∑ i ∈ S, ∑ j ∈ S, J i j) +
+          (∑ i ∈ S, ∑ j ∈ T, J i j) +
+          (∑ i ∈ T, ∑ j ∈ S, J i j) +
+          (∑ i ∈ T, ∑ j ∈ T, J i j) := by
+            rw [Finset.sum_add_distrib, Finset.sum_add_distrib]
+            ring
+  have hdiv :
+      (∑ i ∈ S ∪ T, finiteComplexDivergence J i) =
+        (∑ i ∈ S, finiteComplexDivergence J i) +
+          (∑ i ∈ T, finiteComplexDivergence J i) := by
+    rw [Finset.sum_union hST]
+  rw [hregion (S ∪ T), hregion S, hregion T, hinter] at hdiv
+  linear_combination hdiv
+
+
 /-- Under antisymmetry of the complex edge current, the weighted
 regional density rate splits exactly into internal antisymmetric
 transport and weighted outward boundary flux; the symmetric-current
