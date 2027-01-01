@@ -1636,3 +1636,42 @@ theorem finiteDirectionalTemporalKernelResponse_sparse_time_restriction
   exact hsupport k hkN hkSelected d hd
 
 end CRPCRD.Omnidirectional
+
+
+namespace CRPCRD.Omnidirectional
+
+/-- Joint sparse-support reduction for a finite direction-time response.
+If the kernel-input product vanishes whenever either the direction is
+outside a selected direction set or the time is outside a selected
+time set, then the full response reduces exactly to the rectangular
+intersection of those two supports. The direction and time support
+conditions are independent and may vary pointwise in the other index.
+
+**Assumptions:** a finite direction type, a finite direction set, a
+finite selected direction set, a finite selected time set, arbitrary
+real direction-time kernel and input, a finite horizon, and the two
+explicit pointwise vanishing conditions outside the selected direction
+and time supports. No positivity, separability, symmetry, or
+stationarity assumption is imposed. -/
+theorem finiteDirectionalTemporalKernelResponse_sparse_rectangular_support_restriction
+    {D : Type*} [DecidableEq D]
+    (directions selectedDirections : Finset D)
+    (selectedTimes : Finset ℕ)
+    (K u : D → ℕ → ℝ) (N : ℕ)
+    (hdirection : ∀ d ∈ directions, d ∉ selectedDirections →
+      ∀ k, k < N → K d k * u d k = 0)
+    (htime : ∀ k, k < N → k ∉ selectedTimes →
+      ∀ d ∈ directions, K d k * u d k = 0) :
+    finiteDirectionalTemporalKernelResponse directions K u N =
+      ∑ k ∈ Finset.range N ∩ selectedTimes,
+        ∑ d ∈ directions ∩ selectedDirections,
+          K d k * u d k := by
+  rw [finiteDirectionalTemporalKernelResponse_sparse_direction_restriction
+    directions selectedDirections K u N hdirection]
+  rw [finiteDirectionalTemporalKernelResponse_sparse_time_restriction
+    (directions ∩ selectedDirections) selectedTimes K u N]
+  · rfl
+  · intro k hk hnot d hd
+    exact htime k hk hnot d (Finset.mem_inter.mp hd).1
+
+end CRPCRD.Omnidirectional
