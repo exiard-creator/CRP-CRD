@@ -674,4 +674,55 @@ theorem finiteVectorDivergenceGeneral_finiteCurlGeneral_cross_inner_product_exac
   ring
 
 
+
+
+
+/--
+The mixed inner product of two finite divergence-curl residuals
+equals the sum of the three channel-matched commutator pairings
+exactly when the six cross-channel pairings cancel in aggregate.
+This gives a necessary and sufficient criterion for eliminating
+interference between distinct commutator channels without requiring
+the individual cross pairings to vanish.
+
+**Assumptions:** a real inner-product space, three real-linear
+difference operators, and two arbitrary three-component fields.
+No commutativity or finite-dimensionality assumption is required.
+-/
+theorem finiteVectorDivergenceGeneral_finiteCurlGeneral_cross_inner_product_eq_diagonal_pairings_iff_zero_mixed_interference
+    {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    (D : FiniteLinearDifferenceTriple V) (F G : V × V × V) :
+    (inner
+        (finiteVectorDivergenceGeneral D (finiteCurlGeneral D F))
+        (finiteVectorDivergenceGeneral D (finiteCurlGeneral D G)) : ℝ) =
+      (inner
+        (D.dx (D.dy F.2.2) - D.dy (D.dx F.2.2))
+        (D.dx (D.dy G.2.2) - D.dy (D.dx G.2.2)) : ℝ) +
+      (inner
+        (D.dy (D.dz F.1) - D.dz (D.dy F.1))
+        (D.dy (D.dz G.1) - D.dz (D.dy G.1)) : ℝ) +
+      (inner
+        (D.dz (D.dx F.2.1) - D.dx (D.dz F.2.1))
+        (D.dz (D.dx G.2.1) - D.dx (D.dz G.2.1)) : ℝ) ↔
+      ((inner
+          (D.dx (D.dy F.2.2) - D.dy (D.dx F.2.2))
+          (D.dy (D.dz G.1) - D.dz (D.dy G.1)) : ℝ) +
+        (inner
+          (D.dx (D.dy F.2.2) - D.dy (D.dx F.2.2))
+          (D.dz (D.dx G.2.1) - D.dx (D.dz G.2.1)) : ℝ) +
+        (inner
+          (D.dy (D.dz F.1) - D.dz (D.dy F.1))
+          (D.dx (D.dy G.2.2) - D.dy (D.dx G.2.2)) : ℝ) +
+        (inner
+          (D.dy (D.dz F.1) - D.dz (D.dy F.1))
+          (D.dz (D.dx G.2.1) - D.dx (D.dz G.2.1)) : ℝ) +
+        (inner
+          (D.dz (D.dx F.2.1) - D.dx (D.dz F.2.1))
+          (D.dx (D.dy G.2.2) - D.dy (D.dx G.2.2)) : ℝ) +
+        (inner
+          (D.dz (D.dx F.2.1) - D.dx (D.dz F.2.1))
+          (D.dy (D.dz G.1) - D.dz (D.dy G.1)) : ℝ) = 0) := by
+  rw [finiteVectorDivergenceGeneral_finiteCurlGeneral_cross_inner_product_exact_commutator_polarization]
+  constructor <;> intro h <;> linarith
+
 end CRPCRD
