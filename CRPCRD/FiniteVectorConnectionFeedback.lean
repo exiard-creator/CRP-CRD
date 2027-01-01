@@ -3182,4 +3182,66 @@ theorem finiteCoupledConnectionForcedTrajectory_weighted_ensemble_centered_energ
           rfl
 
 
+
+/--
+Restart-interval centered-energy decomposition for a finite weighted
+ensemble of coupled forced connection trajectories. At any intermediate
+time, the centered energy over the subsequent interval is the weighted
+sum of the individual restarted energies minus the energy of the
+restarted weighted aggregate divided by the nonzero total weight. The
+forcing histories are shifted separately for each ensemble member.
+
+**Assumptions:** a finite real coordinate space and finite ensemble,
+an arbitrary real coupling matrix and feedback gain, arbitrary signed
+real weights with nonzero total weight, arbitrary initial vectors and
+time-dependent forcing histories, and two finite interval lengths.
+No positivity, symmetry, contraction, or boundedness assumption is
+required.
+-/
+theorem finiteCoupledConnectionForcedTrajectory_weighted_ensemble_centered_energy_restart_interval_identity
+    {m ι : ℕ} (A : Fin m → Fin m → ℝ) (lam : ℝ)
+    (w : Fin ι → ℝ)
+    (a : Fin ι → Fin m → ℝ)
+    (f : Fin ι → ℕ → Fin m → ℝ) (n k : ℕ)
+    (hW : (∑ p : Fin ι, w p) ≠ 0) :
+    (∑ p : Fin ι,
+      w p *
+        finiteConnectionEnergy
+          (fun i =>
+            finiteCoupledConnectionForcedTrajectory A lam
+                (a p) (fun t => f p t) (n + k) i -
+              (∑ q : Fin ι, w q *
+                finiteCoupledConnectionForcedTrajectory A lam
+                  (a q) (fun t => f q t) (n + k) i) /
+                (∑ q : Fin ι, w q))) =
+      (∑ p : Fin ι,
+        w p * finiteConnectionEnergy
+          (finiteCoupledConnectionForcedTrajectory A lam
+            (a p) (fun t => f p t) (n + k))) -
+        finiteConnectionEnergy
+          (finiteCoupledConnectionForcedTrajectory A lam
+            (fun i => ∑ p : Fin ι, w p *
+              finiteCoupledConnectionForcedTrajectory A lam
+                (a p) (fun t => f p t) n i)
+            (fun t i => ∑ p : Fin ι, w p * f p (n + t) i) k) /
+          (∑ p : Fin ι, w p) := by
+  have hcenter :=
+    finiteCoupledConnectionForcedTrajectory_weighted_ensemble_centered_energy_identity
+      A lam w
+      (fun p i =>
+        finiteCoupledConnectionForcedTrajectory A lam
+          (a p) (fun t => f p t) n i)
+      (fun p t i => f p (n + t) i) k hW
+  have haggregate :=
+    finiteCoupledConnectionForcedTrajectory_weighted_finite_sum
+      A lam w
+      (fun p i =>
+        finiteCoupledConnectionForcedTrajectory A lam
+          (a p) (fun t => f p t) n i)
+      (fun p t i => f p (n + t) i) k
+  rw [haggregate]
+  simpa only [finiteCoupledConnectionForcedTrajectory_restart_shifted_forcing]
+    using hcenter
+
+
 end CRPCRD.Omnidirectional
