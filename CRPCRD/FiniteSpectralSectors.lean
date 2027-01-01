@@ -492,24 +492,25 @@ theorem finiteModeHeatEvolution_weighted_quadratic_energy_strict_iff_exists_acti
   · intro hdec
     by_contra hnone
     push_neg at hnone
-    have hterm : ∀ i : Fin n,
-        0 ≤ weight i *
-          ((Real.exp (-(2 * κ * t * eigenvalue i)) - 1) * f i ^ 2) := by
-      intro i
-      have harg : 0 ≤ 2 * κ * t * eigenvalue i :=
-        mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hκ.le) ht.le)
-          (heigenvalue i)
-      have hexp : Real.exp (-(2 * κ * t * eigenvalue i)) ≤ 1 :=
-        (Real.exp_le_one_iff).2 (by linarith)
-      have hsq : 0 ≤ f i ^ 2 := sq_nonneg _
-      have hgap : Real.exp (-(2 * κ * t * eigenvalue i)) - 1 ≤ 0 :=
-        by linarith
-      exact mul_nonpos_of_nonneg_of_nonpos (hweight i)
-        (mul_nonpos_of_nonpos_of_nonneg hgap hsq)
-    have hsum : 0 ≤ ∑ i : Fin n,
+    have hzero : ∀ i : Fin n,
         weight i *
-          ((Real.exp (-(2 * κ * t * eigenvalue i)) - 1) * f i ^ 2) :=
-      Finset.sum_nonneg fun i hi => hterm i
+          ((Real.exp (-(2 * κ * t * eigenvalue i)) - 1) * f i ^ 2) = 0 := by
+      intro i
+      by_cases hwi : weight i = 0
+      · simp [hwi]
+      · have hwi_pos : 0 < weight i := lt_of_le_of_ne (hweight i) (Ne.symm hwi)
+        by_cases hfi : f i = 0
+        · simp [hfi]
+        · have hnot : ¬ (0 < weight i ∧ f i ≠ 0 ∧ 0 < eigenvalue i) :=
+            hnone i
+          have hei : eigenvalue i = 0 := by
+            by_contra hne
+            exact hnot ⟨hwi_pos, hfi, lt_of_le_of_ne (heigenvalue i) (Ne.symm hne)⟩
+          simp [hei]
+    have hsum : ∑ i : Fin n,
+        weight i *
+          ((Real.exp (-(2 * κ * t * eigenvalue i)) - 1) * f i ^ 2) = 0 :=
+      Finset.sum_eq_zero fun i hi => hzero i
     linarith
   · rintro ⟨i, hwi, hfi, hei⟩
     have harg : 0 < 2 * κ * t * eigenvalue i :=
