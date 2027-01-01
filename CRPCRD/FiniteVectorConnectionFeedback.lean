@@ -193,9 +193,15 @@ theorem finiteVectorConnectionTrajectory_interval_difference_convolution
         intro i
         rw [Nat.add_succ, finiteVectorConnectionTrajectory_step,
           finiteVectorConnectionTrajectory_step, ih]
-  rw [hshift₁ n i, hshift₂ n i,
-    finiteVectorConnectionTrajectory_finite_forcing_convolution,
-    finiteVectorConnectionTrajectory_finite_forcing_convolution]
+  have hconv₁ :=
+    finiteVectorConnectionTrajectory_finite_forcing_convolution
+      r lam (finiteVectorConnectionTrajectory r lam a₁ j₁ M)
+      (fun t => j₁ (M + t)) n i
+  have hconv₂ :=
+    finiteVectorConnectionTrajectory_finite_forcing_convolution
+      r lam (finiteVectorConnectionTrajectory r lam a₂ j₂ M)
+      (fun t => j₂ (M + t)) n i
+  rw [hshift₁ n i, hshift₂ n i, hconv₁, hconv₂]
   calc
     (r i ^ n *
         finiteVectorConnectionTrajectory r lam a₁ j₁ M i +
