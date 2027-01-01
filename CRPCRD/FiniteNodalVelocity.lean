@@ -720,6 +720,56 @@ theorem finiteNodalVelocity_normalized_weighted_ensemble_preserves_constraints
     hg hindependent hreal himaginary hnormalized
 
 
+/-- The normalized barycenter of an admissible finite nodal-velocity
+ensemble retains the common normal component, and its tangential
+coefficient is exactly the normalized weighted mean of the individual
+tangential coefficients. This gives an explicit decomposition, not
+merely preservation of the two constraints.
+
+**Assumptions:** a finite ensemble, arbitrary real weights with
+nonzero total mass, nonzero linearly independent real and imaginary
+gradients, and common differentiated nodal constraints for every
+ensemble member. The weights need not be nonnegative. -/
+theorem finiteNodalVelocity_normalized_weighted_ensemble_decomposition
+    {k : ℕ} (g h : Vec3) (v : Fin k → Vec3)
+    (α : Fin k → ℝ) (dbdt dcdt : ℝ)
+    (hg : g ≠ 0)
+    (hindependent : ¬ ∃ r : ℝ, h = r • g)
+    (hreal : ∀ a, dot3 g (v a) = -dbdt)
+    (himaginary : ∀ a, dot3 h (v a) = -dcdt)
+    (hmass : (∑ a, α a) ≠ 0) :
+    (∑ a, (α a / (∑ b, α b)) • v a) =
+      finiteNodalNormalVelocity g h dbdt dcdt +
+        ((∑ a, (α a / (∑ b, α b)) *
+          finiteNodalTangentialCoefficient g h (v a)) •
+          cross3 g h) := by
+  classical
+  let normal := finiteNodalNormalVelocity g h dbdt dcdt
+  let tangent := cross3 g h
+  let coefficient := fun a =>
+    finiteNodalTangentialCoefficient g h (v a)
+  let mass := ∑ a, α a
+  have hdecomp (a : Fin k) :
+      v a = normal + coefficient a • tangent :=
+    finiteNodalVelocity_decomposition g h (v a) dbdt dcdt
+      hg hindependent (hreal a) (himaginary a)
+  have hmassnorm : (∑ a, α a / mass) = 1 := by
+    rw [← Finset.sum_div]
+    exact div_self hmass
+  calc
+    (∑ a, (α a / mass) • v a) =
+        ∑ a, (α a / mass) • (normal + coefficient a • tangent) := by
+          apply Finset.sum_congr rfl
+          intro a ha
+          rw [hdecomp a]
+    _ = (∑ a, α a / mass) • normal +
+          (∑ a, (α a / mass) * coefficient a) • tangent := by
+        simp only [smul_add, Finset.sum_add_distrib, smul_smul,
+          ← Finset.sum_smul]
+    _ = normal + (∑ a, (α a / mass) * coefficient a) • tangent := by
+        rw [hmassnorm, one_smul]
+
+
 /-- Two finite ensembles of admissible nodal velocities obey an exact
 weighted cross-covariance law after centering at their respective
 weighted barycenters. Their centered velocity pairing is entirely
