@@ -1630,8 +1630,7 @@ theorem finiteComplexPureKernelOperator_triple_compose_trace_independent_scalar_
             ring
       _ = (b * star c) * (∑ i, φ i * star (χ i)) := by
             rw [Finset.mul_sum]
-  rw [finiteComplexPureKernelOperator_triple_compose_trace_cyclic_factorization,
-    finiteComplexPureKernelOperator_triple_compose_trace_cyclic_factorization]
+  rw [finiteComplexPureKernelOperator_triple_compose_trace_cyclic_factorization]
   rw [hfirst, hsecond, hthird]
   calc
     (star a * c * (∑ i, star (ψ i) * χ i)) *
