@@ -1932,4 +1932,55 @@ theorem pairExchangeFlow_finite_rate_time_schedule_weighted_graph_cross_pairing_
       schedule (leftState (source e)) (rightState (target e)))
 
 
+/--
+Two independently scheduled finite ensembles preserve their weighted
+bipartite complex cross-pairing whenever the schedules have equal
+accumulated rate-time phase. This retains both the real cross-inner
+product and the oriented-area component, even when the two schedules
+have different lengths and different entries.
+
+**Assumptions:** two arbitrary finite lists of real rate-time pairs
+with equal sums of rate-time products; two arbitrary finite vertex
+sets over possibly different types; arbitrary real weights and
+independent real-pair state assignments. Weights may be signed or
+zero; no entrywise schedule matching is required.
+-/
+theorem pairExchangeFlow_finite_rate_time_schedules_equal_total_phase_weighted_bipartite_complex_cross_pairing_invariant
+    {V W : Type*} (leftSchedule rightSchedule : List (ℝ × ℝ))
+    (hphase :
+      (leftSchedule.map (fun p : ℝ × ℝ => p.1 * p.2)).sum =
+        (rightSchedule.map (fun p : ℝ × ℝ => p.1 * p.2)).sum)
+    (leftVertices : Finset V) (rightVertices : Finset W)
+    (leftWeight : V → ℝ) (rightWeight : W → ℝ)
+    (leftState : V → RealPair) (rightState : W → RealPair) :
+    (∑ v ∈ leftVertices, ∑ w ∈ rightVertices,
+      (leftWeight v * rightWeight w : ℂ) *
+        (star (pairToComplex
+          (leftSchedule.foldr
+            (fun p state => pairExchangeFlow p.1 p.2 state)
+            (leftState v))) *
+         pairToComplex
+          (rightSchedule.foldr
+            (fun p state => pairExchangeFlow p.1 p.2 state)
+            (rightState w)))) =
+    ∑ v ∈ leftVertices, ∑ w ∈ rightVertices,
+      (leftWeight v * rightWeight w : ℂ) *
+        (star (pairToComplex (leftState v)) *
+          pairToComplex (rightState w)) := by
+  classical
+  let phase := (leftSchedule.map
+    (fun p : ℝ × ℝ => p.1 * p.2)).sum
+  apply Finset.sum_congr rfl
+  intro v hv
+  apply Finset.sum_congr rfl
+  intro w hw
+  rw [pairExchangeFlow_finite_rate_time_schedule,
+    pairExchangeFlow_finite_rate_time_schedule, hphase]
+  have hpair :=
+    pairExchangeFlow_finite_rate_time_schedule_complex_pairing_invariant
+      [(1, phase)] (leftState v) (rightState w)
+  simpa [phase, pairExchangeFlow_finite_rate_time_schedule] using
+    congrArg (fun z : ℂ => (leftWeight v * rightWeight w : ℂ) * z) hpair
+
+
 end CRPCRD
