@@ -4131,10 +4131,14 @@ theorem finiteCurvatureEnergy_finite_interval_total_variation_eq_endpoint_gap_if
       have hsign : 0 ≤ f (t - s) - f 0 := by
         rw [hgap]
         exact hnonneg
+      have hvarf :
+          (∑ j in Finset.range (t - s), |f (j + 1) - f j|) =
+            |f (t - s) - f 0| := by
+        simpa [f, Nat.add_assoc, Nat.add_sub_of_le hst] using hvariation
       have hzero :
           (∑ j in Finset.range (t - s),
             (|f (j + 1) - f j| - (f (j + 1) - f j))) = 0 := by
-        rw [Finset.sum_sub_distrib, hvariation, htel,
+        rw [Finset.sum_sub_distrib, hvarf, htel,
           abs_of_nonneg hsign]
         ring
       have hterms :=
@@ -4150,10 +4154,14 @@ theorem finiteCurvatureEnergy_finite_interval_total_variation_eq_endpoint_gap_if
       have hsign : f (t - s) - f 0 ≤ 0 := by
         rw [hgap]
         exact le_of_not_ge hnonneg
+      have hvarf :
+          (∑ j in Finset.range (t - s), |f (j + 1) - f j|) =
+            |f (t - s) - f 0| := by
+        simpa [f, Nat.add_assoc, Nat.add_sub_of_le hst] using hvariation
       have hzero :
           (∑ j in Finset.range (t - s),
             (|f (j + 1) - f j| + (f (j + 1) - f j))) = 0 := by
-        rw [Finset.sum_add_distrib, hvariation, htel,
+        rw [Finset.sum_add_distrib, hvarf, htel,
           abs_of_nonpos hsign]
         ring
       have hterms :=
@@ -4178,8 +4186,11 @@ theorem finiteCurvatureEnergy_finite_interval_total_variation_eq_endpoint_gap_if
       have hgap_nonneg : 0 ≤ curvature t ^ 2 - curvature s ^ 2 := by
         have hsum := Finset.sum_nonneg
           (fun j hj => sub_nonneg.mpr (hinc j hj))
-        rw [htel] at hsum
-        simpa [f, Nat.add_sub_of_le hst] using hsum
+        have hsumf :
+            0 ≤ ∑ j in Finset.range (t - s), (f (j + 1) - f j) := by
+          simpa [f, Nat.add_assoc] using hsum
+        rw [htel] at hsumf
+        simpa [f, Nat.add_sub_of_le hst] using hsumf
       calc
         (∑ j in Finset.range (t - s),
           |curvature (s + j + 1) ^ 2 -
