@@ -8256,4 +8256,57 @@ theorem finiteDiagonalSchrodingerEvolution_real_time_preserves_coherence_profile
           rw [norm_mul, hphase]
           simp
 
+
+/--
+A finite diagonal heat evolution preserves a weighted quadratic energy
+for every initial profile exactly when every coordinate carrying a
+nonzero weight has zero damping-time-spectral exposure. Coordinates
+with zero weight are invisible to the observable and impose no
+spectral restriction. The weights and spectral values may have either
+sign.
+
+**Assumptions:** a finite coordinate type, arbitrary real damping,
+time, spectral values, and coordinate weights. The equivalence is
+uniform over all real initial profiles; no positivity assumptions are
+imposed.
+-/
+theorem finiteModeHeatEvolution_weighted_quadratic_energy_preserved_for_all_profiles_iff_zero_exposure_on_weight_support
+    {n : ℕ} (κ t : ℝ)
+    (eigenvalue weight : Fin n → ℝ) :
+    (∀ f : Fin n → ℝ,
+      (∑ i : Fin n, weight i *
+        (finiteModeHeatEvolution κ t eigenvalue f i) ^ 2) =
+      ∑ i : Fin n, weight i * f i ^ 2) ↔
+    ∀ i, weight i = 0 ∨ κ * t * eigenvalue i = 0 := by
+  constructor
+  · intro h i
+    let f : Fin n → ℝ := fun j => if j = i then 1 else 0
+    have htest := h f
+    have hcoord :
+        weight i * (Real.exp (-κ * t * eigenvalue i) ^ 2) =
+          weight i := by
+      simpa [finiteModeHeatEvolution, f] using htest
+    have hzero :
+        weight i * (Real.exp (-κ * t * eigenvalue i) ^ 2 - 1) = 0 := by
+      nlinarith
+    rcases mul_eq_zero.mp hzero with hw | hexp
+    · exact Or.inl hw
+    · have hsq : Real.exp (-κ * t * eigenvalue i) ^ 2 = 1 := by
+        linarith
+      have hexpOne : Real.exp (-κ * t * eigenvalue i) = 1 := by
+        have hpos := Real.exp_pos (-κ * t * eigenvalue i)
+        nlinarith
+      have harg := (Real.exp_eq_one_iff).mp hexpOne
+      right
+      nlinarith
+  · intro h f
+    rw [← Finset.sum_sub_distrib]
+    apply Finset.sum_eq_zero
+    intro i hi
+    rcases h i with hw | hexposure
+    · simp [hw]
+    · have harg : -κ * t * eigenvalue i = 0 := by
+        nlinarith
+      simp [finiteModeHeatEvolution, harg]
+
 end CRPCRD.Omnidirectional
