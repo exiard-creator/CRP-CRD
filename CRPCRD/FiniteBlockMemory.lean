@@ -1735,5 +1735,6 @@ theorem finiteDirectionalTemporalKernelResponse_rectangular_intersection_factori
   ext p
   rcases p with ⟨k, d⟩
   simp
+  tauto
 
 end CRPCRD.Omnidirectional
