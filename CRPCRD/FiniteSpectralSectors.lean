@@ -478,6 +478,64 @@ theorem finiteModeHeatEvolution_two_exposure_weighted_quadratic_energy_cocycle
           ring
 
 
+/--
+Exact weighted quadratic-energy cocycle for two successive finite
+diagonal heat exposures with different spectra. The first-stage
+defect is evaluated on the intermediate profile using the first
+spectrum, while the second-stage defect is evaluated on the initial
+profile using the second spectrum. The two spectra, damping
+coefficients, times, and coordinate weights are unrestricted real
+data.
+
+**Assumptions:** a finite coordinate type, two arbitrary real
+spectral profiles, two arbitrary real damping coefficients and times,
+arbitrary real coordinate weights, and an arbitrary real initial
+profile.
+-/
+theorem finiteModeHeatEvolution_two_exposure_distinct_spectra_weighted_quadratic_energy_cocycle
+    {n : ℕ} (κ₁ κ₂ t₁ t₂ : ℝ)
+    (eigenvalue₁ eigenvalue₂ weight f : Fin n → ℝ) :
+    (∑ i : Fin n, weight i *
+      (finiteModeHeatEvolution κ₁ t₁ eigenvalue₁
+        (finiteModeHeatEvolution κ₂ t₂ eigenvalue₂ f) i) ^ 2) -
+      (∑ i : Fin n, weight i * f i ^ 2) =
+    ∑ i : Fin n, weight i *
+      (((Real.exp (-(2 * κ₁ * t₁ * eigenvalue₁ i)) - 1) *
+          (finiteModeHeatEvolution κ₂ t₂ eigenvalue₂ f i) ^ 2) +
+        ((Real.exp (-(2 * κ₂ * t₂ * eigenvalue₂ i)) - 1) *
+          f i ^ 2)) := by
+  calc
+    (∑ i : Fin n, weight i *
+        (finiteModeHeatEvolution κ₁ t₁ eigenvalue₁
+          (finiteModeHeatEvolution κ₂ t₂ eigenvalue₂ f) i) ^ 2) -
+        (∑ i : Fin n, weight i * f i ^ 2) =
+      ((∑ i : Fin n, weight i *
+          (finiteModeHeatEvolution κ₁ t₁ eigenvalue₁
+            (finiteModeHeatEvolution κ₂ t₂ eigenvalue₂ f) i) ^ 2) -
+        (∑ i : Fin n, weight i *
+          (finiteModeHeatEvolution κ₂ t₂ eigenvalue₂ f i) ^ 2)) +
+      ((∑ i : Fin n, weight i *
+          (finiteModeHeatEvolution κ₂ t₂ eigenvalue₂ f i) ^ 2) -
+        (∑ i : Fin n, weight i * f i ^ 2)) := by ring
+    _ = (∑ i : Fin n, weight i *
+          ((Real.exp (-(2 * κ₁ * t₁ * eigenvalue₁ i)) - 1) *
+            (finiteModeHeatEvolution κ₂ t₂ eigenvalue₂ f i) ^ 2)) +
+        (∑ i : Fin n, weight i *
+          ((Real.exp (-(2 * κ₂ * t₂ * eigenvalue₂ i)) - 1) *
+            f i ^ 2)) := by
+          rw [finiteModeHeatEvolution_weighted_quadratic_energy_exact_defect,
+            finiteModeHeatEvolution_weighted_quadratic_energy_exact_defect]
+    _ = ∑ i : Fin n, weight i *
+        (((Real.exp (-(2 * κ₁ * t₁ * eigenvalue₁ i)) - 1) *
+            (finiteModeHeatEvolution κ₂ t₂ eigenvalue₂ f i) ^ 2) +
+          ((Real.exp (-(2 * κ₂ * t₂ * eigenvalue₂ i)) - 1) *
+            f i ^ 2)) := by
+          rw [← Finset.sum_add_distrib]
+          apply Finset.sum_congr rfl
+          intro i hi
+          ring
+
+
 
 /--
 A finite diagonal heat evolution cannot increase a nonnegative
