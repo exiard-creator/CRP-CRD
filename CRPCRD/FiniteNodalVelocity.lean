@@ -3064,4 +3064,60 @@ theorem finiteWeightedCrossCovariance_finite_affine_interval_determinant_compose
      gramDet (x a) (y a))
   rw [hbcDet, habDet]
 
+
+
+
+/--
+The weighted cross-covariance of two finite profile ensembles
+transforms by the product of their cumulative scale factors under
+independent time-varying affine updates. The translation of either
+profile disappears at every stage, while the two independent scale
+histories contribute multiplicatively. Signed weights are allowed.
+
+**Assumptions:** a finite profile index type, arbitrary real weights
+with nonzero total mass, two profile histories with prescribed
+independent affine updates, and arbitrary real stage scales and
+translations. -/
+theorem finiteWeightedCrossCovariance_finite_independent_affine_schedule_covariant
+    {k : ℕ} (c d : Fin k → ℝ) (α : Fin k → ℝ)
+    (p q u v : ℕ → ℝ)
+    (x y : ℕ → Fin k → ℝ) (N : ℕ)
+    (hmass : (∑ i, α i) ≠ 0)
+    (hx0 : x 0 = c) (hy0 : y 0 = d)
+    (hxstep : ∀ t i, x (t + 1) i = p t * x t i + u t)
+    (hystep : ∀ t i, y (t + 1) i = q t * y t i + v t) :
+    (∑ i, α i *
+      (x N i - (∑ j, α j * x N j) / (∑ j, α j)) *
+      (y N i - (∑ j, α j * y N j) / (∑ j, α j))) =
+    (∏ t ∈ Finset.range N, p t) *
+      (∏ t ∈ Finset.range N, q t) *
+      (∑ i, α i *
+        (c i - (∑ j, α j * c j) / (∑ j, α j)) *
+        (d i - (∑ j, α j * d j) / (∑ j, α j))) := by
+  classical
+  let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun f g =>
+    ∑ i, α i *
+      (f i - (∑ j, α j * f j) / (∑ j, α j)) *
+      (g i - (∑ j, α j * g j) / (∑ j, α j))
+  have hstep : ∀ t,
+      cov (x (t + 1)) (y (t + 1)) =
+        (p t * q t) * cov (x t) (y t) := by
+    intro t
+    simpa [cov, hxstep t, hystep t] using
+      (finiteWeightedCrossCovariance_independent_affine_covariant
+        (c := x t) (d := y t) (α := α)
+        (p := p t) (q := q t) (r := u t) (s := v t) hmass)
+  have htransport : ∀ n,
+      cov (x n) (y n) =
+        (∏ t ∈ Finset.range n, p t) *
+          (∏ t ∈ Finset.range n, q t) * cov c d := by
+    intro n
+    induction n with
+    | zero =>
+        simp [cov, hx0, hy0]
+    | succ n ih =>
+        rw [hstep n, ih, Finset.prod_range_succ, Finset.prod_range_succ]
+        ring
+  simpa [cov] using htransport N
+
 end CRPCRD.SpatialClosure
