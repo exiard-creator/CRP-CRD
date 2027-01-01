@@ -1574,6 +1574,41 @@ theorem finiteComplexPureKernelOperator_triple_compose_trace_cyclic_factorizatio
 
 
 /-- The cyclic triple trace of three finite pure-kernel operators
+vanishes exactly when at least one of the three oriented feature
+overlaps vanishes.
+
+**Assumptions:** arbitrary finite complex feature vectors. No
+normalization, nonzero, or coordinatewise support assumptions are
+imposed. -/
+theorem finiteComplexPureKernelOperator_triple_compose_trace_eq_zero_iff_one_overlap_zero
+    {N : ℕ} (ψ φ χ : Fin N → ℂ) :
+    (∑ i, ∑ j, ∑ k,
+      finiteComplexPureKernel ψ i j *
+        finiteComplexPureKernel φ j k *
+        finiteComplexPureKernel χ k i) = 0 ↔
+      (∑ i, star (ψ i) * χ i = 0) ∨
+      (∑ j, ψ j * star (φ j) = 0) ∨
+      (∑ k, φ k * star (χ k) = 0) := by
+  rw [finiteComplexPureKernelOperator_triple_compose_trace_cyclic_factorization]
+  constructor
+  · intro h
+    have hprod :
+        ((∑ i, star (ψ i) * χ i) *
+          (∑ j, ψ j * star (φ j))) *
+            (∑ k, φ k * star (χ k)) = 0 := by
+      simpa [mul_assoc] using h
+    rcases mul_eq_zero.mp hprod with hab | hc
+    · rcases mul_eq_zero.mp hab with ha | hb
+      · exact Or.inl ha
+      · exact Or.inr (Or.inl hb)
+    · exact Or.inr (Or.inr hc)
+  · rintro (ha | hb | hc)
+    · simp [ha]
+    · simp [hb]
+    · simp [hc]
+
+
+/-- The cyclic triple trace of three finite pure-kernel operators
 scales by the product of the squared magnitudes when their feature
 vectors are independently rescaled. In particular, independent
 unit-modulus phases leave the cyclic trace invariant.
