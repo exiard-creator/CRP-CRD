@@ -423,6 +423,39 @@ theorem finiteModeHeatEvolution_weighted_quadratic_energy_exact_defect
 
 
 /--
+A finite diagonal heat evolution cannot increase a nonnegative
+weighted quadratic energy when the damping, time, spectral values,
+and coordinate weights are all nonnegative.
+
+**Assumptions:** a finite coordinate type, nonnegative damping and
+time, pointwise nonnegative spectral values and weights, and an
+arbitrary real initial profile.
+-/
+theorem finiteModeHeatEvolution_weighted_quadratic_energy_nonincreasing
+    {n : ℕ} (κ t : ℝ) (eigenvalue weight f : Fin n → ℝ)
+    (hκ : 0 ≤ κ) (ht : 0 ≤ t)
+    (heigenvalue : ∀ i, 0 ≤ eigenvalue i)
+    (hweight : ∀ i, 0 ≤ weight i) :
+    (∑ i : Fin n, weight i *
+      (finiteModeHeatEvolution κ t eigenvalue f i) ^ 2) ≤
+      ∑ i : Fin n, weight i * f i ^ 2 := by
+  apply Finset.sum_le_sum
+  intro i hi
+  have hexp : Real.exp (-(2 * κ * t * eigenvalue i)) ≤ 1 := by
+    apply Real.exp_le_one_iff.mpr
+    have hprod : 0 ≤ 2 * κ * t * eigenvalue i := by
+      positivity
+    linarith
+  have hfactor :
+      (Real.exp (-κ * t * eigenvalue i)) ^ 2 ≤ 1 := by
+    rw [← Real.exp_nat_mul]
+    convert hexp using 1 <;> ring
+  have hsq : 0 ≤ f i ^ 2 := sq_nonneg _
+  have hterm := mul_le_mul_of_nonneg_left
+    (mul_le_mul_of_nonneg_right hfactor hsq) (hweight i)
+  simpa [finiteModeHeatEvolution] using hterm
+
+/--
 The finite diagonal heat-evolution map is bijective for every real
 time, including negative time. Its inverse is the evolution at the
 opposite time, by the additive-time semigroup law.
