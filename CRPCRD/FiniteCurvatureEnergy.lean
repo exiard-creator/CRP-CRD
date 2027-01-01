@@ -3186,4 +3186,65 @@ theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_window_excursion_separa
       finiteCurvatureEnergy_explicitEuler_fullyVarying_total_variation_separated_ledger_bound
         D m n τ η coupling curvature source hupdate hmn
 
+
+
+/-- The sum of squared energy excursions over every observation time
+in a finite window is bounded by the window length times the square
+of its total-variation budget. Unlike a single-time excursion bound,
+this controls the aggregate quadratic deviation profile and allows
+arbitrary oscillation and later return of the trajectory.
+
+**Assumptions:** an arbitrary real-valued trajectory on the natural
+numbers and finite endpoints m ≤ n. No update law, monotonicity, or
+sign condition is required. -/
+theorem finiteCurvatureEnergy_finite_window_cumulative_squared_excursion_budget
+    (curvature : ℕ → ℝ) (m n : ℕ)
+    (hmn : m ≤ n) :
+    (∑ j in Finset.range (n - m + 1),
+      |curvature (m + j) ^ 2 - curvature m ^ 2| ^ 2) ≤
+    ∑ j in Finset.range (n - m + 1),
+      (∑ i in Finset.range (n - m),
+        |curvature (m + i + 1) ^ 2 -
+          curvature (m + i) ^ 2|) ^ 2 := by
+  let V : ℝ :=
+    ∑ i in Finset.range (n - m),
+      |curvature (m + i + 1) ^ 2 -
+        curvature (m + i) ^ 2|
+  have hV : 0 ≤ V := by
+    dsimp [V]
+    exact Finset.sum_nonneg fun i hi => abs_nonneg _
+  have hpoint : ∀ j ∈ Finset.range (n - m + 1),
+      |curvature (m + j) ^ 2 - curvature m ^ 2| ^ 2 ≤ V ^ 2 := by
+    intro j hj
+    have hjle : j ≤ n - m := by
+      have := Finset.mem_range.mp hj
+      omega
+    have hbound :=
+      finiteCurvatureEnergy_finite_window_excursion_bounded_by_total_variation
+        curvature m (m + j) n (by omega) (by omega)
+    have hnonneg :
+        0 ≤ |curvature (m + j) ^ 2 - curvature m ^ 2| :=
+      abs_nonneg _
+    have hsq :
+        |curvature (m + j) ^ 2 - curvature m ^ 2| ^ 2 ≤ V ^ 2 := by
+      dsimp [V] at hbound ⊢
+      nlinarith [
+        mul_nonneg (sub_nonneg.mpr hbound)
+          (add_nonneg hV hnonneg)]
+    exact hsq
+  calc
+    (∑ j in Finset.range (n - m + 1),
+        |curvature (m + j) ^ 2 - curvature m ^ 2| ^ 2) ≤
+      ∑ j in Finset.range (n - m + 1), V ^ 2 := by
+        apply Finset.sum_le_sum
+        intro j hj
+        exact hpoint j hj
+    _ = ∑ j in Finset.range (n - m + 1),
+          (∑ i in Finset.range (n - m),
+            |curvature (m + i + 1) ^ 2 -
+              curvature (m + i) ^ 2|) ^ 2 := by
+        apply Finset.sum_congr rfl
+        intro j hj
+        rfl
+
 end CRPCRD
