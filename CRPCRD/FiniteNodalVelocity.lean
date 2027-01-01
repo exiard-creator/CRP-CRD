@@ -2913,4 +2913,84 @@ theorem finiteWeightedCrossCovariance_finite_affine_interval_determinant_scaling
     simp [Y, Nat.add_sub_of_le hab]
   simpa [X, Y, hXend, hYend] using hinterval
 
+
+
+/--
+A weighted covariance Gram determinant is nonzero at the end of an
+arbitrary finite affine time interval exactly when it was nonzero at
+the interval's initial time and every affine mixing matrix within the
+interval is nonsingular. This is the interval-local nondegeneracy
+criterion, allowing signed weights and arbitrary affine translations.
+
+**Assumptions:** a finite profile index type, arbitrary real weights
+with nonzero total mass, arbitrary real coefficient and translation
+histories, two real profile histories satisfying the affine updates,
+and an ordered finite interval. No positivity assumption is imposed.
+-/
+theorem finiteWeightedCrossCovariance_finite_affine_interval_nonzero_gram_iff_initial_and_stagewise_nonsingular
+    {k : ℕ} (α : Fin k → ℝ)
+    (p q r s u v : ℕ → ℝ)
+    (x y : ℕ → Fin k → ℝ) (a b : ℕ)
+    (hmass : (∑ i, α i) ≠ 0) (hab : a ≤ b)
+    (hxstep : ∀ t i,
+      x (t + 1) i = p t * x t i + q t * y t i + u t)
+    (hystep : ∀ t i,
+      y (t + 1) i = r t * x t i + s t * y t i + v t) :
+    (let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun f g =>
+      ∑ i, α i *
+        (f i - (∑ j, α j * f j) / (∑ j, α j)) *
+        (g i - (∑ j, α j * g j) / (∑ j, α j));
+     cov (x b) (x b) * cov (y b) (y b) -
+       cov (x b) (y b) * cov (y b) (x b) ≠ 0) ↔
+      (let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun f g =>
+        ∑ i, α i *
+          (f i - (∑ j, α j * f j) / (∑ j, α j)) *
+          (g i - (∑ j, α j * g j) / (∑ j, α j));
+       cov (x a) (x a) * cov (y a) (y a) -
+         cov (x a) (y a) * cov (y a) (x a) ≠ 0) ∧
+      (∀ t ∈ Finset.range (b - a),
+        p (a + t) * s (a + t) - q (a + t) * r (a + t) ≠ 0) := by
+  classical
+  let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun f g =>
+    ∑ i, α i *
+      (f i - (∑ j, α j * f j) / (∑ j, α j)) *
+      (g i - (∑ j, α j * g j) / (∑ j, α j))
+  let gramDet : (Fin k → ℝ) → (Fin k → ℝ) → ℝ :=
+    fun f g => cov f f * cov g g - cov f g * cov g f
+  have hscale :
+      gramDet (x b) (y b) =
+        (∏ t ∈ Finset.range (b - a),
+          (p (a + t) * s (a + t) - q (a + t) * r (a + t)) ^ 2) *
+          gramDet (x a) (y a) := by
+    simpa [gramDet, cov] using
+      (finiteWeightedCrossCovariance_finite_affine_interval_determinant_scaling
+        α p q r s u v x y a b hmass hab hxstep hystep)
+  change gramDet (x b) (y b) ≠ 0 ↔
+    gramDet (x a) (y a) ≠ 0 ∧
+      (∀ t ∈ Finset.range (b - a),
+        p (a + t) * s (a + t) - q (a + t) * r (a + t) ≠ 0)
+  rw [hscale]
+  constructor
+  · intro h
+    have hproduct :
+        (∏ t ∈ Finset.range (b - a),
+          (p (a + t) * s (a + t) - q (a + t) * r (a + t)) ^ 2) ≠ 0 := by
+      intro hz
+      apply h
+      simp [hz]
+    have hbase : gramDet (x a) (y a) ≠ 0 := by
+      intro hz
+      apply h
+      simp [hz]
+    refine ⟨hbase, ?_⟩
+    intro t ht hzero
+    apply hproduct
+    exact Finset.prod_eq_zero ht (by simp [hzero])
+  · rintro ⟨hbase, hstages⟩
+    apply mul_ne_zero
+    · apply Finset.prod_ne_zero_iff.mpr
+      intro t ht
+      exact pow_ne_zero 2 (hstages t ht)
+    · exact hbase
+
 end CRPCRD.SpatialClosure
