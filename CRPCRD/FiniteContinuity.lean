@@ -2155,5 +2155,41 @@ theorem finiteComplexTwoSidedWeightedSymmetryDefect_invisible_iff_each_block_pai
     intro b hb
     simp [hzero a ha b hb]
 
+/-- A complex regional density-rate pairing vanishes for every
+complex vertex test function exactly when the complex density rate
+vanishes at every vertex in the region. This is the finite local weak
+separation criterion for arbitrary complex directed currents.
+
+**Assumptions:** a finite vertex type, an arbitrary complex directed
+edge current, and a finite vertex region. No antisymmetry, Hermiticity,
+positivity, or nonvanishing assumption is required. -/
+theorem finiteComplexDensityDerivative_region_weak_zero_iff_pointwise_zero
+    {n : ℕ} (J : Fin n → Fin n → ℂ) (S : Finset (Fin n)) :
+    (∀ φ : Fin n → ℂ,
+      (∑ i ∈ S, φ i * finiteComplexDensityDerivative J i) = 0) ↔
+    ∀ i ∈ S, finiteComplexDensityDerivative J i = 0 := by
+  classical
+  constructor
+  · intro hall i hi
+    have htest := hall (fun j => if j = i then (1 : ℂ) else 0)
+    have hsum :
+        (∑ j ∈ S,
+          (if j = i then (1 : ℂ) else 0) *
+            finiteComplexDensityDerivative J j) =
+          finiteComplexDensityDerivative J i := by
+      rw [Finset.sum_eq_single i]
+      · simp
+      · intro j hj hji
+        simp [hji]
+      · intro hnot
+        exact (hnot hi).elim
+    rw [hsum] at htest
+    exact htest
+  · intro hzero φ
+    apply Finset.sum_eq_zero
+    intro i hi
+    simp [hzero i hi]
+
+
 
 end CRPCRD
