@@ -1603,9 +1603,9 @@ theorem finiteComplexPureKernelOperator_triple_compose_trace_eq_zero_iff_one_ove
       · exact Or.inr (Or.inl hb)
     · exact Or.inr (Or.inr hc)
   · rintro (ha | hb | hc)
-    · simp [ha]
-    · simp [hb]
-    · simp [hc]
+    · rw [ha, zero_mul, zero_mul]
+    · rw [hb, mul_zero, zero_mul]
+    · rw [hc, mul_zero]
 
 
 /-- The cyclic triple trace of three finite pure-kernel operators
