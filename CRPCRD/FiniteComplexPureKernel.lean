@@ -111,6 +111,41 @@ theorem finiteComplexPureKernelOperator_factorization {N : ℕ}
           rw [Finset.mul_sum]
     _ = (∑ j, ψ j * f j) * star (ψ i) := by
           ring
+/-- The squared norm of the output of a finite pure-kernel
+operator is the squared norm of its defining feature multiplied by
+the squared magnitude of the scalar feature pairing. This gives an
+exact gain identity for every input, including the zero-feature and
+zero-pairing cases, rather than only describing the operator's range.
+
+**Assumptions:** an arbitrary finite complex feature vector and an
+arbitrary finite complex input vector. No normalization or
+nonvanishing assumption is imposed. -/
+theorem finiteComplexPureKernelOperator_output_normSq_factorization
+    {N : ℕ} (ψ f : Fin N → ℂ) :
+    (∑ i, Complex.normSq
+      (finiteComplexPureKernelOperator ψ f i)) =
+      (∑ i, Complex.normSq (ψ i)) *
+        Complex.normSq (∑ j, ψ j * f j) := by
+  rw [finiteComplexPureKernelOperator_factorization]
+  simp only [Pi.smul_apply, smul_eq_mul]
+  calc
+    (∑ i, Complex.normSq
+        ((∑ j, ψ j * f j) * star (ψ i))) =
+      ∑ i, Complex.normSq (∑ j, ψ j * f j) *
+        Complex.normSq (star (ψ i)) := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          rw [Complex.normSq_mul]
+    _ = Complex.normSq (∑ j, ψ j * f j) *
+        (∑ i, Complex.normSq (ψ i)) := by
+          rw [Finset.mul_sum]
+          apply congrArg
+          apply Finset.sum_congr rfl
+          intro i hi
+          simp [Complex.normSq]
+    _ = (∑ i, Complex.normSq (ψ i)) *
+        Complex.normSq (∑ j, ψ j * f j) := by ring
+
 /-- The operator's output always belongs to the span of its defining
 conjugate feature vector. -/
 theorem finiteComplexPureKernelOperator_mem_span {N : ℕ}
