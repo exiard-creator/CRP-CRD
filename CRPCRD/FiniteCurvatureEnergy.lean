@@ -4241,7 +4241,7 @@ theorem finiteCurvatureEnergy_finite_window_arbitrary_anchor_cumulative_squared_
     by_cases hleft : m + j ≤ r
     · have hpair :=
         finiteCurvatureEnergy_finite_window_pairwise_endpoint_gap_sq_le_global_quadratic_variation
-          curvature m (m + j) r n hmn (by omega) hrn
+          curvature m (m + j) r n (by omega) hleft hrn
       have hdist : (r - (m + j) : ℝ) ≤ (n - m : ℝ) := by
         exact_mod_cast (show r - (m + j) ≤ n - m by omega)
       have hscale := mul_le_mul_of_nonneg_right hdist hQ
@@ -4253,7 +4253,7 @@ theorem finiteCurvatureEnergy_finite_window_arbitrary_anchor_cumulative_squared_
     · have hright : r ≤ m + j := by omega
       have hpair :=
         finiteCurvatureEnergy_finite_window_pairwise_endpoint_gap_sq_le_global_quadratic_variation
-          curvature m r (m + j) n hmn hright (by omega)
+          curvature m r (m + j) n hmr hright (by omega)
       have hdist : (m + j - r : ℝ) ≤ (n - m : ℝ) := by
         exact_mod_cast (show m + j - r ≤ n - m by omega)
       have hscale := mul_le_mul_of_nonneg_right hdist hQ
@@ -4270,7 +4270,9 @@ theorem finiteCurvatureEnergy_finite_window_arbitrary_anchor_cumulative_squared_
         intro j hj
         exact hpoint j hj
     _ = (n - m + 1 : ℝ) * ((n - m : ℝ) * Q) := by
-        simp [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
+        rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
+        push_cast [Nat.cast_sub hmn]
+        ring
     _ = ((n - m + 1 : ℝ) * (n - m : ℝ)) * Q := by ring
 
 end CRPCRD
