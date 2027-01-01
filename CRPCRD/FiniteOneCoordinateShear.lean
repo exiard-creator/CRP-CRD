@@ -186,8 +186,13 @@ theorem regularNode_orthogonal_complement_inner_product_factorization
   have hright_repr :=
     (regularNode_orthogonal_complement_explicit_coefficient
       gradReal gradImag candidateRight hreal hindependent).mp hright
-  rw [hleft_repr, hright_repr]
-  simp only [dot3, normSq3, Pi.smul_apply]
+  have hdot (a b : ℝ) :
+      dot3 (a • cross3 gradReal gradImag)
+          (b • cross3 gradReal gradImag) =
+        a * b * normSq3 (cross3 gradReal gradImag) := by
+    simp only [dot3, normSq3, Pi.smul_apply, smul_eq_mul]
+    ring
+  conv_lhs => rw [hleft_repr, hright_repr, hdot]
   field_simp [ne_of_gt hpositive]
   ring
 
