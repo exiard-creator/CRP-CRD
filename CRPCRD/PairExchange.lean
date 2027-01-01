@@ -1342,6 +1342,38 @@ theorem pairExchangeFlow_finite_rate_time_schedule_weighted_graph_energy_invaria
 
 
 
+/--
+A finite weighted graph preserves its total pairwise-distance energy
+even when every edge is transported by its own independently chosen
+finite heterogeneous rate-time schedule. Thus the network invariant
+does not require a globally synchronized schedule: each interaction
+edge may have a distinct finite history.
+
+**Assumptions:** arbitrary edge and vertex types, a finite edge set,
+arbitrary source and target maps, arbitrary real edge weights and
+vertex states, and an edge-indexed family of finite real rate-time
+schedules. No positivity, normalization, or nonzero assumptions are
+required.
+-/
+theorem pairExchangeFlow_finite_rate_time_schedule_weighted_graph_edgewise_schedule_energy_invariant
+    {ι V : Type*}
+    (schedules : ι → List (ℝ × ℝ)) (edges : Finset ι)
+    (weight : ι → ℝ) (source target : ι → V)
+    (state : V → RealPair) :
+    (∑ e ∈ edges, weight e *
+      pairNormSq
+        ((schedules e).foldr
+          (fun p x => pairExchangeFlow p.1 p.2 x) (state (source e)) -
+         (schedules e).foldr
+          (fun p x => pairExchangeFlow p.1 p.2 x) (state (target e)))) =
+    ∑ e ∈ edges, weight e *
+      pairNormSq (state (source e) - state (target e)) := by
+  apply Finset.sum_congr rfl
+  intro e he
+  rw [pairExchangeFlow_finite_rate_time_schedule_pairwise_distance_invariant]
+
+
+
 /-- A finite heterogeneous rate-time schedule preserves the
 real-weighted cross inner product between two independent assignments
 of pair states on any finite vertex family. Unlike a self-energy
