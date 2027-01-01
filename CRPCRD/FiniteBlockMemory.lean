@@ -1799,8 +1799,7 @@ theorem finiteDirectionalTemporalKernelResponse_rectangular_difference_strip_res
   apply Finset.disjoint_left.mpr
   intro p hpLeft hpRight
   rcases p with ⟨k, d⟩
-  simp only [Finset.mem_product, Finset.mem_sdiff,
-    Finset.mem_inter] at hpLeft hpRight
+  simp at hpLeft hpRight
   tauto
 
 end CRPCRD.Omnidirectional
