@@ -4059,4 +4059,33 @@ theorem finiteCurvatureEnergy_finite_interval_endpoint_gap_sq_le_length_mul_quad
               curvature (s + j) ^ 2| ^ 2) := hvariation_sq
 
 
+/-- On any finite window, the squared energy gap between two
+interior times is bounded by the local interval length times the
+quadratic variation budget of the entire window. Thus the full-window
+budget controls every subinterval with its own sharp length factor,
+rather than only controlling the two outer endpoints.
+
+**Assumptions:** an arbitrary real-valued curvature trajectory and
+ordered natural-number endpoints s ≤ u ≤ v ≤ t. No update law,
+monotonicity, or sign condition is required. -/
+theorem finiteCurvatureEnergy_finite_window_pairwise_endpoint_gap_sq_le_global_quadratic_variation
+    (curvature : ℕ → ℝ) (s u v t : ℕ)
+    (hsu : s ≤ u) (huv : u ≤ v) (hvt : v ≤ t) :
+    |curvature v ^ 2 - curvature u ^ 2| ^ 2 ≤
+      (v - u : ℝ) *
+        (∑ j in Finset.range (t - s),
+          |curvature (s + j + 1) ^ 2 -
+            curvature (s + j) ^ 2| ^ 2) := by
+  have hlocal :=
+    finiteCurvatureEnergy_finite_interval_endpoint_gap_sq_le_length_mul_quadratic_variation
+      curvature u v huv
+  have hsub :=
+    finiteCurvatureEnergy_finite_interval_quadratic_variation_subinterval_le
+      curvature s u v t hsu huv hvt
+  have hlength : 0 ≤ (v - u : ℝ) := by
+    exact_mod_cast Nat.zero_le (v - u)
+  have hbudget := mul_le_mul_of_nonneg_left hsub hlength
+  exact le_trans hlocal hbudget
+
+
 end CRPCRD
