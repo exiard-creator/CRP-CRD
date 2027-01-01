@@ -3297,4 +3297,46 @@ theorem finiteCurvatureEnergy_finite_window_pairwise_oscillation_bound
           |curvature (m + j + 1) ^ 2 -
             curvature (m + j) ^ 2|) := by rfl
 
+
+
+/-- The energy difference between any two ordered endpoints is bounded
+by the total variation accumulated only between those endpoints.
+Unlike a whole-window estimate, this local bound excludes variation
+outside the selected interval and therefore remains sharp when the
+trajectory oscillates elsewhere in the observation window.
+
+**Assumptions:** an arbitrary real-valued trajectory and ordered
+natural-number endpoints s ≤ t. No update law, monotonicity, or sign
+condition is required. -/
+theorem finiteCurvatureEnergy_finite_interval_pairwise_variation_bound
+    (curvature : ℕ → ℝ) (s t : ℕ) (hst : s ≤ t) :
+    |curvature t ^ 2 - curvature s ^ 2| ≤
+      ∑ j in Finset.range (t - s),
+        |curvature (s + j + 1) ^ 2 -
+          curvature (s + j) ^ 2| := by
+  let f : ℕ → ℝ := fun j => curvature (s + j) ^ 2
+  have htel : ∀ q : ℕ,
+      (∑ j in Finset.range q, (f (j + 1) - f j)) =
+        f q - f 0 := by
+    intro q
+    induction q with
+    | zero => simp
+    | succ q ih =>
+        rw [Finset.sum_range_succ, ih]
+        ring
+  have htel' :
+      (∑ j in Finset.range (t - s), (f (j + 1) - f j)) =
+        curvature t ^ 2 - curvature s ^ 2 := by
+    rw [htel]
+    simp [f, Nat.add_sub_of_le hst]
+  calc
+    |curvature t ^ 2 - curvature s ^ 2| =
+        |∑ j in Finset.range (t - s), (f (j + 1) - f j)| := by
+          rw [htel']
+    _ ≤ ∑ j in Finset.range (t - s), |f (j + 1) - f j| :=
+      Finset.abs_sum_le_sum_abs _ _
+    _ = ∑ j in Finset.range (t - s),
+          |curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| := by
+        simp [f, Nat.add_assoc]
+
 end CRPCRD
