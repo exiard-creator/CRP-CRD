@@ -2408,6 +2408,76 @@ theorem finiteCoupledConnectionForcedTrajectory_weighted_ensemble_restart_interv
                 rw [Finset.mul_sum]
 
 
+/--
+Cross-Gram identity for two independently restarted weighted ensembles
+whose restart times may differ. The ensembles are compared at a common
+terminal horizon, but each ensemble may be decomposed at its own
+intermediate time; every pairwise cross-inner-product then uses the
+corresponding independently shifted forcing histories.
+
+**Assumptions:** a finite real coordinate space and two finite
+ensembles, an arbitrary real coupling matrix and feedback gain,
+independent arbitrary real weights, initial vectors and time-dependent
+forcing histories, a common finite terminal horizon, and two restart
+decompositions of that horizon. No symmetry, positivity, contraction,
+or boundedness assumption is required.
+-/
+theorem finiteCoupledConnectionForcedTrajectory_weighted_ensemble_independent_restart_cross_gram_identity
+    {m ι κ : ℕ} (A : Fin m → Fin m → ℝ) (lam : ℝ)
+    (u : Fin ι → ℝ) (v : Fin κ → ℝ)
+    (a : Fin ι → Fin m → ℝ) (b : Fin κ → Fin m → ℝ)
+    (f : Fin ι → ℕ → Fin m → ℝ)
+    (g : Fin κ → ℕ → Fin m → ℝ)
+    (N n₁ k₁ n₂ k₂ : ℕ)
+    (h₁ : n₁ + k₁ = N) (h₂ : n₂ + k₂ = N) :
+    (∑ i : Fin m,
+      finiteCoupledConnectionForcedTrajectory A lam
+        (fun j => ∑ p : Fin ι, u p * a p j)
+        (fun t j => ∑ p : Fin ι, u p * f p t j) N i *
+      finiteCoupledConnectionForcedTrajectory A lam
+        (fun j => ∑ q : Fin κ, v q * b q j)
+        (fun t j => ∑ q : Fin κ, v q * g q t j) N i) =
+    ∑ p : Fin ι, ∑ q : Fin κ,
+      u p * v q *
+        (∑ i : Fin m,
+          finiteCoupledConnectionForcedTrajectory A lam
+            (finiteCoupledConnectionForcedTrajectory A lam (a p)
+              (fun t => f p t) n₁)
+            (fun t => f p (n₁ + t)) k₁ i *
+          finiteCoupledConnectionForcedTrajectory A lam
+            (finiteCoupledConnectionForcedTrajectory A lam (b q)
+              (fun t => g q t) n₂)
+            (fun t => g q (n₂ + t)) k₂ i) := by
+  have hcross :=
+    finiteCoupledConnectionForcedTrajectory_weighted_ensemble_restart_interval_cross_gram_identity
+      A lam u v a b f g 0 N
+  have hleft : ∀ p : Fin ι,
+      finiteCoupledConnectionForcedTrajectory A lam (a p)
+        (fun t => f p t) N =
+      finiteCoupledConnectionForcedTrajectory A lam
+        (finiteCoupledConnectionForcedTrajectory A lam (a p)
+          (fun t => f p t) n₁)
+        (fun t => f p (n₁ + t)) k₁ := by
+    intro p
+    simpa [h₁] using
+      (finiteCoupledConnectionForcedTrajectory_restart_shifted_forcing
+        A lam (a p) (fun t => f p t) n₁ k₁)
+  have hright : ∀ q : Fin κ,
+      finiteCoupledConnectionForcedTrajectory A lam (b q)
+        (fun t => g q t) N =
+      finiteCoupledConnectionForcedTrajectory A lam
+        (finiteCoupledConnectionForcedTrajectory A lam (b q)
+          (fun t => g q t) n₂)
+        (fun t => g q (n₂ + t)) k₂ := by
+    intro q
+    simpa [h₂] using
+      (finiteCoupledConnectionForcedTrajectory_restart_shifted_forcing
+        A lam (b q) (fun t => g q t) n₂ k₂)
+  simp only [finiteCoupledConnectionForcedTrajectory, Nat.zero_add] at hcross
+  rw [hleft, hright] at hcross
+  exact hcross
+
+
 /-- Affine-shift covariance for a finite coupled connection recurrence
 with time-dependent forcing. Translating every state by a fixed vector
 e preserves the recurrence exactly when the added constant forcing c
