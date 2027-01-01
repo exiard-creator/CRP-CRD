@@ -2849,4 +2849,68 @@ theorem finiteWeightedCrossCovariance_finite_affine_schedule_nonzero_gram_iff_in
       exact pow_ne_zero 2 (hstages t ht)
     · exact hbase
 
+
+/--
+The covariance Gram determinant scales over any finite time interval,
+not only an interval starting at zero. The affine translations remain
+irrelevant, while the squared determinant factors are accumulated
+only over stages in the chosen interval.
+
+**Assumptions:** a finite profile index type, arbitrary real weights
+with nonzero total mass, arbitrary real coefficient and translation
+histories, and affine profile updates at every natural-number step.
+No positivity of weights or nonsingularity of the stage matrices is
+required.
+-/
+theorem finiteWeightedCrossCovariance_finite_affine_interval_determinant_scaling
+    {k : ℕ} (α : Fin k → ℝ)
+    (p q r s u v : ℕ → ℝ)
+    (x y : ℕ → Fin k → ℝ) (a b : ℕ)
+    (hmass : (∑ i, α i) ≠ 0) (hab : a ≤ b)
+    (hxstep : ∀ t i,
+      x (t + 1) i = p t * x t i + q t * y t i + u t)
+    (hystep : ∀ t i,
+      y (t + 1) i = r t * x t i + s t * y t i + v t) :
+    (let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun f g =>
+      ∑ i, α i *
+        (f i - (∑ j, α j * f j) / (∑ j, α j)) *
+        (g i - (∑ j, α j * g j) / (∑ j, α j));
+     cov (x b) (x b) * cov (y b) (y b) -
+       cov (x b) (y b) * cov (y b) (x b)) =
+    (∏ t ∈ Finset.range (b - a),
+      (p (a + t) * s (a + t) - q (a + t) * r (a + t)) ^ 2) *
+    (let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun f g =>
+      ∑ i, α i *
+        (f i - (∑ j, α j * f j) / (∑ j, α j)) *
+        (g i - (∑ j, α j * g j) / (∑ j, α j));
+     cov (x a) (x a) * cov (y a) (y a) -
+       cov (x a) (y a) * cov (y a) (x a)) := by
+  classical
+  let X : ℕ → Fin k → ℝ := fun n => x (a + n)
+  let Y : ℕ → Fin k → ℝ := fun n => y (a + n)
+  have hX0 : X 0 = x a := by simp [X]
+  have hY0 : Y 0 = y a := by simp [Y]
+  have hXstep : ∀ n i,
+      X (n + 1) i =
+        p (a + n) * X n i + q (a + n) * Y n i + u (a + n) := by
+    intro n i
+    simpa [X, Nat.add_assoc] using hxstep (a + n) i
+  have hYstep : ∀ n i,
+      Y (n + 1) i =
+        r (a + n) * X n i + s (a + n) * Y n i + v (a + n) := by
+    intro n i
+    simpa [Y, Nat.add_assoc] using hystep (a + n) i
+  have hinterval :=
+    finiteWeightedCrossCovariance_finite_affine_schedule_determinant_scaling
+      (X 0) (Y 0) α
+      (fun n => p (a + n)) (fun n => q (a + n))
+      (fun n => r (a + n)) (fun n => s (a + n))
+      (fun n => u (a + n)) (fun n => v (a + n))
+      X Y (b - a) hmass hX0 hY0 hXstep hYstep
+  have hXend : X (b - a) = x b := by
+    simp [X, Nat.add_sub_of_le hab]
+  have hYend : Y (b - a) = y b := by
+    simp [Y, Nat.add_sub_of_le hab]
+  simpa [X, Y, hXend, hYend] using hinterval
+
 end CRPCRD.SpatialClosure
