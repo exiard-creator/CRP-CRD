@@ -8016,4 +8016,73 @@ theorem finiteDiagonalSchrodingerEvolution_real_time_preserves_weighted_coherenc
           rw [norm_mul, hphase]
           simp
 
+
+/-- The maximum coordinatewise separation of two finite cross-coherence
+profiles is invariant under independent real-time diagonal
+Schrödinger evolution. Unlike a weighted sum of moments, this
+controls the worst coordinate discrepancy and requires no sign
+condition or summability assumption on coordinate weights.
+
+**Assumptions:** a finite coordinate type, two arbitrary real
+diagonal spectra, two arbitrary real evolution times, and four
+arbitrary complex initial amplitude profiles. -/
+theorem finiteDiagonalSchrodingerEvolution_real_time_preserves_coherence_profile_sup_distance
+    {n : ℕ} (tLeft tRight : ℝ)
+    (eigenvalueLeft eigenvalueRight : Fin n → ℝ)
+    (f g u v : Fin n → ℂ) :
+    (Finset.univ.sup fun i : Fin n =>
+      ‖(star (finiteDiagonalSchrodingerEvolution (tLeft : ℂ)
+            eigenvalueLeft f i) *
+          finiteDiagonalSchrodingerEvolution (tRight : ℂ)
+            eigenvalueRight g i) -
+        (star (finiteDiagonalSchrodingerEvolution (tLeft : ℂ)
+            eigenvalueLeft u i) *
+          finiteDiagonalSchrodingerEvolution (tRight : ℂ)
+            eigenvalueRight v i)‖) =
+    Finset.univ.sup fun i : Fin n =>
+      ‖(star (f i) * g i) - (star (u i) * v i)‖ := by
+  apply Finset.sup_congr rfl
+  intro i hi
+  have hphase :
+      ‖Complex.exp
+          (star ((tLeft : ℂ) *
+              (-Complex.I * (eigenvalueLeft i : ℂ))) +
+            (tRight : ℂ) *
+              (-Complex.I * (eigenvalueRight i : ℂ)))‖ = 1 := by
+    rw [Complex.norm_exp]
+    have hreal :
+        (star ((tLeft : ℂ) *
+            (-Complex.I * (eigenvalueLeft i : ℂ))) +
+          (tRight : ℂ) *
+            (-Complex.I * (eigenvalueRight i : ℂ))).re = 0 := by
+      simp
+    rw [hreal]
+    simp
+  rw [finiteDiagonalSchrodingerEvolution_real_time_pointwise_relative_phase_transport,
+    finiteDiagonalSchrodingerEvolution_real_time_pointwise_relative_phase_transport]
+  calc
+    ‖Complex.exp
+          (star ((tLeft : ℂ) *
+              (-Complex.I * (eigenvalueLeft i : ℂ))) +
+            (tRight : ℂ) *
+              (-Complex.I * (eigenvalueRight i : ℂ))) *
+        (star (f i) * g i) -
+      Complex.exp
+          (star ((tLeft : ℂ) *
+              (-Complex.I * (eigenvalueLeft i : ℂ))) +
+            (tRight : ℂ) *
+              (-Complex.I * (eigenvalueRight i : ℂ))) *
+        (star (u i) * v i)‖ =
+      ‖Complex.exp
+          (star ((tLeft : ℂ) *
+              (-Complex.I * (eigenvalueLeft i : ℂ))) +
+            (tRight : ℂ) *
+              (-Complex.I * (eigenvalueRight i : ℂ))) *
+        ((star (f i) * g i) - (star (u i) * v i))‖ := by
+          congr 1
+          ring
+    _ = ‖(star (f i) * g i) - (star (u i) * v i)‖ := by
+          rw [norm_mul, hphase]
+          simp
+
 end CRPCRD.Omnidirectional
