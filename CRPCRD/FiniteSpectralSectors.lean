@@ -8434,4 +8434,61 @@ theorem finiteModeHeatEvolution_two_distinct_spectra_weighted_quadratic_energy_e
     (finiteModeHeatEvolution_weighted_quadratic_energy_exact_defect
       1 1 combined weight f)
 
+
+/--
+Two successive finite diagonal heat exposures with distinct spectral
+profiles preserve every signed weighted bilinear pairing between
+arbitrary initial profiles if and only if the cumulative exposure
+vanishes on the support of the weights. This is a bilinear
+characterization: it detects the full weighted interaction, not only
+the diagonal quadratic energy.
+
+**Assumptions:** a finite coordinate type, arbitrary real damping
+coefficients and times, arbitrary real spectral profiles, arbitrary
+real coordinate weights, and arbitrary real initial profiles. No
+positivity, nonzero, or normalization assumptions are imposed.
+-/
+theorem finiteModeHeatEvolution_two_distinct_spectra_weighted_cross_pairing_preserved_for_all_profile_pairs_iff_zero_combined_exposure_on_weight_support
+    {n : ℕ} (κ₁ κ₂ t₁ t₂ : ℝ)
+    (eigenvalue₁ eigenvalue₂ weight : Fin n → ℝ) :
+    (∀ f g : Fin n → ℝ,
+      (∑ i : Fin n, weight i *
+        (finiteModeHeatEvolution κ₁ t₁ eigenvalue₁
+          (finiteModeHeatEvolution κ₂ t₂ eigenvalue₂ f) i *
+         finiteModeHeatEvolution κ₁ t₁ eigenvalue₁
+          (finiteModeHeatEvolution κ₂ t₂ eigenvalue₂ g) i)) =
+      ∑ i : Fin n, weight i * (f i * g i)) ↔
+    ∀ i, weight i = 0 ∨
+      κ₁ * t₁ * eigenvalue₁ i +
+        κ₂ * t₂ * eigenvalue₂ i = 0 := by
+  let combined : Fin n → ℝ := fun i =>
+    κ₁ * t₁ * eigenvalue₁ i + κ₂ * t₂ * eigenvalue₂ i
+  have hprofile (u : Fin n → ℝ) :
+      finiteModeHeatEvolution κ₁ t₁ eigenvalue₁
+        (finiteModeHeatEvolution κ₂ t₂ eigenvalue₂ u) =
+      (fun i => Real.exp (-(combined i)) * u i) := by
+    simpa [combined] using
+      (finiteModeHeatEvolution_compose_distinct_spectra
+        κ₁ t₁ κ₂ t₂ eigenvalue₁ eigenvalue₂ u)
+  constructor
+  · intro h
+    have hdiag : ∀ f : Fin n → ℝ,
+        (∑ i : Fin n, weight i *
+          (finiteModeHeatEvolution κ₁ t₁ eigenvalue₁
+            (finiteModeHeatEvolution κ₂ t₂ eigenvalue₂ f) i) ^ 2) =
+        ∑ i : Fin n, weight i * f i ^ 2 := by
+      intro f
+      have hff := h f f
+      simpa [pow_two] using hff
+    exact
+      (finiteModeHeatEvolution_two_distinct_spectra_weighted_quadratic_energy_preserved_for_all_profiles_iff_zero_combined_exposure_on_weight_support
+        κ₁ κ₂ t₁ t₂ eigenvalue₁ eigenvalue₂ weight).mp hdiag
+  · intro hexposure f g
+    rw [hprofile f, hprofile g]
+    apply Finset.sum_congr rfl
+    intro i hi
+    rcases hexposure i with hw | hc
+    · simp [hw]
+    · simp [hc]
+
 end CRPCRD.Omnidirectional
