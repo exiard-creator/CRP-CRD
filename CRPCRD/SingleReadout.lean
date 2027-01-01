@@ -725,4 +725,35 @@ theorem realScalarLinearMap_kernelProjection_after_finite_visible_fold
         v ds - (B v / B d.1) • d.1
   rw [hreadout_fold]
 
+
+/--
+The complementary visible-direction projection is itself a real-linear
+operator. Together with the linear invisible-kernel projection, this
+makes both components of the finite-readout direct-sum splitting
+compatible with arbitrary real superposition.
+
+**Assumptions:** a real-linear scalar readout and a chosen direction
+with nonzero readout. No finite-dimensionality or inner product is
+required.
+-/
+theorem realScalarLinearMap_visibleProjection_linear
+    {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (B : V →ₗ[ℝ] ℝ) (x : V) (hx : B x ≠ 0) :
+    (∀ u v : V,
+      realScalarLinearMap_visibleProjection B x hx (u + v) =
+        realScalarLinearMap_visibleProjection B x hx u +
+          realScalarLinearMap_visibleProjection B x hx v) ∧
+    (∀ c : ℝ, ∀ v : V,
+      realScalarLinearMap_visibleProjection B x hx (c • v) =
+        c • realScalarLinearMap_visibleProjection B x hx v) := by
+  constructor
+  · intro u v
+    simp only [realScalarLinearMap_visibleProjection, map_add,
+      add_div, add_smul]
+  · intro c v
+    simp only [realScalarLinearMap_visibleProjection, map_smul,
+      smul_smul, smul_eq_mul]
+    congr 1
+    ring
+
 end CRPCRD.Omnidirectional
