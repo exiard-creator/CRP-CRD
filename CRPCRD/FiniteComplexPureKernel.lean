@@ -235,6 +235,47 @@ theorem finiteComplexPureKernelOperator_comp_self {N : ℕ}
   simp only [Pi.smul_apply, smul_eq_mul, Complex.real_smul]
   ring
 
+
+/-- Composition of two finite rank-one pure-kernel operators is
+again rank one: the intermediate feature is contracted against the
+outer feature, and the remaining input dependence is the inner
+feature pairing.
+
+**Assumptions:** arbitrary finite complex feature vectors and an
+arbitrary finite complex input vector. No normalization or
+nonvanishing assumptions are imposed. -/
+theorem finiteComplexPureKernelOperator_compose_cross_factorization
+    {N : ℕ} (ψ φ f : Fin N → ℂ) :
+    finiteComplexPureKernelOperator ψ
+        (finiteComplexPureKernelOperator φ f) =
+      ((∑ j, ψ j * star (φ j)) *
+        (∑ k, φ k * f k)) •
+          (fun i => star (ψ i)) := by
+  rw [finiteComplexPureKernelOperator_factorization ψ
+    (finiteComplexPureKernelOperator φ f)]
+  rw [finiteComplexPureKernelOperator_factorization φ f]
+  ext i
+  simp only [Pi.smul_apply, smul_eq_mul]
+  have hpair :
+      (∑ j, ψ j *
+          ((∑ k, φ k * f k) * star (φ j))) =
+        (∑ j, ψ j * star (φ j)) *
+          (∑ k, φ k * f k) := by
+    calc
+      (∑ j, ψ j *
+          ((∑ k, φ k * f k) * star (φ j))) =
+        ∑ j, (ψ j * star (φ j)) *
+          (∑ k, φ k * f k) := by
+            apply Finset.sum_congr rfl
+            intro j hj
+            ring
+      _ = (∑ j, ψ j * star (φ j)) *
+          (∑ k, φ k * f k) := by
+            rw [Finset.sum_mul]
+  rw [hpair]
+  ring
+
+
 /-- A normalized finite complex pure state gives an idempotent
 rank-one operator. -/
 theorem finiteComplexPureKernelOperator_idempotent_of_normalized
