@@ -8308,4 +8308,78 @@ theorem finiteModeHeatEvolution_weighted_quadratic_energy_preserved_for_all_prof
         nlinarith
       simp [finiteModeHeatEvolution, hexposure]
 
+ 
+/--
+Two successive finite diagonal heat exposures with distinct spectral
+profiles preserve an arbitrary signed weighted quadratic energy for
+every initial profile exactly when the combined exposure vanishes on
+the support of the weights. The two spectral contributions may
+cancel coordinatewise; zero-weight coordinates impose no condition.
+
+**Assumptions:** a finite coordinate type, arbitrary real damping
+coefficients and times, arbitrary real spectral profiles, and
+arbitrary real coordinate weights. No sign or normalization
+assumptions are imposed.
+-/
+theorem finiteModeHeatEvolution_two_distinct_spectra_weighted_quadratic_energy_preserved_for_all_profiles_iff_zero_combined_exposure_on_weight_support
+    {n : ℕ} (κ₁ κ₂ t₁ t₂ : ℝ)
+    (eigenvalue₁ eigenvalue₂ weight : Fin n → ℝ) :
+    (∀ f : Fin n → ℝ,
+      (∑ i : Fin n, weight i *
+        (finiteModeHeatEvolution κ₁ t₁ eigenvalue₁
+          (finiteModeHeatEvolution κ₂ t₂ eigenvalue₂ f) i) ^ 2) =
+      ∑ i : Fin n, weight i * f i ^ 2) ↔
+    ∀ i, weight i = 0 ∨
+      κ₁ * t₁ * eigenvalue₁ i +
+        κ₂ * t₂ * eigenvalue₂ i = 0 := by
+  let combined : Fin n → ℝ := fun i =>
+    κ₁ * t₁ * eigenvalue₁ i + κ₂ * t₂ * eigenvalue₂ i
+  have hprofile (f : Fin n → ℝ) :
+      finiteModeHeatEvolution κ₁ t₁ eigenvalue₁
+        (finiteModeHeatEvolution κ₂ t₂ eigenvalue₂ f) =
+      finiteModeHeatEvolution 1 1 combined f := by
+    funext i
+    simp only [finiteModeHeatEvolution, combined, one_mul, mul_one]
+    calc
+      Real.exp (-κ₁ * t₁ * eigenvalue₁ i) *
+          (Real.exp (-κ₂ * t₂ * eigenvalue₂ i) * f i) =
+        (Real.exp (-κ₁ * t₁ * eigenvalue₁ i) *
+          Real.exp (-κ₂ * t₂ * eigenvalue₂ i)) * f i := by ring
+      _ = Real.exp (-(κ₁ * t₁ * eigenvalue₁ i +
+            κ₂ * t₂ * eigenvalue₂ i)) * f i := by
+          rw [← Real.exp_add]
+          congr 2 <;> ring
+      _ = Real.exp (-1 * (κ₁ * t₁ * eigenvalue₁ i +
+            κ₂ * t₂ * eigenvalue₂ i)) * f i := by
+          congr 2
+          ring
+  constructor
+  · intro h
+    have hall : ∀ f : Fin n → ℝ,
+        (∑ i : Fin n, weight i *
+          (finiteModeHeatEvolution 1 1 combined f i) ^ 2) =
+        ∑ i : Fin n, weight i * f i ^ 2 := by
+      intro f
+      have hf := h f
+      rw [hprofile f] at hf
+      exact hf
+    intro i
+    have hi :=
+      (finiteModeHeatEvolution_weighted_quadratic_energy_preserved_for_all_profiles_iff_zero_exposure_on_weight_support
+        1 1 combined weight).mp hall i
+    simpa [combined] using hi
+  · intro hexposure
+    have hcondition : ∀ i,
+        weight i = 0 ∨ (1 : ℝ) * 1 * combined i = 0 := by
+      intro i
+      rcases hexposure i with hw | hc
+      · exact Or.inl hw
+      · exact Or.inr (by simpa using hc)
+    have hall :=
+      (finiteModeHeatEvolution_weighted_quadratic_energy_preserved_for_all_profiles_iff_zero_exposure_on_weight_support
+        1 1 combined weight).mpr hcondition
+    intro f
+    rw [hprofile f]
+    exact hall f
+
 end CRPCRD.Omnidirectional
