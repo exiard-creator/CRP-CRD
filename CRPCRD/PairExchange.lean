@@ -1493,6 +1493,36 @@ its pairwise distances or its energy about the origin.
 vertex weights and pair states, and an arbitrary finite schedule of
 real rate-time pairs. No positivity, normalization, or nonzero
 assumptions are imposed. -/
+/-- A finite heterogeneous rate-time schedule transports the
+normalized weighted center of a finite ensemble to the normalized
+weighted center of the evolved ensemble. The total signed weight is
+unchanged, and the statement therefore identifies the center itself
+as an equivariant observable, not only its centered variance.
+
+**Assumptions:** an arbitrary finite vertex family, arbitrary real
+vertex weights and pair states, and an arbitrary finite schedule of
+real rate-time pairs. The total weight must be nonzero so that the
+normalized center is defined; individual weights may have either sign. -/
+theorem pairExchangeFlow_finite_rate_time_schedule_normalized_weighted_center_equivariant
+    {V : Type*} (schedule : List (ℝ × ℝ))
+    (vertices : Finset V) (weight : V → ℝ)
+    (state : V → RealPair)
+    (hmass : (∑ v ∈ vertices, weight v) ≠ 0) :
+    schedule.foldr
+        (fun p x => pairExchangeFlow p.1 p.2 x)
+        ((∑ v ∈ vertices, weight v)⁻¹ •
+          (vertices.toList.map (fun v => weight v • state v)).sum) =
+      (∑ v ∈ vertices, weight v)⁻¹ •
+        (vertices.toList.map (fun v =>
+          weight v • schedule.foldr
+            (fun p x => pairExchangeFlow p.1 p.2 x) (state v))).sum := by
+  rw [pairExchangeFlow_finite_rate_time_schedule_smul]
+  exact congrArg
+    (fun z : RealPair => (∑ v ∈ vertices, weight v)⁻¹ • z)
+    (pairExchangeFlow_finite_rate_time_schedule_weighted_sum
+      schedule (vertices.toList.map (fun v => (weight v, state v)))
+
+
 theorem pairExchangeFlow_finite_rate_time_schedule_weighted_centered_variance_invariant
     {V : Type*} (schedule : List (ℝ × ℝ))
     (vertices : Finset V) (weight : V → ℝ)
