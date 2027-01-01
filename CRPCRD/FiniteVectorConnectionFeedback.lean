@@ -3605,7 +3605,7 @@ theorem finiteCoupledConnectionForcedTrajectory_weighted_ensemble_centered_cross
           (∑ q : Fin ι, w q *
             finiteCoupledConnectionForcedTrajectory A lam
               (b q) (fun t => g q t) (n + k) i) /
-            (∑ q : Fin ι, w q))) =
+            (∑ q : Fin ι, w q)))) =
       (∑ p : Fin ι, w p *
         (∑ i : Fin m,
           finiteCoupledConnectionForcedTrajectory A lam
@@ -3632,21 +3632,6 @@ theorem finiteCoupledConnectionForcedTrajectory_weighted_ensemble_centered_cross
       (fun p t i => f p (n + t) i)
       (fun p t i => g p (n + t) i)
       k hW
-  have haggregateX :=
-    finiteCoupledConnectionForcedTrajectory_weighted_finite_sum
-      A lam w
-      (fun p i =>
-        finiteCoupledConnectionForcedTrajectory A lam
-          (a p) (fun t => f p t) n i)
-      (fun p t i => f p (n + t) i) k
-  have haggregateY :=
-    finiteCoupledConnectionForcedTrajectory_weighted_finite_sum
-      A lam w
-      (fun p i =>
-        finiteCoupledConnectionForcedTrajectory A lam
-          (b p) (fun t => g p t) n i)
-      (fun p t i => g p (n + t) i) k
-  rw [haggregateX, haggregateY]
   simpa only [finiteCoupledConnectionForcedTrajectory_restart_shifted_forcing]
     using hcenter
 
