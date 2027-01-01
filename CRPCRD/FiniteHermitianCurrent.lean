@@ -1132,6 +1132,33 @@ theorem finiteQuantumDensityDerivative_region_complex_weak_zero_iff_pointwise_ze
     simp [h i hi]
 
 
+
+
+/-- In a finite Hermitian quantum system, vanishing of the regional
+weak density-rate pairing against every complex test function is
+equivalent to vanishing of the outward cut flux on every subregion.
+This combines complex weak separation with the local control-volume
+criterion, giving a boundary characterization of weak stationarity.
+
+**Assumptions:** a finite vertex type, a Hermitian complex coupling
+matrix, an arbitrary complex amplitude, and a finite vertex region. -/
+theorem finiteQuantumDensityDerivative_region_complex_weak_zero_iff_all_subregion_flux_zero
+    {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ)
+    (hH : ∀ i j, H j i = star (H i j))
+    (S : Finset (Fin n)) :
+    (∀ φ : Fin n → ℂ,
+      (∑ i ∈ S, φ i *
+        (finiteQuantumDensityDerivative H ψ i : ℂ)) = 0) ↔
+      ∀ T : Finset (Fin n), T ⊆ S →
+        finiteCutFlux (finiteHermitianEdgeCurrent H ψ) T = 0 := by
+  have hweak :=
+    finiteQuantumDensityDerivative_region_complex_weak_zero_iff_pointwise_zero
+      H ψ S
+  have hflux :=
+    finiteQuantumDensityDerivative_region_pointwise_zero_iff_all_subregion_flux_zero
+      H ψ hH S
+  exact hweak.trans hflux.symm
+
 /-- A regional density-rate pairing is invariant under adding an
 arbitrary constant to every test-function value if and only if the
 total density rate inside that region vanishes. This is the exact
