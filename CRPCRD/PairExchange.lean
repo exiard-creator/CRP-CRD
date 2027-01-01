@@ -1516,9 +1516,10 @@ theorem pairExchangeFlow_finite_rate_time_schedules_equal_total_phase_weighted_b
   intro w hw
   rw [pairExchangeFlow_finite_rate_time_schedule,
     pairExchangeFlow_finite_rate_time_schedule, hphase]
-  exact pairExchangeFlow_innerProduct_invariant
-    1 (rightSchedule.map (fun p : ℝ × ℝ => p.1 * p.2)).sum
-    (leftState v) (rightState w)
+  exact congrArg (fun z : ℝ => leftWeight v * rightWeight w * z)
+    (pairExchangeFlow_innerProduct_invariant
+      1 (rightSchedule.map (fun p : ℝ × ℝ => p.1 * p.2)).sum
+      (leftState v) (rightState w))
 
 
 /-- Every finite heterogeneous rate-time schedule is homogeneous under
