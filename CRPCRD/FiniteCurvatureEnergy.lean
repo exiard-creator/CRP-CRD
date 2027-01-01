@@ -3406,11 +3406,7 @@ theorem finiteCurvatureEnergy_finite_interval_quadratic_variation_bound_of_unifo
             have habs : 0 ≤
                 |curvature (s + j + 1) ^ 2 -
                   curvature (s + j) ^ 2| := abs_nonneg _
-            nlinarith [mul_nonneg
-              (B - |curvature (s + j + 1) ^ 2 -
-                curvature (s + j) ^ 2|)
-              |curvature (s + j + 1) ^ 2 -
-                curvature (s + j) ^ 2|]
+            nlinarith [mul_nonneg (sub_nonneg.mpr h) habs]
     _ = B * (∑ j in Finset.range (t - s),
           |curvature (s + j + 1) ^ 2 -
             curvature (s + j) ^ 2|) := by
