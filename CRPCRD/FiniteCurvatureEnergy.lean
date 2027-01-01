@@ -3853,8 +3853,7 @@ theorem finiteCurvatureEnergy_finite_interval_monotone_total_variation_eq_endpoi
         intro j hj
         have hstep := hmono j hj
         simp only [f]
-        rw [abs_of_nonneg]
-        linarith
+        rw [abs_of_nonneg (sub_nonneg.mpr hstep)]
     _ = f (t - s) - f 0 := htel (t - s)
     _ = curvature t ^ 2 - curvature s ^ 2 := by
         simp [f, Nat.add_sub_of_le hst]
