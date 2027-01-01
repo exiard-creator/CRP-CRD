@@ -6988,13 +6988,14 @@ theorem finiteDiagonalSchrodingerEvolution_real_time_finite_schedule_compose
     {n : ℕ} (times : List ℝ) (eigenvalue : Fin n → ℝ)
     (f : Fin n → ℂ) :
     times.foldr
-        (fun t state =>
+        (fun (t : ℝ) state =>
           finiteDiagonalSchrodingerEvolution (t : ℂ) eigenvalue state)
         f =
       finiteDiagonalSchrodingerEvolution (times.sum : ℂ) eigenvalue f := by
   induction times with
   | nil =>
-      simp
+      funext i
+      simp [finiteDiagonalSchrodingerEvolution]
   | cons t rest ih =>
       simp only [List.foldr_cons, List.sum_cons]
       rw [ih]
