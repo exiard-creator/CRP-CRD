@@ -3592,23 +3592,10 @@ theorem finiteCurvatureEnergy_finite_interval_total_variation_sq_le_length_mul_q
       (∑ j in Finset.range q, f j) ^ 2 ≤
         (q : ℝ) * (∑ j in Finset.range q, (f j) ^ 2) := by
     intro q
-    induction q with
-    | zero =>
-        simp
-    | succ q ih =>
-        rw [Finset.sum_range_succ, Finset.sum_range_succ]
-        have hsum : 0 ≤ ∑ j in Finset.range q, f j := by
-          apply Finset.sum_nonneg
-          intro j hj
-          exact abs_nonneg _
-        have hterm : 0 ≤ f q := abs_nonneg _
-        have hcross :
-            2 * (q : ℝ) * (∑ j in Finset.range q, f j) * f q ≤
-              (∑ j in Finset.range q, f j) ^ 2 +
-                (q : ℝ) ^ 2 * (f q) ^ 2 := by
-          nlinarith [
-            sq_nonneg ((∑ j in Finset.range q, f j) - (q : ℝ) * f q)]
-        nlinarith [ih, hcross]
-  simpa [f] using hgeneral (t - s)
+    have hcs :=
+      Finset.sum_mul_sq_le_sq_mul_sq (Finset.range q) f (fun _ => (1 : ℝ))
+    simpa [Finset.sum_const, Finset.card_range, nsmul_eq_mul, mul_comm]
+      using hcs
+  simpa [f, Nat.cast_sub hst] using hgeneral (t - s)
 
 end CRPCRD
