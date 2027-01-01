@@ -1503,7 +1503,7 @@ theorem pairExchangeFlow_finite_rate_time_schedule_weighted_centered_variance_in
   rw [← hcenter]
   apply congrArg List.sum
   apply List.map_congr_left
-  intro v
+  intro v _hv
   exact congrArg (fun z : ℝ => weight v * z)
     (pairExchangeFlow_finite_rate_time_schedule_pairwise_distance_invariant
       schedule (state v) center)
