@@ -1762,8 +1762,7 @@ theorem finiteDirectionalTemporalKernelResponse_rectangular_difference_strip_fac
           (leftDirections \ rightDirections)) := by
   ext p
   rcases p with ⟨k, d⟩
-  simp only [Finset.mem_sdiff, Finset.mem_product, Finset.mem_union,
-    Finset.mem_inter]
+  simp
   tauto
 
 end CRPCRD.Omnidirectional
