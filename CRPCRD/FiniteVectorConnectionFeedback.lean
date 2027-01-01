@@ -138,6 +138,91 @@ theorem finiteVectorConnectionTrajectory_forcing_difference_convolution
           intro k hk
           ring
 
+
+/--
+Interval input-response identity for two diagonal vector-connection
+trajectories. At an arbitrary intermediate horizon, the later
+trajectory difference splits exactly into the damped difference of
+the intermediate states and the finite convolution of subsequent
+forcing differences. This combines initial-state and forcing
+perturbations without requiring a common initial state.
+
+**Assumptions:** a finite real coordinate type, arbitrary real
+modewise damping factors and feedback gain, two arbitrary initial
+vectors, two arbitrary time-dependent forcing histories, and ordered
+finite horizons. No boundedness, positivity, or stability assumption
+is required.
+-/
+theorem finiteVectorConnectionTrajectory_interval_difference_convolution
+    {m : ℕ} (r : Fin m → ℝ) (lam : ℝ)
+    (a₁ a₂ : Fin m → ℝ)
+    (j₁ j₂ : ℕ → Fin m → ℝ)
+    (M n : ℕ) (i : Fin m) :
+    finiteVectorConnectionTrajectory r lam a₁ j₁ (M + n) i -
+        finiteVectorConnectionTrajectory r lam a₂ j₂ (M + n) i =
+      r i ^ n *
+          (finiteVectorConnectionTrajectory r lam a₁ j₁ M i -
+            finiteVectorConnectionTrajectory r lam a₂ j₂ M i) +
+        lam * (∑ k ∈ Finset.range n,
+          r i ^ (n - 1 - k) * (j₁ (M + k) i - j₂ (M + k) i)) := by
+  have hshift₁ : ∀ k i,
+      finiteVectorConnectionTrajectory r lam a₁ j₁ (M + k) i =
+        finiteVectorConnectionTrajectory r lam
+          (finiteVectorConnectionTrajectory r lam a₁ j₁ M)
+          (fun t => j₁ (M + t)) k i := by
+    intro k
+    induction k with
+    | zero =>
+        intro i
+        simp [finiteVectorConnectionTrajectory_zero]
+    | succ k ih =>
+        intro i
+        rw [Nat.add_succ, finiteVectorConnectionTrajectory_step,
+          finiteVectorConnectionTrajectory_step, ih]
+  have hshift₂ : ∀ k i,
+      finiteVectorConnectionTrajectory r lam a₂ j₂ (M + k) i =
+        finiteVectorConnectionTrajectory r lam
+          (finiteVectorConnectionTrajectory r lam a₂ j₂ M)
+          (fun t => j₂ (M + t)) k i := by
+    intro k
+    induction k with
+    | zero =>
+        intro i
+        simp [finiteVectorConnectionTrajectory_zero]
+    | succ k ih =>
+        intro i
+        rw [Nat.add_succ, finiteVectorConnectionTrajectory_step,
+          finiteVectorConnectionTrajectory_step, ih]
+  rw [hshift₁ n i, hshift₂ n i,
+    finiteVectorConnectionTrajectory_finite_forcing_convolution,
+    finiteVectorConnectionTrajectory_finite_forcing_convolution]
+  calc
+    (r i ^ n *
+        finiteVectorConnectionTrajectory r lam a₁ j₁ M i +
+      lam * (∑ k ∈ Finset.range n,
+        r i ^ (n - 1 - k) * j₁ (M + k) i)) -
+      (r i ^ n *
+        finiteVectorConnectionTrajectory r lam a₂ j₂ M i +
+      lam * (∑ k ∈ Finset.range n,
+        r i ^ (n - 1 - k) * j₂ (M + k) i)) =
+      r i ^ n *
+          (finiteVectorConnectionTrajectory r lam a₁ j₁ M i -
+            finiteVectorConnectionTrajectory r lam a₂ j₂ M i) +
+        lam * ((∑ k ∈ Finset.range n,
+          r i ^ (n - 1 - k) * j₁ (M + k) i) -
+          (∑ k ∈ Finset.range n,
+          r i ^ (n - 1 - k) * j₂ (M + k) i)) := by ring
+    _ = r i ^ n *
+          (finiteVectorConnectionTrajectory r lam a₁ j₁ M i -
+            finiteVectorConnectionTrajectory r lam a₂ j₂ M i) +
+        lam * (∑ k ∈ Finset.range n,
+          r i ^ (n - 1 - k) * (j₁ (M + k) i - j₂ (M + k) i)) := by
+      congr 2
+      rw [← Finset.sum_sub_distrib]
+      apply Finset.sum_congr rfl
+      intro k hk
+      ring
+
 /--
 Finite-horizon input robustness for a diagonally damped vector connection.
 If every mode has damping magnitude at most one and the two forcing
