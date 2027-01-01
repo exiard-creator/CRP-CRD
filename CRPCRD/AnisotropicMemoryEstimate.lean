@@ -239,4 +239,24 @@ theorem anisotropicMemoryResponse_split_at_horizon
   have hindex : m + n - 1 - (m + j) = n - 1 - j := by omega
   rw [hindex]
 
+/--
+The exact finite-horizon split yields a subadditive norm estimate:
+the full response is bounded by the sum of the norm of the prefix
+contribution (retaining the full-horizon lag) and the norm of the
+suffix contribution (using its local lag).
+
+**Assumptions:** an arbitrary normed ring, kernel and input sequences,
+and finite prefix/suffix lengths. No decay or sign assumptions are needed.
+-/
+theorem anisotropicMemoryResponse_split_norm_bound
+    (K f : ℕ → A) (m n : ℕ) :
+    ‖∑ k ∈ Finset.range (m + n),
+        K k * f (m + n - 1 - k)‖ ≤
+      ‖∑ k ∈ Finset.range m,
+          K k * f (m + n - 1 - k)‖ +
+      ‖∑ j ∈ Finset.range n,
+          K (m + j) * f (n - 1 - j)‖ := by
+  rw [anisotropicMemoryResponse_split_at_horizon]
+  exact norm_add_le _ _
+
 end CRPCRD.Omnidirectional
