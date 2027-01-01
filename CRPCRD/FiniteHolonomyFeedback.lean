@@ -1808,7 +1808,6 @@ theorem finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normal
         P (left ∩ middle ∩ fourth) *
         P (left ∩ right ∩ fourth) *
         P (middle ∩ right ∩ fourth) := by
-          rw [hquad]
           ring
 
 end CRPCRD.Omnidirectional
