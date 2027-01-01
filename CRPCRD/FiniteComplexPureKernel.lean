@@ -1572,4 +1572,91 @@ theorem finiteComplexPureKernelOperator_triple_compose_trace_cyclic_factorizatio
         (∑ j, ψ j * star (φ j)) *
           (∑ k, φ k * star (χ k)) := by ring
 
+
+/-- The cyclic triple trace of three finite pure-kernel operators
+scales by the product of the squared magnitudes when their feature
+vectors are independently rescaled. In particular, independent
+unit-modulus phases leave the cyclic trace invariant.
+
+**Assumptions:** arbitrary finite complex feature vectors and three
+arbitrary complex scaling factors. No normalization or nonvanishing
+assumptions are imposed. -/
+theorem finiteComplexPureKernelOperator_triple_compose_trace_independent_scalar_covariant
+    {N : ℕ} (ψ φ χ : Fin N → ℂ) (a b c : ℂ) :
+    (∑ i, ∑ j, ∑ k,
+      finiteComplexPureKernel (fun t => a * ψ t) i j *
+        finiteComplexPureKernel (fun t => b * φ t) j k *
+        finiteComplexPureKernel (fun t => c * χ t) k i) =
+      (Complex.normSq a : ℂ) *
+        (Complex.normSq b : ℂ) *
+          (Complex.normSq c : ℂ) *
+            (∑ i, ∑ j, ∑ k,
+              finiteComplexPureKernel ψ i j *
+                finiteComplexPureKernel φ j k *
+                finiteComplexPureKernel χ k i) := by
+  have hfirst :
+      (∑ i, star (a * ψ i) * (c * χ i)) =
+        (star a * c) * (∑ i, star (ψ i) * χ i) := by
+    calc
+      (∑ i, star (a * ψ i) * (c * χ i)) =
+          ∑ i, (star a * c) * (star (ψ i) * χ i) := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            simp only [star_mul]
+            ring
+      _ = (star a * c) * (∑ i, star (ψ i) * χ i) := by
+            rw [Finset.mul_sum]
+  have hsecond :
+      (∑ i, (a * ψ i) * star (b * φ i)) =
+        (a * star b) * (∑ i, ψ i * star (φ i)) := by
+    calc
+      (∑ i, (a * ψ i) * star (b * φ i)) =
+          ∑ i, (a * star b) * (ψ i * star (φ i)) := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            simp only [star_mul]
+            ring
+      _ = (a * star b) * (∑ i, ψ i * star (φ i)) := by
+            rw [Finset.mul_sum]
+  have hthird :
+      (∑ i, (b * φ i) * star (c * χ i)) =
+        (b * star c) * (∑ i, φ i * star (χ i)) := by
+    calc
+      (∑ i, (b * φ i) * star (c * χ i)) =
+          ∑ i, (b * star c) * (φ i * star (χ i)) := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            simp only [star_mul]
+            ring
+      _ = (b * star c) * (∑ i, φ i * star (χ i)) := by
+            rw [Finset.mul_sum]
+  rw [finiteComplexPureKernelOperator_triple_compose_trace_cyclic_factorization,
+    finiteComplexPureKernelOperator_triple_compose_trace_cyclic_factorization]
+  rw [hfirst, hsecond, hthird]
+  calc
+    (star a * c * (∑ i, star (ψ i) * χ i)) *
+        (a * star b * (∑ j, ψ j * star (φ j))) *
+        (b * star c * (∑ k, φ k * star (χ k))) =
+      ((star a * a) * (star b * b) * (star c * c)) *
+        ((∑ i, star (ψ i) * χ i) *
+          (∑ j, ψ j * star (φ j)) *
+          (∑ k, φ k * star (χ k))) := by ring
+    _ = (Complex.normSq a : ℂ) *
+          (Complex.normSq b : ℂ) *
+          (Complex.normSq c : ℂ) *
+          ((∑ i, star (ψ i) * χ i) *
+            (∑ j, ψ j * star (φ j)) *
+            (∑ k, φ k * star (χ k)) ) := by
+          rw [complexStarMul_eq_normSq a,
+            complexStarMul_eq_normSq b,
+            complexStarMul_eq_normSq c]
+    _ = (Complex.normSq a : ℂ) *
+          (Complex.normSq b : ℂ) *
+          (Complex.normSq c : ℂ) *
+          (∑ i, ∑ j, ∑ k,
+            finiteComplexPureKernel ψ i j *
+              finiteComplexPureKernel φ j k *
+              finiteComplexPureKernel χ k i) := by
+          rw [← finiteComplexPureKernelOperator_triple_compose_trace_cyclic_factorization]
+
 end CRPCRD.Omnidirectional
