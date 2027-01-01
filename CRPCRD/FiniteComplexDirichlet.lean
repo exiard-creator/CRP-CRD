@@ -1259,12 +1259,19 @@ theorem finiteComplexRelationalDirichlet_weighted_ensemble_variance_decompositio
     calc
       (∑ a, β a * (ψ a i - mean i)) =
           (∑ a, β a * ψ a i) - mass * mean i := by
-            rw [Finset.sum_sub_distrib]
+            simp only [mul_sub, Finset.sum_sub_distrib]
             congr 1
             rw [← Finset.sum_mul]
+            rw [show (∑ a, (β a : ℂ)) = (mass : ℂ) by
+              dsimp [mass]
+              push_cast
+              rfl]
       _ = 0 := by
+        have hmassC : (∑ a, (β a : ℂ)) ≠ 0 := by
+          push_cast
+          exact_mod_cast hmass
         dsimp [mean, mass]
-        field_simp [hmass]
+        field_simp [hmassC]
   have hcenterDiff (i j : Fin n) :
       (∑ a, β a *
         ((ψ a i - ψ a j) - (mean i - mean j))) = 0 := by
@@ -1273,6 +1280,7 @@ theorem finiteComplexRelationalDirichlet_weighted_ensemble_variance_decompositio
           ((ψ a i - ψ a j) - (mean i - mean j))) =
         (∑ a, β a * (ψ a i - mean i)) -
           ∑ a, β a * (ψ a j - mean j) := by
+            rw [← Finset.sum_sub_distrib]
             apply Finset.sum_congr rfl
             intro a ha
             ring
@@ -1283,22 +1291,47 @@ theorem finiteComplexRelationalDirichlet_weighted_ensemble_variance_decompositio
           ∑ a, β a *
             Complex.normSq
               ((ψ a i - ψ a j) - (mean i - mean j)) := by
+    have hfactor :
+        ((∑ a, (β a : ℂ) *
+          ((ψ a i - ψ a j) - (mean i - mean j))) *
+            star (mean i - mean j)) =
+          ∑ a, (β a : ℂ) *
+            (((ψ a i - ψ a j) - (mean i - mean j)) *
+              star (mean i - mean j)) := by
+      rw [Finset.sum_mul]
+      apply Finset.sum_congr rfl
+      intro a ha
+      push_cast
+      ring
     have hcross :
         (∑ a, β a *
           (((ψ a i - ψ a j) - (mean i - mean j)) *
             star (mean i - mean j)).re) = 0 := by
+      rw [← hfactor]
+      simp [map_sum]
+      rw [hcenterDiff i j]
+      simp
+    have hcross2 :
+        (∑ a, β a *
+          (2 * (((ψ a i - ψ a j) - (mean i - mean j)) *
+            star (mean i - mean j)).re)) = 0 := by
       calc
         (∑ a, β a *
+            (2 * (((ψ a i - ψ a j) - (mean i - mean j)) *
+              star (mean i - mean j)).re)) =
+          2 * (∑ a, β a *
             (((ψ a i - ψ a j) - (mean i - mean j)) *
-              star (mean i - mean j)).re) =
-          ((∑ a, β a *
-            ((ψ a i - ψ a j) - (mean i - mean j))) *
-              star (mean i - mean j)).re := by
-                rw [← Finset.sum_mul]
-                congr 1
-                funext a
+              star (mean i - mean j)).re) := by
+                rw [Finset.mul_sum]
+                apply Finset.sum_congr rfl
+                intro a ha
                 ring
-        _ = 0 := by rw [hcenterDiff i j]; simp
+        _ = 0 := by rw [hcross]; ring
+    have hmassTerm :
+        (∑ a, β a * Complex.normSq (mean i - mean j)) =
+          mass * Complex.normSq (mean i - mean j) := by
+      rw [← Finset.sum_mul]
+      dsimp [mass]
     calc
       (∑ a, β a * Complex.normSq (ψ a i - ψ a j)) =
           ∑ a, β a *
@@ -1313,25 +1346,58 @@ theorem finiteComplexRelationalDirichlet_weighted_ensemble_variance_decompositio
                     ((ψ a i - ψ a j) - (mean i - mean j)) +
                       (mean i - mean j) by ring]
                   rw [Complex.normSq_add]
+                  congr 1
+                  simp [Complex.star_def]
+      _ = (∑ a, β a *
+            Complex.normSq
+              ((ψ a i - ψ a j) - (mean i - mean j))) +
+          (∑ a, β a * Complex.normSq (mean i - mean j)) +
+          (∑ a, β a *
+            (2 * (((ψ a i - ψ a j) - (mean i - mean j)) *
+              star (mean i - mean j)).re) := by
+            simp only [mul_add, Finset.sum_add_distrib]
       _ = (∑ a, β a *
             Complex.normSq
               ((ψ a i - ψ a j) - (mean i - mean j))) +
           mass * Complex.normSq (mean i - mean j) := by
-            rw [Finset.sum_add_distrib, Finset.sum_add_distrib]
-            rw [hcross]
-            simp only [mul_zero, add_zero]
-            rw [← Finset.sum_mul]
-            dsimp [mass]
-            ring
-  dsimp [mass, mean]
+            rw [hcross2]
+            simp only [add_zero]
+            rw [hmassTerm]
+      _ = mass * Complex.normSq (mean i - mean j) +
+          ∑ a, β a *
+            Complex.normSq
+              ((ψ a i - ψ a j) - (mean i - mean j)) := by
+            rw [add_comm]
+  have hcent (a : Fin k) (i j : Fin n) :
+      (ψ a i - ψ a j) - (mean i - mean j) =
+        ψ a i - ψ a j -
+          ((∑ b, β b * ψ b i) / (∑ b, β b) -
+            (∑ b, β b * ψ b j) / (∑ b, β b)) := by
+    dsimp [mean, mass]
+    ring
+  have hpoint := fun i j => hedge i j
   unfold finiteComplexRelationalDirichlet
-  simp_rw [hedge]
-  simp only [Finset.sum_add_distrib, Finset.mul_sum]
-  rw [Finset.sum_comm (s := (Finset.univ : Finset (Fin n)))
-      (t := (Finset.univ : Finset (Fin k)))]
-  rw [Finset.sum_comm (s := (Finset.univ : Finset (Fin n)))
+  simp only [Finset.mul_sum, Finset.sum_add_distrib]
+  rw [Finset.sum_comm (s := (Finset.univ : Finset (Fin k)))
       (t := (Finset.univ : Finset (Fin n)))]
+  conv_rhs =>
+    rw [Finset.sum_comm (s := (Finset.univ : Finset (Fin k)))
+        (t := (Finset.univ : Finset (Fin n))),
+      ← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro i hi
+  rw [Finset.sum_comm (s := (Finset.univ : Finset (Fin k)))
+      (t := (Finset.univ : Finset (Fin n)))]
+  conv_rhs =>
+    rw [Finset.sum_comm (s := (Finset.univ : Finset (Fin k)))
+        (t := (Finset.univ : Finset (Fin n)))]
+  apply Finset.sum_congr rfl
+  intro j hj
+  have hpoint' := hpoint i j
+  simp_rw [hcent] at hpoint'
+  -- The remaining scalar factor is distributed over the finite ensemble sum.
   simp only [Finset.mul_sum]
+  rw [hpoint']
   ring
 
 end CRPCRD.Omnidirectional
