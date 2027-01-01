@@ -3247,4 +3247,54 @@ theorem finiteCurvatureEnergy_finite_window_cumulative_squared_excursion_budget
         intro j hj
         rfl
 
+
+
+/-- The energy-profile oscillation between any two observation times
+in a finite window is bounded by twice the window's total-variation
+budget. This gives a uniform pairwise stability estimate, independent
+of which time is chosen as a reference point, even when the trajectory
+is nonmonotone.
+
+**Assumptions:** an arbitrary real-valued trajectory and finite
+endpoints m ≤ s,t ≤ n. No update law, monotonicity, or sign condition
+is required. -/
+theorem finiteCurvatureEnergy_finite_window_pairwise_oscillation_bound
+    (curvature : ℕ → ℝ) (m s t n : ℕ)
+    (hms : m ≤ s) (hsn : s ≤ n)
+    (hmt : m ≤ t) (htn : t ≤ n) :
+    |curvature s ^ 2 - curvature t ^ 2| ≤
+      2 * (∑ j in Finset.range (n - m),
+        |curvature (m + j + 1) ^ 2 -
+          curvature (m + j) ^ 2|) := by
+  let V : ℝ :=
+    ∑ j in Finset.range (n - m),
+      |curvature (m + j + 1) ^ 2 -
+        curvature (m + j) ^ 2|
+  have hV : 0 ≤ V := by
+    dsimp [V]
+    exact Finset.sum_nonneg fun j hj => abs_nonneg _
+  have hs := finiteCurvatureEnergy_finite_window_excursion_bounded_by_total_variation
+    curvature m s n hms hsn
+  have ht := finiteCurvatureEnergy_finite_window_excursion_bounded_by_total_variation
+    curvature m t n hmt htn
+  have ht' : |curvature m ^ 2 - curvature t ^ 2| ≤ V := by
+    have h := ht
+    rw [abs_sub_comm] at h
+    simpa [V] using h
+  have hs' : |curvature s ^ 2 - curvature m ^ 2| ≤ V := by
+    simpa [V] using hs
+  calc
+    |curvature s ^ 2 - curvature t ^ 2| =
+        |(curvature s ^ 2 - curvature m ^ 2) +
+          (curvature m ^ 2 - curvature t ^ 2)| := by
+            congr 1
+            ring
+    _ ≤ |curvature s ^ 2 - curvature m ^ 2| +
+          |curvature m ^ 2 - curvature t ^ 2| := abs_add _ _
+    _ ≤ V + V := add_le_add hs' ht'
+    _ = 2 * V := by ring
+    _ = 2 * (∑ j in Finset.range (n - m),
+          |curvature (m + j + 1) ^ 2 -
+            curvature (m + j) ^ 2|) := by rfl
+
 end CRPCRD
