@@ -1640,43 +1640,44 @@ theorem finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normal
     tauto
   rw [hunion] at hABCinter
   rw [hinter] at hABCinter
-  dsimp [factor]
+  change
+    (∏ b ∈ left ∪ middle ∪ right, factor b) *
+      (∏ b ∈ left ∩ middle, factor b) *
+      (∏ b ∈ left ∩ right, factor b) *
+      (∏ b ∈ middle ∩ right, factor b) =
+    (∏ b ∈ left, factor b) *
+      (∏ b ∈ middle, factor b) *
+      (∏ b ∈ right, factor b) *
+      (∏ b ∈ left ∩ middle ∩ right, factor b)
   calc
-    (∏ b ∈ left ∪ middle ∪ right,
-        ∏ k ∈ b,
-          (discretePathHolonomy
-            (finiteAffineConnection A₀
-              (finiteHolonomyFeedbackVelocity (η k) (coupling k)
-                (damping k) (returned k) Φ) (τ k))
-            start vertices /
-            discretePathHolonomy A₀ start vertices)) *
-      (∏ b ∈ left ∩ middle,
-        ∏ k ∈ b,
-          (discretePathHolonomy
-            (finiteAffineConnection A₀
-              (finiteHolonomyFeedbackVelocity (η k) (coupling k)
-                (damping k) (returned k) Φ) (τ k))
-            start vertices /
-            discretePathHolonomy A₀ start vertices)) *
-      (∏ b ∈ left ∩ right,
-        ∏ k ∈ b,
-          (discretePathHolonomy
-            (finiteAffineConnection A₀
-              (finiteHolonomyFeedbackVelocity (η k) (coupling k)
-                (damping k) (returned k) Φ) (τ k))
-            start vertices /
-            discretePathHolonomy A₀ start vertices)) *
-      (∏ b ∈ middle ∩ right,
-        ∏ k ∈ b,
-          (discretePathHolonomy
-            (finiteAffineConnection A₀
-              (finiteHolonomyFeedbackVelocity (η k) (coupling k)
-                (damping k) (returned k) Φ) (τ k))
-            start vertices /
-            discretePathHolonomy A₀ start vertices)) =
-        _ := by
-          rw [← hABCinter, ← hABC, ← hAB]
+    (∏ b ∈ left ∪ middle ∪ right, factor b) *
+        (∏ b ∈ left ∩ middle, factor b) *
+        (∏ b ∈ left ∩ right, factor b) *
+        (∏ b ∈ middle ∩ right, factor b) =
+      (∏ b ∈ left ∪ middle ∪ right, factor b) *
+        (∏ b ∈ left ∩ middle, factor b) *
+        ((∏ b ∈ (left ∩ right) ∪ (middle ∩ right), factor b) *
+          (∏ b ∈ left ∩ middle ∩ right, factor b)) := by
+            rw [← hABCinter]
+    _ =
+      ((∏ b ∈ left ∪ middle ∪ right, factor b) *
+        (∏ b ∈ (left ∪ middle) ∩ right, factor b)) *
+        (∏ b ∈ left ∩ middle, factor b) *
+        (∏ b ∈ left ∩ middle ∩ right, factor b) := by
+          rw [hunion]
           ring
-
+    _ =
+      ((∏ b ∈ left ∪ middle, factor b) *
+        (∏ b ∈ right, factor b)) *
+        (∏ b ∈ left ∩ middle, factor b) *
+        (∏ b ∈ left ∩ middle ∩ right, factor b) := by
+          rw [hABC]
+    _ =
+      ((∏ b ∈ left, factor b) *
+        (∏ b ∈ middle, factor b)) *
+        (∏ b ∈ right, factor b) *
+        (∏ b ∈ left ∩ middle ∩ right, factor b) := by
+          rw [hAB]
+    _ = _ := by ring
 
 end CRPCRD.Omnidirectional
