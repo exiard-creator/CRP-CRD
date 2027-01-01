@@ -592,4 +592,35 @@ theorem finiteVectorDivergenceGeneral_finiteCurlGeneral_norm_sq_exact_commutator
   simp only [inner_add_left, inner_add_right, real_inner_self_eq_norm_sq]
   ring
 
+
+/--
+The divergence-curl residual has exactly the sum of the three
+commutator-defect energies, with no net interference contribution,
+if and only if the sum of the three pairwise defect inner products
+vanishes. This permits nonzero pairwise interactions to cancel in
+aggregate, so it is sharper than requiring pairwise orthogonality.
+
+**Assumptions:** a real inner-product space, three real-linear
+difference operators, and an arbitrary three-component field.
+No commutativity or finite-dimensionality assumption is required.
+-/
+theorem finiteVectorDivergenceGeneral_finiteCurlGeneral_norm_sq_eq_sum_commutator_defect_iff_zero_total_interference
+    {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    (D : FiniteLinearDifferenceTriple V) (F : V × V × V) :
+    (‖finiteVectorDivergenceGeneral D (finiteCurlGeneral D F)‖ ^ 2 =
+      ‖D.dx (D.dy F.2.2) - D.dy (D.dx F.2.2)‖ ^ 2 +
+        ‖D.dy (D.dz F.1) - D.dz (D.dy F.1)‖ ^ 2 +
+        ‖D.dz (D.dx F.2.1) - D.dx (D.dz F.2.1)‖ ^ 2) ↔
+      ((inner
+          (D.dx (D.dy F.2.2) - D.dy (D.dx F.2.2))
+          (D.dy (D.dz F.1) - D.dz (D.dy F.1)) : ℝ) +
+        (inner
+          (D.dx (D.dy F.2.2) - D.dy (D.dx F.2.2))
+          (D.dz (D.dx F.2.1) - D.dx (D.dz F.2.1)) : ℝ) +
+        (inner
+          (D.dy (D.dz F.1) - D.dz (D.dy F.1))
+          (D.dz (D.dx F.2.1) - D.dx (D.dz F.2.1)) : ℝ) = 0) := by
+  rw [finiteVectorDivergenceGeneral_finiteCurlGeneral_norm_sq_exact_commutator_polarization]
+  constructor <;> intro h <;> nlinarith
+
 end CRPCRD
