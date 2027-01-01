@@ -2260,6 +2260,7 @@ theorem finiteCoupledConnectionForcedTrajectory_weighted_ensemble_restart_interv
                 (fun t => f q t) n)
               (fun t => f q (n + t)) k i) := by
   rw [finiteCoupledConnectionForcedTrajectory_weighted_finite_sum_restart_interval]
+  rw [← finiteCoupledConnectionForcedTrajectory_weighted_finite_sum]
   exact finiteCoupledConnectionForcedTrajectory_weighted_ensemble_energy_gram_identity
     A lam w
     (fun p =>
