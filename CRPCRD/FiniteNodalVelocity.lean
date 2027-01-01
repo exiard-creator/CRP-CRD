@@ -2782,7 +2782,7 @@ theorem finiteWeightedCrossCovariance_finite_affine_schedule_nonzero_gram_iff_in
     refine ⟨hbase, ?_⟩
     intro t ht hzero
     apply hproduct
-    simp [hzero]
+    exact Finset.prod_eq_zero ht (by simp [hzero])
   · rintro ⟨hbase, hstages⟩
     apply mul_ne_zero
     · apply Finset.prod_ne_zero_iff.mpr
