@@ -1448,4 +1448,36 @@ theorem finiteComplexPureKernelOperator_nonzero_eigenvalue_exists_iff_feature_no
                   (fun j : Fin N => Complex.normSq (ψ j))).symm
       rw [hpair, hvalue]
 
+
+/-- The trace of the product of two finite pure-kernel operators is
+the squared magnitude of the overlap of their feature vectors. Its
+vanishing is therefore equivalent to orthogonality of the two finite
+features.
+
+**Assumptions:** arbitrary finite complex feature vectors. No
+normalization, nonzero, or coordinatewise support assumptions are
+imposed. -/
+theorem finiteComplexPureKernelOperator_compose_trace_eq_overlap_normSq_iff_orthogonal
+    {N : ℕ} (ψ φ : Fin N → ℂ) :
+    ((∑ i, ∑ j,
+        finiteComplexPureKernel ψ i j *
+          finiteComplexPureKernel φ j i) =
+        (Complex.normSq (∑ i, star (ψ i) * φ i) : ℂ)) ∧
+      ((∑ i, ∑ j,
+        finiteComplexPureKernel ψ i j *
+          finiteComplexPureKernel φ j i) = 0 ↔
+        ∑ i, star (ψ i) * φ i = 0) := by
+  have htrace :=
+    finiteComplexPureKernelOperator_compose_trace_cross_factorization
+      ψ φ
+  have hoverlap :
+      (∑ j, ψ j * star (φ j)) =
+        star (∑ i, star (ψ i) * φ i) := by
+    simp only [map_sum, star_mul, star_star]
+  constructor
+  · rw [htrace, hoverlap]
+    exact Complex.normSq_eq_conj_mul_self
+  · rw [htrace, hoverlap]
+    rw [Complex.normSq_eq_zero]
+
 end CRPCRD.Omnidirectional
