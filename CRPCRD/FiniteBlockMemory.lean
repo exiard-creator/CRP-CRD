@@ -1545,3 +1545,43 @@ theorem finiteDirectionalTemporalKernelResponse_separate_kernel_input_stability_
 
 
 end CRPCRD.Omnidirectional
+
+
+namespace CRPCRD.Omnidirectional
+
+variable {r s : ℕ}
+
+/-- Terminal-observable representation of nonautonomous finite memory.
+Pairing the memory at a fixed observation time with an arbitrary
+resolved-space observable is equivalent to summing each historical
+input against that observable transported backwards through the
+transpose of the time-ordered resolved propagator. This is a finite
+adjoint Green identity and does not require the time-dependent
+resolved matrices to commute or be invertible.
+
+**Assumptions:** finite real coordinate dimensions r and s; arbitrary
+time-dependent real resolved and coupling matrices; an arbitrary
+unresolved input history; an arbitrary terminal resolved observable;
+and a finite observation horizon. No symmetry, positivity,
+commutativity, invertibility, stationarity, or contraction
+assumption is imposed. -/
+theorem finiteNonautonomousVectorResolvedMemory_terminal_adjoint_pairing
+    (A : ℕ → Matrix (Fin r) (Fin r) ℝ)
+    (B : ℕ → Matrix (Fin r) (Fin s) ℝ)
+    (y : ℕ → Fin s → ℝ) (N : ℕ) (v : Fin r → ℝ) :
+    dotProduct
+        (finiteNonautonomousVectorResolvedMemory A B y N) v =
+      ∑ k ∈ Finset.range N,
+        dotProduct ((B k).mulVec (y k))
+          ((finiteNonautonomousResolvedPropagator A k
+            (N - 1 - k)).transpose.mulVec v) := by
+  rw [finiteNonautonomousVectorResolvedMemory_eq_finite_convolution]
+  unfold dotProduct
+  simp_rw [Finset.sum_mul]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro k hk
+  rw [← Matrix.dotProduct_mulVec]
+  simp [Matrix.mulVec_mulVec]
+
+end CRPCRD.Omnidirectional
