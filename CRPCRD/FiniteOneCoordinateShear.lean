@@ -154,4 +154,41 @@ theorem regularNode_orthogonal_complement_explicit_coefficient
         ⟨dot3 candidate (cross3 gradReal gradImag) /
           normSq3 (cross3 gradReal gradImag), hrepr⟩
 
+
+/-- The inner product of any two vectors orthogonal to both independent
+regular-node gradients factors through their scalar coordinates along
+the generated cross-product direction. Thus the induced inner product
+on the common orthogonal complement is exactly one-dimensional.
+
+**Assumptions:** real coordinate vectors in dimension three; the real
+gradient is nonzero and the imaginary gradient is not a scalar
+multiple of it; both candidate vectors are orthogonal to both
+gradients. -/
+theorem regularNode_orthogonal_complement_inner_product_factorization
+    (gradReal gradImag candidateLeft candidateRight : Vec3)
+    (hreal : gradReal ≠ 0)
+    (hindependent : ¬ ∃ c : ℝ, gradImag = c • gradReal)
+    (hleft : dot3 gradReal candidateLeft = 0 ∧
+      dot3 gradImag candidateLeft = 0)
+    (hright : dot3 gradReal candidateRight = 0 ∧
+      dot3 gradImag candidateRight = 0) :
+    dot3 candidateLeft candidateRight =
+      (dot3 candidateLeft (cross3 gradReal gradImag) *
+        dot3 candidateRight (cross3 gradReal gradImag)) /
+          normSq3 (cross3 gradReal gradImag) := by
+  have hpositive :
+      0 < normSq3 (cross3 gradReal gradImag) :=
+    cross3_normSq_pos_of_independent_pair
+      gradReal gradImag hreal hindependent
+  have hleft_repr :=
+    (regularNode_orthogonal_complement_explicit_coefficient
+      gradReal gradImag candidateLeft hreal hindependent).mp hleft
+  have hright_repr :=
+    (regularNode_orthogonal_complement_explicit_coefficient
+      gradReal gradImag candidateRight hreal hindependent).mp hright
+  rw [hleft_repr, hright_repr]
+  simp only [dot3, normSq3, Pi.smul_apply]
+  field_simp [ne_of_gt hpositive]
+  ring
+
 end CRPCRD.SpatialClosure
