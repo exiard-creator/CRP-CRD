@@ -1638,8 +1638,8 @@ theorem finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normal
     ext b
     simp only [Finset.mem_inter]
     tauto
-  rw [← hunion] at hABCinter
   rw [hinter] at hABCinter
+  rw [hunion] at hABC
   change
     (∏ b ∈ left ∪ middle ∪ right, factor b) *
       (∏ b ∈ left ∩ middle, factor b) *
@@ -1649,35 +1649,12 @@ theorem finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normal
       (∏ b ∈ middle, factor b) *
       (∏ b ∈ right, factor b) *
       (∏ b ∈ left ∩ middle ∩ right, factor b)
-  calc
-    (∏ b ∈ left ∪ middle ∪ right, factor b) *
-        (∏ b ∈ left ∩ middle, factor b) *
-        (∏ b ∈ left ∩ right, factor b) *
-        (∏ b ∈ middle ∩ right, factor b) =
-      (∏ b ∈ left ∪ middle ∪ right, factor b) *
-        (∏ b ∈ left ∩ middle, factor b) *
-        ((∏ b ∈ (left ∩ right) ∪ (middle ∩ right), factor b) *
-          (∏ b ∈ left ∩ middle ∩ right, factor b)) := by
-            rw [← hABCinter]
-    _ =
-      ((∏ b ∈ left ∪ middle ∪ right, factor b) *
-        (∏ b ∈ (left ∪ middle) ∩ right, factor b)) *
-        (∏ b ∈ left ∩ middle, factor b) *
-        (∏ b ∈ left ∩ middle ∩ right, factor b) := by
-          rw [hunion]
-          ring
-    _ =
-      ((∏ b ∈ left ∪ middle, factor b) *
-        (∏ b ∈ right, factor b)) *
-        (∏ b ∈ left ∩ middle, factor b) *
-        (∏ b ∈ left ∩ middle ∩ right, factor b) := by
-          rw [hABC]
-    _ =
-      ((∏ b ∈ left, factor b) *
-        (∏ b ∈ middle, factor b)) *
-        (∏ b ∈ right, factor b) *
-        (∏ b ∈ left ∩ middle ∩ right, factor b) := by
-          rw [hAB]
-    _ = _ := by ring
+  linear_combination
+    ((∏ b ∈ right, factor b) *
+      (∏ b ∈ left ∩ middle ∩ right, factor b)) * hAB +
+    ((∏ b ∈ left ∩ middle, factor b) *
+      (∏ b ∈ left ∩ middle ∩ right, factor b)) * hABC -
+    ((∏ b ∈ left ∪ middle ∪ right, factor b) *
+      (∏ b ∈ left ∩ middle, factor b)) * hABCinter
 
 end CRPCRD.Omnidirectional
