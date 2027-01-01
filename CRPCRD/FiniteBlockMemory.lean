@@ -1738,3 +1738,32 @@ theorem finiteDirectionalTemporalKernelResponse_rectangular_intersection_factori
   tauto
 
 end CRPCRD.Omnidirectional
+
+
+namespace CRPCRD.Omnidirectional
+
+/-- Decompose the difference of two finite direction-time rectangles
+into two disjoint rectangular strips. The first strip contains times
+exclusive to the left window, with every left direction; the second
+contains shared times but directions exclusive to the left window.
+This gives a support-level partition suitable for exact finite
+response accounting without leaving a product-set difference opaque.
+
+**Assumptions:** a direction type with decidable equality and four
+arbitrary finite direction/time sets. -/
+theorem finiteDirectionalTemporalKernelResponse_rectangular_difference_strip_factorization
+    {D : Type*} [DecidableEq D]
+    (leftDirections rightDirections : Finset D)
+    (leftTimes rightTimes : Finset ℕ) :
+    (leftTimes.product leftDirections) \\
+        (rightTimes.product rightDirections) =
+      ((leftTimes \\ rightTimes).product leftDirections) ∪
+        ((leftTimes ∩ rightTimes).product
+          (leftDirections \\ rightDirections)) := by
+  ext p
+  rcases p with ⟨k, d⟩
+  simp only [Finset.mem_sdiff, Finset.mem_product, Finset.mem_union,
+    Finset.mem_inter]
+  tauto
+
+end CRPCRD.Omnidirectional
