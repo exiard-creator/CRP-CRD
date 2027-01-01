@@ -2290,8 +2290,6 @@ theorem finiteNodalVelocity_weighted_ensemble_cauchy_schwarz
       (sq_nonneg (normSq3 (cross3 g h)))
   rw [hcross, hvarV, hvarW]
   nlinarith [hscaled]
-    mul_nonneg (sq_nonneg (normSq3 (cross3 g h))) hscalar
-  ]
 
 
 end CRPCRD.SpatialClosure
