@@ -7131,4 +7131,63 @@ theorem finiteModeCoupling_implicitMidpoint_weightedEnergy_finite_schedule_nonin
   constructor <;> intro hmono <;> linarith
 
 
+/-- Exact energy ledger on any finite subinterval of a
+time-dependent implicit-midpoint trajectory. The energy difference
+between the selected endpoints is the sum of the weighted midpoint
+powers over precisely the intervening steps; contributions before the
+interval are excluded.
+
+**Assumptions:** a finite coordinate type, arbitrary real weights,
+time-dependent real coupling matrices and step sizes, a state history
+satisfying every implicit-midpoint update, and ordered interval
+endpoints. No positivity, symmetry, skew-adjointness, or nonzero-step
+assumption is imposed. -/
+theorem finiteModeCoupling_implicitMidpoint_weightedEnergy_finite_interval_balance
+    {n : ℕ} (w : Fin n → ℝ)
+    (x : ℕ → Fin n → ℝ)
+    (V : ℕ → Fin n → Fin n → ℝ)
+    (τ : ℕ → ℝ) (M N : ℕ) (hMN : M ≤ N)
+    (hstep : ∀ k i,
+      x (k + 1) i - x k i =
+        τ k * finiteModeCoupling (V k)
+          (fun j => (x (k + 1) j + x k j) / 2) i) :
+    (∑ i : Fin n, w i * x N i ^ 2) -
+        ∑ i : Fin n, w i * x M i ^ 2 =
+      ∑ k ∈ Finset.range (N - M),
+        2 * τ (M + k) *
+          (∑ i : Fin n,
+            w i * ((x (M + k + 1) i + x (M + k) i) / 2) *
+              finiteModeCoupling (V (M + k))
+                (fun j => (x (M + k + 1) j + x (M + k) j) / 2) i) := by
+  let shifted : ℕ → Fin n → ℝ := fun k => x (M + k)
+  have hshift : ∀ k i,
+      shifted (k + 1) i - shifted k i =
+        τ (M + k) * finiteModeCoupling (V (M + k))
+          (fun j => (shifted (k + 1) j + shifted k j) / 2) i := by
+    intro k i
+    have hidx : M + (k + 1) = (M + k) + 1 := by omega
+    dsimp [shifted]
+    rw [hidx]
+    exact hstep (M + k) i
+  have hbalance :=
+    finiteModeCoupling_implicitMidpoint_weightedEnergy_finite_schedule_balance
+      w shifted (fun k => V (M + k)) (fun k => τ (M + k))
+      (N - M) hshift
+  have hN : M + (N - M) = N := Nat.add_sub_of_le hMN
+  calc
+    (∑ i : Fin n, w i * x N i ^ 2) -
+        ∑ i : Fin n, w i * x M i ^ 2 =
+      (∑ i : Fin n, w i * shifted (N - M) i ^ 2) -
+        ∑ i : Fin n, w i * shifted 0 i ^ 2 := by
+          simp [shifted, hN]
+    _ = ∑ k ∈ Finset.range (N - M),
+        2 * τ (M + k) *
+          (∑ i : Fin n,
+            w i * ((x (M + k + 1) i + x (M + k) i) / 2) *
+              finiteModeCoupling (V (M + k))
+                (fun j => (x (M + k + 1) j + x (M + k) j) / 2) i) := by
+          simpa [shifted] using hbalance
+
+
+
 end CRPCRD.Omnidirectional
