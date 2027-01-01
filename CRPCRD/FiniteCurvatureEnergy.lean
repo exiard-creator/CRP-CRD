@@ -4275,4 +4275,69 @@ theorem finiteCurvatureEnergy_finite_window_arbitrary_anchor_cumulative_squared_
         ring
     _ = ((n - m + 1 : ℝ) * (n - m : ℝ)) * Q := by ring
 
+
+/--
+Changing the reference energy level on a finite observation window
+obeys an exact quadratic translation law. The change in the aggregate
+squared excursion is the sum of a linear cross term and a quadratic
+offset term, so the dependence on the chosen anchor is completely
+quantified rather than merely bounded.
+
+**Assumptions:** an arbitrary real-valued curvature trajectory,
+natural-number window endpoints m ≤ n, and two arbitrary real anchor
+levels a and b. No update law, monotonicity, or sign condition is
+required.
+-/
+theorem finiteCurvatureEnergy_finite_window_anchor_shift_squared_excursion_identity
+    (curvature : ℕ → ℝ) (m n : ℕ) (hmn : m ≤ n)
+    (a b : ℝ) :
+    (∑ j in Finset.range (n - m + 1),
+      |curvature (m + j) ^ 2 - a| ^ 2) =
+      (∑ j in Finset.range (n - m + 1),
+        |curvature (m + j) ^ 2 - b| ^ 2) +
+      2 * (b - a) *
+        (∑ j in Finset.range (n - m + 1),
+          (curvature (m + j) ^ 2 - b)) +
+      (n - m + 1 : ℝ) * (b - a) ^ 2 := by
+  classical
+  let N := n - m + 1
+  have hpoint :
+      ∀ j ∈ Finset.range N,
+        |curvature (m + j) ^ 2 - a| ^ 2 =
+          |curvature (m + j) ^ 2 - b| ^ 2 +
+            2 * (b - a) * (curvature (m + j) ^ 2 - b) +
+            (b - a) ^ 2 := by
+    intro j hj
+    rw [sq_abs, sq_abs]
+    ring
+  calc
+    (∑ j in Finset.range N,
+        |curvature (m + j) ^ 2 - a| ^ 2) =
+      ∑ j in Finset.range N,
+        (|curvature (m + j) ^ 2 - b| ^ 2 +
+          2 * (b - a) * (curvature (m + j) ^ 2 - b) +
+          (b - a) ^ 2) := by
+            apply Finset.sum_congr rfl
+            intro j hj
+            exact hpoint j hj
+    _ =
+      (∑ j in Finset.range N,
+        |curvature (m + j) ^ 2 - b| ^ 2) +
+      (∑ j in Finset.range N,
+        2 * (b - a) * (curvature (m + j) ^ 2 - b)) +
+      (∑ _j in Finset.range N, (b - a) ^ 2) := by
+          rw [Finset.sum_add_distrib, Finset.sum_add_distrib]
+    _ =
+      (∑ j in Finset.range N,
+        |curvature (m + j) ^ 2 - b| ^ 2) +
+      2 * (b - a) *
+        (∑ j in Finset.range N,
+          (curvature (m + j) ^ 2 - b)) +
+      (n - m + 1 : ℝ) * (b - a) ^ 2 := by
+          rw [Finset.mul_sum]
+          simp only [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
+          dsimp [N]
+          push_cast [Nat.cast_sub hmn]
+          ring
+
 end CRPCRD
