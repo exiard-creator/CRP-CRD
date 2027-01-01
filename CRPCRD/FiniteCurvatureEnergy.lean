@@ -3054,6 +3054,48 @@ theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_total_variation_interva
   rw [hidx]
 
 
+/-- Total variation of squared-curvature energy cannot increase when
+restricting a finite interval to a subinterval. The omitted prefix and
+suffix contribute nonnegative variation, so the estimate is valid for
+arbitrary oscillatory trajectories without an update law.
+
+**Assumptions:** an arbitrary real-valued curvature trajectory and
+ordered natural-number endpoints s ≤ u ≤ v ≤ t. -/
+theorem finiteCurvatureEnergy_finite_interval_total_variation_subinterval_le
+    (curvature : ℕ → ℝ) (s u v t : ℕ)
+    (hsu : s ≤ u) (huv : u ≤ v) (hvt : v ≤ t) :
+    (∑ j in Finset.range (v - u),
+      |curvature (u + j + 1) ^ 2 - curvature (u + j) ^ 2|) ≤
+    ∑ j in Finset.range (t - s),
+      |curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| := by
+  have huvSplit :=
+    finiteCurvatureEnergy_explicitEuler_fullyVarying_total_variation_interval_additive
+      curvature u v t huv hvt
+  have hstSplit :=
+    finiteCurvatureEnergy_explicitEuler_fullyVarying_total_variation_interval_additive
+      curvature s u t hsu (le_trans huv hvt)
+  have htail :
+      0 ≤ ∑ j in Finset.range (t - v),
+        |curvature (v + j + 1) ^ 2 - curvature (v + j) ^ 2| :=
+    Finset.sum_nonneg fun j hj => abs_nonneg _
+  have hprefix :
+      0 ≤ ∑ j in Finset.range (u - s),
+        |curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| :=
+    Finset.sum_nonneg fun j hj => abs_nonneg _
+  calc
+    (∑ j in Finset.range (v - u),
+        |curvature (u + j + 1) ^ 2 - curvature (u + j) ^ 2|) ≤
+      ∑ j in Finset.range (t - u),
+        |curvature (u + j + 1) ^ 2 - curvature (u + j) ^ 2| := by
+          rw [huvSplit]
+          linarith
+    _ ≤
+      ∑ j in Finset.range (t - s),
+        |curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| := by
+          rw [hstSplit]
+          linarith
+
+
 /-- Every intermediate squared-energy excursion from the beginning of
 a finite observation window is bounded by the total variation budget
 of the entire window. The estimate is pathwise: it requires neither
