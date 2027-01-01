@@ -1472,6 +1472,55 @@ theorem pairExchangeFlow_finite_rate_time_schedule_weighted_bipartite_cross_inne
   rw [pairExchangeFlow_finite_rate_time_schedule_innerProduct_invariant]
 
 
+/-- Two independently scheduled finite ensembles retain their weighted
+bipartite cross-inner-product whenever the schedules have the same
+accumulated rate-time phase. The left and right populations may have
+different vertex types, finite supports, signed weights, and state
+assignments; they need not share a schedule entry-by-entry.
+
+**Assumptions:** two arbitrary finite lists of real rate-time pairs
+whose sums of rate-time products agree, two arbitrary finite vertex
+sets (possibly over different types), arbitrary real weight functions,
+and arbitrary real pair-state assignments. No positivity,
+normalization, or nondegeneracy assumption is imposed. -/
+theorem pairExchangeFlow_finite_rate_time_schedules_equal_total_phase_weighted_bipartite_cross_inner_product_invariant
+    {V W : Type*} (leftSchedule rightSchedule : List (ℝ × ℝ))
+    (hphase :
+      (leftSchedule.map (fun p : ℝ × ℝ => p.1 * p.2)).sum =
+        (rightSchedule.map (fun p : ℝ × ℝ => p.1 * p.2)).sum)
+    (leftVertices : Finset V) (rightVertices : Finset W)
+    (leftWeight : V → ℝ) (rightWeight : W → ℝ)
+    (leftState : V → RealPair) (rightState : W → RealPair) :
+    (∑ v ∈ leftVertices, ∑ w ∈ rightVertices,
+      (leftWeight v * rightWeight w) *
+        ((leftSchedule.foldr
+          (fun p state => pairExchangeFlow p.1 p.2 state)
+          (leftState v)).1 *
+         (rightSchedule.foldr
+          (fun p state => pairExchangeFlow p.1 p.2 state)
+          (rightState w)).1 +
+         (leftSchedule.foldr
+          (fun p state => pairExchangeFlow p.1 p.2 state)
+          (leftState v)).2 *
+         (rightSchedule.foldr
+          (fun p state => pairExchangeFlow p.1 p.2 state)
+          (rightState w)).2)) =
+    ∑ v ∈ leftVertices, ∑ w ∈ rightVertices,
+      (leftWeight v * rightWeight w) *
+        ((leftState v).1 * (rightState w).1 +
+         (leftState v).2 * (rightState w).2) := by
+  classical
+  apply Finset.sum_congr rfl
+  intro v hv
+  apply Finset.sum_congr rfl
+  intro w hw
+  rw [pairExchangeFlow_finite_rate_time_schedule,
+    pairExchangeFlow_finite_rate_time_schedule, hphase]
+  exact pairExchangeFlow_innerProduct_invariant
+    1 (rightSchedule.map (fun p : ℝ × ℝ => p.1 * p.2)).sum
+    (leftState v) (rightState w)
+
+
 /-- Every finite heterogeneous rate-time schedule is homogeneous under
 real scalar multiplication of its initial state. Together with
 `pairExchangeFlow_finite_rate_time_schedule_additive`, this identifies
