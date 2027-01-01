@@ -2583,12 +2583,12 @@ theorem finiteWeightedCrossCovariance_finite_affine_schedule_preserves_nonzero_g
       (let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun f g =>
         ∑ a, α a *
           (f a - (∑ b, α b * f b) / (∑ b, α b)) *
-          (g a - (∑ b, α b * g b) / (∑ b, α b)
+          (g a - (∑ b, α b * g b) / (∑ b, α b))
         cov c c * cov d d - cov c d * cov d c > 0)) :
     (let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun f g =>
       ∑ a, α a *
         (f a - (∑ b, α b * f b) / (∑ b, α b)) *
-        (g a - (∑ b, α b * g b) / (∑ b, α b)
+        (g a - (∑ b, α b * g b) / (∑ b, α b))
      cov (x N) (x N) * cov (y N) (y N) -
        cov (x N) (y N) * cov (y N) (x N) > 0) ↔
       (∏ t ∈ Finset.range N, (p t * s t - q t * r t) ^ 2) ≠ 0 := by
