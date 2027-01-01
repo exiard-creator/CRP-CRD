@@ -820,6 +820,90 @@ theorem finiteModeHeatEvolution_two_exposure_distinct_spectra_weighted_quadratic
       simp [combined, hzero₁, hzero₂]
 
 
+/--
+The weighted quadratic energy strictly decreases after two successive
+finite diagonal heat exposures exactly when some positively weighted,
+nonzero initial mode has a positive spectral value in at least one
+exposure. Thus dissipation is characterized by the union of the two
+active positive spectral supports, even when the two spectral profiles
+are different.
+
+**Assumptions:** a finite coordinate type, strictly positive damping
+coefficients and exposure times, pointwise nonnegative values of both
+spectral profiles and coordinate weights, and an arbitrary real
+initial profile.
+-/
+theorem finiteModeHeatEvolution_two_exposure_distinct_spectra_weighted_quadratic_energy_strict_iff_exists_active_mode
+    {n : ℕ} (κ₁ κ₂ t₁ t₂ : ℝ)
+    (eigenvalue₁ eigenvalue₂ weight f : Fin n → ℝ)
+    (hκ₁ : 0 < κ₁) (hκ₂ : 0 < κ₂)
+    (ht₁ : 0 < t₁) (ht₂ : 0 < t₂)
+    (heigenvalue₁ : ∀ i, 0 ≤ eigenvalue₁ i)
+    (heigenvalue₂ : ∀ i, 0 ≤ eigenvalue₂ i)
+    (hweight : ∀ i, 0 ≤ weight i) :
+    (∑ i : Fin n, weight i *
+      (finiteModeHeatEvolution κ₁ t₁ eigenvalue₁
+        (finiteModeHeatEvolution κ₂ t₂ eigenvalue₂ f) i) ^ 2) <
+        ∑ i : Fin n, weight i * f i ^ 2 ↔
+      ∃ i, 0 < weight i ∧ f i ≠ 0 ∧
+        (0 < eigenvalue₁ i ∨ 0 < eigenvalue₂ i) := by
+  let combined : Fin n → ℝ := fun i =>
+    κ₁ * t₁ * eigenvalue₁ i + κ₂ * t₂ * eigenvalue₂ i
+  have hprofile :
+      finiteModeHeatEvolution κ₁ t₁ eigenvalue₁
+        (finiteModeHeatEvolution κ₂ t₂ eigenvalue₂ f) =
+      finiteModeHeatEvolution 1 1 combined f := by
+    funext i
+    simp only [finiteModeHeatEvolution, combined, one_mul, mul_one]
+    calc
+      Real.exp (-κ₁ * t₁ * eigenvalue₁ i) *
+          (Real.exp (-κ₂ * t₂ * eigenvalue₂ i) * f i) =
+        (Real.exp (-κ₁ * t₁ * eigenvalue₁ i) *
+          Real.exp (-κ₂ * t₂ * eigenvalue₂ i)) * f i := by ring
+      _ = Real.exp (-(κ₁ * t₁ * eigenvalue₁ i +
+            κ₂ * t₂ * eigenvalue₂ i)) * f i := by
+          rw [← Real.exp_add]
+          congr 2 <;> ring
+      _ = Real.exp (-1 * (κ₁ * t₁ * eigenvalue₁ i +
+            κ₂ * t₂ * eigenvalue₂ i)) * f i := by
+          congr 2
+          ring
+  have hcombined : ∀ i, 0 ≤ combined i := by
+    intro i
+    dsimp [combined]
+    exact add_nonneg
+      (mul_nonneg (mul_nonneg hκ₁.le ht₁.le) (heigenvalue₁ i))
+      (mul_nonneg (mul_nonneg hκ₂.le ht₂.le) (heigenvalue₂ i))
+  have hstrict :=
+    finiteModeHeatEvolution_weighted_quadratic_energy_strict_iff_exists_active_positive_mode
+      1 1 combined weight f (by norm_num) (by norm_num) hcombined hweight
+  rw [hprofile, hstrict]
+  constructor
+  · rintro ⟨i, hwi, hfi, hci⟩
+    have hsome : 0 < eigenvalue₁ i ∨ 0 < eigenvalue₂ i := by
+      by_contra hnone
+      push_neg at hnone
+      have hzero₁ : eigenvalue₁ i = 0 :=
+        le_antisymm hnone.1 (heigenvalue₁ i)
+      have hzero₂ : eigenvalue₂ i = 0 :=
+        le_antisymm hnone.2 (heigenvalue₂ i)
+      simp [combined, hzero₁, hzero₂] at hci
+    exact ⟨i, hwi, hfi, hsome⟩
+  · rintro ⟨i, hwi, hfi, hpositive⟩
+    have hprod₁ : 0 < κ₁ * t₁ := mul_pos hκ₁ ht₁
+    have hprod₂ : 0 < κ₂ * t₂ := mul_pos hκ₂ ht₂
+    have hci : 0 < combined i := by
+      dsimp [combined]
+      rcases hpositive with hpositive | hpositive
+      · exact add_pos_of_pos_of_nonneg
+          (mul_pos hprod₁ hpositive)
+          (mul_nonneg (le_of_lt hprod₂) (heigenvalue₂ i))
+      · exact add_pos_of_nonneg_of_pos
+          (mul_nonneg (le_of_lt hprod₁) (heigenvalue₁ i))
+          (mul_pos hprod₂ hpositive)
+    exact ⟨i, hwi, hfi, hci⟩
+
+
 /-- A selected finite spectral sector, represented by a coordinate
 projection. -/
 def finiteModeCutoff {n : ℕ}
