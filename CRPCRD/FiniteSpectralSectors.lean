@@ -8528,9 +8528,17 @@ theorem finiteModeHeatEvolution_two_distinct_spectra_weighted_cross_pairing_exac
     simpa [combined] using
       (finiteModeHeatEvolution_compose_distinct_spectra
         κ₁ t₁ κ₂ t₂ eigenvalue₁ eigenvalue₂ u)
-  rw [hprofile f, hprofile g]
-  simpa [combined] using
-    (finiteModeHeatEvolution_independent_exposure_weighted_cross_pairing_exact_defect
-      1 1 1 1 combined combined weight f g)
+  rw [hprofile f, hprofile g, ← Finset.sum_sub_distrib]
+  apply Finset.sum_congr rfl
+  intro i hi
+  have hexp :
+      Real.exp (-((κ₁ * t₁ * eigenvalue₁ i + κ₂ * t₂ * eigenvalue₂ i) +
+          (κ₁ * t₁ * eigenvalue₁ i + κ₂ * t₂ * eigenvalue₂ i))) =
+        Real.exp (-(combined i)) * Real.exp (-(combined i)) := by
+    rw [← Real.exp_add]
+    congr 1
+    simp [combined]
+  rw [hexp]
+  ring
 
 end CRPCRD.Omnidirectional
