@@ -139,7 +139,6 @@ theorem finiteComplexPureKernelOperator_output_normSq_factorization
     _ = Complex.normSq (∑ j, ψ j * f j) *
         (∑ i, Complex.normSq (ψ i)) := by
           rw [Finset.mul_sum]
-          apply congrArg
           apply Finset.sum_congr rfl
           intro i hi
           simp [Complex.normSq]
