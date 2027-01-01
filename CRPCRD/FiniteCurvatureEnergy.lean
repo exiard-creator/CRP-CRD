@@ -4370,8 +4370,9 @@ theorem finiteCurvatureEnergy_finite_window_squared_excursion_minimized_iff_anch
     (∑ j in Finset.range (n - m + 1),
       curvature (m + j) ^ 2) / N
   have hN : N ≠ 0 := by
+    have hcast : (m : ℝ) ≤ n := by exact_mod_cast hmn
     dsimp [N]
-    positivity
+    linarith
   have hcenter :
       (∑ j in Finset.range (n - m + 1),
         (curvature (m + j) ^ 2 - μ)) = 0 := by
@@ -4387,7 +4388,7 @@ theorem finiteCurvatureEnergy_finite_window_squared_excursion_minimized_iff_anch
     finiteCurvatureEnergy_finite_window_anchor_shift_squared_excursion_identity
       curvature m n hmn a μ
   rw [hcenter] at hidentity
-  simpa [N, μ, sq_abs, abs_sq, sub_eq_add_neg, add_comm,
-    add_left_comm, add_assoc, sub_sq] using hidentity
+  have hsq : (μ - a) ^ 2 = (a - μ) ^ 2 := by ring
+  simpa [N, μ, sq_abs, hsq] using hidentity
 
 end CRPCRD
