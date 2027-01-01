@@ -1858,3 +1858,46 @@ theorem finiteNonautonomousVectorResolvedMemory_interval_adjoint_pairing
   ring
 
 end CRPCRD.Omnidirectional
+
+
+namespace CRPCRD.Omnidirectional
+
+variable {r s : ℕ}
+
+/-- Sparse-support adjoint Green identity for nonautonomous finite
+resolved memory. If the unresolved input vanishes outside a prescribed
+finite time set before the observation horizon, the terminal
+observable pairing can be evaluated using only the active times in
+that set, with the observable transported backward by the transpose
+propagator at each active time.
+
+**Assumptions:** finite resolved and unresolved coordinate dimensions
+r and s; arbitrary time-dependent real resolved and coupling matrices;
+an arbitrary unresolved input history; a finite support set S; a finite
+observation horizon N; an arbitrary terminal resolved observable; and
+pointwise vanishing of the input outside S at times below N. No
+symmetry, positivity, invertibility, commutativity, stationarity, or
+contraction assumption is imposed. -/
+theorem finiteNonautonomousVectorResolvedMemory_sparse_support_adjoint_pairing
+    (A : ℕ → Matrix (Fin r) (Fin r) ℝ)
+    (B : ℕ → Matrix (Fin r) (Fin s) ℝ)
+    (y : ℕ → Fin s → ℝ) (S : Finset ℕ) (N : ℕ)
+    (v : Fin r → ℝ)
+    (hsupport : ∀ k, k < N → k ∉ S → y k = 0) :
+    dotProduct (finiteNonautonomousVectorResolvedMemory A B y N) v =
+      ∑ k ∈ S ∩ Finset.range N,
+        dotProduct ((B k).mulVec (y k))
+          ((finiteNonautonomousResolvedPropagator A k
+            (N - 1 - k)).transpose.mulVec v) := by
+  rw [finiteNonautonomousVectorResolvedMemory_terminal_adjoint_pairing]
+  symm
+  apply Finset.sum_subset Finset.inter_subset_right
+  intro k hk hknot
+  have hkN : k < N := Finset.mem_range.mp hk
+  have hkS : k ∉ S := by
+    intro hmem
+    exact hknot (Finset.mem_inter.mpr ⟨hmem, hk⟩)
+  rw [hsupport k hkN hkS]
+  simp
+
+end CRPCRD.Omnidirectional
