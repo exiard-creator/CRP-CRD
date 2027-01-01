@@ -1711,3 +1711,29 @@ theorem finiteDirectionalTemporalKernelResponse_rectangular_union_intersection
     (f := fun p : ℕ × D => K p.2 p.1 * u p.2 p.1)
 
 end CRPCRD.Omnidirectional
+
+
+namespace CRPCRD.Omnidirectional
+
+/-- The overlap of two finite direction-time rectangles is itself the
+rectangle formed by intersecting their time supports and direction
+supports. Consequently, the inclusion-exclusion ledger for two
+rectangular response windows can be written entirely in terms of
+rectangular response windows, without retaining a product-set
+intersection as an opaque index domain.
+
+**Assumptions:** a direction type with decidable equality and four
+arbitrary finite direction/time sets. -/
+theorem finiteDirectionalTemporalKernelResponse_rectangular_intersection_factorization
+    {D : Type*} [DecidableEq D]
+    (leftDirections rightDirections : Finset D)
+    (leftTimes rightTimes : Finset ℕ) :
+    leftTimes.product leftDirections ∩
+        rightTimes.product rightDirections =
+      (leftTimes ∩ rightTimes).product
+        (leftDirections ∩ rightDirections) := by
+  ext p
+  rcases p with ⟨k, d⟩
+  simp
+
+end CRPCRD.Omnidirectional
