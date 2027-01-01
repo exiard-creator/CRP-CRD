@@ -1644,8 +1644,9 @@ theorem pairExchangeFlow_finite_rate_time_schedule_weighted_graph_cross_pairing_
         pairToComplex (rightState (target e))) := by
   apply Finset.sum_congr rfl
   intro e he
-  exact pairExchangeFlow_finite_rate_time_schedule_complex_pairing_invariant
-    schedule (leftState (source e)) (rightState (target e))
+  exact congrArg (fun z => (weight e : ℂ) * z)
+    (pairExchangeFlow_finite_rate_time_schedule_complex_pairing_invariant
+      schedule (leftState (source e)) (rightState (target e)))
 
 
 end CRPCRD
