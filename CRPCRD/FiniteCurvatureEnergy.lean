@@ -3366,7 +3366,7 @@ theorem finiteCurvatureEnergy_interval_total_variation_zero_iff_stepwise_energy_
             curvature (s + i) ^ 2| = 0 :=
       (Finset.sum_eq_zero_iff_of_nonneg
         (fun i hi => abs_nonneg _)).mp hsum
-    exact abs_eq_zero.mp (hterms j hj)
+    exact sub_eq_zero.mp (abs_eq_zero.mp (hterms j hj))
   · intro hstep
     apply Finset.sum_eq_zero
     intro j hj
