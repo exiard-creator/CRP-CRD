@@ -550,6 +550,73 @@ theorem finiteResolvedReturnWork_heterogeneous_weighted_family_channelwise_balan
   simpa [finiteLedgerWeightedFamilyNormSq] using hsum
 
 
+/-- Under channelwise nonnegative balance deficits, aggregate cancellation
+of heterogeneous weighted return work is equivalent to exact balance in
+every unresolved channel. The nonnegativity condition rules out
+cancellation between channels with opposite-signed balance defects.
+
+**Assumptions:** finite real resolved coordinates and finitely many
+finite-dimensional real unresolved channels; arbitrary real channel
+weights, channel viscosities and dissipations, resolved viscosity and
+dissipation; the heterogeneous weighted full-energy balance; and
+nonnegativity of each channel's weighted energy decrease minus twice
+its viscosity-weighted dissipation. No positivity of the individual
+weights or viscosities is otherwise assumed. -/
+theorem finiteResolvedReturnWork_heterogeneous_weighted_family_zero_iff_channelwise_balance_of_nonnegative_deficits
+    {n r : ℕ} (x₀ x₁ : Fin n → ℝ)
+    (w : Fin r → ℝ) (y₀ y₁ : Fin r → Fin n → ℝ)
+    (νᵧ Dᵧ : Fin r → ℝ) (ν Dₓ : ℝ)
+    (hfull :
+      (1 / 2 : ℝ) *
+        (finiteLedgerNormSq x₁ +
+          finiteLedgerWeightedFamilyNormSq w y₁ -
+          finiteLedgerNormSq x₀ -
+          finiteLedgerWeightedFamilyNormSq w y₀) =
+        -(ν * Dₓ + ∑ j, νᵧ j * Dᵧ j))
+    (hdeficit : ∀ j,
+      0 ≤ w j * (finiteLedgerNormSq (y₀ j) -
+        finiteLedgerNormSq (y₁ j)) - 2 * νᵧ j * Dᵧ j) :
+    finiteResolvedReturnWork x₀ x₁ ν Dₓ = 0 ↔
+      ∀ j,
+        w j * (finiteLedgerNormSq (y₀ j) -
+          finiteLedgerNormSq (y₁ j)) = 2 * νᵧ j * Dᵧ j := by
+  have haggregate :=
+    (finiteResolvedReturnWork_heterogeneous_weighted_family_eq_zero_iff_unresolved_energy_change
+      x₀ x₁ w y₀ y₁ νᵧ Dᵧ ν Dₓ hfull)
+  have hsum :
+      (∑ j, (w j * (finiteLedgerNormSq (y₀ j) -
+          finiteLedgerNormSq (y₁ j)) - 2 * νᵧ j * Dᵧ j)) = 0 ↔
+        finiteLedgerWeightedFamilyNormSq w y₀ -
+          finiteLedgerWeightedFamilyNormSq w y₁ =
+            2 * ∑ j, νᵧ j * Dᵧ j := by
+    unfold finiteLedgerWeightedFamilyNormSq
+    rw [Finset.sum_sub_distrib]
+    rw [Finset.mul_sum]
+    constructor <;> intro h <;> linarith
+  rw [haggregate, hsum]
+  constructor
+  · intro h
+    have hzero :
+        ∑ j, (w j * (finiteLedgerNormSq (y₀ j) -
+          finiteLedgerNormSq (y₁ j)) - 2 * νᵧ j * Dᵧ j) = 0 :=
+      hsum.mpr h
+    intro j
+    have hallzero := Finset.sum_eq_zero_iff_of_nonneg
+      (s := Finset.univ)
+      (f := fun j =>
+        w j * (finiteLedgerNormSq (y₀ j) -
+          finiteLedgerNormSq (y₁ j)) - 2 * νᵧ j * Dᵧ j)
+      (fun j hj => hdeficit j)
+    have hjzero := (hallzero.mp hzero) j (Finset.mem_univ j)
+    linarith
+  · intro h
+    apply hsum.mp
+    apply Finset.sum_eq_zero
+    intro j hj
+    rw [h j]
+    ring
+
+
 end
 
 end CRPCRD.Omnidirectional
