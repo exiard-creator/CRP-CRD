@@ -1451,6 +1451,65 @@ theorem pairExchangeFlow_finite_rate_time_schedule_weighted_sum
         pairExchangeFlow_finite_rate_time_schedule_smul, ih]
 
 
+/-- A finite heterogeneous rate-time schedule preserves the weighted
+squared spread of a finite family of pair states about its own weighted
+center. The center is transported by the same schedule, so this
+invariant controls the ensemble's internal dispersion rather than only
+its pairwise distances or its energy about the origin.
+
+**Assumptions:** an arbitrary finite vertex family, arbitrary real
+vertex weights and pair states, and an arbitrary finite schedule of
+real rate-time pairs. No positivity, normalization, or nonzero
+assumptions are imposed. -/
+theorem pairExchangeFlow_finite_rate_time_schedule_weighted_centered_variance_invariant
+    {V : Type*} (schedule : List (ℝ × ℝ))
+    (vertices : Finset V) (weight : V → ℝ)
+    (state : V → RealPair) :
+    (vertices.toList.map (fun v =>
+      weight v * pairNormSq
+        (schedule.foldr
+          (fun p x => pairExchangeFlow p.1 p.2 x) (state v) -
+         (vertices.toList.map
+           (fun w => weight w •
+             schedule.foldr
+               (fun p x => pairExchangeFlow p.1 p.2 x) (state w))).sum))).sum =
+    (vertices.toList.map (fun v =>
+      weight v * pairNormSq
+        (state v -
+         (vertices.toList.map
+           (fun w => weight w • state w)).sum))).sum := by
+  let center : RealPair :=
+    (vertices.toList.map (fun w => weight w • state w)).sum
+  let movedCenter : RealPair :=
+    (vertices.toList.map (fun w =>
+      weight w •
+        schedule.foldr
+          (fun p x => pairExchangeFlow p.1 p.2 x) (state w))).sum
+  have hcenter :
+      schedule.foldr
+        (fun p x => pairExchangeFlow p.1 p.2 x) center =
+        movedCenter := by
+    simpa [center, movedCenter] using
+      pairExchangeFlow_finite_rate_time_schedule_weighted_sum
+        schedule (vertices.toList.map (fun w => (weight w, state w)))
+  change
+    (vertices.toList.map (fun v =>
+      weight v * pairNormSq
+        (schedule.foldr
+          (fun p x => pairExchangeFlow p.1 p.2 x) (state v) -
+         movedCenter))).sum =
+    (vertices.toList.map (fun v =>
+      weight v * pairNormSq (state v - center))).sum
+  rw [← hcenter]
+  apply congrArg List.sum
+  apply List.map_congr_left
+  intro v
+  exact congrArg (fun z : ℝ => weight v * z)
+    (pairExchangeFlow_finite_rate_time_schedule_pairwise_distance_invariant
+      schedule (state v) center)
+
+
+
 
 /-- Every finite heterogeneous rate-time schedule preserves the
 complex pairing of every ordered pair of real pair states. The real
