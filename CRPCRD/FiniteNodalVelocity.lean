@@ -2365,9 +2365,7 @@ theorem finiteNodalVelocity_weighted_ensemble_cauchy_schwarz_eq_iff_tangential_d
   have hscalar :=
     finiteWeightedCrossCovariance_cauchy_schwarz_eq_iff_dependent
       coeffV coeffW α hpositive
-  dsimp only [normal, tangent, coeffV, coeffW, meanV, meanW,
-    scalarCross, scalarVarV, scalarVarW] at
-      hcross hvarV hvarW hscalar
+  dsimp only [normal, tangent, coeffV, coeffW, meanV, meanW, scalarCross, scalarVarV, scalarVarW] at hcross hvarV hvarW hscalar
   change
     ((∑ a, α a *
       dot3 (v a - (finiteNodalNormalVelocity g h dbdt dcdt +
@@ -2393,7 +2391,8 @@ theorem finiteNodalVelocity_weighted_ensemble_cauchy_schwarz_eq_iff_tangential_d
     have hscaled : normSq3 tangent ^ 2 * scalarCross ^ 2 =
         normSq3 tangent ^ 2 * (scalarVarV * scalarVarW) := by
       rw [hcross, hvarV, hvarW] at heq
-      nlinarith [heq]
+      dsimp only [scalarCross, scalarVarV, scalarVarW, tangent, coeffV, coeffW, meanV, meanW]
+      linear_combination heq
     have hcoeff : scalarCross ^ 2 = scalarVarV * scalarVarW := by
       exact (mul_left_cancel₀ (pow_ne_zero 2 hnormT)) hscaled
     exact hscalar.mp hcoeff
@@ -2401,7 +2400,8 @@ theorem finiteNodalVelocity_weighted_ensemble_cauchy_schwarz_eq_iff_tangential_d
     have hcoeff : scalarCross ^ 2 = scalarVarV * scalarVarW :=
       hscalar.mpr hdependent
     rw [hcross, hvarV, hvarW]
-    nlinarith [hcoeff]
+    dsimp only [scalarCross, scalarVarV, scalarVarW, tangent, coeffV, coeffW, meanV, meanW] at hcoeff
+    linear_combination (normSq3 (cross3 g h)) ^ 2 * hcoeff
 
 
 end CRPCRD.SpatialClosure
