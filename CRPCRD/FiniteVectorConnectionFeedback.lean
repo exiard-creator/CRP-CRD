@@ -2563,4 +2563,80 @@ theorem finiteVectorConnectionTrajectory_coordinatewise_geometric_energy_bound
       finiteVectorConnectionTrajectory r lam a₀ j₂ n i), hproduct,
     sq_nonneg B]
 
+
+
+/--
+Restarted finite-horizon energy stability for simultaneous
+coordinatewise state and time-varying forcing perturbations. The
+estimate starts at any intermediate time: the state discrepancy at
+that time is propagated by the exact remaining damping powers, while
+only forcing discrepancies from the subsequent interval enter the
+finite convolution budget.
+
+**Assumptions:** a finite real coordinate type, arbitrary real
+modewise damping factors and feedback gain, coordinatewise bounds on
+the state discrepancy at the restart time, and nonnegative
+time- and coordinate-dependent bounds on all subsequent forcing
+discrepancies. No contraction or uniform-in-time bound is required.
+-/
+theorem finiteVectorConnectionTrajectory_interval_joint_perturbation_energy_bound
+    {m : ℕ} (r : Fin m → ℝ) (D : ℕ → Fin m → ℝ) (lam : ℝ)
+    (a b : Fin m → ℝ)
+    (j₁ j₂ : ℕ → Fin m → ℝ)
+    (start : ℕ) (H : Fin m → ℝ)
+    (hH : ∀ i,
+      |finiteVectorConnectionTrajectory r lam a j₁ start i -
+        finiteVectorConnectionTrajectory r lam b j₂ start i| ≤ H i)
+    (hD : ∀ k i, |j₁ k i - j₂ k i| ≤ D k i)
+    (hH_nonneg : ∀ i, 0 ≤ H i)
+    (hD_nonneg : ∀ k i, 0 ≤ D k i) :
+    ∀ n,
+      finiteConnectionEnergy
+        (fun i =>
+          finiteVectorConnectionTrajectory r lam a j₁ (start + n) i -
+            finiteVectorConnectionTrajectory r lam b j₂ (start + n) i) ≤
+      ∑ i : Fin m,
+        (|r i| ^ n * H i +
+          |lam| * (∑ k ∈ Finset.range n,
+            |r i| ^ (n - 1 - k) * D (start + k) i)) ^ 2 := by
+  have hshift₁ : ∀ k i,
+      finiteVectorConnectionTrajectory r lam a j₁ (start + k) i =
+        finiteVectorConnectionTrajectory r lam
+          (finiteVectorConnectionTrajectory r lam a j₁ start)
+          (fun t => j₁ (start + t)) k i := by
+    intro k
+    induction k with
+    | zero =>
+        intro i
+        simp [finiteVectorConnectionTrajectory_zero]
+    | succ k ih =>
+        intro i
+        rw [Nat.add_succ, finiteVectorConnectionTrajectory_step,
+          finiteVectorConnectionTrajectory_step, ih]
+  have hshift₂ : ∀ k i,
+      finiteVectorConnectionTrajectory r lam b j₂ (start + k) i =
+        finiteVectorConnectionTrajectory r lam
+          (finiteVectorConnectionTrajectory r lam b j₂ start)
+          (fun t => j₂ (start + t)) k i := by
+    intro k
+    induction k with
+    | zero =>
+        intro i
+        simp [finiteVectorConnectionTrajectory_zero]
+    | succ k ih =>
+        intro i
+        rw [Nat.add_succ, finiteVectorConnectionTrajectory_step,
+          finiteVectorConnectionTrajectory_step, ih]
+  intro n
+  have hbound :=
+    finiteVectorConnectionTrajectory_coordinatewise_time_varying_joint_perturbation_energy_bound
+      r H (fun k i => D (start + k) i) lam
+      (finiteVectorConnectionTrajectory r lam a j₁ start)
+      (finiteVectorConnectionTrajectory r lam b j₂ start)
+      (fun t i => j₁ (start + t) i)
+      (fun t i => j₂ (start + t) i)
+      (hH) (fun k i => hD (start + k) i) hH_nonneg
+      (fun k i => hD_nonneg (start + k) i) n
+  simpa only [hshift₁, hshift₂] using hbound
+
 end CRPCRD.Omnidirectional
