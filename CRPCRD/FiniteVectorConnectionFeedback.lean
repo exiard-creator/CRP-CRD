@@ -2269,6 +2269,145 @@ theorem finiteCoupledConnectionForcedTrajectory_weighted_ensemble_restart_interv
     (fun p t => f p (n + t)) k
 
 
+/**
+Exact cross-Gram expansion for two independently weighted finite
+ensembles of coupled forced trajectories after a common restart time.
+The inner product of the two aggregate restarted states is the double
+sum of all pairwise cross-inner-products, weighted by the product of
+the two ensembles' independent weights. The ensembles may have
+different finite index types, initial states, weights, and forcing
+histories.
+
+**Assumptions:** a finite real coordinate space and two finite
+ensembles, an arbitrary real coupling matrix and feedback gain,
+arbitrary real weights, initial vectors and time-dependent forcing
+histories for each ensemble, and two finite interval lengths. No
+symmetry, positivity, contraction, or boundedness assumption is
+required.
+-/
+theorem finiteCoupledConnectionForcedTrajectory_weighted_ensemble_restart_interval_cross_gram_identity
+    {m ι κ : ℕ} (A : Fin m → Fin m → ℝ) (lam : ℝ)
+    (u : Fin ι → ℝ) (v : Fin κ → ℝ)
+    (a : Fin ι → Fin m → ℝ) (b : Fin κ → Fin m → ℝ)
+    (f : Fin ι → ℕ → Fin m → ℝ)
+    (g : Fin κ → ℕ → Fin m → ℝ) (n k : ℕ) :
+    (∑ i : Fin m,
+      finiteCoupledConnectionForcedTrajectory A lam
+        (fun j => ∑ p : Fin ι, u p * a p j)
+        (fun t j => ∑ p : Fin ι, u p * f p t j) (n + k) i *
+      finiteCoupledConnectionForcedTrajectory A lam
+        (fun j => ∑ q : Fin κ, v q * b q j)
+        (fun t j => ∑ q : Fin κ, v q * g q t j) (n + k) i) =
+    ∑ p : Fin ι, ∑ q : Fin κ,
+      u p * v q *
+        (∑ i : Fin m,
+          finiteCoupledConnectionForcedTrajectory A lam
+            (finiteCoupledConnectionForcedTrajectory A lam (a p)
+              (fun t => f p t) n)
+            (fun t => f p (n + t)) k i *
+          finiteCoupledConnectionForcedTrajectory A lam
+            (finiteCoupledConnectionForcedTrajectory A lam (b q)
+              (fun t => g q t) n)
+            (fun t => g q (n + t)) k i) := by
+  rw [finiteCoupledConnectionForcedTrajectory_weighted_finite_sum_restart_interval,
+    finiteCoupledConnectionForcedTrajectory_weighted_finite_sum_restart_interval]
+  calc
+    (∑ i : Fin m,
+        (∑ p : Fin ι, u p *
+          finiteCoupledConnectionForcedTrajectory A lam
+            (finiteCoupledConnectionForcedTrajectory A lam (a p)
+              (fun t => f p t) n)
+            (fun t => f p (n + t)) k i) *
+        (∑ q : Fin κ, v q *
+          finiteCoupledConnectionForcedTrajectory A lam
+            (finiteCoupledConnectionForcedTrajectory A lam (b q)
+              (fun t => g q t) n)
+            (fun t => g q (n + t)) k i)) =
+      ∑ i : Fin m, ∑ p : Fin ι, ∑ q : Fin κ,
+        (u p *
+          finiteCoupledConnectionForcedTrajectory A lam
+            (finiteCoupledConnectionForcedTrajectory A lam (a p)
+              (fun t => f p t) n)
+            (fun t => f p (n + t)) k i) *
+        (v q *
+          finiteCoupledConnectionForcedTrajectory A lam
+            (finiteCoupledConnectionForcedTrajectory A lam (b q)
+              (fun t => g q t) n)
+            (fun t => g q (n + t)) k i) := by
+        apply Finset.sum_congr rfl
+        intro i hi
+        rw [Finset.sum_mul]
+        apply Finset.sum_congr rfl
+        intro p hp
+        rw [Finset.mul_sum]
+    _ = ∑ p : Fin ι, ∑ q : Fin κ, ∑ i : Fin m,
+        (u p *
+          finiteCoupledConnectionForcedTrajectory A lam
+            (finiteCoupledConnectionForcedTrajectory A lam (a p)
+              (fun t => f p t) n)
+            (fun t => f p (n + t)) k i) *
+        (v q *
+          finiteCoupledConnectionForcedTrajectory A lam
+            (finiteCoupledConnectionForcedTrajectory A lam (b q)
+              (fun t => g q t) n)
+            (fun t => g q (n + t)) k i) := by
+        rw [Finset.sum_comm]
+        apply Finset.sum_congr rfl
+        intro p hp
+        rw [Finset.sum_comm]
+    _ = ∑ p : Fin ι, ∑ q : Fin κ,
+        u p * v q *
+          (∑ i : Fin m,
+            finiteCoupledConnectionForcedTrajectory A lam
+              (finiteCoupledConnectionForcedTrajectory A lam (a p)
+                (fun t => f p t) n)
+              (fun t => f p (n + t)) k i *
+            finiteCoupledConnectionForcedTrajectory A lam
+              (finiteCoupledConnectionForcedTrajectory A lam (b q)
+                (fun t => g q t) n)
+              (fun t => g q (n + t)) k i) := by
+        apply Finset.sum_congr rfl
+        intro p hp
+        apply Finset.sum_congr rfl
+        intro q hq
+        calc
+          (∑ i : Fin m,
+              (u p *
+                finiteCoupledConnectionForcedTrajectory A lam
+                  (finiteCoupledConnectionForcedTrajectory A lam (a p)
+                    (fun t => f p t) n)
+                  (fun t => f p (n + t)) k i) *
+              (v q *
+                finiteCoupledConnectionForcedTrajectory A lam
+                  (finiteCoupledConnectionForcedTrajectory A lam (b q)
+                    (fun t => g q t) n)
+                  (fun t => g q (n + t)) k i)) =
+              ∑ i : Fin m,
+                (u p * v q) *
+                  (finiteCoupledConnectionForcedTrajectory A lam
+                    (finiteCoupledConnectionForcedTrajectory A lam (a p)
+                      (fun t => f p t) n)
+                    (fun t => f p (n + t)) k i *
+                  finiteCoupledConnectionForcedTrajectory A lam
+                    (finiteCoupledConnectionForcedTrajectory A lam (b q)
+                      (fun t => g q t) n)
+                    (fun t => g q (n + t)) k i) := by
+                  apply Finset.sum_congr rfl
+                  intro i hi
+                  ring
+          _ = u p * v q *
+              (∑ i : Fin m,
+                finiteCoupledConnectionForcedTrajectory A lam
+                  (finiteCoupledConnectionForcedTrajectory A lam (a p)
+                    (fun t => f p t) n)
+                  (fun t => f p (n + t)) k i *
+                finiteCoupledConnectionForcedTrajectory A lam
+                  (finiteCoupledConnectionForcedTrajectory A lam (b q)
+                    (fun t => g q t) n)
+                  (fun t => g q (n + t)) k i) := by
+                rw [Finset.mul_sum]
+
+
 /-- Affine-shift covariance for a finite coupled connection recurrence
 with time-dependent forcing. Translating every state by a fixed vector
 e preserves the recurrence exactly when the added constant forcing c
