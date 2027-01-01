@@ -2857,6 +2857,98 @@ theorem finiteCoupledConnectionForcedTrajectory_joint_perturbation_energy_bound
 
 
 /--
+Exact finite-dimensional energy decomposition for simultaneous
+initial-state and forcing perturbations in a coupled forced
+connection recurrence. The total squared discrepancy splits into
+the propagated initial-state discrepancy, the zero-initial-state
+forcing response, and an explicit cross-interference term. Thus the
+two perturbation channels need not be orthogonal; their interaction
+is retained exactly.
+
+**Assumptions:** a finite real coordinate space, an arbitrary real
+coupling matrix and feedback gain, two arbitrary initial vectors,
+two arbitrary time-dependent forcing histories, and a finite
+observation horizon. No symmetry, positivity, contraction, or
+boundedness assumption is required.
+-/
+theorem finiteCoupledConnectionForcedTrajectory_joint_perturbation_energy_interference_identity
+    {m : ℕ} (A : Fin m → Fin m → ℝ) (lam : ℝ)
+    (a b : Fin m → ℝ)
+    (f g : ℕ → Fin m → ℝ) (n : ℕ) :
+    finiteConnectionEnergy
+        (fun i =>
+          finiteCoupledConnectionForcedTrajectory A lam a f n i -
+            finiteCoupledConnectionForcedTrajectory A lam b g n i) =
+      finiteConnectionEnergy
+        (fun i =>
+          finiteCoupledConnectionForcedTrajectory A lam a f n i -
+            finiteCoupledConnectionForcedTrajectory A lam b f n i) +
+      finiteConnectionEnergy
+        (fun i =>
+          finiteCoupledConnectionForcedTrajectory A lam
+            (fun _ => 0) (fun k j => f k j - g k j) n i) +
+      (∑ i : Fin m, 2 *
+        (finiteCoupledConnectionForcedTrajectory A lam a f n i -
+          finiteCoupledConnectionForcedTrajectory A lam b f n i) *
+        finiteCoupledConnectionForcedTrajectory A lam
+          (fun _ => 0) (fun k j => f k j - g k j) n i) := by
+  have hfg : (fun k j => g k j + (f k j - g k j)) = f := by
+    funext k j
+    ring
+  have hsuper :=
+    finiteCoupledConnectionForcedTrajectory_superposition
+      A lam b (fun _ => 0) g (fun k j => f k j - g k j) n
+  have hsplit (i : Fin m) :
+      finiteCoupledConnectionForcedTrajectory A lam b f n i =
+        finiteCoupledConnectionForcedTrajectory A lam b g n i +
+          finiteCoupledConnectionForcedTrajectory A lam
+            (fun _ => 0) (fun k j => f k j - g k j) n i := by
+    have hcoord := congrFun hsuper i
+    simpa [hfg] using hcoord
+  have hdecomp (i : Fin m) :
+      finiteCoupledConnectionForcedTrajectory A lam a f n i -
+        finiteCoupledConnectionForcedTrajectory A lam b g n i =
+      (finiteCoupledConnectionForcedTrajectory A lam a f n i -
+        finiteCoupledConnectionForcedTrajectory A lam b f n i) +
+        finiteCoupledConnectionForcedTrajectory A lam
+          (fun _ => 0) (fun k j => f k j - g k j) n i := by
+    rw [hsplit i]
+    ring
+  unfold finiteConnectionEnergy
+  calc
+    (∑ i : Fin m,
+        (finiteCoupledConnectionForcedTrajectory A lam a f n i -
+          finiteCoupledConnectionForcedTrajectory A lam b g n i) ^ 2) =
+      ∑ i : Fin m,
+        (finiteCoupledConnectionForcedTrajectory A lam a f n i -
+          finiteCoupledConnectionForcedTrajectory A lam b f n i) ^ 2 +
+        (finiteCoupledConnectionForcedTrajectory A lam
+          (fun _ => 0) (fun k j => f k j - g k j) n i) ^ 2 +
+        2 *
+        (finiteCoupledConnectionForcedTrajectory A lam a f n i -
+          finiteCoupledConnectionForcedTrajectory A lam b f n i) *
+        finiteCoupledConnectionForcedTrajectory A lam
+          (fun _ => 0) (fun k j => f k j - g k j) n i := by
+      apply Finset.sum_congr rfl
+      intro i hi
+      rw [hdecomp i]
+      ring
+    _ =
+      (∑ i : Fin m,
+        (finiteCoupledConnectionForcedTrajectory A lam a f n i -
+          finiteCoupledConnectionForcedTrajectory A lam b f n i) ^ 2) +
+      (∑ i : Fin m,
+        (finiteCoupledConnectionForcedTrajectory A lam
+          (fun _ => 0) (fun k j => f k j - g k j) n i) ^ 2) +
+      (∑ i : Fin m, 2 *
+        (finiteCoupledConnectionForcedTrajectory A lam a f n i -
+          finiteCoupledConnectionForcedTrajectory A lam b f n i) *
+        finiteCoupledConnectionForcedTrajectory A lam
+          (fun _ => 0) (fun k j => f k j - g k j) n i) := by
+      rw [Finset.sum_add_distrib, Finset.sum_add_distrib]
+
+
+/--
 Mode-dependent finite-time energy stability for diagonal vector
 connections. Each coordinate may have its own strict contraction
 factor and its own forcing-discrepancy bound; the resulting global
