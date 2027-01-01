@@ -1598,3 +1598,41 @@ theorem finiteNonautonomousVectorResolvedMemory_terminal_adjoint_pairing
   ring
 
 end CRPCRD.Omnidirectional
+
+
+namespace CRPCRD.Omnidirectional
+
+/-- Restriction of a finite direction-time response to a prescribed
+finite set of time indices. If the kernel-input product vanishes at
+every time outside the selected set but inside the observation
+horizon, the full causal response is exactly the sum over the selected
+time slices. This is independent of the direction-support restriction:
+the vanishing condition may vary with direction and time.
+
+**Assumptions:** a finite direction type, a finite direction set, an
+arbitrary selected time set, arbitrary real direction-time kernel and
+input, a finite horizon, and pointwise vanishing of the product outside
+the selected times within that horizon. No positivity, separability,
+symmetry, or stationarity assumption is imposed. -/
+theorem finiteDirectionalTemporalKernelResponse_sparse_time_restriction
+    {D : Type*} [DecidableEq D]
+    (directions : Finset D) (selectedTimes : Finset ℕ)
+    (K u : D → ℕ → ℝ) (N : ℕ)
+    (hsupport : ∀ k, k < N → k ∉ selectedTimes →
+      ∀ d ∈ directions, K d k * u d k = 0) :
+    finiteDirectionalTemporalKernelResponse directions K u N =
+      ∑ k ∈ Finset.range N ∩ selectedTimes,
+        ∑ d ∈ directions, K d k * u d k := by
+  unfold finiteDirectionalTemporalKernelResponse
+  symm
+  apply Finset.sum_subset Finset.inter_subset_left
+  intro k hk hnot
+  have hkN : k < N := Finset.mem_range.mp hk
+  have hkSelected : k ∉ selectedTimes := by
+    intro hs
+    exact hnot (Finset.mem_inter.mpr ⟨hk, hs⟩)
+  apply Finset.sum_eq_zero
+  intro d hd
+  exact hsupport k hkN hkSelected d hd
+
+end CRPCRD.Omnidirectional
