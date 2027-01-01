@@ -590,16 +590,30 @@ theorem finiteResolvedReturnWork_heterogeneous_weighted_family_zero_iff_channelw
           finiteLedgerWeightedFamilyNormSq w y₁ =
             2 * ∑ j, νᵧ j * Dᵧ j := by
     unfold finiteLedgerWeightedFamilyNormSq
-    rw [Finset.sum_sub_distrib]
-    rw [Finset.mul_sum]
+    rw [Finset.sum_sub_distrib, Finset.mul_sum]
+    have hdist :
+        (∑ j, w j * (finiteLedgerNormSq (y₀ j) -
+            finiteLedgerNormSq (y₁ j))) =
+          (∑ j, w j * finiteLedgerNormSq (y₀ j)) -
+            ∑ j, w j * finiteLedgerNormSq (y₁ j) := by
+      rw [← Finset.sum_sub_distrib]
+      apply Finset.sum_congr rfl
+      intro j hj
+      ring
+    have htwo :
+        (∑ j, 2 * νᵧ j * Dᵧ j) =
+          ∑ j, 2 * (νᵧ j * Dᵧ j) := by
+      apply Finset.sum_congr rfl
+      intro j hj
+      ring
     constructor <;> intro h <;> linarith
-  rw [haggregate, hsum]
+  rw [haggregate, ← hsum]
   constructor
   · intro h
     have hzero :
         ∑ j, (w j * (finiteLedgerNormSq (y₀ j) -
           finiteLedgerNormSq (y₁ j)) - 2 * νᵧ j * Dᵧ j) = 0 :=
-      hsum.mpr h
+      h
     intro j
     have hallzero := Finset.sum_eq_zero_iff_of_nonneg
       (s := Finset.univ)
@@ -608,9 +622,9 @@ theorem finiteResolvedReturnWork_heterogeneous_weighted_family_zero_iff_channelw
           finiteLedgerNormSq (y₁ j)) - 2 * νᵧ j * Dᵧ j)
       (fun j hj => hdeficit j)
     have hjzero := (hallzero.mp hzero) j (Finset.mem_univ j)
-    linarith
+    simp only [] at hjzero
+    linarith [hjzero]
   · intro h
-    apply hsum.mp
     apply Finset.sum_eq_zero
     intro j hj
     rw [h j]
