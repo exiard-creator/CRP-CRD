@@ -1341,16 +1341,7 @@ theorem pairExchangeFlow_finite_rate_time_schedule_weighted_graph_energy_invaria
   rw [pairExchangeFlow_finite_rate_time_schedule_pairwise_distance_invariant]
 
 
-/-- Every finite heterogeneous rate-time schedule is additive in its
-initial state: evolving a sum of two states is exactly the sum of the
-separately evolved states. Thus the complete finite schedule defines
-an additive endomorphism of the real balance--contrast plane, rather
-than merely preserving norms or pairwise distances.
 
-**Assumptions:** an arbitrary finite list of real angular-rate/time
-pairs and two arbitrary real pair states. Rates and elapsed times may
-be zero, negative, or vary independently; no normalization or
-nondegeneracy condition is imposed. -/
 /-- A finite heterogeneous rate-time schedule preserves the
 real-weighted cross inner product between two independent assignments
 of pair states on any finite vertex family. Unlike a self-energy
@@ -1381,6 +1372,16 @@ theorem pairExchangeFlow_finite_rate_time_schedule_weighted_vertex_cross_inner_p
   intro v hv
   rw [pairExchangeFlow_finite_rate_time_schedule_innerProduct_invariant]
 
+/-- Every finite heterogeneous rate-time schedule is additive in its
+initial state: evolving a sum of two states is exactly the sum of the
+separately evolved states. Thus the complete finite schedule defines
+an additive endomorphism of the real balance--contrast plane, rather
+than merely preserving norms or pairwise distances.
+
+**Assumptions:** an arbitrary finite list of real angular-rate/time
+pairs and two arbitrary real pair states. Rates and elapsed times may
+be zero, negative, or vary independently; no normalization or
+nondegeneracy condition is imposed. -/
 theorem pairExchangeFlow_finite_rate_time_schedule_additive
     (schedule : List (ℝ × ℝ)) (x y : RealPair) :
     schedule.foldr
