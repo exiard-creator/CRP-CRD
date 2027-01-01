@@ -1766,3 +1766,41 @@ theorem finiteDirectionalTemporalKernelResponse_rectangular_difference_strip_fac
   tauto
 
 end CRPCRD.Omnidirectional
+
+
+namespace CRPCRD.Omnidirectional
+
+/-- Exact response ledger on the difference of two finite
+direction-time rectangles. The response over the part of the left
+rectangle not covered by the right rectangle splits into the sum over
+the time-exclusive strip and the shared-time, direction-exclusive
+strip. The kernel-input weight is arbitrary, so the identity applies
+without positivity, separability, symmetry, or stationarity.
+
+**Assumptions:** a direction type with decidable equality, four
+arbitrary finite direction/time sets, and arbitrary real kernel and
+input functions. -/
+theorem finiteDirectionalTemporalKernelResponse_rectangular_difference_strip_response
+    {D : Type*} [DecidableEq D]
+    (leftDirections rightDirections : Finset D)
+    (leftTimes rightTimes : Finset ℕ)
+    (K u : D → ℕ → ℝ) :
+    (∑ p ∈
+        (leftTimes.product leftDirections) \
+          (rightTimes.product rightDirections),
+        K p.2 p.1 * u p.2 p.1) =
+      (∑ p ∈ (leftTimes \ rightTimes).product leftDirections,
+        K p.2 p.1 * u p.2 p.1) +
+      ∑ p ∈ (leftTimes ∩ rightTimes).product
+          (leftDirections \ rightDirections),
+        K p.2 p.1 * u p.2 p.1 := by
+  rw [finiteDirectionalTemporalKernelResponse_rectangular_difference_strip_factorization]
+  apply Finset.sum_union
+  apply Finset.disjoint_left.mpr
+  intro p hpLeft hpRight
+  rcases p with ⟨k, d⟩
+  simp only [Finset.mem_product, Finset.mem_sdiff,
+    Finset.mem_inter] at hpLeft hpRight
+  tauto
+
+end CRPCRD.Omnidirectional
