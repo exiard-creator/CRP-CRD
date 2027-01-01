@@ -1374,6 +1374,42 @@ theorem pairExchangeFlow_finite_rate_time_schedule_weighted_graph_edgewise_sched
 
 
 
+/--
+A finite directed weighted graph preserves its total complex edge
+pairing when each edge is transported by its own independently chosen
+finite heterogeneous rate-time schedule. The invariant therefore
+retains both the real cross-inner-product and oriented-area data under
+edge-dependent, rather than globally synchronized, evolution.
+
+**Assumptions:** arbitrary edge and vertex types, a finite edge set,
+arbitrary source and target maps, arbitrary real edge weights and
+vertex states, and an edge-indexed family of finite real rate-time
+schedules. No positivity, normalization, or nonzero assumptions are
+required.
+-/
+theorem pairExchangeFlow_finite_rate_time_schedule_weighted_graph_edgewise_complex_pairing_invariant
+    {ι V : Type*}
+    (schedules : ι → List (ℝ × ℝ)) (edges : Finset ι)
+    (weight : ι → ℝ) (source target : ι → V)
+    (state : V → RealPair) :
+    (∑ e ∈ edges, (weight e : ℂ) *
+      (star (pairToComplex
+          ((schedules e).foldr
+            (fun p x => pairExchangeFlow p.1 p.2 x) (state (source e)))) *
+        pairToComplex
+          ((schedules e).foldr
+            (fun p x => pairExchangeFlow p.1 p.2 x) (state (target e))))) =
+    ∑ e ∈ edges, (weight e : ℂ) *
+      (star (pairToComplex (state (source e))) *
+        pairToComplex (state (target e))) := by
+  apply Finset.sum_congr rfl
+  intro e he
+  exact congrArg (fun z => (weight e : ℂ) * z)
+    (pairExchangeFlow_finite_rate_time_schedule_complex_pairing_invariant
+      (schedules e) (state (source e)) (state (target e)))
+
+
+
 /-- A finite heterogeneous rate-time schedule preserves the
 real-weighted cross inner product between two independent assignments
 of pair states on any finite vertex family. Unlike a self-energy
