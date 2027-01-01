@@ -452,4 +452,48 @@ theorem finiteCoupledVectorKernelConnectionEvolution_density_restart_phase
       h A lam readout initial n) k
 
 
+
+/--
+Two finite coupled kernel--connection trajectories have identical
+density components at every finite horizon whenever their initial
+densities and accumulated connection phases agree. The coupling
+matrices, feedback gains, readout maps, and connection histories may
+differ; only the total phase seen by the density component must match.
+
+**Assumptions:** a finite coordinate type; two arbitrary real phase
+profiles, coupling matrices, feedback gains, and readout maps; two
+arbitrary initial density/connection states; equality of the initial
+density matrices; and equality of the accumulated phase sums through
+the chosen finite horizon. No symmetry, positivity, contraction, or
+boundedness assumption is required.
+-/
+theorem finiteCoupledVectorKernelConnectionEvolution_phase_synchronized_density_eq
+    {m : ℕ}
+    (h₁ h₂ : Fin m → ℝ)
+    (A₁ A₂ : Fin m → Fin m → ℝ)
+    (lam₁ lam₂ : ℝ)
+    (readout₁ readout₂ : FiniteHermitianDensity2 → Fin m → ℝ)
+    (initial₁ initial₂ : FiniteHermitianDensity2 × (Fin m → ℝ))
+    (n : ℕ)
+    (hdensity : initial₁.1 = initial₂.1)
+    (hphase :
+      (∑ k ∈ Finset.range n,
+        ∑ i : Fin m, h₁ i *
+          (finiteCoupledVectorKernelConnectionEvolution
+            h₁ A₁ lam₁ readout₁ initial₁ k).2 i) =
+      (∑ k ∈ Finset.range n,
+        ∑ i : Fin m, h₂ i *
+          (finiteCoupledVectorKernelConnectionEvolution
+            h₂ A₂ lam₂ readout₂ initial₂ k).2 i)) :
+    (finiteCoupledVectorKernelConnectionEvolution
+      h₁ A₁ lam₁ readout₁ initial₁ n).1 =
+    (finiteCoupledVectorKernelConnectionEvolution
+      h₂ A₂ lam₂ readout₂ initial₂ n).1 := by
+  rw [finiteCoupledVectorKernelConnectionEvolution_density_phase_sum
+      h₁ A₁ lam₁ readout₁ initial₁ n,
+    finiteCoupledVectorKernelConnectionEvolution_density_phase_sum
+      h₂ A₂ lam₂ readout₂ initial₂ n,
+    hphase, hdensity]
+
+
 end CRPCRD.Omnidirectional
