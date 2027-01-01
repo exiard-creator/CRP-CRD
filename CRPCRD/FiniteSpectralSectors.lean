@@ -8296,17 +8296,16 @@ theorem finiteModeHeatEvolution_weighted_quadratic_energy_preserved_for_all_prof
       have hexpOne : Real.exp (-κ * t * eigenvalue i) = 1 := by
         have hpos := Real.exp_pos (-κ * t * eigenvalue i)
         nlinarith
-      have harg := (Real.exp_eq_one_iff).mp hexpOne
+      have harg := (Real.exp_eq_one_iff _).mp hexpOne
       right
       nlinarith
   · intro h f
-    rw [← Finset.sum_sub_distrib]
-    apply Finset.sum_eq_zero
+    apply Finset.sum_congr rfl
     intro i hi
     rcases h i with hw | hexposure
     · simp [hw]
     · have harg : -κ * t * eigenvalue i = 0 := by
         nlinarith
-      simp [finiteModeHeatEvolution, harg]
+      simp [finiteModeHeatEvolution, hexposure]
 
 end CRPCRD.Omnidirectional
