@@ -2284,34 +2284,12 @@ theorem finiteNodalVelocity_weighted_ensemble_cauchy_schwarz
       g h w α dbdt dcdt hg hindependent hrealW himaginaryW hmass'
   have hscalar :=
     finiteWeightedCrossCovariance_cauchy_schwarz coeffV coeffW α hpositive
-  have htangent : 0 ≤ normSq3 tangent := by
-    simp [normSq3]
-  change
-    (∑ a, α a *
-      dot3
-        (v a - (finiteNodalNormalVelocity g h dbdt dcdt +
-          ((∑ b, α b *
-              finiteNodalTangentialCoefficient g h (v b)) /
-            (∑ b, α b)) • cross3 g h))
-        (w a - (finiteNodalNormalVelocity g h dbdt dcdt +
-          ((∑ b, α b *
-              finiteNodalTangentialCoefficient g h (w b)) /
-            (∑ b, α b)) • cross3 g h))) ^ 2 ≤
-      (∑ a, α a *
-        normSq3
-          (v a - (finiteNodalNormalVelocity g h dbdt dcdt +
-            ((∑ b, α b *
-                finiteNodalTangentialCoefficient g h (v b)) /
-              (∑ b, α b)) • cross3 g h))) *
-      (∑ a, α a *
-        normSq3
-          (w a - (finiteNodalNormalVelocity g h dbdt dcdt +
-            ((∑ b, α b *
-                finiteNodalTangentialCoefficient g h (w b)) /
-              (∑ b, α b)) • cross3 g h)))
-  dsimp [coeffV, coeffW, mass, meanV, meanW, tangent] at
-    hcross hvarV hvarW hscalar
-  nlinarith [
+  dsimp only [coeffV, coeffW, mass, meanV, meanW, tangent] at hcross hvarV hvarW hscalar
+  have hscaled :=
+    mul_le_mul_of_nonneg_left hscalar
+      (sq_nonneg (normSq3 (cross3 g h)))
+  rw [hcross, hvarV, hvarW]
+  nlinarith [hscaled]
     mul_nonneg (sq_nonneg (normSq3 (cross3 g h))) hscalar
   ]
 
