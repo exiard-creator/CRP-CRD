@@ -1385,4 +1385,59 @@ theorem finitePhaseWindingFrom_finite_superposition_preserved_iff_total_endpoint
     linarith
 
 
+/--
+A finite superposition of independently winding phase perturbations
+adds their integer winding labels to the label of the base path.
+Unlike the endpoint-cancellation criterion, this theorem permits
+each perturbation to carry a nonzero winding label.
+
+**Assumptions:** an arbitrary finite index type, a real base phase
+path, a finite interval, an integer label realized by the base path,
+and an integer winding label realized by each perturbation. No sign,
+periodicity, or nonzero-length assumption is required.
+-/
+theorem finitePhaseWindingFrom_finite_superposition_label_add
+    {α : Type*} [Fintype α]
+    (θ : ℕ → ℝ) (δ : α → ℕ → ℝ)
+    (start length : ℕ) (m : ℤ) (k : α → ℤ)
+    (hbase : HasFinitePhaseWindingFrom θ start length m)
+    (hperturbations : ∀ a,
+      HasFinitePhaseWindingFrom (δ a) start length (k a)) :
+    HasFinitePhaseWindingFrom
+      (fun i => θ i + ∑ a : α, δ a i)
+      start length (m + ∑ a : α, k a) := by
+  classical
+  unfold HasFinitePhaseWindingFrom at hbase hperturbations ⊢
+  rw [finitePhaseIncrementSumFrom_eq_endpoint_difference] at hbase hperturbations ⊢
+  have hsum :
+      (∑ a : α, δ a (start + length)) -
+          (∑ a : α, δ a start) =
+        2 * Real.pi * ((∑ a : α, k a : ℤ) : ℝ) := by
+    rw [← Finset.sum_sub_distrib]
+    calc
+      (∑ a : α, (δ a (start + length) - δ a start)) =
+          ∑ a : α, (2 * Real.pi * (k a : ℝ)) := by
+            apply Finset.sum_congr rfl
+            intro a ha
+            exact hperturbations a
+      _ = 2 * Real.pi * (∑ a : α, (k a : ℝ)) := by
+            rw [← Finset.mul_sum]
+      _ = 2 * Real.pi * ((∑ a : α, k a : ℤ) : ℝ) := by
+            congr 1
+            simp
+  rw [Finset.sum_sub_distrib] at hsum
+  rw [Finset.sum_sub_distrib] at hsum
+  calc
+    (θ (start + length) + ∑ a : α, δ a (start + length)) -
+        (θ start + ∑ a : α, δ a start) =
+      (θ (start + length) - θ start) +
+        ((∑ a : α, δ a (start + length)) -
+          (∑ a : α, δ a start)) := by ring
+    _ = 2 * Real.pi * (m : ℝ) +
+        2 * Real.pi * ((∑ a : α, k a : ℤ) : ℝ) := by rw [hbase, hsum]
+    _ = 2 * Real.pi * ((m + ∑ a : α, k a : ℤ) : ℝ) := by
+          push_cast
+          ring
+
+
 end CRPCRD
