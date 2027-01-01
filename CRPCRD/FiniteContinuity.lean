@@ -2103,5 +2103,57 @@ theorem finitePartitionTwoSidedWeightedSymmetryDefect_total_eq_block_pair_sum
               hdisj a (Finset.mem_coe.mp ha) b
                 (Finset.mem_coe.mp hb) hab)]
 
-end CRPCRD
 
+/-- A two-sided complex block-weighted symmetric-current defect
+vanishes for every independent pair of block observables if and only
+if every ordered block-pair defect vanishes separately. This is a
+finite bilinear dual-separation theorem: independent source and target
+weights recover every entry of the block-pair defect matrix.
+
+**Assumptions:** finite vertex and block-index types, an arbitrary
+complex directed edge current, and an arbitrary finite family of
+vertex blocks. No disjointness, covering, containment, Hermiticity,
+antisymmetry, positivity, or nonvanishing assumption is required. -/
+theorem finiteComplexTwoSidedWeightedSymmetryDefect_invisible_iff_each_block_pair_zero
+    {n m : ℕ} (J : Fin n → Fin n → ℂ)
+    (A : Finset (Fin m)) (R : Fin m → Finset (Fin n)) :
+    (∀ (φ ψ : Fin m → ℂ),
+      (∑ a ∈ A, ∑ b ∈ A,
+        φ a * ψ b *
+          (∑ i ∈ R a, ∑ j ∈ R b, (J i j + J j i))) = 0) ↔
+    ∀ a ∈ A, ∀ b ∈ A,
+      (∑ i ∈ R a, ∑ j ∈ R b, (J i j + J j i)) = 0 := by
+  classical
+  constructor
+  · intro hall a ha b hb
+    have htest := hall
+      (fun x => if x = a then (1 : ℂ) else 0)
+      (fun x => if x = b then (1 : ℂ) else 0)
+    have hsum :
+        (∑ x ∈ A, ∑ y ∈ A,
+          (if x = a then (1 : ℂ) else 0) *
+            (if y = b then (1 : ℂ) else 0) *
+            (∑ i ∈ R x, ∑ j ∈ R y, (J i j + J j i))) =
+          ∑ i ∈ R a, ∑ j ∈ R b, (J i j + J j i) := by
+      rw [Finset.sum_eq_single a]
+      · rw [Finset.sum_eq_single b]
+        · simp
+        · intro y hy hyb
+          simp [hyb]
+        · intro hnot
+          exact (hnot hb).elim
+      · intro x hx hxa
+        simp [hxa]
+      · intro hnot
+        exact (hnot ha).elim
+    rw [hsum] at htest
+    exact htest
+  · intro hzero φ ψ
+    apply Finset.sum_eq_zero
+    intro a ha
+    apply Finset.sum_eq_zero
+    intro b hb
+    simp [hzero a ha b hb]
+
+
+end CRPCRD
