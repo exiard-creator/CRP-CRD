@@ -1265,4 +1265,27 @@ theorem finitePhaseWindingFrom_preserved_iff_endpoint_balanced_perturbation
     linarith
 
 
+/--
+Two independent additive phase perturbations preserve a prescribed
+finite winding label exactly when their endpoint increments cancel.
+Neither perturbation must be endpoint-balanced on its own: a nonzero
+endpoint defect in one channel may be compensated by the other.
+
+**Assumptions:** an arbitrary real phase path, two arbitrary real
+perturbation profiles, a finite interval, and an integer winding
+label realized by the unperturbed path. No sign, intermediate
+periodicity, or nonzero interval-length assumption is required.
+-/
+theorem finitePhaseWindingFrom_two_perturbations_preserved_iff_endpoint_defects_cancel
+    (θ δ ε : ℕ → ℝ) (start length : ℕ) (m : ℤ)
+    (hwinding : HasFinitePhaseWindingFrom θ start length m) :
+    HasFinitePhaseWindingFrom
+        (fun i => θ i + (δ i + ε i)) start length m ↔
+      (δ (start + length) - δ start) +
+        (ε (start + length) - ε start) = 0 := by
+  rw [finitePhaseWindingFrom_preserved_iff_endpoint_balanced_perturbation
+    θ (fun i => δ i + ε i) start length m hwinding]
+  constructor <;> intro h <;> dsimp at h ⊢ <;> linarith
+
+
 end CRPCRD
