@@ -274,6 +274,42 @@ theorem finiteComplexPureKernelOperator_compose_cross_factorization
             rw [Finset.sum_mul]
   rw [hpair]
  
+/-- The finite trace of the composition of two pure-kernel
+operators is the product of their opposite cross-feature pairings.
+
+**Assumptions:** arbitrary finite complex feature vectors. No
+normalization or nonvanishing assumption is imposed. -/
+theorem finiteComplexPureKernelOperator_compose_trace_cross_factorization
+    {N : ℕ} (ψ φ : Fin N → ℂ) :
+    (∑ i, ∑ j,
+        finiteComplexPureKernel ψ i j *
+          finiteComplexPureKernel φ j i) =
+      (∑ i, star (ψ i) * φ i) *
+        (∑ j, ψ j * star (φ j)) := by
+  calc
+    (∑ i, ∑ j,
+        finiteComplexPureKernel ψ i j *
+          finiteComplexPureKernel φ j i) =
+      ∑ i, (star (ψ i) * φ i) *
+        (∑ j, ψ j * star (φ j)) := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          calc
+            (∑ j, finiteComplexPureKernel ψ i j *
+                finiteComplexPureKernel φ j i) =
+              ∑ j, (star (ψ i) * φ i) *
+                (ψ j * star (φ j)) := by
+                  apply Finset.sum_congr rfl
+                  intro j hj
+                  simp only [finiteComplexPureKernel]
+                  ring
+            _ = (star (ψ i) * φ i) *
+                (∑ j, ψ j * star (φ j)) := by
+                  rw [Finset.mul_sum]
+    _ = (∑ i, star (ψ i) * φ i) *
+        (∑ j, ψ j * star (φ j)) := by
+          rw [← Finset.sum_mul]
+
 /-- A normalized finite complex pure state gives an idempotent
 rank-one operator. -/
 theorem finiteComplexPureKernelOperator_idempotent_of_normalized
