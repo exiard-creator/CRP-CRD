@@ -1611,4 +1611,41 @@ theorem pairExchangeFlow_finite_rate_time_schedule_weighted_graph_complex_pairin
   rw [pairExchangeFlow_finite_rate_time_schedule_complex_pairing_invariant]
 
 
+/--
+A finite heterogeneous rate-time schedule preserves the complex
+weighted cross-pairing between two independently assigned vertex
+state fields on an arbitrary finite directed weighted graph. Unlike
+the single-field graph invariant, the two endpoints may be drawn from
+different state assignments, so the result controls mixed network
+correlations as well as the diagonal graph energy.
+
+**Assumptions:** arbitrary vertex and edge types, a finite edge set,
+arbitrary source and target maps, arbitrary real edge weights, two
+independent vertex-state maps into the real pair plane, and an
+arbitrary finite schedule of real rate-time pairs. No positivity,
+normalization, or nonzero assumptions are required.
+-/
+theorem pairExchangeFlow_finite_rate_time_schedule_weighted_graph_cross_pairing_invariant
+    {ι V : Type*}
+    (schedule : List (ℝ × ℝ)) (edges : Finset ι)
+    (weight : ι → ℝ) (source target : ι → V)
+    (leftState rightState : V → RealPair) :
+    (∑ e ∈ edges, (weight e : ℂ) *
+      (star (pairToComplex
+          (schedule.foldr
+            (fun p x => pairExchangeFlow p.1 p.2 x)
+            (leftState (source e)))) *
+        pairToComplex
+          (schedule.foldr
+            (fun p x => pairExchangeFlow p.1 p.2 x)
+            (rightState (target e))))) =
+    ∑ e ∈ edges, (weight e : ℂ) *
+      (star (pairToComplex (leftState (source e))) *
+        pairToComplex (rightState (target e))) := by
+  apply Finset.sum_congr rfl
+  intro e he
+  exact pairExchangeFlow_finite_rate_time_schedule_complex_pairing_invariant
+    schedule (leftState (source e)) (rightState (target e))
+
+
 end CRPCRD
