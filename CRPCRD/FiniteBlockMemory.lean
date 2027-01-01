@@ -1803,3 +1803,58 @@ theorem finiteDirectionalTemporalKernelResponse_rectangular_difference_strip_res
   tauto
 
 end CRPCRD.Omnidirectional
+
+
+namespace CRPCRD.Omnidirectional
+
+variable {r s : ℕ}
+
+/-- Interval-local adjoint Green identity for nonautonomous finite
+resolved memory. The contribution accumulated during an arbitrary
+interval [N, N + L), paired with a terminal observable, equals the
+sum of each interval input paired with that observable transported
+backward through the transpose of its remaining time-ordered
+propagator. This isolates the incremental response of an interval
+without including the memory already present at its start.
+
+**Assumptions:** finite resolved and unresolved coordinate dimensions
+r and s; arbitrary time-dependent real resolved and coupling matrices;
+an arbitrary unresolved input history; a natural-number interval
+start N and length L; and an arbitrary terminal resolved observable.
+No symmetry, positivity, invertibility, commutativity, stationarity,
+or contraction assumption is imposed. -/
+theorem finiteNonautonomousVectorResolvedMemory_interval_adjoint_pairing
+    (A : ℕ → Matrix (Fin r) (Fin r) ℝ)
+    (B : ℕ → Matrix (Fin r) (Fin s) ℝ)
+    (y : ℕ → Fin s → ℝ) (N L : ℕ) (v : Fin r → ℝ) :
+    dotProduct
+        (∑ j ∈ Finset.range L,
+          (finiteNonautonomousResolvedPropagator A (N + j)
+            (L - 1 - j)).mulVec
+              ((B (N + j)).mulVec (y (N + j)))) v =
+      ∑ j ∈ Finset.range L,
+        dotProduct ((B (N + j)).mulVec (y (N + j)))
+          ((finiteNonautonomousResolvedPropagator A (N + j)
+            (L - 1 - j)).transpose.mulVec v) := by
+  unfold dotProduct
+  simp_rw [Finset.sum_apply, Finset.sum_mul]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro j hj
+  show dotProduct
+        ((finiteNonautonomousResolvedPropagator A (N + j)
+          (L - 1 - j)).mulVec ((B (N + j)).mulVec (y (N + j)))) v =
+      dotProduct ((B (N + j)).mulVec (y (N + j)))
+        ((finiteNonautonomousResolvedPropagator A (N + j)
+          (L - 1 - j)).transpose.mulVec v)
+  rw [Matrix.dotProduct_comm, Matrix.dotProduct_mulVec,
+    Matrix.dotProduct_comm]
+  congr 1
+  ext i
+  simp [Matrix.vecMul, Matrix.mulVec, dotProduct,
+    Matrix.transpose_apply]
+  apply Finset.sum_congr rfl
+  intro x hx
+  ring
+
+end CRPCRD.Omnidirectional
