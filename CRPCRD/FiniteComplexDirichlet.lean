@@ -1422,4 +1422,43 @@ theorem finiteComplexRelationalDirichlet_weighted_ensemble_variance_decompositio
   rw [hleft, hright, hpoint]
   ring
 
+
+/-- With nonnegative ensemble coefficients, coupling, and directed
+edge weights, the weighted mean Dirichlet energy is bounded below
+by the total ensemble mass times the energy of the weighted
+barycenter. The gap is exactly the nonnegative centered-deviation
+energy supplied by the finite ensemble variance decomposition.
+
+**Assumptions:** finite vertex and ensemble types, nonnegative real
+coupling, nonnegative real directed edge weights, nonnegative real
+ensemble coefficients, and strictly positive total ensemble mass.
+No symmetry or connectivity assumption is required. -/
+theorem finiteComplexRelationalDirichlet_weighted_ensemble_barycenter_lower_bound
+    {n k : ℕ} (γ : ℝ) (W : Fin n → Fin n → ℝ)
+    (ψ : Fin k → Fin n → ℂ) (β : Fin k → ℝ)
+    (hγ : 0 ≤ γ) (hW : ∀ i j, 0 ≤ W i j)
+    (hβ : ∀ a, 0 ≤ β a)
+    (hmass : 0 < ∑ a, β a) :
+    (∑ a, β a) *
+        finiteComplexRelationalDirichlet γ W
+          (fun i => (∑ a, β a * ψ a i) / (∑ a, β a)) ≤
+      ∑ a, β a * finiteComplexRelationalDirichlet γ W (ψ a) := by
+  have hdecomp :=
+    finiteComplexRelationalDirichlet_weighted_ensemble_variance_decomposition
+      γ W ψ β (ne_of_gt hmass)
+  have hvariance :
+      0 ≤ ∑ a, β a *
+        finiteComplexRelationalDirichlet γ W
+          (fun i => ψ a i -
+            (∑ b, β b * ψ b i) / (∑ b, β b)) := by
+    apply Finset.sum_nonneg
+    intro a ha
+    exact mul_nonneg (hβ a)
+      (finiteComplexRelationalDirichlet_nonneg γ W
+        (fun i => ψ a i -
+          (∑ b, β b * ψ b i) / (∑ b, β b) )
+        hγ hW)
+  rw [hdecomp]
+  linarith
+
 end CRPCRD.Omnidirectional
