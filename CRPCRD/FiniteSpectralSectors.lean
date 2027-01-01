@@ -419,8 +419,7 @@ theorem finiteModeHeatEvolution_weighted_quadratic_energy_exact_defect
     rw [← Real.exp_add]
     congr 1
     ring
-  rw [pow_two, hexp]
-  ring
+  linear_combination (weight i * f i ^ 2) * hexp
 
 
 /--
