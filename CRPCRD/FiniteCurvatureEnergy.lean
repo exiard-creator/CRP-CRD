@@ -3816,4 +3816,47 @@ theorem finiteCurvatureEnergy_finite_interval_total_variation_additive
   rw [hidx]
 
 
+
+/-- On a finite interval where squared curvature energy is
+nondecreasing at every adjacent step, its total variation is exactly
+the endpoint energy increase. Thus no intermediate oscillation
+budget remains beyond the net change.
+
+**Assumptions:** an arbitrary real-valued curvature trajectory,
+natural-number endpoints s ≤ t, and pointwise nondecrease of squared
+curvature energy at every step in the interval. No update law or
+strict monotonicity is assumed. -/
+theorem finiteCurvatureEnergy_finite_interval_monotone_total_variation_eq_endpoint_gap
+    (curvature : ℕ → ℝ) (s t : ℕ) (hst : s ≤ t)
+    (hmono : ∀ j ∈ Finset.range (t - s),
+      curvature (s + j) ^ 2 ≤ curvature (s + j + 1) ^ 2) :
+    (∑ j in Finset.range (t - s),
+      |curvature (s + j + 1) ^ 2 -
+        curvature (s + j) ^ 2|) =
+      curvature t ^ 2 - curvature s ^ 2 := by
+  let f : ℕ → ℝ := fun j => curvature (s + j) ^ 2
+  have htel : ∀ q : ℕ,
+      (∑ j in Finset.range q, (f (j + 1) - f j)) =
+        f q - f 0 := by
+    intro q
+    induction q with
+    | zero => simp
+    | succ q ih =>
+        rw [Finset.sum_range_succ, ih]
+        ring
+  calc
+    (∑ j in Finset.range (t - s),
+        |curvature (s + j + 1) ^ 2 -
+          curvature (s + j) ^ 2|) =
+      ∑ j in Finset.range (t - s), (f (j + 1) - f j) := by
+        apply Finset.sum_congr rfl
+        intro j hj
+        have hstep := hmono j hj
+        simp only [f]
+        rw [abs_of_nonneg]
+        linarith
+    _ = f (t - s) - f 0 := htel (t - s)
+    _ = curvature t ^ 2 - curvature s ^ 2 := by
+        simp [f, Nat.add_sub_of_le hst]
+
 end CRPCRD
