@@ -3894,7 +3894,7 @@ theorem finiteCurvatureEnergy_finite_interval_endpoint_gap_le_total_variation
           |curvature (s + j + 1) ^ 2 -
             curvature (s + j) ^ 2| := by
           simpa [f] using
-            (Finset.abs_sum_le_sum_abs (Finset.range (t - s))
-              (fun j => f (j + 1) - f j))
+            (Finset.abs_sum_le_sum_abs
+              (fun j => f (j + 1) - f j) (Finset.range (t - s)))
 
 end CRPCRD
