@@ -1476,8 +1476,8 @@ theorem finiteComplexPureKernelOperator_compose_trace_eq_overlap_normSq_iff_orth
     simp only [map_sum, star_mul, star_star]
   constructor
   · rw [htrace, hoverlap]
-    exact Complex.normSq_eq_conj_mul_self
-  · rw [htrace, hoverlap]
-    rw [Complex.normSq_eq_zero]
+    exact complexMulStar_eq_normSq _
+  · rw [htrace, hoverlap, ← complexMulStar_eq_normSq,
+      Complex.normSq_eq_zero]
 
 end CRPCRD.Omnidirectional
