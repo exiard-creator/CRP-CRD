@@ -2714,4 +2714,80 @@ theorem finiteWeightedCrossCovariance_finite_affine_schedule_stagewise_nonsingul
     c d α p q r s u v x y N hmass hx0 hy0 hxstep hystep hbase]
   exact Finset.prod_ne_zero_iff
 
+
+/--
+A finite affine mixing schedule has a nonzero weighted covariance
+Gram determinant at the final time exactly when the initial Gram
+determinant is nonzero and every stage matrix is nonsingular. Unlike
+the positive-Gram criterion, this statement also covers arbitrary
+signed ensemble weights and initial Gram determinants of either sign.
+
+**Assumptions:** a finite profile index type, arbitrary real ensemble
+weights with nonzero total mass, two initial real profiles, and two
+profile histories satisfying the stated affine update at every step.
+No positivity assumption on the weights or initial Gram determinant
+is required.
+-/
+theorem finiteWeightedCrossCovariance_finite_affine_schedule_nonzero_gram_iff_initial_and_stagewise_nonsingular
+    {k : ℕ} (c d : Fin k → ℝ) (α : Fin k → ℝ)
+    (p q r s u v : ℕ → ℝ)
+    (x y : ℕ → Fin k → ℝ) (N : ℕ)
+    (hmass : (∑ a, α a) ≠ 0)
+    (hx0 : x 0 = c) (hy0 : y 0 = d)
+    (hxstep : ∀ t a,
+      x (t + 1) a = p t * x t a + q t * y t a + u t)
+    (hystep : ∀ t a,
+      y (t + 1) a = r t * x t a + s t * y t a + v t) :
+    (let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun f g =>
+      ∑ a, α a *
+        (f a - (∑ b, α b * f b) / (∑ b, α b)) *
+        (g a - (∑ b, α b * g b) / (∑ b, α b));
+     cov (x N) (x N) * cov (y N) (y N) -
+       cov (x N) (y N) * cov (y N) (x N) ≠ 0) ↔
+      (let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun f g =>
+        ∑ a, α a *
+          (f a - (∑ b, α b * f b) / (∑ b, α b)) *
+          (g a - (∑ b, α b * g b) / (∑ b, α b));
+       cov c c * cov d d - cov c d * cov d c ≠ 0) ∧
+      (∀ t ∈ Finset.range N, p t * s t - q t * r t ≠ 0) := by
+  classical
+  let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun f g =>
+    ∑ a, α a *
+      (f a - (∑ b, α b * f b) / (∑ b, α b)) *
+      (g a - (∑ b, α b * g b) / (∑ b, α b))
+  let gramDet : (Fin k → ℝ) → (Fin k → ℝ) → ℝ :=
+    fun f g => cov f f * cov g g - cov f g * cov g f
+  have hscale :
+      gramDet (x N) (y N) =
+        (∏ t ∈ Finset.range N, (p t * s t - q t * r t) ^ 2) *
+          gramDet c d := by
+    simpa [gramDet, cov] using
+      (finiteWeightedCrossCovariance_finite_affine_schedule_determinant_scaling
+        c d α p q r s u v x y N hmass hx0 hy0 hxstep hystep)
+  change gramDet (x N) (y N) ≠ 0 ↔
+    gramDet c d ≠ 0 ∧
+      (∀ t ∈ Finset.range N, p t * s t - q t * r t ≠ 0)
+  rw [hscale]
+  constructor
+  · intro h
+    have hproduct :
+        (∏ t ∈ Finset.range N, (p t * s t - q t * r t) ^ 2) ≠ 0 := by
+      intro hz
+      apply h
+      simp [hz]
+    have hbase : gramDet c d ≠ 0 := by
+      intro hz
+      apply h
+      simp [hz]
+    refine ⟨hbase, ?_⟩
+    intro t ht hzero
+    apply hproduct
+    simp [hzero]
+  · rintro ⟨hbase, hstages⟩
+    apply mul_ne_zero
+    · apply Finset.prod_ne_zero_iff.mpr
+      intro t ht
+      exact pow_ne_zero 2 (hstages t ht)
+    · exact hbase
+
 end CRPCRD.SpatialClosure
