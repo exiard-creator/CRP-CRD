@@ -197,3 +197,42 @@ theorem regularNode_orthogonal_complement_inner_product_factorization
   ring
 
 end CRPCRD.SpatialClosure
+
+
+namespace CRPCRD.SpatialClosure
+
+/--
+The squared norm of a vector in the common orthogonal complement of
+two independent regular-node gradients is determined exactly by its
+single coordinate along the generated cross-product direction. This
+is the norm-level counterpart of the explicit coefficient formula:
+the one-dimensional normal coordinate preserves the induced Euclidean
+metric after scaling by the squared norm of the direction.
+
+**Assumptions:** real coordinate vectors in dimension three; the real
+gradient is nonzero, the imaginary gradient is not parallel to it, and
+the candidate is orthogonal to both gradients. No smoothness or
+manifold assumption is made.
+-/
+theorem regularNode_orthogonal_complement_normSq_factorization
+    (gradReal gradImag candidate : Vec3)
+    (hreal : gradReal ≠ 0)
+    (hindependent : ¬ ∃ c : ℝ, gradImag = c • gradReal)
+    (horth : dot3 gradReal candidate = 0 ∧
+      dot3 gradImag candidate = 0) :
+    normSq3 candidate =
+      (dot3 candidate (cross3 gradReal gradImag)) ^ 2 /
+        normSq3 (cross3 gradReal gradImag) := by
+  have hpositive :
+      0 < normSq3 (cross3 gradReal gradImag) :=
+    cross3_normSq_pos_of_independent_pair
+      gradReal gradImag hreal hindependent
+  have hrepr :=
+    (regularNode_orthogonal_complement_explicit_coefficient
+      gradReal gradImag candidate hreal hindependent).mp horth
+  rw [hrepr]
+  simp [normSq3, dot3, Pi.smul_apply]
+  field_simp [ne_of_gt hpositive]
+  <;> ring
+
+end CRPCRD.SpatialClosure
