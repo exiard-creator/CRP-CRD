@@ -2040,3 +2040,73 @@ theorem finiteNonautonomousVectorResolvedMemory_interval_effective_support_adjoi
   simp
 
 end CRPCRD.Omnidirectional
+
+
+namespace CRPCRD.Omnidirectional
+
+variable {r s q : ℕ}
+
+/--
+Characterization of conserved finite vector-valued linear observables
+by the two block-row invariance identities. Conservation for every
+initial resolved/unresolved state and every finite horizon holds
+exactly when the resolved and unresolved blocks separately satisfy
+their corresponding one-step observable identities.
+
+**Assumptions:** finite dimensions r, s, q; arbitrary real square
+blocks A and D, rectangular coupling blocks B and C, and arbitrary
+observation matrices P and Q. No symmetry, positivity, invertibility,
+or rank condition is required.
+-/
+theorem finiteVectorBlockEvolution_conserved_linear_observable_iff_block_row_invariant
+    (A : Matrix (Fin r) (Fin r) ℝ)
+    (B : Matrix (Fin r) (Fin s) ℝ)
+    (C : Matrix (Fin s) (Fin r) ℝ)
+    (D : Matrix (Fin s) (Fin s) ℝ)
+    (P : Matrix (Fin q) (Fin r) ℝ)
+    (Q : Matrix (Fin q) (Fin s) ℝ) :
+    (∀ z₀ : (Fin r → ℝ) × (Fin s → ℝ), ∀ n : ℕ,
+      P.mulVec (finiteVectorBlockEvolution A B C D z₀ n).1 +
+        Q.mulVec (finiteVectorBlockEvolution A B C D z₀ n).2 =
+          P.mulVec z₀.1 + Q.mulVec z₀.2) ↔
+    ( (∀ x : Fin r → ℝ,
+          P.mulVec (A.mulVec x) + Q.mulVec (C.mulVec x) =
+            P.mulVec x) ∧
+      (∀ y : Fin s → ℝ,
+          P.mulVec (B.mulVec y) + Q.mulVec (D.mulVec y) =
+            Q.mulVec y) ) := by
+  constructor
+  · intro hconserved
+    constructor
+    · intro x
+      have h := hconserved (x, 0) 1
+      simpa [finiteVectorBlockEvolution, finiteVectorBlockStep] using h
+    · intro y
+      have h := hconserved (0, y) 1
+      simpa [finiteVectorBlockEvolution, finiteVectorBlockStep] using h
+  · rintro ⟨hresolved, hunresolved⟩ z₀ n
+    have hstep (z : (Fin r → ℝ) × (Fin s → ℝ)) :
+        P.mulVec (A.mulVec z.1 + B.mulVec z.2) +
+            Q.mulVec (C.mulVec z.1 + D.mulVec z.2) =
+          P.mulVec z.1 + Q.mulVec z.2 := by
+      rw [Matrix.mulVec_add, Matrix.mulVec_add]
+      rw [hresolved z.1, hunresolved z.2]
+    induction n with
+    | zero =>
+        simp [finiteVectorBlockEvolution]
+    | succ n ih =>
+        change
+          P.mulVec
+              (A.mulVec (finiteVectorBlockEvolution A B C D z₀ n).1 +
+                B.mulVec (finiteVectorBlockEvolution A B C D z₀ n).2) +
+            Q.mulVec
+              (C.mulVec (finiteVectorBlockEvolution A B C D z₀ n).1 +
+                D.mulVec (finiteVectorBlockEvolution A B C D z₀ n).2) =
+          P.mulVec z₀.1 + Q.mulVec z₀.2
+        calc
+          _ = P.mulVec (finiteVectorBlockEvolution A B C D z₀ n).1 +
+                Q.mulVec (finiteVectorBlockEvolution A B C D z₀ n).2 :=
+            hstep (finiteVectorBlockEvolution A B C D z₀ n)
+          _ = P.mulVec z₀.1 + Q.mulVec z₀.2 := ih
+
+end CRPCRD.Omnidirectional
