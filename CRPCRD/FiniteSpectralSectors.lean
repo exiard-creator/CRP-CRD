@@ -7687,6 +7687,39 @@ theorem finiteDiagonalSchrodingerEvolution_real_time_finite_schedule_compose
         t rest.sum eigenvalue f).symm
 
 
+/--
+A finite list of real-time diagonal Schrödinger steps with a common
+spectral profile preserves every real-weighted sesquilinear pairing
+between two arbitrary amplitude profiles. This gives conservation for
+the actual scheduled evolution, not merely for a single aggregated
+time parameter.
+
+**Assumptions:** a finite coordinate type, an arbitrary finite list of
+real step times, an arbitrary real diagonal spectral profile, arbitrary
+real coordinate weights, and two arbitrary complex initial profiles.
+No positivity, normalization, or nonzero assumption is required.
+-/
+theorem finiteDiagonalSchrodingerEvolution_real_time_finite_schedule_preserves_weighted_pairing
+    {n : ℕ} (times : List ℝ) (eigenvalue weight : Fin n → ℝ)
+    (f g : Fin n → ℂ) :
+    (∑ i : Fin n, (weight i : ℂ) *
+      (star ((times.foldr
+        (fun (t : ℝ) state =>
+          finiteDiagonalSchrodingerEvolution (t : ℂ) eigenvalue state)
+        f) i) *
+        ((times.foldr
+          (fun (t : ℝ) state =>
+            finiteDiagonalSchrodingerEvolution (t : ℂ) eigenvalue state)
+          g) i))) =
+      ∑ i : Fin n, (weight i : ℂ) * (star (f i) * g i) := by
+  rw [finiteDiagonalSchrodingerEvolution_real_time_finite_schedule_compose
+    times eigenvalue f,
+    finiteDiagonalSchrodingerEvolution_real_time_finite_schedule_compose
+    times eigenvalue g]
+  exact finiteDiagonalSchrodingerEvolution_real_time_preserves_weighted_pairing
+    times.sum eigenvalue weight f g
+
+
 /-- Exact finite-horizon energy ledger for a fully varying sequence of
 implicit-midpoint updates. The total change in arbitrary weighted
 quadratic energy is the sum of the stepwise weighted midpoint powers,
