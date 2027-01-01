@@ -389,6 +389,41 @@ theorem finiteModeHeatEvolution_independent_exposure_weighted_cross_pairing_exac
   ring
 
 /--
+The change in an arbitrary signed weighted quadratic energy under a
+finite diagonal heat evolution is exactly the sum of its
+coordinatewise attenuation defects. The identity remains valid for
+negative damping, negative spectral values, and negative coordinate
+weights; it is an exact balance law rather than a monotonicity claim.
+
+**Assumptions:** a finite coordinate type, arbitrary real damping and
+time, an arbitrary real spectral profile, arbitrary real coordinate
+weights, and an arbitrary real initial profile. No sign or
+normalization assumptions are imposed.
+-/
+theorem finiteModeHeatEvolution_weighted_quadratic_energy_exact_defect
+    {n : ℕ} (κ t : ℝ)
+    (eigenvalue weight f : Fin n → ℝ) :
+    (∑ i : Fin n, weight i *
+      (finiteModeHeatEvolution κ t eigenvalue f i) ^ 2) -
+      (∑ i : Fin n, weight i * f i ^ 2) =
+    ∑ i : Fin n, weight i *
+      ((Real.exp (-(2 * κ * t * eigenvalue i)) - 1) * f i ^ 2) := by
+  rw [← Finset.sum_sub_distrib]
+  apply Finset.sum_congr rfl
+  intro i hi
+  simp only [finiteModeHeatEvolution]
+  have hexp :
+      Real.exp (-κ * t * eigenvalue i) *
+          Real.exp (-κ * t * eigenvalue i) =
+        Real.exp (-(2 * κ * t * eigenvalue i)) := by
+    rw [← Real.exp_add]
+    congr 1
+    ring
+  rw [pow_two, hexp]
+  ring
+
+
+/--
 The finite diagonal heat-evolution map is bijective for every real
 time, including negative time. Its inverse is the evolution at the
 opposite time, by the additive-time semigroup law.
