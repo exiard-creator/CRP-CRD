@@ -723,6 +723,92 @@ theorem finiteVectorConnectionTrajectory_coordinatewise_joint_perturbation_bound
 
 
 
+
+/-- Exact Gram expansion of the squared connection energy of a finite
+weighted ensemble of coupled forced trajectories. The aggregate energy
+is the double weighted sum of all pairwise trajectory inner products,
+so cross-ensemble interference is retained rather than discarded.
+
+**Assumptions:** a finite real coordinate space and finite ensemble,
+an arbitrary real coupling matrix and feedback gain, arbitrary real
+ensemble weights, initial vectors, time-dependent forcing histories,
+and a finite horizon. No symmetry, positivity, contraction, or
+boundedness assumption is required. -/
+theorem finiteCoupledConnectionForcedTrajectory_weighted_ensemble_energy_gram_identity
+    {m ι : ℕ} (A : Fin m → Fin m → ℝ) (lam : ℝ)
+    (w : Fin ι → ℝ)
+    (a : Fin ι → Fin m → ℝ)
+    (f : Fin ι → ℕ → Fin m → ℝ) (n : ℕ) :
+    finiteConnectionEnergy
+        (fun i =>
+          finiteCoupledConnectionForcedTrajectory A lam
+            (fun j => ∑ p : Fin ι, w p * a p j)
+            (fun t j => ∑ p : Fin ι, w p * f p t j) n i) =
+      ∑ p : Fin ι, ∑ q : Fin ι,
+        w p * w q *
+          (∑ i : Fin m,
+            finiteCoupledConnectionForcedTrajectory A lam (a p)
+              (fun t => f p t) n i *
+            finiteCoupledConnectionForcedTrajectory A lam (a q)
+              (fun t => f q t) n i) := by
+  rw [finiteCoupledConnectionForcedTrajectory_weighted_finite_sum]
+  unfold finiteConnectionEnergy
+  have hexpand (i : Fin m) :
+      (∑ p : Fin ι,
+          w p * finiteCoupledConnectionForcedTrajectory A lam (a p)
+            (fun t => f p t) n i) ^ 2 =
+        ∑ p : Fin ι, ∑ q : Fin ι,
+          (w p *
+              finiteCoupledConnectionForcedTrajectory A lam (a p)
+                (fun t => f p t) n i) *
+            (w q *
+              finiteCoupledConnectionForcedTrajectory A lam (a q)
+                (fun t => f q t) n i) := by
+    rw [pow_two, Finset.sum_mul]
+    apply Finset.sum_congr rfl
+    intro p hp
+    rw [Finset.mul_sum]
+  calc
+    (∑ i : Fin m,
+        (∑ p : Fin ι,
+          w p * finiteCoupledConnectionForcedTrajectory A lam (a p)
+            (fun t => f p t) n i) ^ 2) =
+      ∑ i : Fin m, ∑ p : Fin ι, ∑ q : Fin ι,
+        (w p *
+            finiteCoupledConnectionForcedTrajectory A lam (a p)
+              (fun t => f p t) n i) *
+          (w q *
+            finiteCoupledConnectionForcedTrajectory A lam (a q)
+              (fun t => f q t) n i) := by
+        apply Finset.sum_congr rfl
+        intro i hi
+        exact hexpand i
+    _ = ∑ p : Fin ι, ∑ q : Fin ι, ∑ i : Fin m,
+        (w p *
+            finiteCoupledConnectionForcedTrajectory A lam (a p)
+              (fun t => f p t) n i) *
+          (w q *
+            finiteCoupledConnectionForcedTrajectory A lam (a q)
+              (fun t => f q t) n i) := by
+        rw [Finset.sum_comm]
+        rw [Finset.sum_comm]
+    _ = ∑ p : Fin ι, ∑ q : Fin ι,
+        w p * w q *
+          (∑ i : Fin m,
+            finiteCoupledConnectionForcedTrajectory A lam (a p)
+              (fun t => f p t) n i *
+            finiteCoupledConnectionForcedTrajectory A lam (a q)
+              (fun t => f q t) n i) := by
+        apply Finset.sum_congr rfl
+        intro p hp
+        apply Finset.sum_congr rfl
+        intro q hq
+        rw [← Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro i hi
+        ring
+
+
 end CRPCRD.Omnidirectional
 
 /-!
