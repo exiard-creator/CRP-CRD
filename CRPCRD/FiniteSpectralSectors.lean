@@ -7061,4 +7061,39 @@ theorem finiteModeCoupling_implicitMidpoint_weightedEnergy_finite_schedule_balan
           _ = ∑ k ∈ Finset.range N, power k + power N := by ring
   exact hsum N
 
+
+/-- Exact finite-schedule criterion for conservation of an arbitrary
+diagonal weighted quadratic energy under time-varying implicit-midpoint
+couplings. Endpoint energy is conserved precisely when the accumulated
+stepwise weighted midpoint power, including each step size, cancels to
+zero. Individual step powers need not vanish.
+
+**Assumptions:** a finite coordinate type, arbitrary real weights,
+arbitrary time-dependent real coupling matrices and step sizes, and a
+state history satisfying every implicit-midpoint update equation. No
+positivity, symmetry, skew-adjointness, or nonzero-step assumption is
+imposed. -/
+theorem finiteModeCoupling_implicitMidpoint_weightedEnergy_finite_schedule_conserved_iff_zero_total_power
+    {n : ℕ} (w : Fin n → ℝ)
+    (x : ℕ → Fin n → ℝ)
+    (V : ℕ → Fin n → Fin n → ℝ)
+    (τ : ℕ → ℝ) (N : ℕ)
+    (hstep : ∀ k i,
+      x (k + 1) i - x k i =
+        τ k * finiteModeCoupling (V k)
+          (fun j => (x (k + 1) j + x k j) / 2) i) :
+    (∑ i : Fin n, w i * x N i ^ 2) =
+        ∑ i : Fin n, w i * x 0 i ^ 2 ↔
+      (∑ k ∈ Finset.range N,
+        2 * τ k *
+          (∑ i : Fin n,
+            w i * ((x (k + 1) i + x k i) / 2) *
+              finiteModeCoupling (V k)
+                (fun j => (x (k + 1) j + x k j) / 2) i)) = 0 := by
+  have hbalance :=
+    finiteModeCoupling_implicitMidpoint_weightedEnergy_finite_schedule_balance
+      w x V τ N hstep
+  constructor <;> intro hconserve <;> linarith
+
+
 end CRPCRD.Omnidirectional
