@@ -3135,7 +3135,7 @@ theorem finiteCoupledConnectionForcedTrajectory_weighted_ensemble_centered_energ
               (∑ q : Fin ι, w q *
                 finiteCoupledConnectionForcedTrajectory A lam (a q)
                   (fun t => f q t) n i) /
-                (∑ q : Fin ι, w q) ^ 2) := by
+                (∑ q : Fin ι, w q)) ^ 2) := by
           simp_rw [Finset.mul_sum]
           rw [Finset.sum_comm]
     _ =
