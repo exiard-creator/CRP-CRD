@@ -1638,7 +1638,7 @@ theorem finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normal
     ext b
     simp only [Finset.mem_inter]
     tauto
-  rw [hunion] at hABCinter
+  rw [← hunion] at hABCinter
   rw [hinter] at hABCinter
   change
     (∏ b ∈ left ∪ middle ∪ right, factor b) *
