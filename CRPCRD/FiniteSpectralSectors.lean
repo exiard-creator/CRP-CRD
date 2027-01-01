@@ -7720,6 +7720,48 @@ theorem finiteDiagonalSchrodingerEvolution_real_time_finite_schedule_preserves_w
     times.sum eigenvalue weight f g
 
 
+/--
+A finite schedule may use a different real diagonal spectrum and a
+different duration at every step. Its complete evolution is exactly one
+diagonal Schrödinger evolution at unit time, with the effective
+coordinate spectrum equal to the sum of the stepwise
+duration-weighted spectra. This is a heterogeneous-generator
+composition law, not a restriction to repeated use of one generator.
+
+**Assumptions:** a finite coordinate type, a finite list of pairs
+consisting of a real duration and an arbitrary real diagonal spectrum,
+and an arbitrary complex initial amplitude profile. No commutation
+condition beyond diagonal form, nor any sign or nonzero assumption, is
+required.
+-/
+theorem finiteDiagonalSchrodingerEvolution_heterogeneous_finite_schedule_compose
+    {n : ℕ} (schedule : List (ℝ × (Fin n → ℝ)))
+    (f : Fin n → ℂ) :
+    schedule.foldr
+        (fun (step : ℝ × (Fin n → ℝ)) state =>
+          finiteDiagonalSchrodingerEvolution (step.1 : ℂ) step.2 state)
+        f =
+      finiteDiagonalSchrodingerEvolution (1 : ℂ)
+        (fun i => schedule.foldr
+          (fun (step : ℝ × (Fin n → ℝ)) acc =>
+            step.1 * step.2 i + acc)
+          0) f := by
+  induction schedule with
+  | nil =>
+      funext i
+      simp [finiteDiagonalSchrodingerEvolution]
+  | cons step rest ih =>
+      simp only [List.foldr_cons]
+      rw [ih]
+      simpa using
+        (finiteDiagonalSchrodingerEvolution_real_time_compose_different_spectra
+          step.1 1 step.2
+          (fun i => rest.foldr
+            (fun (entry : ℝ × (Fin n → ℝ)) acc =>
+              entry.1 * entry.2 i + acc)
+            0) f)
+
+
 /-- Exact finite-horizon energy ledger for a fully varying sequence of
 implicit-midpoint updates. The total change in arbitrary weighted
 quadratic energy is the sum of the stepwise weighted midpoint powers,
