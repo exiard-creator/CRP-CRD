@@ -714,6 +714,56 @@ theorem finiteCovariantCirculationFrom_perturbation_response_eq_sum_local_defect
   ring
 
 
+/-- The response of finite covariant circulation to an arbitrary
+finite family of independent phase and connection perturbations is
+the sum, over edges and perturbation channels, of their local
+phase-gradient/connection imbalances. Individual channels may have
+nonzero defects that cancel across channels or edges.
+
+**Assumptions:** a finite perturbation index type, arbitrary real
+phase and connection profiles, arbitrary real constants, and an
+arbitrary finite interval. No sign, nonzero-mass, periodicity, or
+channelwise balance assumption is required. -/
+theorem finiteCovariantCirculationFrom_finite_superposition_response_eq_sum_local_defect
+    {α : Type*} [Fintype α]
+    (hbar mass : ℝ) (θ A : ℕ → ℝ)
+    (δ B : α → ℕ → ℝ) (start length : ℕ) :
+    finiteCovariantCirculationFrom hbar mass
+        (fun i => θ i + ∑ a : α, δ a i)
+        (fun i => A i + ∑ a : α, B a i) start length -
+      finiteCovariantCirculationFrom hbar mass θ A start length =
+    ∑ i ∈ Finset.range length,
+      ∑ a : α,
+        ((hbar / mass) *
+            (δ a (start + i + 1) - δ a (start + i)) -
+          B a (start + i)) := by
+  rw [finiteCovariantCirculationFrom_perturbation_response_eq_sum_local_defect]
+  apply Finset.sum_congr rfl
+  intro i hi
+  calc
+    (hbar / mass) *
+        ((∑ a : α, δ a (start + i + 1)) -
+          ∑ a : α, δ a (start + i)) -
+      ∑ a : α, B a (start + i) =
+      (hbar / mass) *
+          (∑ a : α,
+            (δ a (start + i + 1) - δ a (start + i))) -
+        ∑ a : α, B a (start + i) := by
+          rw [← Finset.sum_sub_distrib]
+    _ =
+      (∑ a : α,
+          (hbar / mass) *
+            (δ a (start + i + 1) - δ a (start + i))) -
+        ∑ a : α, B a (start + i) := by
+          rw [← Finset.mul_sum]
+    _ = ∑ a : α,
+          ((hbar / mass) *
+              (δ a (start + i + 1) - δ a (start + i)) -
+            B a (start + i)) := by
+          rw [← Finset.sum_sub_distrib]
+
+
+
 end
 
 
