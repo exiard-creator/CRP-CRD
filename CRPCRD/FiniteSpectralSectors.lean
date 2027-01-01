@@ -7190,4 +7190,40 @@ theorem finiteModeCoupling_implicitMidpoint_weightedEnergy_finite_interval_balan
 
 
 
+/-- On any finite interval of a time-dependent implicit-midpoint
+trajectory, equality of the endpoint weighted energies is equivalent
+to exact cancellation of the total weighted midpoint power over that
+interval. Individual steps may increase or decrease the energy; only
+the aggregate balance must vanish.
+
+**Assumptions:** a finite coordinate type, arbitrary real weights,
+time-dependent real coupling matrices and step sizes, a state history
+satisfying every implicit-midpoint update, and ordered interval
+endpoints. No positivity, symmetry, skew-adjointness, or nonzero-step
+assumption is imposed. -/
+theorem finiteModeCoupling_implicitMidpoint_weightedEnergy_finite_interval_conserved_iff_zero_total_midpoint_power
+    {n : ℕ} (w : Fin n → ℝ)
+    (x : ℕ → Fin n → ℝ)
+    (V : ℕ → Fin n → Fin n → ℝ)
+    (τ : ℕ → ℝ) (M N : ℕ) (hMN : M ≤ N)
+    (hstep : ∀ k i,
+      x (k + 1) i - x k i =
+        τ k * finiteModeCoupling (V k)
+          (fun j => (x (k + 1) j + x k j) / 2) i) :
+    (∑ i : Fin n, w i * x N i ^ 2) =
+        ∑ i : Fin n, w i * x M i ^ 2 ↔
+      (∑ k ∈ Finset.range (N - M),
+        2 * τ (M + k) *
+          (∑ i : Fin n,
+            w i * ((x (M + k + 1) i + x (M + k) i) / 2) *
+              finiteModeCoupling (V (M + k))
+                (fun j => (x (M + k + 1) j + x (M + k) j) / 2) i)) = 0 := by
+  have hbalance :=
+    finiteModeCoupling_implicitMidpoint_weightedEnergy_finite_interval_balance
+      w x V τ M N hMN hstep
+  constructor <;> intro h
+  · linarith
+  · linarith
+
+
 end CRPCRD.Omnidirectional
