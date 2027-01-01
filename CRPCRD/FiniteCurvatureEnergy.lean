@@ -3786,4 +3786,34 @@ theorem finiteCurvatureEnergy_finite_window_arbitrary_anchor_cumulative_squared_
           |curvature (m + i + 1) ^ 2 -
             curvature (m + i) ^ 2| ^ 2) := by ring
 
+
+/-- Total variation of the squared-curvature energy is additive when
+a finite observation interval is split at an intermediate time.
+The absolute energy increments in the two adjacent subintervals
+partition the increments of the full interval exactly.
+
+**Assumptions:** an arbitrary real-valued curvature trajectory and
+ordered finite endpoints m ≤ k ≤ n. No update law, monotonicity,
+or sign condition is required. -/
+theorem finiteCurvatureEnergy_finite_interval_total_variation_additive
+    (curvature : ℕ → ℝ) (m k n : ℕ)
+    (hmk : m ≤ k) (hkn : k ≤ n) :
+    (∑ j in Finset.range (n - m),
+      |curvature (m + j + 1) ^ 2 -
+        curvature (m + j) ^ 2|) =
+      (∑ j in Finset.range (k - m),
+        |curvature (m + j + 1) ^ 2 -
+          curvature (m + j) ^ 2|) +
+      (∑ j in Finset.range (n - k),
+        |curvature (k + j + 1) ^ 2 -
+          curvature (k + j) ^ 2|) := by
+  have hlen : n - m = (k - m) + (n - k) := by omega
+  rw [hlen, Finset.sum_range_add]
+  congr 1
+  apply Finset.sum_congr rfl
+  intro j hj
+  have hidx : m + (k - m + j) = k + j := by omega
+  rw [hidx]
+
+
 end CRPCRD
