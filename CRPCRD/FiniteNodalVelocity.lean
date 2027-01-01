@@ -2097,4 +2097,64 @@ theorem finiteWeightedCrossCovariance_affine_mixing_preserves_nonzero_gram_iff
   · intro hdet
     exact mul_pos (sq_pos_of_ne_zero hdet) hbase'
 
+
+/-- Two successive affine mixings of a finite weighted profile pair
+multiply the covariance Gram determinant by the product of the two
+squared mixing determinants. Each stage may use independent mixing
+coefficients and independent translation offsets; the offsets vanish
+after centering, while the two area-scaling factors compose
+multiplicatively.
+
+**Assumptions:** a finite profile index type, two real profiles,
+arbitrary real weights with nonzero total mass, and two unrestricted
+real affine transformations of the profile pair. No positivity
+assumption on the weights or invertibility assumption on either
+mixing matrix is required. -/
+theorem finiteWeightedCrossCovariance_two_stage_affine_mixing_determinant_scaling
+    {k : ℕ} (c d : Fin k → ℝ) (α : Fin k → ℝ)
+    (p₁ q₁ r₁ s₁ u₁ v₁ : ℝ)
+    (p₂ q₂ r₂ s₂ u₂ v₂ : ℝ)
+    (hmass : (∑ a, α a) ≠ 0) :
+    (let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun x y =>
+      ∑ a, α a *
+        (x a - (∑ b, α b * x b) / (∑ b, α b)) *
+        (y a - (∑ b, α b * y b) / (∑ b, α b))
+     let x₁ : Fin k → ℝ := fun a => p₁ * c a + q₁ * d a + u₁
+     let y₁ : Fin k → ℝ := fun a => r₁ * c a + s₁ * d a + v₁
+     let x₂ : Fin k → ℝ := fun a => p₂ * x₁ a + q₂ * y₁ a + u₂
+     let y₂ : Fin k → ℝ := fun a => r₂ * x₁ a + s₂ * y₁ a + v₂
+     cov x₂ x₂ * cov y₂ y₂ - cov x₂ y₂ * cov y₂ x₂ =
+       (p₁ * s₁ - q₁ * r₁) ^ 2 *
+         (p₂ * s₂ - q₂ * r₂) ^ 2 *
+         (cov c c * cov d d - cov c d * cov d c)) := by
+  classical
+  intro cov
+  let x₁ : Fin k → ℝ := fun a => p₁ * c a + q₁ * d a + u₁
+  let y₁ : Fin k → ℝ := fun a => r₁ * c a + s₁ * d a + v₁
+  let x₂ : Fin k → ℝ := fun a => p₂ * x₁ a + q₂ * y₁ a + u₂
+  let y₂ : Fin k → ℝ := fun a => r₂ * x₁ a + s₂ * y₁ a + v₂
+  have hsecond :=
+    finiteWeightedCrossCovariance_affine_mixing_determinant_scaling
+      x₁ y₁ α p₂ q₂ r₂ s₂ u₂ v₂ hmass
+  have hfirst :=
+    finiteWeightedCrossCovariance_affine_mixing_determinant_scaling
+      c d α p₁ q₁ r₁ s₁ u₁ v₁ hmass
+  have hsecond' :
+      cov x₂ x₂ * cov y₂ y₂ - cov x₂ y₂ * cov y₂ x₂ =
+        (p₂ * s₂ - q₂ * r₂) ^ 2 *
+          (cov x₁ x₁ * cov y₁ y₁ - cov x₁ y₁ * cov y₁ x₁) := by
+    simpa [cov, x₁, y₁, x₂, y₂] using hsecond
+  have hfirst' :
+      cov x₁ x₁ * cov y₁ y₁ - cov x₁ y₁ * cov y₁ x₁ =
+        (p₁ * s₁ - q₁ * r₁) ^ 2 *
+          (cov c c * cov d d - cov c d * cov d c) := by
+    simpa [cov, x₁, y₁] using hfirst
+  change cov x₂ x₂ * cov y₂ y₂ - cov x₂ y₂ * cov y₂ x₂ =
+    (p₁ * s₁ - q₁ * r₁) ^ 2 *
+      (p₂ * s₂ - q₂ * r₂) ^ 2 *
+      (cov c c * cov d d - cov c d * cov d c)
+  rw [hsecond', hfirst']
+  ring
+
+
 end CRPCRD.SpatialClosure
