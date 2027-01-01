@@ -572,6 +572,59 @@ theorem finiteModeHeatEvolution_weighted_quadratic_energy_strict_iff_exists_acti
       simpa using hlt
     linarith [hbalance]
 
+
+/--
+The weighted quadratic energy is unchanged by a strictly positive
+finite diagonal heat exposure exactly when every mode with positive
+weight and nonzero initial amplitude has zero spectral value. This
+classifies equality, complementing the strict-decrease criterion.
+
+**Assumptions:** a finite coordinate type, strictly positive damping
+and time, nonnegative spectral values and coordinate weights, and an
+arbitrary real initial profile.
+-/
+theorem finiteModeHeatEvolution_weighted_quadratic_energy_equal_iff_no_active_positive_mode
+    {n : ℕ} (κ t : ℝ) (eigenvalue weight f : Fin n → ℝ)
+    (hκ : 0 < κ) (ht : 0 < t)
+    (heigenvalue : ∀ i, 0 ≤ eigenvalue i)
+    (hweight : ∀ i, 0 ≤ weight i) :
+    (∑ i : Fin n, weight i *
+      (finiteModeHeatEvolution κ t eigenvalue f i) ^ 2) =
+      ∑ i : Fin n, weight i * f i ^ 2 ↔
+    ∀ i, 0 < weight i → f i = 0 ∨ eigenvalue i = 0 := by
+  have hstrict :=
+    finiteModeHeatEvolution_weighted_quadratic_energy_strict_iff_exists_active_positive_mode
+      κ t eigenvalue weight f hκ ht heigenvalue hweight
+  have hmono :=
+    finiteModeHeatEvolution_weighted_quadratic_energy_nonincreasing
+      κ t eigenvalue weight f hκ.le ht.le heigenvalue hweight
+  constructor
+  · intro heq i hwi
+    by_cases hfi : f i = 0
+    · exact Or.inl hfi
+    · right
+      by_contra hei
+      have hpos : 0 < eigenvalue i :=
+        lt_of_le_of_ne (heigenvalue i) (Ne.symm hei)
+      have hexists : ∃ j, 0 < weight j ∧ f j ≠ 0 ∧ 0 < eigenvalue j :=
+        ⟨i, hwi, hfi, hpos⟩
+      have hdec := hstrict.mpr hexists
+      linarith
+  · intro hzero
+    have hnot : ¬ (∃ i, 0 < weight i ∧ f i ≠ 0 ∧ 0 < eigenvalue i) := by
+      rintro ⟨i, hwi, hfi, heigi⟩
+      rcases hzero i hwi with hf | he
+      · exact hfi hf
+      · linarith
+    have hnotlt :
+        ¬ ((∑ i : Fin n, weight i *
+          (finiteModeHeatEvolution κ t eigenvalue f i) ^ 2) <
+          ∑ i : Fin n, weight i * f i ^ 2) := by
+      intro hlt
+      exact hnot (hstrict.mp hlt)
+    linarith
+
+
 /-- A selected finite spectral sector, represented by a coordinate
 projection. -/
 def finiteModeCutoff {n : ℕ}
