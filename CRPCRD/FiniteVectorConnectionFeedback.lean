@@ -765,24 +765,6 @@ theorem finiteConnectionEnergy_nonneg
   unfold finiteConnectionEnergy
   exact Finset.sum_nonneg fun i hi => sq_nonneg (x i)
 
-/-- A coupled update satisfying the stated energy contraction
-hypothesis is nonincreasing in squared Euclidean energy. -/
-theorem finiteCoupledConnectionLinearStep_energy_le
-    {m : ℕ} (A : Fin m → Fin m → ℝ) (q : ℝ)
-    (hq : q ^ 2 ≤ 1)
-    (hcontract : ∀ x,
-      finiteConnectionEnergy (finiteCoupledConnectionLinearStep A x) ≤
-        q ^ 2 * finiteConnectionEnergy x) :
-    ∀ x, finiteConnectionEnergy (finiteCoupledConnectionLinearStep A x) ≤
-      finiteConnectionEnergy x := by
-  intro x
-  calc
-    finiteConnectionEnergy (finiteCoupledConnectionLinearStep A x) ≤
-        q ^ 2 * finiteConnectionEnergy x := hcontract x
-    _ ≤ 1 * finiteConnectionEnergy x :=
-      mul_le_mul_of_nonneg_right hq (finiteConnectionEnergy_nonneg x)
-    _ = finiteConnectionEnergy x := by ring
-
 /--
 Finite-dimensional energy stability for time-varying, coordinatewise
 forcing perturbations in a diagonally damped vector connection.
@@ -912,6 +894,26 @@ theorem finiteCoupledConnectionTrajectory_energy_bound
         _ = q ^ (2 * (n + 1)) * finiteConnectionEnergy a₀ := by
           rw [Nat.mul_succ, pow_add]
           ring
+
+/-- A coupled update satisfying the stated energy contraction
+hypothesis is nonincreasing in squared Euclidean energy. -/
+theorem finiteCoupledConnectionLinearStep_energy_le
+    {m : ℕ} (A : Fin m → Fin m → ℝ) (q : ℝ)
+    (hq : q ^ 2 ≤ 1)
+    (hcontract : ∀ x,
+      finiteConnectionEnergy (finiteCoupledConnectionLinearStep A x) ≤
+        q ^ 2 * finiteConnectionEnergy x) :
+    ∀ x, finiteConnectionEnergy (finiteCoupledConnectionLinearStep A x) ≤
+      finiteConnectionEnergy x := by
+  intro x
+  calc
+    finiteConnectionEnergy (finiteCoupledConnectionLinearStep A x) ≤
+        q ^ 2 * finiteConnectionEnergy x := hcontract x
+    _ ≤ 1 * finiteConnectionEnergy x :=
+      mul_le_mul_of_nonneg_right hq (finiteConnectionEnergy_nonneg x)
+    _ = finiteConnectionEnergy x := by ring
+
+
 
 end CRPCRD.Omnidirectional
 
