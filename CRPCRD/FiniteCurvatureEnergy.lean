@@ -3528,6 +3528,62 @@ nonnegative squared increments.
 **Assumptions:** an arbitrary real-valued curvature trajectory and
 ordered natural-number endpoints s ≤ u ≤ v ≤ t. No update law,
 monotonicity, or sign condition is required. -/
+
+/-- The quadratic variation of squared-curvature energy on a finite
+window vanishes exactly when the energy is constant at every observed
+time relative to the initial time. This upgrades the adjacent-step
+rigidity criterion to a window-wide statement and rules out any
+intermediate energy excursion.
+
+**Assumptions:** an arbitrary real-valued curvature trajectory on
+natural-number time and ordered finite endpoints s ≤ t. No update
+law or monotonicity assumption is required. -/
+theorem finiteCurvatureEnergy_finite_interval_quadratic_variation_zero_iff_energy_constant_on_window
+    (curvature : ℕ → ℝ) (s t : ℕ) (hst : s ≤ t) :
+    (∑ j in Finset.range (t - s),
+      |curvature (s + j + 1) ^ 2 -
+        curvature (s + j) ^ 2| ^ 2) = 0 ↔
+      ∀ j ∈ Finset.range (t - s + 1),
+        curvature (s + j) ^ 2 = curvature s ^ 2 := by
+  let E : ℕ → ℝ := fun j => curvature (s + j) ^ 2
+  have hstep_iff :
+      (∑ j in Finset.range (t - s),
+        |E (j + 1) - E j| ^ 2) = 0 ↔
+        ∀ j ∈ Finset.range (t - s), E (j + 1) = E j := by
+    simpa [E, Nat.add_assoc] using
+      (finiteCurvatureEnergy_interval_quadratic_variation_zero_iff_stepwise_energy_constant
+        curvature s t hst)
+  constructor
+  · intro hzero
+    have hstep := hstep_iff.mp (by simpa [E] using hzero)
+    have hconstant : ∀ j, j ≤ t - s → E j = E 0 := by
+      intro j hj
+      induction j with
+      | zero => rfl
+      | succ j ih =>
+          have hjlt : j < t - s := by omega
+          have hlocal := hstep j (Finset.mem_range.mpr hjlt)
+          have hlocal' : E (j + 1) = E j := hlocal
+          calc
+            E (j + 1) = E j := hlocal'
+            _ = E 0 := ih (by omega)
+    intro j hj
+    have hjlt : j < t - s + 1 := Finset.mem_range.mp hj
+    have hval := hconstant j (by omega)
+    simpa [E] using hval
+  · intro hconstant
+    have hstep : ∀ j ∈ Finset.range (t - s), E (j + 1) = E j := by
+      intro j hj
+      have hjlt : j < t - s := Finset.mem_range.mp hj
+      have hleft := hconstant j (Finset.mem_range.mpr (by omega))
+      have hright := hconstant (j + 1) (Finset.mem_range.mpr (by omega))
+      calc
+        E (j + 1) = E 0 := by simpa [E] using hright
+        _ = E j := by simpa [E] using hleft.symm
+    have hzero := hstep_iff.mpr hstep
+    simpa [E] using hzero
+
+
 theorem finiteCurvatureEnergy_finite_interval_quadratic_variation_subinterval_le
     (curvature : ℕ → ℝ) (s u v t : ℕ)
     (hsu : s ≤ u) (huv : u ≤ v) (hvt : v ≤ t) :
