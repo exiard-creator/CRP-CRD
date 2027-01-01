@@ -282,4 +282,34 @@ theorem indexedHodgeDegree_bounded_finite_product_invariant
   simpa [e] using
     (Equiv.prod_comp e (fun k : {d : ℕ // d ≤ n} => F k))
 
+
+/-- The degree-reversing Hodge complement has exactly one fixed degree
+if and only if the physical dimension is even. The unique fixed degree
+is the middle degree n / 2; this is a finite degree-level
+self-complementarity criterion, not a claim about existence of
+self-dual differential forms.
+
+**Assumptions:** a natural physical dimension and any angular label.
+The degree ranges over the finite subtype of natural numbers bounded
+by the physical dimension; no geometric Hodge operator or orientation
+is assumed. -/
+theorem indexedHodgeDegree_bounded_fixed_point_existsUnique_iff_even
+    (n : ℕ) (q : AngularDomain) :
+    (∃! k : {d : ℕ // d ≤ n},
+      indexedHodgeDegree n k.1 q = k.1) ↔ Even n := by
+  constructor
+  · rintro ⟨k, hk, huniq⟩
+    change n - k.1 = k.1 at hk
+    refine ⟨k.1, ?_⟩
+    omega
+  · rintro ⟨m, hm⟩
+    refine ⟨⟨m, ?_⟩, ?_, ?_⟩
+    · omega
+    · change n - m = m
+      omega
+    · intro k hk
+      apply Subtype.ext
+      change n - k.1 = k.1 at hk
+      omega
+
 end CRPCRD.Omnidirectional
