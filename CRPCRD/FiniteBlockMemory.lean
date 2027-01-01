@@ -1949,3 +1949,46 @@ theorem finiteNonautonomousVectorResolvedMemory_interval_sparse_support_adjoint_
   simp
 
 end CRPCRD.Omnidirectional
+
+
+namespace CRPCRD.Omnidirectional
+
+/-- Exact response decomposition over the symmetric difference of two
+finite direction-time rectangles. The symmetric-difference support is
+the disjoint union of the left-only and right-only strips, so its
+response ledger is the sum of the two exclusive rectangle responses.
+Unlike an inclusion-exclusion identity, this isolates precisely the
+contributions that change when one rectangular observation window is
+replaced by the other.
+
+**Assumptions:** a direction type with decidable equality; arbitrary
+finite left and right direction sets and time sets; and arbitrary real
+direction-time kernel and input functions. No nesting, disjointness of
+the original rectangles, positivity, separability, symmetry, or
+stationarity assumption is imposed. -/
+theorem finiteDirectionalTemporalKernelResponse_rectangular_symmetric_difference_decomposition
+    {D : Type*} [DecidableEq D]
+    (leftDirections rightDirections : Finset D)
+    (leftTimes rightTimes : Finset ℕ)
+    (K u : D → ℕ → ℝ) :
+    (∑ p ∈
+        ((leftTimes.product leftDirections) \
+          (rightTimes.product rightDirections)) ∪
+        ((rightTimes.product rightDirections) \
+          (leftTimes.product leftDirections)),
+        K p.2 p.1 * u p.2 p.1) =
+      (∑ p ∈
+        (leftTimes.product leftDirections) \
+          (rightTimes.product rightDirections),
+        K p.2 p.1 * u p.2 p.1) +
+      ∑ p ∈
+        (rightTimes.product rightDirections) \
+          (leftTimes.product leftDirections),
+        K p.2 p.1 * u p.2 p.1 := by
+  apply Finset.sum_union
+  apply Finset.disjoint_left.mpr
+  intro p hpLeft hpRight
+  simp at hpLeft hpRight
+  tauto
+
+end CRPCRD.Omnidirectional
