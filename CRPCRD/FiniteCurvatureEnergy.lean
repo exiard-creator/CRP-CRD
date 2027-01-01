@@ -3339,4 +3339,37 @@ theorem finiteCurvatureEnergy_finite_interval_pairwise_variation_bound
           |curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| := by
         simp [f, Nat.add_assoc]
 
+
+
+
+/-- A finite interval has zero total variation of squared curvature
+energy exactly when every adjacent energy increment in that interval
+vanishes. This is a rigidity criterion: a zero aggregate variation
+budget forces pointwise constancy at every step, with no update law
+or monotonicity assumption.
+
+**Assumptions:** an arbitrary real-valued trajectory and ordered
+natural-number endpoints s ≤ t. -/
+theorem finiteCurvatureEnergy_interval_total_variation_zero_iff_stepwise_energy_constant
+    (curvature : ℕ → ℝ) (s t : ℕ) (hst : s ≤ t) :
+    (∑ j in Finset.range (t - s),
+      |curvature (s + j + 1) ^ 2 -
+        curvature (s + j) ^ 2|) = 0 ↔
+      ∀ j ∈ Finset.range (t - s),
+        curvature (s + j + 1) ^ 2 =
+          curvature (s + j) ^ 2 := by
+  constructor
+  · intro hsum j hj
+    have hterms :
+        ∀ i ∈ Finset.range (t - s),
+          |curvature (s + i + 1) ^ 2 -
+            curvature (s + i) ^ 2| = 0 :=
+      (Finset.sum_eq_zero_iff_of_nonneg
+        (fun i hi => abs_nonneg _)).mp hsum
+    exact abs_eq_zero.mp (hterms j hj)
+  · intro hstep
+    apply Finset.sum_eq_zero
+    intro j hj
+    simp [hstep j hj]
+
 end CRPCRD
