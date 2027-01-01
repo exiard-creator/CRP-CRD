@@ -969,6 +969,77 @@ theorem finiteComplexPartitionTwoSidedWeightedSymmetryDefect_total_eq_block_pair
               hdisj a (Finset.mem_coe.mp ha) b
                 (Finset.mem_coe.mp hb) hab)]
 
+/-- A complex block observable weights the outward cut flux of each
+member of an arbitrary finite family of vertex regions. The resulting
+weighted flux ledger splits exactly into the weighted regional
+divergence and the weighted within-region directed-current defect.
+The regions may overlap; no antisymmetry, disjointness, covering,
+Hermiticity, positivity, or nonvanishing assumption is required.
+
+**Assumptions:** a finite vertex type, a finite block-index type, an
+arbitrary complex directed edge current, an arbitrary complex block
+weight, and an arbitrary finite family of vertex regions. -/
+theorem finiteComplexCutFlux_weighted_block_internal_defect
+    {n m : ℕ} (J : Fin n → Fin n → ℂ)
+    (A : Finset (Fin m)) (R : Fin m → Finset (Fin n))
+    (w : Fin m → ℂ) :
+    (∑ a ∈ A, w a * finiteComplexCutFlux J (R a)) =
+      (∑ a ∈ A, w a *
+        (∑ i ∈ R a, finiteComplexDivergence J i)) -
+      (∑ a ∈ A, w a *
+        (∑ i ∈ R a, ∑ j ∈ R a, J i j)) := by
+  classical
+  have hflux (T : Finset (Fin n)) :
+      finiteComplexCutFlux J T =
+        (∑ i ∈ T, finiteComplexDivergence J i) -
+          (∑ i ∈ T, ∑ j ∈ T, J i j) := by
+    unfold finiteComplexCutFlux finiteComplexDivergence
+    have hsplit (i : Fin n) :
+        (∑ j ∈ Tᶜ, J i j) =
+          (∑ j, J i j) - (∑ j ∈ T, J i j) := by
+      have hsum :
+          (∑ j, J i j) =
+            (∑ j ∈ T, J i j) + (∑ j ∈ Tᶜ, J i j) := by
+        calc
+          (∑ j, J i j) = ∑ j ∈ T ∪ Tᶜ, J i j := by
+            rw [Finset.union_compl]
+          _ = (∑ j ∈ T, J i j) + (∑ j ∈ Tᶜ, J i j) := by
+            exact Finset.sum_union (disjoint_compl_right)
+      exact (eq_sub_iff_add_eq).2 (by
+        simpa [add_comm] using hsum.symm)
+    calc
+      (∑ i ∈ T, ∑ j ∈ Tᶜ, J i j) =
+          ∑ i ∈ T,
+            ((∑ j, J i j) - (∑ j ∈ T, J i j)) := by
+              apply Finset.sum_congr rfl
+              intro i hi
+              exact hsplit i
+      _ = (∑ i ∈ T, ∑ j, J i j) -
+          (∑ i ∈ T, ∑ j ∈ T, J i j) := by
+            rw [Finset.sum_sub_distrib]
+  calc
+    (∑ a ∈ A, w a * finiteComplexCutFlux J (R a)) =
+        ∑ a ∈ A, w a *
+          ((∑ i ∈ R a, finiteComplexDivergence J i) -
+            (∑ i ∈ R a, ∑ j ∈ R a, J i j)) := by
+              apply Finset.sum_congr rfl
+              intro a ha
+              rw [hflux (R a)]
+    _ =
+        (∑ a ∈ A, w a *
+          (∑ i ∈ R a, finiteComplexDivergence J i)) -
+        (∑ a ∈ A, w a *
+          (∑ i ∈ R a, ∑ j ∈ R a, J i j)) := by
+            rw [Finset.sum_sub_distrib]
+            congr 1
+            · apply Finset.sum_congr rfl
+              intro a ha
+              ring
+            · apply Finset.sum_congr rfl
+              intro a ha
+              ring
+
+
 end CRPCRD
 
 
