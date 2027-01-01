@@ -2474,7 +2474,7 @@ theorem finiteCoupledConnectionForcedTrajectory_weighted_ensemble_independent_re
       (finiteCoupledConnectionForcedTrajectory_restart_shifted_forcing
         A lam (b q) (fun t => g q t) n₂ k₂)
   simp only [finiteCoupledConnectionForcedTrajectory, Nat.zero_add] at hcross
-  rw [hleft, hright] at hcross
+  simp only [hleft, hright] at hcross
   exact hcross
 
 
