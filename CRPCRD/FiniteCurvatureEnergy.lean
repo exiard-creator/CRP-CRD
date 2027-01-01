@@ -2928,6 +2928,85 @@ theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_total_variation_exact_b
   ring
 
 
+/--
+The total variation of the explicit-Euler curvature energy is bounded
+by the sum of three separate absolute budgets: dissipative loss,
+external source work, and the quadratic time-discretization correction.
+Taking absolute values before aggregation prevents cancellation between
+these physically distinct ledgers.
+
+**Assumptions:** real inner-product spaces with the specified
+curvature/codifferential adjunction; arbitrary time-dependent real
+step sizes, damping parameters, and source couplings; an explicit
+Euler trajectory; and ordered finite-window endpoints m ≤ n. No
+sign, positivity, spectral-gap, or small-step assumption is imposed.
+-/
+theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_total_variation_separated_ledger_bound
+    {A F : Type*}
+    [NormedAddCommGroup A] [InnerProductSpace ℝ A]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    (D : FiniteCurvatureAdjunction A F)
+    (m n : ℕ) (τ η coupling : ℕ → ℝ)
+    (curvature : ℕ → F) (source : ℕ → A)
+    (hupdate : ∀ k,
+      curvature (k + 1) =
+        curvature k + τ k •
+          D.d (finiteConnectionVelocity D (η k) (coupling k)
+            (curvature k) (source k)))
+    (hmn : m ≤ n) :
+    (∑ k in Finset.range (n - m),
+      |‖curvature (m + k + 1)‖ ^ 2 -
+        ‖curvature (m + k)‖ ^ 2|) ≤
+    ∑ k in Finset.range (n - m),
+      (|2 * τ (m + k) * (-(η (m + k)) *
+          ‖D.codifferential (curvature (m + k))‖ ^ 2)| +
+       |2 * τ (m + k) * (coupling (m + k) *
+          (inner (D.codifferential (curvature (m + k)))
+            (source (m + k)) : ℝ))| +
+       |(τ (m + k)) ^ 2 *
+          ‖D.d (finiteConnectionVelocity D (η (m + k))
+            (coupling (m + k)) (curvature (m + k))
+            (source (m + k)))‖ ^ 2|) := by
+  apply Finset.sum_le_sum
+  intro k hk
+  have hnext : curvature (m + k + 1) =
+      curvature (m + k) + τ (m + k) •
+        D.d (finiteConnectionVelocity D (η (m + k))
+          (coupling (m + k)) (curvature (m + k))
+          (source (m + k))) := by
+    simpa [Nat.add_assoc] using hupdate (m + k)
+  rw [hnext, finiteCurvatureEnergy_explicitEuler_exact_dissipation_balance]
+  let a : ℝ := 2 * τ (m + k) *
+    (-(η (m + k)) * ‖D.codifferential (curvature (m + k))‖ ^ 2)
+  let b : ℝ := 2 * τ (m + k) *
+    (coupling (m + k) *
+      (inner (D.codifferential (curvature (m + k)))
+        (source (m + k)) : ℝ))
+  let c : ℝ := (τ (m + k)) ^ 2 *
+    ‖D.d (finiteConnectionVelocity D (η (m + k))
+      (coupling (m + k)) (curvature (m + k))
+      (source (m + k)))‖ ^ 2
+  have habc :
+      (2 * τ (m + k) *
+          (-(η (m + k)) * ‖D.codifferential (curvature (m + k))‖ ^ 2 +
+            coupling (m + k) *
+              (inner (D.codifferential (curvature (m + k)))
+                (source (m + k)) : ℝ)) +
+        (τ (m + k)) ^ 2 *
+          ‖D.d (finiteConnectionVelocity D (η (m + k))
+            (coupling (m + k)) (curvature (m + k))
+            (source (m + k)))‖ ^ 2) = a + b + c := by
+    simp [a, b, c]
+    ring
+  rw [habc]
+  calc
+    |a + b + c| = |(a + b) + c| := by congr 1 <;> ring
+    _ ≤ |a + b| + |c| := abs_add _ _
+    _ ≤ |a| + |b| + |c| := by
+      have h := abs_add a b
+      linarith
+
+
 
 /-- The total variation of a finite curvature-energy trajectory is
 additive under concatenation of adjacent observation windows. Thus
