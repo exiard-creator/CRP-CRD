@@ -502,6 +502,54 @@ theorem finiteResolvedReturnWork_heterogeneous_weighted_family_eq_zero_iff_unres
   constructor <;> intro h <;> nlinarith
 
 
+/-- Channelwise balance implies exact cancellation of the aggregate
+resolved return work for a heterogeneous weighted finite family.
+Unlike an aggregate cancellation condition, the hypothesis requires
+each unresolved channel's weighted energy decrease to match its own
+viscosity-weighted dissipation contribution.
+
+**Assumptions:** finite real resolved coordinates and finitely many
+finite-dimensional real unresolved channels; arbitrary real channel
+weights, channel viscosities and dissipations, resolved viscosity and
+dissipation; the stated heterogeneous weighted full-energy balance;
+and the stated balance identity for every unresolved channel. No
+positivity or sign assumptions are imposed. -/
+theorem finiteResolvedReturnWork_heterogeneous_weighted_family_channelwise_balance_eq_zero
+    {n r : ℕ} (x₀ x₁ : Fin n → ℝ)
+    (w : Fin r → ℝ) (y₀ y₁ : Fin r → Fin n → ℝ)
+    (νᵧ Dᵧ : Fin r → ℝ) (ν Dₓ : ℝ)
+    (hfull :
+      (1 / 2 : ℝ) *
+        (finiteLedgerNormSq x₁ +
+          finiteLedgerWeightedFamilyNormSq w y₁ -
+          finiteLedgerNormSq x₀ -
+          finiteLedgerWeightedFamilyNormSq w y₀) =
+        -(ν * Dₓ + ∑ j, νᵧ j * Dᵧ j))
+    (hchannel : ∀ j,
+      w j * (finiteLedgerNormSq (y₀ j) -
+        finiteLedgerNormSq (y₁ j)) = 2 * νᵧ j * Dᵧ j) :
+    finiteResolvedReturnWork x₀ x₁ ν Dₓ = 0 := by
+  apply (finiteResolvedReturnWork_heterogeneous_weighted_family_eq_zero_iff_unresolved_energy_change
+    x₀ x₁ w y₀ y₁ νᵧ Dᵧ ν Dₓ hfull).2
+  have hsum :
+      (∑ j, w j * finiteLedgerNormSq (y₀ j)) -
+        (∑ j, w j * finiteLedgerNormSq (y₁ j)) =
+          2 * ∑ j, νᵧ j * Dᵧ j := by
+    calc
+      (∑ j, w j * finiteLedgerNormSq (y₀ j)) -
+          (∑ j, w j * finiteLedgerNormSq (y₁ j)) =
+        ∑ j, (w j * finiteLedgerNormSq (y₀ j) -
+          w j * finiteLedgerNormSq (y₁ j)) := by
+            rw [Finset.sum_sub_distrib]
+      _ = ∑ j, 2 * (νᵧ j * Dᵧ j) := by
+            apply Finset.sum_congr rfl
+            intro j hj
+            rw [hchannel j]
+      _ = 2 * ∑ j, νᵧ j * Dᵧ j := by
+            rw [Finset.mul_sum]
+  simpa [finiteLedgerWeightedFamilyNormSq] using hsum
+
+
 end
 
 end CRPCRD.Omnidirectional
