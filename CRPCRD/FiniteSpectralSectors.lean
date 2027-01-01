@@ -8415,7 +8415,7 @@ theorem finiteModeHeatEvolution_two_distinct_spectra_weighted_quadratic_energy_e
         (finiteModeHeatEvolution κ₂ t₂ eigenvalue₂ f) =
       finiteModeHeatEvolution 1 1 combined f := by
     funext i
-    simp only [finiteModeHeatEvolution, combined, one_mul, mul_one]
+    simp only [finiteModeHeatEvolution]
     calc
       Real.exp (-κ₁ * t₁ * eigenvalue₁ i) *
           (Real.exp (-κ₂ * t₂ * eigenvalue₂ i) * f i) =
