@@ -7043,6 +7043,8 @@ theorem finiteModeCoupling_implicitMidpoint_weightedEnergy_finite_schedule_balan
     dsimp [energy, power]
     exact finiteModeCoupling_implicitMidpoint_weightedEnergy_balance
       w (x k) (x (k + 1)) (V k) (τ k) (hstep k)
+  change energy N - energy 0 =
+    ∑ k ∈ Finset.range N, power k
   induction N with
   | zero =>
       simp [energy]
@@ -7055,8 +7057,6 @@ theorem finiteModeCoupling_implicitMidpoint_weightedEnergy_finite_schedule_balan
         _ = power N +
               ∑ k ∈ Finset.range N, power k := by
               rw [hbalance N, ih]
-        _ = power N +
-              ∑ k ∈ Finset.range N, power k := rfl
         _ = ∑ k ∈ Finset.range N, power k + power N := by ring
 
 
