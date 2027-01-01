@@ -2920,7 +2920,7 @@ theorem finiteCoupledConnectionForcedTrajectory_joint_perturbation_energy_interf
         (finiteCoupledConnectionForcedTrajectory A lam a f n i -
           finiteCoupledConnectionForcedTrajectory A lam b g n i) ^ 2) =
       ∑ i : Fin m,
-        (finiteCoupledConnectionForcedTrajectory A lam a f n i -
+        ((finiteCoupledConnectionForcedTrajectory A lam a f n i -
           finiteCoupledConnectionForcedTrajectory A lam b f n i) ^ 2 +
         (finiteCoupledConnectionForcedTrajectory A lam
           (fun _ => 0) (fun k j => f k j - g k j) n i) ^ 2 +
@@ -2928,7 +2928,7 @@ theorem finiteCoupledConnectionForcedTrajectory_joint_perturbation_energy_interf
         (finiteCoupledConnectionForcedTrajectory A lam a f n i -
           finiteCoupledConnectionForcedTrajectory A lam b f n i) *
         finiteCoupledConnectionForcedTrajectory A lam
-          (fun _ => 0) (fun k j => f k j - g k j) n i := by
+          (fun _ => 0) (fun k j => f k j - g k j) n i) := by
       apply Finset.sum_congr rfl
       intro i hi
       rw [hdecomp i]
