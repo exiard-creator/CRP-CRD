@@ -7266,4 +7266,43 @@ theorem finiteModeCoupling_implicitMidpoint_weightedEnergy_finite_interval_abs_p
     (Finset.range (N - M))
 
 
+/-- Exact finite-interval total-variation identity for the weighted
+quadratic energy along an implicit-midpoint trajectory. Summing the
+absolute energy change at every individual step gives exactly the
+sum of the absolute step-size-weighted midpoint-power contributions.
+Unlike an endpoint estimate, this records all intermediate excursions
+and therefore does not discard reversals or cancellations.
+
+**Assumptions:** a finite coordinate type, arbitrary real weights,
+time-dependent real coupling matrices and step sizes, a state history
+satisfying every implicit-midpoint update, and ordered interval
+endpoints. No positivity, symmetry, skew-adjointness, or nonzero-step
+assumption is imposed. -/
+theorem finiteModeCoupling_implicitMidpoint_weightedEnergy_finite_interval_total_variation_eq_abs_midpoint_power
+    {n : ℕ} (w : Fin n → ℝ)
+    (x : ℕ → Fin n → ℝ)
+    (V : ℕ → Fin n → Fin n → ℝ)
+    (τ : ℕ → ℝ) (M N : ℕ) (hMN : M ≤ N)
+    (hstep : ∀ k i,
+      x (k + 1) i - x k i =
+        τ k * finiteModeCoupling (V k)
+          (fun j => (x (k + 1) j + x k j) / 2) i) :
+    (∑ k ∈ Finset.range (N - M),
+      |(∑ i : Fin n, w i * x (M + k + 1) i ^ 2) -
+        ∑ i : Fin n, w i * x (M + k) i ^ 2|) =
+    ∑ k ∈ Finset.range (N - M),
+      |2 * τ (M + k) *
+        (∑ i : Fin n,
+          w i * ((x (M + k + 1) i + x (M + k) i) / 2) *
+            finiteModeCoupling (V (M + k))
+              (fun j => (x (M + k + 1) j + x (M + k) j) / 2) i)| := by
+  apply Finset.sum_congr rfl
+  intro k hk
+  have hbalance :=
+    finiteModeCoupling_implicitMidpoint_weightedEnergy_finite_interval_balance
+      w x V τ (M + k) (M + k + 1) (by omega) hstep
+  have hlength : (M + k + 1) - (M + k) = 1 := by omega
+  simpa [hlength] using congrArg abs hbalance
+
+
 end CRPCRD.Omnidirectional
