@@ -4265,6 +4265,39 @@ theorem finiteDiagonalSchrodingerEvolution_real_time_support_iff
 
 
 
+/-- Every finite weighted moment of coordinate magnitudes is invariant
+under real-time diagonal Schrödinger evolution. This extends norm and
+population conservation to arbitrary natural moment orders and allows
+arbitrary signed coordinate weights.
+
+**Assumptions:** a finite coordinate type, arbitrary real diagonal
+spectral values, arbitrary complex initial amplitudes, arbitrary real
+time, an arbitrary natural moment order, and arbitrary real coordinate
+weights. No positivity, spectral nondegeneracy, or normalization
+assumption is required. -/
+theorem finiteDiagonalSchrodingerEvolution_real_time_preserves_weighted_amplitude_magnitude_moment
+    {n : ℕ} (t : ℝ) (p : ℕ) (eigenvalue weight : Fin n → ℝ)
+    (f : Fin n → ℂ) :
+    (∑ i : Fin n, weight i *
+      ‖finiteDiagonalSchrodingerEvolution (t : ℂ) eigenvalue f i‖ ^ p) =
+    ∑ i : Fin n, weight i * ‖f i‖ ^ p := by
+  classical
+  apply Finset.sum_congr rfl
+  intro i hi
+  have hnorm :
+      ‖finiteDiagonalSchrodingerEvolution (t : ℂ) eigenvalue f i‖ =
+        ‖f i‖ := by
+    simp only [finiteDiagonalSchrodingerEvolution, norm_mul,
+      Complex.norm_exp]
+    have hreal :
+        (((t : ℂ) * (-Complex.I * (eigenvalue i : ℂ))).re) = 0 := by
+      simp
+    rw [hreal]
+    simp
+  rw [hnorm]
+
+
+
 
 /-- Real-time finite diagonal Schrödinger evolution has the exact
 additive-time composition law: evolving first for time t and then
