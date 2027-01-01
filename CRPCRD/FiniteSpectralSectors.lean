@@ -7096,4 +7096,39 @@ theorem finiteModeCoupling_implicitMidpoint_weightedEnergy_finite_schedule_conse
   constructor <;> intro hconserve <;> linarith
 
 
+/-- Exact finite-schedule monotonicity criterion for an arbitrary
+weighted quadratic energy under time-varying implicit-midpoint updates.
+The endpoint energy does not exceed its initial value exactly when the
+sum of all stepwise weighted midpoint powers, including the individual
+step sizes, is nonpositive. Positive and negative step contributions
+may cancel across the schedule; no stepwise sign condition is assumed.
+
+**Assumptions:** a finite coordinate type, arbitrary real weights,
+arbitrary time-dependent real coupling matrices and step sizes, and a
+state history satisfying every implicit-midpoint update equation. No
+positivity, symmetry, skew-adjointness, or nonzero-step assumption is
+imposed. -/
+theorem finiteModeCoupling_implicitMidpoint_weightedEnergy_finite_schedule_nonincreasing_iff_nonpositive_total_power
+    {n : ℕ} (w : Fin n → ℝ)
+    (x : ℕ → Fin n → ℝ)
+    (V : ℕ → Fin n → Fin n → ℝ)
+    (τ : ℕ → ℝ) (N : ℕ)
+    (hstep : ∀ k i,
+      x (k + 1) i - x k i =
+        τ k * finiteModeCoupling (V k)
+          (fun j => (x (k + 1) j + x k j) / 2) i) :
+    (∑ i : Fin n, w i * x N i ^ 2) ≤
+        ∑ i : Fin n, w i * x 0 i ^ 2 ↔
+      (∑ k ∈ Finset.range N,
+        2 * τ k *
+          (∑ i : Fin n,
+            w i * ((x (k + 1) i + x k i) / 2) *
+              finiteModeCoupling (V k)
+                (fun j => (x (k + 1) j + x k j) / 2) i)) ≤ 0 := by
+  have hbalance :=
+    finiteModeCoupling_implicitMidpoint_weightedEnergy_finite_schedule_balance
+      w x V τ N hstep
+  constructor <;> intro hmono <;> linarith
+
+
 end CRPCRD.Omnidirectional
