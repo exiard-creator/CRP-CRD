@@ -638,9 +638,9 @@ assumption is required.
 theorem finiteVectorDivergenceGeneral_finiteCurlGeneral_cross_inner_product_exact_commutator_polarization
     {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     (D : FiniteLinearDifferenceTriple V) (F G : V × V × V) :
-    inner
+    (inner
         (finiteVectorDivergenceGeneral D (finiteCurlGeneral D F))
-        (finiteVectorDivergenceGeneral D (finiteCurlGeneral D G)) =
+        (finiteVectorDivergenceGeneral D (finiteCurlGeneral D G)) : ℝ) =
       inner
           (D.dx (D.dy F.2.2) - D.dy (D.dx F.2.2))
           (D.dx (D.dy G.2.2) - D.dy (D.dx G.2.2)) +
