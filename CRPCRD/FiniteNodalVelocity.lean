@@ -2481,4 +2481,81 @@ theorem finiteNodalVelocity_weighted_ensemble_cauchy_schwarz_eq_iff_tangential_d
     linear_combination (normSq3 (cross3 g h)) ^ 2 * hcoeff
 
 
+/--
+A finite sequence of independently varying affine mixings of a
+two-profile weighted ensemble scales its covariance Gram determinant
+by the product of the squared determinants of all stage matrices.
+Each stage may use arbitrary real coefficients and independent
+translations; no stage needs to be invertible and the ensemble weights
+need only have nonzero total mass. This gives the exact finite-horizon
+composition law for the covariance-area response.
+
+**Assumptions:** a finite profile index type, arbitrary real ensemble
+weights with nonzero total mass, two initial real profiles, six
+arbitrary real coefficient histories, and two profile histories
+satisfying the stated affine update at every step. No positivity
+assumption on the weights or invertibility assumption on any mixing
+matrix is required.
+-/
+theorem finiteWeightedCrossCovariance_finite_affine_schedule_determinant_scaling
+    {k : ℕ} (c d : Fin k → ℝ) (α : Fin k → ℝ)
+    (p q r s u v : ℕ → ℝ)
+    (x y : ℕ → Fin k → ℝ) (N : ℕ)
+    (hmass : (∑ a, α a) ≠ 0)
+    (hx0 : x 0 = c) (hy0 : y 0 = d)
+    (hxstep : ∀ t a,
+      x (t + 1) a = p t * x t a + q t * y t a + u t)
+    (hystep : ∀ t a,
+      y (t + 1) a = r t * x t a + s t * y t a + v t) :
+    (let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun f g =>
+      ∑ a, α a *
+        (f a - (∑ b, α b * f b) / (∑ b, α b)) *
+        (g a - (∑ b, α b * g b) / (∑ b, α b))
+     cov (x N) (x N) * cov (y N) (y N) -
+       cov (x N) (y N) * cov (y N) (x N) =
+       (∏ t ∈ Finset.range N, (p t * s t - q t * r t) ^ 2) *
+         (cov c c * cov d d - cov c d * cov d c)) := by
+  classical
+  let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun f g =>
+    ∑ a, α a *
+      (f a - (∑ b, α b * f b) / (∑ b, α b)) *
+      (g a - (∑ b, α b * g b) / (∑ b, α b))
+  let gramDet : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun f g =>
+    cov f f * cov g g - cov f g * cov g f
+  have hstepDet (t : ℕ) :
+      gramDet (x (t + 1)) (y (t + 1)) =
+        (p t * s t - q t * r t) ^ 2 *
+          gramDet (x t) (y t) := by
+    have hx : x (t + 1) =
+        fun a => p t * x t a + q t * y t a + u t := by
+      funext a
+      exact hxstep t a
+    have hy : y (t + 1) =
+        fun a => r t * x t a + s t * y t a + v t := by
+      funext a
+      exact hystep t a
+    simpa [gramDet, cov, hx, hy] using
+      (finiteWeightedCrossCovariance_affine_mixing_determinant_scaling
+        (x t) (y t) α (p t) (q t) (r t) (s t) (u t) (v t) hmass)
+  change gramDet (x N) (y N) =
+    (∏ t ∈ Finset.range N, (p t * s t - q t * r t) ^ 2) *
+      gramDet c d
+  induction N with
+  | zero =>
+      simp [gramDet, hx0, hy0]
+  | succ N ih =>
+      calc
+        gramDet (x (N + 1)) (y (N + 1)) =
+            (p N * s N - q N * r N) ^ 2 *
+              gramDet (x N) (y N) := hstepDet N
+        _ = (p N * s N - q N * r N) ^ 2 *
+              ((∏ t ∈ Finset.range N,
+                (p t * s t - q t * r t) ^ 2) * gramDet c d) := by
+              rw [ih]
+        _ = (∏ t ∈ Finset.range (N + 1),
+              (p t * s t - q t * r t) ^ 2) * gramDet c d := by
+              rw [Finset.prod_range_succ]
+              ring
+
+
 end CRPCRD.SpatialClosure
