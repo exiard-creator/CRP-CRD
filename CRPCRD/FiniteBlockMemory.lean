@@ -2090,7 +2090,7 @@ theorem finiteVectorBlockEvolution_conserved_linear_observable_iff_block_row_inv
             Q.mulVec (C.mulVec z.1 + D.mulVec z.2) =
           P.mulVec z.1 + Q.mulVec z.2 := by
       rw [Matrix.mulVec_add, Matrix.mulVec_add]
-      rw [hresolved z.1, hunresolved z.2]
+      linear_combination hresolved z.1 + hunresolved z.2
     induction n with
     | zero =>
         simp [finiteVectorBlockEvolution]
