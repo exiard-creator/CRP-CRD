@@ -1351,6 +1351,36 @@ than merely preserving norms or pairwise distances.
 pairs and two arbitrary real pair states. Rates and elapsed times may
 be zero, negative, or vary independently; no normalization or
 nondegeneracy condition is imposed. -/
+/-- A finite heterogeneous rate-time schedule preserves the
+real-weighted cross inner product between two independent assignments
+of pair states on any finite vertex family. Unlike a self-energy
+invariant, this controls the mixed bilinear interaction between two
+distinct configurations and permits arbitrary signed vertex weights.
+
+**Assumptions:** an arbitrary finite vertex set, two arbitrary
+vertex-to-pair assignments, arbitrary real vertex weights, and an
+arbitrary finite schedule of real rate-time pairs. No positivity,
+normalization, or nonzero assumptions are imposed. -/
+theorem pairExchangeFlow_finite_rate_time_schedule_weighted_vertex_cross_inner_product_invariant
+    {V : Type*} (schedule : List (ℝ × ℝ))
+    (vertices : Finset V) (weight : V → ℝ)
+    (state₁ state₂ : V → RealPair) :
+    (∑ v ∈ vertices, weight v *
+      ((schedule.foldr
+        (fun p state => pairExchangeFlow p.1 p.2 state) (state₁ v)).1 *
+       (schedule.foldr
+        (fun p state => pairExchangeFlow p.1 p.2 state) (state₂ v)).1 +
+       (schedule.foldr
+        (fun p state => pairExchangeFlow p.1 p.2 state) (state₁ v)).2 *
+       (schedule.foldr
+        (fun p state => pairExchangeFlow p.1 p.2 state) (state₂ v)).2)) =
+    ∑ v ∈ vertices, weight v *
+      ((state₁ v).1 * (state₂ v).1 +
+       (state₁ v).2 * (state₂ v).2) := by
+  apply Finset.sum_congr rfl
+  intro v hv
+  rw [pairExchangeFlow_finite_rate_time_schedule_innerProduct_invariant]
+
 theorem pairExchangeFlow_finite_rate_time_schedule_additive
     (schedule : List (ℝ × ℝ)) (x y : RealPair) :
     schedule.foldr
