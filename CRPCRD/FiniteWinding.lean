@@ -1426,7 +1426,6 @@ theorem finitePhaseWindingFrom_finite_superposition_label_add
             congr 1
             simp
   rw [Finset.sum_sub_distrib] at hsum
-  rw [Finset.sum_sub_distrib] at hsum
   calc
     (θ (start + length) + ∑ a : α, δ a (start + length)) -
         (θ start + ∑ a : α, δ a start) =
