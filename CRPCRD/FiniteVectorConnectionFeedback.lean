@@ -803,10 +803,30 @@ theorem finiteCoupledConnectionForcedTrajectory_weighted_ensemble_energy_gram_id
         intro p hp
         apply Finset.sum_congr rfl
         intro q hq
-        rw [← Finset.mul_sum]
-        apply Finset.sum_congr rfl
-        intro i hi
-        ring
+        calc
+          (∑ i : Fin m,
+              (w p *
+                  finiteCoupledConnectionForcedTrajectory A lam (a p)
+                    (fun t => f p t) n i) *
+                (w q *
+                  finiteCoupledConnectionForcedTrajectory A lam (a q)
+                    (fun t => f q t) n i)) =
+              ∑ i : Fin m,
+                (w p * w q) *
+                  (finiteCoupledConnectionForcedTrajectory A lam (a p)
+                    (fun t => f p t) n i *
+                  finiteCoupledConnectionForcedTrajectory A lam (a q)
+                    (fun t => f q t) n i) := by
+                apply Finset.sum_congr rfl
+                intro i hi
+                ring
+          _ = w p * w q *
+              (∑ i : Fin m,
+                finiteCoupledConnectionForcedTrajectory A lam (a p)
+                  (fun t => f p t) n i *
+                finiteCoupledConnectionForcedTrajectory A lam (a q)
+                  (fun t => f q t) n i) := by
+                rw [Finset.mul_sum]
 
 
 end CRPCRD.Omnidirectional
