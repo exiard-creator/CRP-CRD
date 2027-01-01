@@ -8382,4 +8382,56 @@ theorem finiteModeHeatEvolution_two_distinct_spectra_weighted_quadratic_energy_p
     rw [hprofile f]
     exact hall f
 
+
+/--
+The exact weighted quadratic-energy defect of two successive finite
+diagonal heat exposures with distinct spectral profiles is a finite
+sum governed by their coordinatewise cumulative exposure. This
+identity retains signed weights and allows cancellation between
+different coordinates, while combining both stages exactly at each
+coordinate.
+
+**Assumptions:** a finite coordinate type, arbitrary real damping
+coefficients and times, arbitrary real spectral profiles, arbitrary
+real coordinate weights, and an arbitrary real initial profile. No
+positivity or normalization assumptions are imposed.
+-/
+theorem finiteModeHeatEvolution_two_distinct_spectra_weighted_quadratic_energy_exact_cumulative_exposure_defect
+    {n : ℕ} (κ₁ κ₂ t₁ t₂ : ℝ)
+    (eigenvalue₁ eigenvalue₂ weight f : Fin n → ℝ) :
+    let combined : Fin n → ℝ := fun i =>
+      κ₁ * t₁ * eigenvalue₁ i + κ₂ * t₂ * eigenvalue₂ i
+    (∑ i : Fin n, weight i *
+      (finiteModeHeatEvolution κ₁ t₁ eigenvalue₁
+        (finiteModeHeatEvolution κ₂ t₂ eigenvalue₂ f) i) ^ 2) -
+      (∑ i : Fin n, weight i * f i ^ 2) =
+    ∑ i : Fin n, weight i *
+      ((Real.exp (-(2 * 1 * 1 * combined i)) - 1) * f i ^ 2) := by
+  dsimp
+  let combined : Fin n → ℝ := fun i =>
+    κ₁ * t₁ * eigenvalue₁ i + κ₂ * t₂ * eigenvalue₂ i
+  have hprofile :
+      finiteModeHeatEvolution κ₁ t₁ eigenvalue₁
+        (finiteModeHeatEvolution κ₂ t₂ eigenvalue₂ f) =
+      finiteModeHeatEvolution 1 1 combined f := by
+    funext i
+    simp only [finiteModeHeatEvolution, combined, one_mul, mul_one]
+    calc
+      Real.exp (-κ₁ * t₁ * eigenvalue₁ i) *
+          (Real.exp (-κ₂ * t₂ * eigenvalue₂ i) * f i) =
+        (Real.exp (-κ₁ * t₁ * eigenvalue₁ i) *
+          Real.exp (-κ₂ * t₂ * eigenvalue₂ i)) * f i := by ring
+      _ = Real.exp (-(κ₁ * t₁ * eigenvalue₁ i +
+            κ₂ * t₂ * eigenvalue₂ i)) * f i := by
+          rw [← Real.exp_add]
+          congr 2 <;> ring
+      _ = Real.exp (-1 * 1 * combined i) * f i := by
+          congr 2
+          dsimp [combined]
+          ring
+  rw [hprofile]
+  simpa [one_mul, mul_one] using
+    (finiteModeHeatEvolution_weighted_quadratic_energy_exact_defect
+      1 1 combined weight f)
+
 end CRPCRD.Omnidirectional
