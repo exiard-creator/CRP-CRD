@@ -1475,8 +1475,8 @@ theorem finiteComplexPureKernelOperator_compose_trace_eq_overlap_normSq_iff_orth
         star (∑ i, star (ψ i) * φ i) := by
     simp only [star_sum, star_mul, star_star, mul_comm]
   constructor
-  · rw [htrace, hoverlap, complexMulStar_eq_normSq]
-    simp [Complex.normSq_eq_zero]
+  · rw [htrace, hoverlap]
+    exact complexMulStar_eq_normSq _
   · rw [htrace, hoverlap, complexMulStar_eq_normSq]
     simp [Complex.normSq_eq_zero]
 
