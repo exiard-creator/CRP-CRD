@@ -7002,4 +7002,62 @@ theorem finiteDiagonalSchrodingerEvolution_real_time_finite_schedule_compose
       exact (finiteDiagonalSchrodingerEvolution_real_time_compose
         t rest.sum eigenvalue f).symm
 
+
+/-- Exact finite-horizon energy ledger for a fully varying sequence of
+implicit-midpoint updates. The total change in arbitrary weighted
+quadratic energy is the sum of the stepwise weighted midpoint powers,
+with each power scaled by its own step size and coupling matrix.
+
+**Assumptions:** a finite coordinate type, arbitrary real weights,
+arbitrary time-indexed real coupling matrices and step sizes, and an
+arbitrary real state history satisfying the implicit-midpoint update
+equation at every step. No positivity, symmetry, skew-adjointness, or
+nonzero-step assumption is imposed. -/
+theorem finiteModeCoupling_implicitMidpoint_weightedEnergy_finite_schedule_balance
+    {n : ℕ} (w : Fin n → ℝ)
+    (x : ℕ → Fin n → ℝ)
+    (V : ℕ → Fin n → Fin n → ℝ)
+    (τ : ℕ → ℝ) (N : ℕ)
+    (hstep : ∀ k i,
+      x (k + 1) i - x k i =
+        τ k * finiteModeCoupling (V k)
+          (fun j => (x (k + 1) j + x k j) / 2)) :
+    (∑ i : Fin n, w i * x N i ^ 2) -
+        ∑ i : Fin n, w i * x 0 i ^ 2 =
+      ∑ k ∈ Finset.range N,
+        2 * τ k *
+          (∑ i : Fin n,
+            w i * ((x (k + 1) i + x k i) / 2) *
+              finiteModeCoupling (V k)
+                (fun j => (x (k + 1) j + x k j) / 2)) := by
+  let energy : ℕ → ℝ := fun k =>
+    ∑ i : Fin n, w i * x k i ^ 2
+  let power : ℕ → ℝ := fun k =>
+    2 * τ k *
+      (∑ i : Fin n,
+        w i * ((x (k + 1) i + x k i) / 2) *
+          finiteModeCoupling (V k)
+            (fun j => (x (k + 1) j + x k j) / 2))
+  have hbalance : ∀ k, energy (k + 1) - energy k = power k := by
+    intro k
+    dsimp [energy, power]
+    exact finiteModeCoupling_implicitMidpoint_weightedEnergy_balance
+      w (x k) (x (k + 1)) (V k) (τ k) (hstep k)
+  induction N with
+  | zero =>
+      simp [energy]
+  | succ N ih =>
+      rw [Finset.sum_range_succ]
+      calc
+        energy (N + 1) - energy 0 =
+            (energy (N + 1) - energy N) +
+              (energy N - energy 0) := by ring
+        _ = power N +
+              ∑ k ∈ Finset.range N, power k := by
+              rw [hbalance N, ih]
+        _ = power N +
+              ∑ k ∈ Finset.range N, power k := rfl
+        _ = ∑ k ∈ Finset.range N, power k + power N := by ring
+
+
 end CRPCRD.Omnidirectional
