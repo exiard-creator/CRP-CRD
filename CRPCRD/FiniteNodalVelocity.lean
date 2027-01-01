@@ -2993,4 +2993,75 @@ theorem finiteWeightedCrossCovariance_finite_affine_interval_nonzero_gram_iff_in
       exact pow_ne_zero 2 (hstages t ht)
     · exact hbase
 
+
+
+/--
+The weighted covariance Gram determinant composes multiplicatively
+across two adjacent finite affine time intervals. Each interval
+contributes its own product of squared stage determinants, so the
+two-stage transport factors exactly into the prefix and suffix
+contributions.
+
+**Assumptions:** a finite profile index type, arbitrary real weights
+with nonzero total mass, two profile histories satisfying the stated
+affine updates, and ordered times a ≤ b ≤ c. No positivity of weights
+or nonsingularity of any stage matrix is required.
+-/
+theorem finiteWeightedCrossCovariance_finite_affine_interval_determinant_compose
+    {k : ℕ} (α : Fin k → ℝ)
+    (p q r s u v : ℕ → ℝ)
+    (x y : ℕ → Fin k → ℝ) (a b c : ℕ)
+    (hmass : (∑ i, α i) ≠ 0)
+    (hab : a ≤ b) (hbc : b ≤ c)
+    (hxstep : ∀ t i,
+      x (t + 1) i = p t * x t i + q t * y t i + u t)
+    (hystep : ∀ t i,
+      y (t + 1) i = r t * x t i + s t * y t i + v t) :
+    (let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun f g =>
+      ∑ i, α i *
+        (f i - (∑ j, α j * f j) / (∑ j, α j)) *
+        (g i - (∑ j, α j * g j) / (∑ j, α j));
+     cov (x c) (x c) * cov (y c) (y c) -
+       cov (x c) (y c) * cov (y c) (x c)) =
+      (∏ t ∈ Finset.range (c - b),
+        (p (b + t) * s (b + t) - q (b + t) * r (b + t)) ^ 2) *
+      ((∏ t ∈ Finset.range (b - a),
+        (p (a + t) * s (a + t) - q (a + t) * r (a + t)) ^ 2) *
+       (let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun f g =>
+         ∑ i, α i *
+           (f i - (∑ j, α j * f j) / (∑ j, α j)) *
+           (g i - (∑ j, α j * g j) / (∑ j, α j));
+        cov (x a) (x a) * cov (y a) (y a) -
+          cov (x a) (y a) * cov (y a) (x a))) := by
+  classical
+  let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun f g =>
+    ∑ i, α i *
+      (f i - (∑ j, α j * f j) / (∑ j, α j)) *
+      (g i - (∑ j, α j * g j) / (∑ j, α j))
+  let gramDet : (Fin k → ℝ) → (Fin k → ℝ) → ℝ :=
+    fun f g => cov f f * cov g g - cov f g * cov g f
+  have hbcDet :
+      gramDet (x c) (y c) =
+        (∏ t ∈ Finset.range (c - b),
+          (p (b + t) * s (b + t) - q (b + t) * r (b + t)) ^ 2) *
+          gramDet (x b) (y b) := by
+    simpa [gramDet, cov] using
+      (finiteWeightedCrossCovariance_finite_affine_interval_determinant_scaling
+        α p q r s u v x y b c hmass hbc hxstep hystep)
+  have habDet :
+      gramDet (x b) (y b) =
+        (∏ t ∈ Finset.range (b - a),
+          (p (a + t) * s (a + t) - q (a + t) * r (a + t)) ^ 2) *
+          gramDet (x a) (y a) := by
+    simpa [gramDet, cov] using
+      (finiteWeightedCrossCovariance_finite_affine_interval_determinant_scaling
+        α p q r s u v x y a b hmass hab hxstep hystep)
+  change gramDet (x c) (y c) =
+    (∏ t ∈ Finset.range (c - b),
+      (p (b + t) * s (b + t) - q (b + t) * r (b + t)) ^ 2) *
+    ((∏ t ∈ Finset.range (b - a),
+      (p (a + t) * s (a + t) - q (a + t) * r (a + t)) ^ 2) *
+     gramDet (x a) (y a))
+  rw [hbcDet, habDet]
+
 end CRPCRD.SpatialClosure
