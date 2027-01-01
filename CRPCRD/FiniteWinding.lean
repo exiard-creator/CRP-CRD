@@ -1474,7 +1474,6 @@ theorem finitePhaseWindingFrom_finite_superposition_label_iff_total_endpoint_def
     rw [Finset.sum_sub_distrib]
   constructor
   · intro h
-    rw [← hsum]
     push_cast at hbase h ⊢
     linarith
   · intro h
