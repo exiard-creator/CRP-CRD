@@ -1353,4 +1353,36 @@ theorem finitePhaseWindingFrom_existsUnique_iff_endpoint_increment_integer_multi
       exact_mod_cast hcast.symm
 
 
+/--
+A finite family of independent additive phase perturbations preserves
+a prescribed winding label exactly when the sum of their endpoint
+defects is zero. Individual perturbations need not be endpoint-balanced:
+nonzero defects may cancel across the finite family.
+
+**Assumptions:** an arbitrary finite index type, real phase and
+perturbation profiles, a finite interval, and a winding label already
+realized by the unperturbed path. No sign or periodicity assumption
+is imposed on individual perturbations.
+-/
+theorem finitePhaseWindingFrom_finite_superposition_preserved_iff_total_endpoint_defect_zero
+    {α : Type*} [Fintype α]
+    (θ : ℕ → ℝ) (δ : α → ℕ → ℝ)
+    (start length : ℕ) (m : ℤ)
+    (hwinding : HasFinitePhaseWindingFrom θ start length m) :
+    HasFinitePhaseWindingFrom
+        (fun i => θ i + ∑ a : α, δ a i) start length m ↔
+      ∑ a : α,
+        (δ a (start + length) - δ a start) = 0 := by
+  classical
+  rw [finitePhaseWindingFrom_preserved_iff_endpoint_balanced_perturbation
+    θ (fun i => ∑ a : α, δ a i) start length m hwinding]
+  constructor
+  · intro h
+    rw [Finset.sum_sub_distrib]
+    linarith
+  · intro h
+    rw [Finset.sum_sub_distrib] at h
+    linarith
+
+
 end CRPCRD
