@@ -3037,4 +3037,145 @@ theorem finiteVectorConnectionTrajectory_interval_joint_perturbation_energy_boun
       (fun k i => hD_nonneg (start + k) i) n
   simpa only [hshift₁, hshift₂] using hbound
 
+
+/--
+Exact centered-energy decomposition for a finite weighted ensemble of
+coupled forced connection trajectories. If the total ensemble weight is
+nonzero, the weighted sum of squared distances from the normalized
+ensemble barycenter equals the weighted sum of individual squared
+energies minus the squared energy of the aggregate divided by the total
+weight. The identity retains signed weights and does not require
+positivity, symmetry, contraction, or boundedness.
+
+**Assumptions:** a finite real coordinate space and finite ensemble,
+an arbitrary real coupling matrix and feedback gain, arbitrary real
+ensemble weights, initial vectors and time-dependent forcing histories,
+a finite horizon, and nonzero total ensemble weight.
+-/
+theorem finiteCoupledConnectionForcedTrajectory_weighted_ensemble_centered_energy_identity
+    {m ι : ℕ} (A : Fin m → Fin m → ℝ) (lam : ℝ)
+    (w : Fin ι → ℝ)
+    (a : Fin ι → Fin m → ℝ)
+    (f : Fin ι → ℕ → Fin m → ℝ) (n : ℕ)
+    (hW : (∑ p : Fin ι, w p) ≠ 0) :
+    (∑ p : Fin ι,
+      w p *
+        finiteConnectionEnergy
+          (fun i => finiteCoupledConnectionForcedTrajectory A lam
+            (a p) (fun t => f p t) n i -
+            (∑ q : Fin ι, w q *
+              finiteCoupledConnectionForcedTrajectory A lam
+                (a q) (fun t => f q t) n i) /
+              (∑ q : Fin ι, w q))) =
+      (∑ p : Fin ι,
+        w p * finiteConnectionEnergy
+          (finiteCoupledConnectionForcedTrajectory A lam
+            (a p) (fun t => f p t) n)) -
+        finiteConnectionEnergy
+          (fun i => ∑ p : Fin ι, w p *
+            finiteCoupledConnectionForcedTrajectory A lam
+              (a p) (fun t => f p t) n i) /
+          (∑ p : Fin ι, w p) := by
+  let W : ℝ := ∑ p : Fin ι, w p
+  let X : Fin ι → Fin m → ℝ := fun p i =>
+    finiteCoupledConnectionForcedTrajectory A lam (a p)
+      (fun t => f p t) n i
+  let S : Fin m → ℝ := fun i => ∑ p : Fin ι, w p * X p i
+  have hW' : W ≠ 0 := hW
+  have hmean (i : Fin m) : (∑ p : Fin ι, w p * X p i) =
+      W * (S i / W) := by
+    dsimp [W, S]
+    field_simp [hW']
+  have hcoord (i : Fin m) :
+      (∑ p : Fin ι, w p * (X p i - S i / W) ^ 2) =
+        (∑ p : Fin ι, w p * (X p i) ^ 2) -
+          W * (S i / W) ^ 2 := by
+    have hsum1 :
+        (∑ p : Fin ι,
+          (w p * (X p i) ^ 2 -
+            (2 * (S i / W)) * (w p * X p i) +
+            w p * (S i / W) ^ 2)) =
+          (∑ p : Fin ι, w p * (X p i) ^ 2) -
+            (2 * (S i / W)) * (∑ p : Fin ι, w p * X p i) +
+            (S i / W) ^ 2 * W := by
+      simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib]
+      rw [← Finset.mul_sum, ← Finset.sum_mul]
+      congr 1
+      · apply Finset.sum_congr rfl
+        intro p hp
+        ring
+      · apply Finset.sum_congr rfl
+        intro p hp
+        ring
+    calc
+      (∑ p : Fin ι, w p * (X p i - S i / W) ^ 2) =
+          ∑ p : Fin ι,
+            (w p * (X p i) ^ 2 -
+              (2 * (S i / W)) * (w p * X p i) +
+              w p * (S i / W) ^ 2) := by
+        apply Finset.sum_congr rfl
+        intro p hp
+        ring
+      _ = (∑ p : Fin ι, w p * (X p i) ^ 2) -
+            (2 * (S i / W)) * (∑ p : Fin ι, w p * X p i) +
+            (S i / W) ^ 2 * W := hsum1
+      _ = (∑ p : Fin ι, w p * (X p i) ^ 2) -
+            W * (S i / W) ^ 2 := by
+        rw [hmean i]
+        ring
+  unfold finiteConnectionEnergy
+  dsimp [W, X, S]
+  rw [Finset.sum_comm]
+  calc
+    (∑ i : Fin m, ∑ p : Fin ι,
+        w p *
+          (finiteCoupledConnectionForcedTrajectory A lam (a p)
+              (fun t => f p t) n i -
+            (∑ q : Fin ι, w q *
+              finiteCoupledConnectionForcedTrajectory A lam (a q)
+                (fun t => f q t) n i) /
+              (∑ q : Fin ι, w q)) ^ 2) =
+        ∑ i : Fin m,
+          ((∑ p : Fin ι,
+              w p * (finiteCoupledConnectionForcedTrajectory A lam
+                (a p) (fun t => f p t) n i) ^ 2) -
+            (∑ p : Fin ι, w p) *
+              ((∑ p : Fin ι, w p *
+                finiteCoupledConnectionForcedTrajectory A lam
+                  (a p) (fun t => f p t) n i) /
+                (∑ p : Fin ι, w p)) ^ 2) := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          simpa [W, X, S] using hcoord i
+    _ = (∑ p : Fin ι,
+          w p * (∑ i : Fin m,
+            (finiteCoupledConnectionForcedTrajectory A lam
+              (a p) (fun t => f p t) n i) ^ 2)) -
+        (∑ i : Fin m,
+          (∑ p : Fin ι, w p *
+            finiteCoupledConnectionForcedTrajectory A lam
+              (a p) (fun t => f p t) n i) ^ 2) /
+          (∑ p : Fin ι, w p) := by
+          rw [Finset.sum_sub_distrib, Finset.sum_comm]
+          congr 1
+          · apply Finset.sum_congr rfl
+            intro p hp
+            rw [Finset.mul_sum]
+          · simp_rw [div_pow]
+            simp_rw [show (∑ p : Fin ι, w p) ^ 2 =
+              (∑ p : Fin ι, w p) * (∑ p : Fin ι, w p) by ring]
+            field_simp [hW]
+            ring
+    _ = (∑ p : Fin ι,
+          w p * finiteConnectionEnergy
+            (finiteCoupledConnectionForcedTrajectory A lam
+              (a p) (fun t => f p t) n)) -
+        finiteConnectionEnergy
+          (fun i => ∑ p : Fin ι, w p *
+            finiteCoupledConnectionForcedTrajectory A lam
+              (a p) (fun t => f p t) n i) /
+          (∑ p : Fin ι, w p) := by
+          rfl
+
+
 end CRPCRD.Omnidirectional
