@@ -642,6 +642,86 @@ theorem finiteVectorConnectionTrajectory_diagonal_damping_energy_step
 
 
 
+
+/--
+Coordinatewise finite-time stability when both the initial vector and
+the forcing history are perturbed. Each mode has its own nonnegative
+geometric envelope, and no strict-contraction assumption is needed
+for this finite-horizon estimate.
+
+**Assumptions:** a finite real coordinate type; modewise nonnegative
+bounds q i on |r i|; nonnegative initial discrepancy bounds M i;
+nonnegative forcing discrepancy bounds D i; and uniform-in-time
+coordinatewise bounds on both discrepancies. No symmetry, positivity
+of coupling entries, or strict contraction is assumed.
+-/
+theorem finiteVectorConnectionTrajectory_coordinatewise_joint_perturbation_bound
+    {m : ℕ} (r q M D : Fin m → ℝ) (lam : ℝ)
+    (a b : Fin m → ℝ)
+    (j₁ j₂ : ℕ → Fin m → ℝ)
+    (hq0 : ∀ i, 0 ≤ q i)
+    (hr : ∀ i, |r i| ≤ q i)
+    (hM : ∀ i, |a i - b i| ≤ M i)
+    (hM_nonneg : ∀ i, 0 ≤ M i)
+    (hD : ∀ k i, |j₁ k i - j₂ k i| ≤ D i)
+    (hD_nonneg : ∀ i, 0 ≤ D i) :
+    ∀ n i,
+      |finiteVectorConnectionTrajectory r lam a j₁ n i -
+        finiteVectorConnectionTrajectory r lam b j₂ n i| ≤
+      q i ^ n * M i +
+        |lam| * D i * finiteConnectionMemoryFactor (q i) n := by
+  intro n
+  induction n with
+  | zero =>
+      intro i
+      simpa [finiteVectorConnectionTrajectory_zero,
+        finiteConnectionMemoryFactor] using hM i
+  | succ n ih =>
+      intro i
+      rw [finiteVectorConnectionTrajectory_step,
+        finiteVectorConnectionTrajectory_step]
+      let diff :=
+        finiteVectorConnectionTrajectory r lam a j₁ n i -
+          finiteVectorConnectionTrajectory r lam b j₂ n i
+      have hfirst :
+          |r i * diff| ≤
+            q i * (q i ^ n * M i +
+              |lam| * D i * finiteConnectionMemoryFactor (q i) n) := by
+        rw [abs_mul]
+        calc
+          |r i| * |diff| ≤ q i * |diff| :=
+            mul_le_mul_of_nonneg_right (hr i) (abs_nonneg diff)
+          _ ≤ q i *
+              (q i ^ n * M i +
+                |lam| * D i * finiteConnectionMemoryFactor (q i) n) :=
+            mul_le_mul_of_nonneg_left (ih i) (hq0 i)
+      have hsecond :
+          |lam * (j₁ n i - j₂ n i)| ≤ |lam| * D i := by
+        rw [abs_mul]
+        exact mul_le_mul_of_nonneg_left (hD n i) (abs_nonneg lam)
+      have hregroup :
+          (r i * finiteVectorConnectionTrajectory r lam a j₁ n i +
+              lam * j₁ n i) -
+            (r i * finiteVectorConnectionTrajectory r lam b j₂ n i +
+              lam * j₂ n i) =
+            r i * diff + lam * (j₁ n i - j₂ n i) := by
+        dsimp [diff]
+        ring
+      rw [hregroup]
+      calc
+        |r i * diff + lam * (j₁ n i - j₂ n i)| ≤
+            |r i * diff| + |lam * (j₁ n i - j₂ n i)| :=
+          abs_add _ _
+        _ ≤
+            q i * (q i ^ n * M i +
+              |lam| * D i * finiteConnectionMemoryFactor (q i) n) +
+              |lam| * D i := add_le_add hfirst hsecond
+        _ = q i ^ (n + 1) * M i +
+              |lam| * D i * finiteConnectionMemoryFactor (q i) (n + 1) := by
+          rw [finiteConnectionMemoryFactor, pow_succ]
+          ring
+
+
 end CRPCRD.Omnidirectional
 
 /-!
