@@ -2080,6 +2080,42 @@ theorem finiteCoupledConnectionForcedTrajectory_restart_shifted_forcing
 
 
 
+/-- Weighted finite-ensemble restart composition for a finite coupled
+connection recurrence. Evolving a weighted aggregate through two
+consecutive intervals is exactly the weighted aggregate of the
+individual trajectories restarted at the intermediate time, each
+with its own correspondingly shifted forcing history. Thus finite
+ensemble aggregation commutes with non-autonomous interval restart.
+
+**Assumptions:** a finite real coordinate space, an arbitrary real
+coupling matrix and feedback gain, a finite ensemble with arbitrary
+real weights, arbitrary initial vectors and time-dependent forcing
+sequences, and two finite interval lengths. No symmetry, positivity,
+contraction, or boundedness assumption is required. -/
+theorem finiteCoupledConnectionForcedTrajectory_weighted_finite_sum_restart_interval
+    {m ι : ℕ} (A : Fin m → Fin m → ℝ) (lam : ℝ)
+    (w : Fin ι → ℝ)
+    (a : Fin ι → Fin m → ℝ)
+    (f : Fin ι → ℕ → Fin m → ℝ) (n k : ℕ) :
+    finiteCoupledConnectionForcedTrajectory A lam
+        (fun i => ∑ p : Fin ι, w p * a p i)
+        (fun t i => ∑ p : Fin ι, w p * f p t i) (n + k) =
+      fun i => ∑ p : Fin ι,
+        w p *
+          finiteCoupledConnectionForcedTrajectory A lam
+            (finiteCoupledConnectionForcedTrajectory A lam (a p)
+              (fun t => f p t) n)
+            (fun t => f p (n + t)) k i := by
+  have haggregate :=
+    finiteCoupledConnectionForcedTrajectory_weighted_finite_sum
+      A lam w a f (n + k)
+  funext i
+  rw [congrFun haggregate i]
+  apply Finset.sum_congr rfl
+  intro p hp
+  rw [finiteCoupledConnectionForcedTrajectory_restart_shifted_forcing]
+
+
 /-- Affine-shift covariance for a finite coupled connection recurrence
 with time-dependent forcing. Translating every state by a fixed vector
 e preserves the recurrence exactly when the added constant forcing c
