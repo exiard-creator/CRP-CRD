@@ -623,4 +623,55 @@ theorem finiteVectorDivergenceGeneral_finiteCurlGeneral_norm_sq_eq_sum_commutato
   rw [finiteVectorDivergenceGeneral_finiteCurlGeneral_norm_sq_exact_commutator_polarization]
   constructor <;> intro h <;> nlinarith
 
+/--
+Exact mixed-field polarization of the finite divergence-curl
+residual. The inner product between the residuals of two arbitrary
+fields expands into all nine pairings between their three
+commutator-defect components. Unlike a norm estimate, this identity
+retains cross-field interference and can be used to compare or
+superpose distinct fields.
+
+**Assumptions:** a real inner-product space and three real-linear
+difference operators. No commutativity or finite-dimensionality
+assumption is required.
+-/
+theorem finiteVectorDivergenceGeneral_finiteCurlGeneral_cross_inner_product_exact_commutator_polarization
+    {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    (D : FiniteLinearDifferenceTriple V) (F G : V × V × V) :
+    inner
+        (finiteVectorDivergenceGeneral D (finiteCurlGeneral D F))
+        (finiteVectorDivergenceGeneral D (finiteCurlGeneral D G)) =
+      inner
+          (D.dx (D.dy F.2.2) - D.dy (D.dx F.2.2))
+          (D.dx (D.dy G.2.2) - D.dy (D.dx G.2.2)) +
+        inner
+          (D.dx (D.dy F.2.2) - D.dy (D.dx F.2.2))
+          (D.dy (D.dz G.1) - D.dz (D.dy G.1)) +
+        inner
+          (D.dx (D.dy F.2.2) - D.dy (D.dx F.2.2))
+          (D.dz (D.dx G.2.1) - D.dx (D.dz G.2.1)) +
+        inner
+          (D.dy (D.dz F.1) - D.dz (D.dy F.1))
+          (D.dx (D.dy G.2.2) - D.dy (D.dx G.2.2)) +
+        inner
+          (D.dy (D.dz F.1) - D.dz (D.dy F.1))
+          (D.dy (D.dz G.1) - D.dz (D.dy G.1)) +
+        inner
+          (D.dy (D.dz F.1) - D.dz (D.dy F.1))
+          (D.dz (D.dx G.2.1) - D.dx (D.dz G.2.1)) +
+        inner
+          (D.dz (D.dx F.2.1) - D.dx (D.dz F.2.1))
+          (D.dx (D.dy G.2.2) - D.dy (D.dx G.2.2)) +
+        inner
+          (D.dz (D.dx F.2.1) - D.dx (D.dz F.2.1))
+          (D.dy (D.dz G.1) - D.dz (D.dy G.1)) +
+        inner
+          (D.dz (D.dx F.2.1) - D.dx (D.dz F.2.1))
+          (D.dz (D.dx G.2.1) - D.dx (D.dz G.2.1)) := by
+  rw [finiteVectorDivergenceGeneral_finiteCurlGeneral_commutator_defect,
+    finiteVectorDivergenceGeneral_finiteCurlGeneral_commutator_defect]
+  simp only [inner_add_left, inner_add_right]
+  ring
+
+
 end CRPCRD
