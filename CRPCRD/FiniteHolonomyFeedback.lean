@@ -1657,4 +1657,135 @@ theorem finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normal
     ((∏ b ∈ left ∪ middle ∪ right, factor b) *
       (∏ b ∈ left ∩ middle, factor b)) * hABCinter
 
+
+/--
+Multiplicative four-family inclusion-exclusion for background-normalized
+holonomy over arbitrary overlapping finite channel-block families.
+The product over the four-family union, all six pairwise intersections,
+and the fourfold intersection equals the product over the four individual
+families and all four triple intersections. This retains repeated block
+incidence exactly at the holonomy level without requiring disjointness.
+
+**Assumptions:** a channel type with decidable equality, four arbitrary
+finite families of finite channel blocks, a common finite path and
+background connection, and arbitrary real channel parameters and edge
+cochains. No disjointness, positivity, or nonvanishing assumption is
+required.
+-/
+theorem finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normalized_multiplicative_inclusion_exclusion_four_families
+    {V ι : Type*} [DecidableEq ι]
+    (A₀ : DiscreteConnection V)
+    (damping returned : ι → DiscreteConnection V)
+    (Φ : DiscreteGaugeParameter V)
+    (start : V) (vertices : List V)
+    (τ η coupling : ι → ℝ)
+    (left middle right fourth : Finset (Finset ι)) :
+    let factor : Finset ι → ℂ := fun b =>
+      ∏ k ∈ b,
+        (discretePathHolonomy
+          (finiteAffineConnection A₀
+            (finiteHolonomyFeedbackVelocity (η k) (coupling k)
+              (damping k) (returned k) Φ) (τ k))
+          start vertices /
+          discretePathHolonomy A₀ start vertices)
+    let P : Finset (Finset ι) → ℂ := fun family =>
+      ∏ b ∈ family, factor b
+    P (left ∪ middle ∪ right ∪ fourth) *
+        P (left ∩ middle) * P (left ∩ right) *
+        P (left ∩ fourth) * P (middle ∩ right) *
+        P (middle ∩ fourth) * P (right ∩ fourth) *
+        P (left ∩ middle ∩ right ∩ fourth) =
+      P left * P middle * P right * P fourth *
+        P (left ∩ middle ∩ right) *
+        P (left ∩ middle ∩ fourth) *
+        P (left ∩ right ∩ fourth) *
+        P (middle ∩ right ∩ fourth) := by
+  classical
+  let factor : Finset ι → ℂ := fun b =>
+    ∏ k ∈ b,
+      (discretePathHolonomy
+        (finiteAffineConnection A₀
+          (finiteHolonomyFeedbackVelocity (η k) (coupling k)
+            (damping k) (returned k) Φ) (τ k))
+        start vertices /
+        discretePathHolonomy A₀ start vertices)
+  let P : Finset (Finset ι) → ℂ := fun family =>
+    ∏ b ∈ family, factor b
+  have hthree :
+      P (left ∪ middle ∪ right) *
+          P (left ∩ middle) * P (left ∩ right) *
+          P (middle ∩ right) =
+        P left * P middle * P right *
+          P (left ∩ middle ∩ right) := by
+    simpa [P, factor] using
+      (finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normalized_multiplicative_inclusion_exclusion_three_families
+        A₀ damping returned Φ start vertices τ η coupling
+        left middle right)
+  have hthreeD :
+      P ((left ∩ fourth) ∪ (middle ∩ fourth) ∪ (right ∩ fourth)) *
+          P ((left ∩ fourth) ∩ (middle ∩ fourth)) *
+          P ((left ∩ fourth) ∩ (right ∩ fourth)) *
+          P ((middle ∩ fourth) ∩ (right ∩ fourth)) =
+        P (left ∩ fourth) * P (middle ∩ fourth) *
+          P (right ∩ fourth) *
+          P ((left ∩ fourth) ∩ (middle ∩ fourth) ∩
+            (right ∩ fourth)) := by
+    simpa [P, factor] using
+      (finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normalized_multiplicative_inclusion_exclusion_three_families
+        A₀ damping returned Φ start vertices τ η coupling
+        (left ∩ fourth) (middle ∩ fourth) (right ∩ fourth))
+  have hunion :
+      (left ∪ middle ∪ right) ∩ fourth =
+        (left ∩ fourth) ∪ (middle ∩ fourth) ∪ (right ∩ fourth) := by
+    ext b
+    simp only [Finset.mem_inter, Finset.mem_union]
+    tauto
+  have hquad :
+      (left ∩ fourth) ∩ (middle ∩ fourth) ∩
+          (right ∩ fourth) =
+        left ∩ middle ∩ right ∩ fourth := by
+    ext b
+    simp only [Finset.mem_inter]
+    tauto
+  have hunionProduct :=
+    Finset.prod_union_inter
+      (s₁ := left ∪ middle ∪ right) (s₂ := fourth)
+      (f := factor)
+  rw [hunion] at hunionProduct
+  change
+    P (left ∪ middle ∪ right ∪ fourth) *
+        P ((left ∩ fourth) ∪ (middle ∩ fourth) ∪ (right ∩ fourth)) =
+      P (left ∪ middle ∪ right) * P fourth at hunionProduct
+  rw [hquad] at hthreeD
+  calc
+    P (left ∪ middle ∪ right ∪ fourth) *
+        P (left ∩ middle) * P (left ∩ right) *
+        P (left ∩ fourth) * P (middle ∩ right) *
+        P (middle ∩ fourth) * P (right ∩ fourth) *
+        P (left ∩ middle ∩ right ∩ fourth)
+        =
+      P (left ∪ middle ∪ right ∪ fourth) *
+        (P ((left ∩ fourth) ∪ (middle ∩ fourth) ∪
+          (right ∩ fourth)) *
+          P ((left ∩ fourth) ∩ (middle ∩ fourth)) *
+          P ((left ∩ fourth) ∩ (right ∩ fourth)) *
+          P ((middle ∩ fourth) ∩ (right ∩ fourth))) *
+        (P (left ∩ middle) * P (left ∩ right) *
+          P (middle ∩ right)) := by
+            rw [hthreeD]
+            ring
+    _ =
+      (P (left ∪ middle ∪ right) * P fourth) *
+        (P (left ∩ middle) * P (left ∩ right) *
+          P (middle ∩ right)) := by
+            rw [hunionProduct]
+    _ =
+      P left * P middle * P right * P fourth *
+        P (left ∩ middle ∩ right) *
+        P (left ∩ middle ∩ fourth) *
+        P (left ∩ right ∩ fourth) *
+        P (middle ∩ right ∩ fourth) := by
+          rw [hthree]
+          ring
+
 end CRPCRD.Omnidirectional
