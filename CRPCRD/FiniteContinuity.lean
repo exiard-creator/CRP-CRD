@@ -2490,14 +2490,22 @@ theorem finiteComplexCutFlux_weighted_block_internal_defect
           (∑ i ∈ R a, finiteComplexDivergence J i)) -
         (∑ a ∈ A, w a *
           (∑ i ∈ R a, ∑ j ∈ R a, J i j)) := by
-            rw [Finset.sum_sub_distrib]
-            congr 1
-            · apply Finset.sum_congr rfl
-              intro a ha
-              ring
-            · apply Finset.sum_congr rfl
-              intro a ha
-              ring
+            calc
+              (∑ a ∈ A, w a *
+                  ((∑ i ∈ R a, finiteComplexDivergence J i) -
+                    (∑ i ∈ R a, ∑ j ∈ R a, J i j))) =
+                  ∑ a ∈ A,
+                    (w a * (∑ i ∈ R a, finiteComplexDivergence J i) -
+                      w a * (∑ i ∈ R a, ∑ j ∈ R a, J i j)) := by
+                        apply Finset.sum_congr rfl
+                        intro a ha
+                        rw [mul_sub]
+              _ =
+                  (∑ a ∈ A, w a *
+                    (∑ i ∈ R a, finiteComplexDivergence J i)) -
+                  (∑ a ∈ A, w a *
+                    (∑ i ∈ R a, ∑ j ∈ R a, J i j)) := by
+                      rw [Finset.sum_sub_distrib]
 
 
 end CRPCRD
