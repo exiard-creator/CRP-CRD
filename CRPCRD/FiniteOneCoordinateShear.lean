@@ -104,4 +104,54 @@ theorem regularNode_orthogonal_complement_iff_parallel_to_direction
     constructor <;>
       simp [dot3, cross3, Pi.smul_apply] <;> ring
 
+
+/-- Every vector orthogonal to both independent regular-node gradients
+has a unique coefficient along the generated cross-product direction,
+given explicitly by its inner product with that direction divided by
+the direction's squared norm. This refines the orthogonal-complement
+characterization by recovering the scalar coordinate without an
+existential choice.
+
+**Assumptions:** real coordinate vectors in dimension three; the real
+gradient is nonzero and the imaginary gradient is not a scalar
+multiple of it. -/
+theorem regularNode_orthogonal_complement_explicit_coefficient
+    (gradReal gradImag candidate : Vec3)
+    (hreal : gradReal ≠ 0)
+    (hindependent : ¬ ∃ c : ℝ, gradImag = c • gradReal) :
+    (dot3 gradReal candidate = 0 ∧
+      dot3 gradImag candidate = 0) ↔
+      candidate =
+        (dot3 candidate (cross3 gradReal gradImag) /
+          normSq3 (cross3 gradReal gradImag)) •
+            cross3 gradReal gradImag := by
+  have hpositive :
+      0 < normSq3 (cross3 gradReal gradImag) :=
+    cross3_normSq_pos_of_independent_pair
+      gradReal gradImag hreal hindependent
+  constructor
+  · intro horth
+    obtain ⟨r, hr⟩ :=
+      (regularNode_orthogonal_complement_iff_parallel_to_direction
+        gradReal gradImag candidate hreal hindependent).mp horth
+    have hinner :
+        dot3 candidate (cross3 gradReal gradImag) =
+          r * normSq3 (cross3 gradReal gradImag) := by
+      rw [hr]
+      simp [dot3, normSq3, Pi.smul_apply]
+      ring
+    have hcoeff :
+        r =
+          dot3 candidate (cross3 gradReal gradImag) /
+            normSq3 (cross3 gradReal gradImag) := by
+      rw [hinner]
+      field_simp [ne_of_gt hpositive]
+    rw [hr, hcoeff]
+  · intro hrepr
+    exact
+      (regularNode_orthogonal_complement_iff_parallel_to_direction
+        gradReal gradImag candidate hreal hindependent).mpr
+        ⟨dot3 candidate (cross3 gradReal gradImag) /
+          normSq3 (cross3 gradReal gradImag), hrepr⟩
+
 end CRPCRD.SpatialClosure
