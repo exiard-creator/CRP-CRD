@@ -4334,7 +4334,7 @@ theorem finiteCurvatureEnergy_finite_window_anchor_shift_squared_excursion_ident
         (∑ j in Finset.range N,
           (curvature (m + j) ^ 2 - b)) +
       (n - m + 1 : ℝ) * (b - a) ^ 2 := by
-          rw [Finset.mul_sum]
+          rw [← Finset.mul_sum]
           simp only [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
           dsimp [N]
           push_cast [Nat.cast_sub hmn]
