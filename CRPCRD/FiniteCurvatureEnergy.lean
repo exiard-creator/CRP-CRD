@@ -4340,4 +4340,54 @@ theorem finiteCurvatureEnergy_finite_window_anchor_shift_squared_excursion_ident
           push_cast [Nat.cast_sub hmn]
           ring
 
+
+/--
+The arithmetic mean of the squared-curvature energy samples is the
+unique anchor minimizing the aggregate squared excursion on a finite
+window. More precisely, the objective at any anchor equals its value
+at the mean plus the window cardinality times the squared distance
+from that anchor to the mean.
+
+**Assumptions:** an arbitrary real-valued curvature trajectory and
+finite natural-number endpoints m ≤ n. No evolution law,
+monotonicity, or sign condition is required.
+-/
+theorem finiteCurvatureEnergy_finite_window_squared_excursion_minimized_iff_anchor_is_mean
+    (curvature : ℕ → ℝ) (m n : ℕ) (hmn : m ≤ n)
+    (a : ℝ) :
+    (∑ j in Finset.range (n - m + 1),
+      |curvature (m + j) ^ 2 - a| ^ 2) =
+      (∑ j in Finset.range (n - m + 1),
+        |curvature (m + j) ^ 2 -
+          ((∑ j in Finset.range (n - m + 1),
+              curvature (m + j) ^ 2) / (n - m + 1 : ℝ))| ^ 2) +
+      (n - m + 1 : ℝ) *
+        (a - (∑ j in Finset.range (n - m + 1),
+          curvature (m + j) ^ 2) / (n - m + 1 : ℝ)) ^ 2 := by
+  classical
+  let N : ℝ := (n - m + 1 : ℝ)
+  let μ : ℝ :=
+    (∑ j in Finset.range (n - m + 1),
+      curvature (m + j) ^ 2) / N
+  have hN : N ≠ 0 := by
+    dsimp [N]
+    positivity
+  have hcenter :
+      (∑ j in Finset.range (n - m + 1),
+        (curvature (m + j) ^ 2 - μ)) = 0 := by
+    rw [Finset.sum_sub_distrib]
+    have hconst :
+        (∑ _j in Finset.range (n - m + 1), μ) = N * μ := by
+      simp [N, Finset.sum_const, Finset.card_range, nsmul_eq_mul,
+        Nat.cast_sub hmn]
+    rw [hconst]
+    dsimp [μ]
+    field_simp [hN]
+  have hidentity :=
+    finiteCurvatureEnergy_finite_window_anchor_shift_squared_excursion_identity
+      curvature m n hmn a μ
+  rw [hcenter] at hidentity
+  simpa [N, μ, sq_abs, abs_sq, sub_eq_add_neg, add_comm,
+    add_left_comm, add_assoc, sub_sq] using hidentity
+
 end CRPCRD
