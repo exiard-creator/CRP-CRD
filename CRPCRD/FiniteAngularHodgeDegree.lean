@@ -328,4 +328,53 @@ theorem indexedHodgeDegree_bounded_fixed_degree_iff_dimension_twice_degree
   omega
 
 
+
+/-- The number of self-complementary degrees in the finite Hodge
+degree interval is exactly one in even physical dimension and zero
+in odd physical dimension. In the even case the sole fixed degree is
+the middle degree; in the odd case there is no fixed degree.
+
+**Assumptions:** a natural physical dimension and any angular label.
+This counts fixed points of the degree-complement involution on the
+finite subtype of degrees bounded by the physical dimension; it does
+not assert the existence of self-dual differential forms. -/
+theorem indexedHodgeDegree_bounded_fixed_point_card_eq_one_iff_even
+    (n : ℕ) (q : AngularDomain) :
+    Fintype.card
+      {k : {d : ℕ // d ≤ n} //
+        indexedHodgeDegree n k.1 q = k.1} =
+      if Even n then 1 else 0 := by
+  classical
+  by_cases hn : Even n
+  · have hex :=
+      (indexedHodgeDegree_bounded_fixed_point_existsUnique_iff_even
+        n q).2 hn
+    rcases hex with ⟨k, hk, huniq⟩
+    have hcard :
+        Fintype.card
+          {k : {d : ℕ // d ≤ n} //
+            indexedHodgeDegree n k.1 q = k.1} = 1 := by
+      apply Fintype.card_eq_one_iff.mpr
+      refine ⟨⟨k, hk⟩, ?_⟩
+      intro x
+      apply Subtype.ext
+      exact huniq x.1 x.2
+    simp [hn, hcard]
+  · have hno :
+        IsEmpty
+          {k : {d : ℕ // d ≤ n} //
+            indexedHodgeDegree n k.1 q = k.1} := by
+      refine ⟨fun x => ?_⟩
+      have hEven : Even n :=
+        ⟨k := x.1.1, ?_⟩
+      · exact hn hEven
+      · change n - x.1.1 = x.1.1 at x.2
+        omega
+    have hcard :
+        Fintype.card
+          {k : {d : ℕ // d ≤ n} //
+            indexedHodgeDegree n k.1 q = k.1} = 0 :=
+      Fintype.card_eq_zero_iff.mpr hno
+    simp [hn, hcard]
+
 end CRPCRD.Omnidirectional
