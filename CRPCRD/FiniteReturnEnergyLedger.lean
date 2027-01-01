@@ -544,7 +544,7 @@ theorem finiteResolvedReturnWork_heterogeneous_weighted_family_channelwise_balan
       _ = ∑ j, 2 * (νᵧ j * Dᵧ j) := by
             apply Finset.sum_congr rfl
             intro j hj
-            rw [hchannel j]
+            linear_combination hchannel j
       _ = 2 * ∑ j, νᵧ j * Dᵧ j := by
             rw [Finset.mul_sum]
   simpa [finiteLedgerWeightedFamilyNormSq] using hsum
