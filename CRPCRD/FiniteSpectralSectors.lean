@@ -320,6 +320,90 @@ theorem finiteModeHeatEvolution_compose_distinct_spectra
       ring
 
 /--
+The discarded tail energy measured by the combined nonnegative
+spectrum strictly decreases under two successive heat exposures with
+different spectral profiles exactly when some discarded mode has
+nonzero initial amplitude and a positive spectral value in at least
+one exposure. The criterion therefore detects activity in the union
+of the two discarded positive spectral supports.
+
+**Assumptions:** a finite coordinate type, a decidable mode-selection
+predicate, strictly positive damping coefficients and exposure
+times, nonnegative values of both spectral profiles, and arbitrary
+real initial amplitudes.
+-/
+theorem finiteModeDiscardedTailEnergy_two_exposure_distinct_spectra_strict_iff_exists_active_discarded_mode
+    {n : ℕ} (κ₁ κ₂ t₁ t₂ : ℝ)
+    (eigenvalue₁ eigenvalue₂ f : Fin n → ℝ)
+    (P : Fin n → Prop) [DecidablePred P]
+    (hκ₁ : 0 < κ₁) (hκ₂ : 0 < κ₂)
+    (ht₁ : 0 < t₁) (ht₂ : 0 < t₂)
+    (heigenvalue₁ : ∀ i, 0 ≤ eigenvalue₁ i)
+    (heigenvalue₂ : ∀ i, 0 ≤ eigenvalue₂ i) :
+    finiteModeDiscardedTailEnergy
+        (fun i => κ₁ * t₁ * eigenvalue₁ i +
+          κ₂ * t₂ * eigenvalue₂ i)
+        (finiteModeHeatEvolution κ₁ t₁ eigenvalue₁
+          (finiteModeHeatEvolution κ₂ t₂ eigenvalue₂ f)) P <
+      finiteModeDiscardedTailEnergy
+        (fun i => κ₁ * t₁ * eigenvalue₁ i +
+          κ₂ * t₂ * eigenvalue₂ i) f P ↔
+      ∃ i, ¬ P i ∧ f i ≠ 0 ∧
+        (0 < eigenvalue₁ i ∨ 0 < eigenvalue₂ i) := by
+  let combined : Fin n → ℝ := fun i =>
+    κ₁ * t₁ * eigenvalue₁ i + κ₂ * t₂ * eigenvalue₂ i
+  have hprofile :
+      finiteModeHeatEvolution κ₁ t₁ eigenvalue₁
+        (finiteModeHeatEvolution κ₂ t₂ eigenvalue₂ f) =
+      finiteModeHeatEvolution 1 1 combined f := by
+    rw [finiteModeHeatEvolution_compose_distinct_spectra]
+    funext i
+    simp [finiteModeHeatEvolution, combined]
+    congr 1
+    ring
+  have hcombined : ∀ i, 0 ≤ combined i := by
+    intro i
+    dsimp [combined]
+    exact add_nonneg
+      (mul_nonneg (mul_nonneg hκ₁.le ht₁.le) (heigenvalue₁ i))
+      (mul_nonneg (mul_nonneg hκ₂.le ht₂.le) (heigenvalue₂ i))
+  have hstrict :=
+    finiteModeDiscardedTailEnergy_heat_strict_iff_exists_active_positive_mode
+      1 0 1 combined f P (by norm_num) (by norm_num) hcombined
+  rw [hprofile]
+  have hcriterion :
+      (∃ i, ¬ P i ∧ 0 < combined i ∧ f i ≠ 0) ↔
+      (∃ i, ¬ P i ∧ f i ≠ 0 ∧
+        (0 < eigenvalue₁ i ∨ 0 < eigenvalue₂ i)) := by
+    constructor
+    · rintro ⟨i, hPi, hci, hfi⟩
+      have hpositive :
+          0 < eigenvalue₁ i ∨ 0 < eigenvalue₂ i := by
+        by_contra hnone
+        push_neg at hnone
+        have hz₁ : eigenvalue₁ i = 0 :=
+          le_antisymm hnone.1 (heigenvalue₁ i)
+        have hz₂ : eigenvalue₂ i = 0 :=
+          le_antisymm hnone.2 (heigenvalue₂ i)
+        simp [combined, hz₁, hz₂] at hci
+      exact ⟨i, hPi, hfi, hpositive⟩
+    · rintro ⟨i, hPi, hfi, hpositive⟩
+      have hprod₁ : 0 < κ₁ * t₁ := mul_pos hκ₁ ht₁
+      have hprod₂ : 0 < κ₂ * t₂ := mul_pos hκ₂ ht₂
+      have hci : 0 < combined i := by
+        dsimp [combined]
+        rcases hpositive with hpositive | hpositive
+        · exact add_pos_of_pos_of_nonneg
+            (mul_pos hprod₁ hpositive)
+            (mul_nonneg (le_of_lt hprod₂) (heigenvalue₂ i))
+        · exact add_pos_of_nonneg_of_pos
+            (mul_nonneg (le_of_lt hprod₁) (heigenvalue₁ i))
+            (mul_pos hprod₂ hpositive)
+      exact ⟨i, hPi, hci, hfi⟩
+  simpa [finiteModeHeatEvolution] using hstrict.trans hcriterion
+
+
+/--
 An independently damped finite cross-pairing has an exact
 coordinatewise exposure representation. The two profiles may use
 different real spectra, damping coefficients, and times; their
