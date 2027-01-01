@@ -1350,7 +1350,7 @@ theorem finitePhaseWindingFrom_existsUnique_iff_endpoint_increment_integer_multi
         mul_left_cancel₀
           (ne_of_gt (mul_pos (by norm_num : (0 : ℝ) < 2) Real.pi_pos))
           (by linarith [hm, hk])
-      exact_mod_cast hcast
+      exact_mod_cast hcast.symm
 
 
 end CRPCRD
