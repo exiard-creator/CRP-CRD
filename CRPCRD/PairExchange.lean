@@ -1414,6 +1414,49 @@ than merely preserving norms or pairwise distances.
 pairs and two arbitrary real pair states. Rates and elapsed times may
 be zero, negative, or vary independently; no normalization or
 nondegeneracy condition is imposed. -/
+/-- A finite heterogeneous rate-time schedule preserves the
+weighted cross-inner-product between two independently indexed finite
+ensembles, even when the two ensembles have different vertex types,
+weights, and state assignments. This is a bipartite interaction law:
+it controls every weighted interaction across the two populations,
+not only matched vertices in a single ensemble.
+
+**Assumptions:** arbitrary finite index types and finite vertex sets,
+two arbitrary real weight functions, two arbitrary pair-state maps,
+and an arbitrary finite schedule of real rate-time pairs. Weights may
+be signed or zero; no matching, positivity, normalization, or
+nondegeneracy assumption is imposed. -/
+theorem pairExchangeFlow_finite_rate_time_schedule_weighted_bipartite_cross_inner_product_invariant
+    {V W : Type*} (schedule : List (ℝ × ℝ))
+    (leftVertices : Finset V) (rightVertices : Finset W)
+    (leftWeight : V → ℝ) (rightWeight : W → ℝ)
+    (leftState : V → RealPair) (rightState : W → RealPair) :
+    (∑ v ∈ leftVertices, ∑ w ∈ rightVertices,
+      (leftWeight v * rightWeight w) *
+        ((schedule.foldr
+          (fun p state => pairExchangeFlow p.1 p.2 state)
+          (leftState v)).1 *
+         (schedule.foldr
+          (fun p state => pairExchangeFlow p.1 p.2 state)
+          (rightState w)).1 +
+         (schedule.foldr
+          (fun p state => pairExchangeFlow p.1 p.2 state)
+          (leftState v)).2 *
+         (schedule.foldr
+          (fun p state => pairExchangeFlow p.1 p.2 state)
+          (rightState w)).2)) =
+    ∑ v ∈ leftVertices, ∑ w ∈ rightVertices,
+      (leftWeight v * rightWeight w) *
+        ((leftState v).1 * (rightState w).1 +
+         (leftState v).2 * (rightState w).2) := by
+  classical
+  apply Finset.sum_congr rfl
+  intro v hv
+  apply Finset.sum_congr rfl
+  intro w hw
+  rw [pairExchangeFlow_finite_rate_time_schedule_innerProduct_invariant]
+
+
 theorem pairExchangeFlow_finite_rate_time_schedule_additive
     (schedule : List (ℝ × ℝ)) (x y : RealPair) :
     schedule.foldr
