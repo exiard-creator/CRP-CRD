@@ -364,6 +364,32 @@ theorem finiteComplexPureKernelOperator_eq_zero_iff_pairing_eq_zero
     rw [finiteComplexPureKernelOperator_factorization, hpair]
     simp
 
+/-- The finite pure-kernel operator annihilates an input exactly
+when either its defining feature vanishes or the input is orthogonal
+to that feature under the operator's bilinear pairing.
+
+**Assumptions:** arbitrary finite complex feature and input vectors.
+Unlike the nonzero-feature criterion above, this characterization
+also covers the degenerate zero operator without an extra hypothesis. -/
+theorem finiteComplexPureKernelOperator_eq_zero_iff_pairing_or_zero_feature
+    {N : ℕ} (ψ f : Fin N → ℂ) :
+    finiteComplexPureKernelOperator ψ f = 0 ↔
+      ψ = 0 ∨ (∑ j, ψ j * f j) = 0 := by
+  constructor
+  · intro hzero
+    by_cases hψ : ψ = 0
+    · exact Or.inl hψ
+    · exact Or.inr
+        ((finiteComplexPureKernelOperator_eq_zero_iff_pairing_eq_zero
+          ψ f hψ).mp hzero)
+  · rintro (hψ | hpair)
+    · subst ψ
+      rw [finiteComplexPureKernelOperator_factorization]
+      simp
+    · rw [finiteComplexPureKernelOperator_factorization, hpair]
+      simp
+
+
 /-- The conjugate feature vector is an eigenvector of the operator,
 with eigenvalue equal to the total squared magnitude of ψ. -/
 theorem finiteComplexPureKernelOperator_conjugate_state_eigen
