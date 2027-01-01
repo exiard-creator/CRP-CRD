@@ -2292,4 +2292,116 @@ theorem finiteNodalVelocity_weighted_ensemble_cauchy_schwarz
   nlinarith [hscaled]
 
 
+
+/-- Equality in the weighted Cauchy--Schwarz inequality for two
+finite admissible nodal velocity ensembles occurs exactly when their
+centered tangential-coefficient profiles are linearly dependent.
+Because every centered velocity is a scalar multiple of the same
+nonzero nodal tangent, this gives an exact equality criterion for the
+vector-valued ensemble covariance, including the zero-variance cases.
+
+**Assumptions:** a finite common ensemble, strictly positive real
+weights with nonzero total mass, nonzero linearly independent real
+and imaginary gradients, and the same two differentiated nodal
+constraints for every member of both ensembles. -/
+theorem finiteNodalVelocity_weighted_ensemble_cauchy_schwarz_eq_iff_tangential_dependence
+    {k : ℕ} (g h : Vec3) (v w : Fin k → Vec3)
+    (α : Fin k → ℝ) (dbdt dcdt : ℝ)
+    (hg : g ≠ 0)
+    (hindependent : ¬ ∃ r : ℝ, h = r • g)
+    (hrealV : ∀ a, dot3 g (v a) = -dbdt)
+    (himaginaryV : ∀ a, dot3 h (v a) = -dcdt)
+    (hrealW : ∀ a, dot3 g (w a) = -dbdt)
+    (himaginaryW : ∀ a, dot3 h (w a) = -dcdt)
+    (hpositive : ∀ a, 0 < α a)
+    (hmass : (∑ a, α a) ≠ 0) :
+    (let normal := finiteNodalNormalVelocity g h dbdt dcdt
+     let tangent := cross3 g h
+     let coeffV := fun a => finiteNodalTangentialCoefficient g h (v a)
+     let coeffW := fun a => finiteNodalTangentialCoefficient g h (w a)
+     let meanV := (∑ a, α a * coeffV a) / (∑ a, α a)
+     let meanW := (∑ a, α a * coeffW a) / (∑ a, α a)
+     (∑ a, α a *
+       dot3 (v a - (normal + meanV • tangent))
+         (w a - (normal + meanW • tangent))) ^ 2 =
+       (∑ a, α a * normSq3 (v a - (normal + meanV • tangent))) *
+       (∑ a, α a * normSq3 (w a - (normal + meanW • tangent)))) ↔
+      (let coeffV := fun a => finiteNodalTangentialCoefficient g h (v a)
+       let coeffW := fun a => finiteNodalTangentialCoefficient g h (w a)
+       let meanV := (∑ a, α a * coeffV a) / (∑ a, α a)
+       let meanW := (∑ a, α a * coeffW a) / (∑ a, α a)
+       (∃ r : ℝ, ∀ a, coeffV a - meanV = r * (coeffW a - meanW)) ∨
+       (∃ r : ℝ, ∀ a, coeffW a - meanW = r * (coeffV a - meanV))) := by
+  classical
+  let normal := finiteNodalNormalVelocity g h dbdt dcdt
+  let tangent := cross3 g h
+  let coeffV : Fin k → ℝ := fun a =>
+    finiteNodalTangentialCoefficient g h (v a)
+  let coeffW : Fin k → ℝ := fun a =>
+    finiteNodalTangentialCoefficient g h (w a)
+  let meanV : ℝ := (∑ a, α a * coeffV a) / (∑ a, α a)
+  let meanW : ℝ := (∑ a, α a * coeffW a) / (∑ a, α a)
+  let scalarCross : ℝ :=
+    ∑ a, α a * (coeffV a - meanV) * (coeffW a - meanW)
+  let scalarVarV : ℝ :=
+    ∑ a, α a * (coeffV a - meanV) ^ 2
+  let scalarVarW : ℝ :=
+    ∑ a, α a * (coeffW a - meanW) ^ 2
+  have htangent : tangent ≠ 0 :=
+    finiteNodalDirection_ne_zero g h hg hindependent
+  have hnormT : normSq3 tangent ≠ 0 := by
+    intro hz
+    exact htangent ((normSq3_eq_zero_iff tangent).mp hz)
+  have hcross :=
+    finiteNodalVelocity_weighted_ensemble_cross_covariance
+      g h v w α dbdt dcdt hg hindependent
+      hrealV himaginaryV hrealW himaginaryW hmass
+  have hvarV :=
+    finiteNodalVelocity_weighted_ensemble_variance_decomposition
+      g h v α dbdt dcdt hg hindependent hrealV himaginaryV hmass
+  have hvarW :=
+    finiteNodalVelocity_weighted_ensemble_variance_decomposition
+      g h w α dbdt dcdt hg hindependent hrealW himaginaryW hmass
+  have hscalar :=
+    finiteWeightedCrossCovariance_cauchy_schwarz_eq_iff_dependent
+      coeffV coeffW α hpositive
+  dsimp only [normal, tangent, coeffV, coeffW, meanV, meanW,
+    scalarCross, scalarVarV, scalarVarW] at
+      hcross hvarV hvarW hscalar
+  change
+    ((∑ a, α a *
+      dot3 (v a - (finiteNodalNormalVelocity g h dbdt dcdt +
+        ((∑ b, α b * finiteNodalTangentialCoefficient g h (v b)) /
+          (∑ b, α b)) • cross3 g h))
+        (w a - (finiteNodalNormalVelocity g h dbdt dcdt +
+        ((∑ b, α b * finiteNodalTangentialCoefficient g h (w b)) /
+          (∑ b, α b)) • cross3 g h))) ^ 2 =
+     (∑ a, α a * normSq3 (v a -
+       (finiteNodalNormalVelocity g h dbdt dcdt +
+        ((∑ b, α b * finiteNodalTangentialCoefficient g h (v b)) /
+          (∑ b, α b)) • cross3 g h))) *
+     (∑ a, α a * normSq3 (w a -
+       (finiteNodalNormalVelocity g h dbdt dcdt +
+        ((∑ b, α b * finiteNodalTangentialCoefficient g h (w b)) /
+          (∑ b, α b)) • cross3 g h)))) ↔
+    ((∃ r : ℝ, ∀ a,
+       coeffV a - meanV = r * (coeffW a - meanW)) ∨
+     (∃ r : ℝ, ∀ a,
+       coeffW a - meanW = r * (coeffV a - meanV)))
+  constructor
+  · intro heq
+    have hscaled : normSq3 tangent ^ 2 * scalarCross ^ 2 =
+        normSq3 tangent ^ 2 * (scalarVarV * scalarVarW) := by
+      rw [hcross, hvarV, hvarW] at heq
+      nlinarith [heq]
+    have hcoeff : scalarCross ^ 2 = scalarVarV * scalarVarW := by
+      exact (mul_left_cancel₀ (pow_ne_zero 2 hnormT)) hscaled
+    exact hscalar.mp hcoeff
+  · intro hdependent
+    have hcoeff : scalarCross ^ 2 = scalarVarV * scalarVarW :=
+      hscalar.mpr hdependent
+    rw [hcross, hvarV, hvarW]
+    nlinarith [hcoeff]
+
+
 end CRPCRD.SpatialClosure
