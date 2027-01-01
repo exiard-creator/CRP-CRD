@@ -2430,6 +2430,30 @@ theorem finiteComplexDensityDerivative_region_pointwise_zero_iff_all_subregion_f
     simpa using (hrate.trans (by rw [hsingle]; simp))
 
 
+/-- For an antisymmetric finite complex edge current, vanishing of
+the regional weak density-rate pairing against every complex test
+function is equivalent to vanishing of the outward complex cut flux
+on every subregion. This combines weak separation with the local
+control-volume characterization.
+
+**Assumptions:** a finite vertex type, an arbitrary complex directed
+edge current satisfying pairwise antisymmetry, and a finite vertex
+region. No Hermiticity, positivity, or nonvanishing assumption is
+required. -/
+theorem finiteComplexDensityDerivative_region_weak_zero_iff_all_subregion_flux_zero
+    {n : ℕ} (J : Fin n → Fin n → ℂ)
+    (hanti : ∀ i j, J j i = -J i j)
+    (S : Finset (Fin n)) :
+    (∀ φ : Fin n → ℂ,
+      (∑ i ∈ S, φ i * finiteComplexDensityDerivative J i) = 0) ↔
+    ∀ T : Finset (Fin n), T ⊆ S → finiteComplexCutFlux J T = 0 := by
+  exact
+    (finiteComplexDensityDerivative_region_weak_zero_iff_pointwise_zero
+      J S).trans
+    (finiteComplexDensityDerivative_region_pointwise_zero_iff_all_subregion_flux_zero
+      J hanti S)
+
+
 
 /-- A complex block observable weights the outward cut flux of each
 member of an arbitrary finite family of vertex regions. The resulting
