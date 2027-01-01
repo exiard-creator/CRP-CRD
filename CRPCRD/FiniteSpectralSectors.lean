@@ -7305,4 +7305,56 @@ theorem finiteModeCoupling_implicitMidpoint_weightedEnergy_finite_interval_total
   simpa [hlength] using congrArg abs hbalance
 
 
+
+/-- A finite implicit-midpoint energy trajectory is nonincreasing at
+every step of a prescribed finite schedule if and only if every
+stepwise weighted midpoint-power contribution is nonpositive. This
+criterion is stronger than an endpoint test: it excludes temporary
+energy increases that could later be cancelled by decreases.
+
+**Assumptions:** a finite coordinate type, arbitrary real coordinate
+weights, arbitrary time-dependent real coupling matrices and step
+sizes, and a real state history satisfying every implicit-midpoint
+update equation on the schedule. No positivity, symmetry,
+skew-adjointness, or nonzero-step assumption is imposed. -/
+theorem finiteModeCoupling_implicitMidpoint_weightedEnergy_finite_schedule_prefix_nonincreasing_iff_each_step_nonpositive_power
+    {n : ℕ} (w : Fin n → ℝ)
+    (x : ℕ → Fin n → ℝ)
+    (V : ℕ → Fin n → Fin n → ℝ)
+    (τ : ℕ → ℝ) (N : ℕ)
+    (hstep : ∀ k i,
+      x (k + 1) i - x k i =
+        τ k * finiteModeCoupling (V k)
+          (fun j => (x (k + 1) j + x k j) / 2) i) :
+    (∀ k ∈ Finset.range N,
+      (∑ i : Fin n, w i * x (k + 1) i ^ 2) ≤
+        ∑ i : Fin n, w i * x k i ^ 2) ↔
+    (∀ k ∈ Finset.range N,
+      2 * τ k *
+        (∑ i : Fin n,
+          w i * ((x (k + 1) i + x k i) / 2) *
+            finiteModeCoupling (V k)
+              (fun j => (x (k + 1) j + x k j) / 2) i) ≤ 0) := by
+  have hbalance : ∀ k,
+      (∑ i : Fin n, w i * x (k + 1) i ^ 2) -
+          ∑ i : Fin n, w i * x k i ^ 2 =
+        2 * τ k *
+          (∑ i : Fin n,
+            w i * ((x (k + 1) i + x k i) / 2) *
+              finiteModeCoupling (V k)
+                (fun j => (x (k + 1) j + x k j) / 2) i) := by
+    intro k
+    exact finiteModeCoupling_implicitMidpoint_weightedEnergy_balance
+      w (x k) (x (k + 1)) (V k) (τ k) (hstep k)
+  constructor
+  · intro h k hk
+    have hmono := h k hk
+    have hstepBalance := hbalance k
+    linarith
+  · intro h k hk
+    have hpower := h k hk
+    have hstepBalance := hbalance k
+    linarith
+
+
 end CRPCRD.Omnidirectional
