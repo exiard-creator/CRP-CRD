@@ -3127,4 +3127,63 @@ theorem finiteCurvatureEnergy_finite_window_cumulative_excursion_budget
   exact finiteCurvatureEnergy_finite_window_excursion_bounded_by_total_variation
     curvature m (m + j) n (by omega) (by omega)
 
+
+/-- Every intermediate energy excursion in a fully time-varying forced
+Euler trajectory is controlled by the separated finite budgets for
+curvature dissipation, source work, and the discrete quadratic
+correction. This combines the pathwise total-variation excursion
+estimate with the three-ledger Euler bound, so it controls an
+intermediate state rather than only the final endpoint.
+
+**Assumptions:** real inner-product spaces with the specified
+curvature/codifferential adjunction; arbitrary time-dependent real
+step sizes, damping parameters, and source couplings; an explicit
+Euler trajectory; and ordered finite-window times m ≤ t ≤ n. No
+sign, positivity, spectral-gap, or small-step assumption is imposed. -/
+theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_window_excursion_separated_ledger_bound
+    {A F : Type*}
+    [NormedAddCommGroup A] [InnerProductSpace ℝ A]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    (D : FiniteCurvatureAdjunction A F)
+    (m t n : ℕ) (τ η coupling : ℕ → ℝ)
+    (curvature : ℕ → F) (source : ℕ → A)
+    (hupdate : ∀ k,
+      curvature (k + 1) =
+        curvature k + τ k •
+          D.d (finiteConnectionVelocity D (η k) (coupling k)
+            (curvature k) (source k)))
+    (hmt : m ≤ t) (htn : t ≤ n) :
+    |‖curvature t‖ ^ 2 - ‖curvature m‖ ^ 2| ≤
+      ∑ k in Finset.range (n - m),
+        (|2 * τ (m + k) * (-(η (m + k)) *
+            ‖D.codifferential (curvature (m + k))‖ ^ 2)| +
+         |2 * τ (m + k) * (coupling (m + k) *
+            (inner (D.codifferential (curvature (m + k)))
+              (source (m + k)) : ℝ))| +
+         |(τ (m + k)) ^ 2 *
+            ‖D.d (finiteConnectionVelocity D (η (m + k))
+              (coupling (m + k)) (curvature (m + k))
+              (source (m + k)))‖ ^ 2|) := by
+  have hmn : m ≤ n := le_trans hmt htn
+  calc
+    |‖curvature t‖ ^ 2 - ‖curvature m‖ ^ 2| ≤
+        ∑ k in Finset.range (n - m),
+          |‖curvature (m + k + 1)‖ ^ 2 -
+            ‖curvature (m + k)‖ ^ 2| := by
+      exact finiteCurvatureEnergy_finite_window_excursion_bounded_by_total_variation
+        (fun q => ‖curvature q‖) m t n hmt htn
+    _ ≤
+        ∑ k in Finset.range (n - m),
+          (|2 * τ (m + k) * (-(η (m + k)) *
+              ‖D.codifferential (curvature (m + k))‖ ^ 2)| +
+           |2 * τ (m + k) * (coupling (m + k) *
+              (inner (D.codifferential (curvature (m + k)))
+                (source (m + k)) : ℝ))| +
+           |(τ (m + k)) ^ 2 *
+              ‖D.d (finiteConnectionVelocity D (η (m + k))
+                (coupling (m + k)) (curvature (m + k))
+                (source (m + k)))‖ ^ 2|) :=
+      finiteCurvatureEnergy_explicitEuler_fullyVarying_total_variation_separated_ledger_bound
+        D m n τ η coupling curvature source hupdate hmn
+
 end CRPCRD
