@@ -8491,4 +8491,46 @@ theorem finiteModeHeatEvolution_two_distinct_spectra_weighted_cross_pairing_pres
     · simp [hw]
     · simp [combined, hc]
 
+
+/--
+The exact defect in the weighted bilinear pairing of two profiles
+subjected to the same two successive heat evolutions with distinct
+spectra is determined by their coordinatewise cumulative exposure.
+The formula retains signed weights and permits cancellation between
+coordinates, extending the quadratic energy balance to arbitrary
+profile pairs.
+
+**Assumptions:** a finite coordinate type, arbitrary real damping
+coefficients and times, two arbitrary real spectral profiles,
+arbitrary real coordinate weights, and two arbitrary real initial
+profiles. No positivity or normalization assumptions are imposed.
+-/
+theorem finiteModeHeatEvolution_two_distinct_spectra_weighted_cross_pairing_exact_cumulative_exposure_defect
+    {n : ℕ} (κ₁ κ₂ t₁ t₂ : ℝ)
+    (eigenvalue₁ eigenvalue₂ weight f g : Fin n → ℝ) :
+    (∑ i : Fin n, weight i *
+      (finiteModeHeatEvolution κ₁ t₁ eigenvalue₁
+        (finiteModeHeatEvolution κ₂ t₂ eigenvalue₂ f) i *
+       finiteModeHeatEvolution κ₁ t₁ eigenvalue₁
+        (finiteModeHeatEvolution κ₂ t₂ eigenvalue₂ g) i)) -
+      (∑ i : Fin n, weight i * (f i * g i)) =
+    ∑ i : Fin n, weight i *
+      ((Real.exp (-(
+          (κ₁ * t₁ * eigenvalue₁ i + κ₂ * t₂ * eigenvalue₂ i) +
+          (κ₁ * t₁ * eigenvalue₁ i + κ₂ * t₂ * eigenvalue₂ i))) - 1) *
+        (f i * g i)) := by
+  let combined : Fin n → ℝ := fun i =>
+    κ₁ * t₁ * eigenvalue₁ i + κ₂ * t₂ * eigenvalue₂ i
+  have hprofile (u : Fin n → ℝ) :
+      finiteModeHeatEvolution κ₁ t₁ eigenvalue₁
+        (finiteModeHeatEvolution κ₂ t₂ eigenvalue₂ u) =
+      (fun i => Real.exp (-(combined i)) * u i) := by
+    simpa [combined] using
+      (finiteModeHeatEvolution_compose_distinct_spectra
+        κ₁ t₁ κ₂ t₂ eigenvalue₁ eigenvalue₂ u)
+  rw [hprofile f, hprofile g]
+  simpa [combined] using
+    (finiteModeHeatEvolution_independent_exposure_weighted_cross_pairing_exact_defect
+      1 1 1 1 combined combined weight f g)
+
 end CRPCRD.Omnidirectional
