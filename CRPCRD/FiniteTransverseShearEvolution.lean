@@ -535,4 +535,34 @@ theorem finiteCross3_symmetric_increment_normSq_even_quartic_balance
   ring
 
 
+
+/-- The difference between squared transverse-shear responses at
+opposite finite increments isolates exactly the odd interference
+terms. In contrast with the symmetric sum, the even background,
+quadratic, and quartic contributions cancel, leaving the linear
+background/first-variation pairing and the cubic first/second-order
+pairing.
+
+**Assumptions:** arbitrary real three-dimensional background and
+perturbation vectors and an arbitrary real increment parameter. No
+zero-shear, nonzero-step, regularity, or nondegeneracy assumption is
+required. -/
+theorem finiteCross3_opposite_increment_normSq_odd_interference_balance
+    (gradρ dGradρ phase dPhase : Vec3) (t : ℝ) :
+    normSq3 (cross3 (gradρ + t • dGradρ)
+      (phase + t • dPhase)) -
+      normSq3 (cross3 (gradρ + (-t) • dGradρ)
+        (phase + (-t) • dPhase)) =
+      4 * t *
+        dot3 (cross3 gradρ phase)
+          (finiteCross3FirstVariation gradρ dGradρ phase dPhase) +
+      4 * t ^ 3 *
+        dot3 (finiteCross3FirstVariation gradρ dGradρ phase dPhase)
+          (cross3 dGradρ dPhase) := by
+  rw [finiteCross3_finite_increment_normSq_quartic_balance
+      gradρ dGradρ phase dPhase t,
+    finiteCross3_finite_increment_normSq_quartic_balance
+      gradρ dGradρ phase dPhase (-t)]
+  ring
+
 end CRPCRD.SpatialClosure
