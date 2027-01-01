@@ -310,6 +310,7 @@ theorem indexedHodgeDegree_bounded_fixed_point_existsUnique_iff_even
     · intro k hk
       apply Subtype.ext
       change n - k.1 = k.1 at hk
+      show k.1 = m
       omega
 
 end CRPCRD.Omnidirectional
