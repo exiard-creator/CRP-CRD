@@ -2542,7 +2542,7 @@ theorem finiteComplexCutFlux_coarsening_interface_correction
           ∑ c ∈ A.filter (fun a => q a = b),
             ∑ i ∈ R a, ∑ j ∈ R c, J i j) -
          (∑ a ∈ A.filter (fun a => q a = b),
-            ∑ i ∈ R a, ∑ j ∈ R a, J i j)) := by
+            ∑ i ∈ R a, ∑ j ∈ R a, J i j))) := by
   classical
   have hcoarse (b : Fin k) :
       finiteComplexCutFlux J
@@ -2554,7 +2554,7 @@ theorem finiteComplexCutFlux_coarsening_interface_correction
               ∑ i ∈ R a, ∑ j ∈ R c, J i j) -
          (∑ a ∈ A.filter (fun a => q a = b),
             ∑ i ∈ R a, ∑ j ∈ R a, J i j)) := by
-    exact linear_combination
+    linear_combination -
       finiteComplexCutFlux_finite_partition_cross_current
         J ((A.filter (fun a => q a = b)).biUnion R)
         (A.filter (fun a => q a = b)) R
@@ -2594,7 +2594,7 @@ theorem finiteComplexCutFlux_coarsening_interface_correction
             ∑ c ∈ A.filter (fun a => q a = b),
               ∑ i ∈ R a, ∑ j ∈ R c, J i j) -
            (∑ a ∈ A.filter (fun a => q a = b),
-              ∑ i ∈ R a, ∑ j ∈ R a, J i j)) := by
+              ∑ i ∈ R a, ∑ j ∈ R a, J i j))) := by
                 rw [← Finset.sum_sub_distrib]
                 apply Finset.sum_congr rfl
                 intro b hb
