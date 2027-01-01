@@ -487,7 +487,8 @@ theorem finiteModeHeatEvolution_weighted_quadratic_energy_strict_iff_exists_acti
       (finiteModeHeatEvolution κ t eigenvalue f i) ^ 2) <
       ∑ i : Fin n, weight i * f i ^ 2 ↔
     ∃ i, 0 < weight i ∧ f i ≠ 0 ∧ 0 < eigenvalue i := by
-  rw [finiteModeHeatEvolution_weighted_quadratic_energy_exact_defect]
+  have hbalance := finiteModeHeatEvolution_weighted_quadratic_energy_exact_defect
+    κ t eigenvalue weight f
   constructor
   · intro hdec
     by_contra hnone
@@ -511,7 +512,7 @@ theorem finiteModeHeatEvolution_weighted_quadratic_energy_strict_iff_exists_acti
         weight i *
           ((Real.exp (-(2 * κ * t * eigenvalue i)) - 1) * f i ^ 2) = 0 :=
       Finset.sum_eq_zero fun i hi => hzero i
-    linarith
+    linarith [hbalance]
   · rintro ⟨i, hwi, hfi, hei⟩
     have harg : 0 < 2 * κ * t * eigenvalue i :=
       mul_pos (mul_pos (mul_pos (by norm_num) hκ) ht) hei
@@ -545,7 +546,7 @@ theorem finiteModeHeatEvolution_weighted_quadratic_energy_strict_iff_exists_acti
         (fun j hj => hle j)
         ⟨i, Finset.mem_univ _, hstrict⟩
       simpa using hlt
-    linarith
+    linarith [hbalance]
 
 theorem finiteModeHeatEvolution_bijective
     {n : ℕ} (κ t : ℝ) (eigenvalue : Fin n → ℝ) :
