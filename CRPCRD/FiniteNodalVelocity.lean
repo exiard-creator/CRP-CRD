@@ -2218,4 +2218,103 @@ theorem finiteNodalVelocity_admissible_displacements_collinear
 
 
 
+/-- The centered velocity covariance of two finite admissible nodal
+velocity ensembles satisfies a weighted Cauchy--Schwarz inequality.
+The common normal component cancels, so the vector-valued inequality
+reduces exactly to the scalar weighted Cauchy--Schwarz inequality for
+the two tangential-coefficient profiles.
+
+**Assumptions:** a finite common ensemble, strictly positive real
+weights, nonzero linearly independent real and imaginary gradients,
+and the same two differentiated nodal constraints for every member
+of both ensembles. -/
+theorem finiteNodalVelocity_weighted_ensemble_cauchy_schwarz
+    {k : ℕ} (g h : Vec3) (v w : Fin k → Vec3)
+    (α : Fin k → ℝ) (dbdt dcdt : ℝ)
+    (hg : g ≠ 0)
+    (hindependent : ¬ ∃ r : ℝ, h = r • g)
+    (hrealV : ∀ a, dot3 g (v a) = -dbdt)
+    (himaginaryV : ∀ a, dot3 h (v a) = -dcdt)
+    (hrealW : ∀ a, dot3 g (w a) = -dbdt)
+    (himaginaryW : ∀ a, dot3 h (w a) = -dcdt)
+    (hpositive : ∀ a, 0 < α a) :
+    (∑ a, α a *
+      dot3
+        (v a - (finiteNodalNormalVelocity g h dbdt dcdt +
+          ((∑ b, α b *
+              finiteNodalTangentialCoefficient g h (v b)) /
+            (∑ b, α b)) • cross3 g h))
+        (w a - (finiteNodalNormalVelocity g h dbdt dcdt +
+          ((∑ b, α b *
+              finiteNodalTangentialCoefficient g h (w b)) /
+            (∑ b, α b)) • cross3 g h))) ^ 2 ≤
+      (∑ a, α a *
+        normSq3
+          (v a - (finiteNodalNormalVelocity g h dbdt dcdt +
+            ((∑ b, α b *
+                finiteNodalTangentialCoefficient g h (v b)) /
+              (∑ b, α b)) • cross3 g h))) *
+      (∑ a, α a *
+        normSq3
+          (w a - (finiteNodalNormalVelocity g h dbdt dcdt +
+            ((∑ b, α b *
+                finiteNodalTangentialCoefficient g h (w b)) /
+              (∑ b, α b)) • cross3 g h))) := by
+  classical
+  let coeffV : Fin k → ℝ := fun a =>
+    finiteNodalTangentialCoefficient g h (v a)
+  let coeffW : Fin k → ℝ := fun a =>
+    finiteNodalTangentialCoefficient g h (w a)
+  let mass : ℝ := ∑ a, α a
+  let meanV : ℝ := (∑ a, α a * coeffV a) / mass
+  let meanW : ℝ := (∑ a, α a * coeffW a) / mass
+  let tangent : Vec3 := cross3 g h
+  have hmassPos : 0 < mass := by
+    dsimp [mass]
+    exact Finset.sum_pos (fun a ha => hpositive a) (by simp)
+  have hmass : mass ≠ 0 := ne_of_gt hmassPos
+  have hcross :=
+    finiteNodalVelocity_weighted_ensemble_cross_covariance
+      g h v w α dbdt dcdt hg hindependent
+      hrealV himaginaryV hrealW himaginaryW hmass
+  have hvarV :=
+    finiteNodalVelocity_weighted_ensemble_variance_decomposition
+      g h v α dbdt dcdt hg hindependent hrealV himaginaryV hmass
+  have hvarW :=
+    finiteNodalVelocity_weighted_ensemble_variance_decomposition
+      g h w α dbdt dcdt hg hindependent hrealW himaginaryW hmass
+  have hscalar :=
+    finiteWeightedCrossCovariance_cauchy_schwarz coeffV coeffW α hpositive
+  have htangent : 0 ≤ normSq3 tangent := by
+    simp [normSq3]
+  change
+    (∑ a, α a *
+      dot3
+        (v a - (finiteNodalNormalVelocity g h dbdt dcdt +
+          ((∑ b, α b *
+              finiteNodalTangentialCoefficient g h (v b)) /
+            (∑ b, α b)) • cross3 g h))
+        (w a - (finiteNodalNormalVelocity g h dbdt dcdt +
+          ((∑ b, α b *
+              finiteNodalTangentialCoefficient g h (w b)) /
+            (∑ b, α b)) • cross3 g h))) ^ 2 ≤
+      (∑ a, α a *
+        normSq3
+          (v a - (finiteNodalNormalVelocity g h dbdt dcdt +
+            ((∑ b, α b *
+                finiteNodalTangentialCoefficient g h (v b)) /
+              (∑ b, α b)) • cross3 g h))) *
+      (∑ a, α a *
+        normSq3
+          (w a - (finiteNodalNormalVelocity g h dbdt dcdt +
+            ((∑ b, α b *
+                finiteNodalTangentialCoefficient g h (w b)) /
+              (∑ b, α b)) • cross3 g h)))
+  dsimp [coeffV, coeffW, mass, meanV, meanW, tangent] at
+    hcross hvarV hvarW hscalar
+  nlinarith [
+    mul_nonneg (sq_nonneg (normSq3 (cross3 g h))) hscalar
+  ]
+
+
 end CRPCRD.SpatialClosure
