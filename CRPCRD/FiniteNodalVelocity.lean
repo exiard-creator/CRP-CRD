@@ -2633,7 +2633,7 @@ theorem finiteWeightedCrossCovariance_finite_affine_schedule_initial_final_gram_
         (g a - (∑ b, α b * g b) / (∑ b, α b));
      (cov (x N) (x N) * cov (y N) (y N) -
        cov (x N) (y N) * cov (y N) (x N)) *
-     (cov c c * cov d d - cov c d * cov d c) ≥ 0 := by
+     (cov c c * cov d d - cov c d * cov d c) ≥ 0) := by
   classical
   let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun f g =>
     ∑ a, α a *
@@ -2655,6 +2655,13 @@ theorem finiteWeightedCrossCovariance_finite_affine_schedule_initial_final_gram_
     exact sq_nonneg (p t * s t - q t * r t)
   change gramDet (x N) (y N) * gramDet c d ≥ 0
   rw [hscale]
+  have hrewrite :
+      (∏ t ∈ Finset.range N, (p t * s t - q t * r t) ^ 2) *
+          gramDet c d * gramDet c d =
+        (∏ t ∈ Finset.range N, (p t * s t - q t * r t) ^ 2) *
+          (gramDet c d) ^ 2 := by
+    ring
+  rw [hrewrite]
   exact mul_nonneg hfactor (sq_nonneg (gramDet c d))
 
 
