@@ -6743,13 +6743,23 @@ theorem finiteModeCoupling_implicitMidpoint_mixedWeightedPairing_interval_eq
         τLeft (M + k) * finiteModeCoupling (VLeft (M + k))
           (fun j => (xShift (k + 1) j + xShift k j) / 2) i := by
     intro k i
-    simpa [xShift, Nat.add_succ] using hstepX (M + k) i
+    have hidx : M + (k + 1) = (M + k) + 1 := by omega
+    show x (M + (k + 1)) i - x (M + k) i =
+        τLeft (M + k) * finiteModeCoupling (VLeft (M + k))
+          (fun j => (x (M + (k + 1)) j + x (M + k) j) / 2) i
+    rw [hidx]
+    exact hstepX (M + k) i
   have hshiftY : ∀ k i,
       yShift (k + 1) i - yShift k i =
         τRight (M + k) * finiteModeCoupling (VRight (M + k))
           (fun j => (yShift (k + 1) j + yShift k j) / 2) i := by
     intro k i
-    simpa [yShift, Nat.add_succ] using hstepY (M + k) i
+    have hidx : M + (k + 1) = (M + k) + 1 := by omega
+    show y (M + (k + 1)) i - y (M + k) i =
+        τRight (M + k) * finiteModeCoupling (VRight (M + k))
+          (fun j => (y (M + (k + 1)) j + y (M + k) j) / 2) i
+    rw [hidx]
+    exact hstepY (M + k) i
   have hshiftAdjoint : ∀ k i j,
       w i * (τLeft (M + k) * VLeft (M + k) i j) =
         -(w j * (τRight (M + k) * VRight (M + k) j i)) := by
@@ -6761,6 +6771,23 @@ theorem finiteModeCoupling_implicitMidpoint_mixedWeightedPairing_interval_eq
       (fun k => VRight (M + k)) (fun k => τLeft (M + k))
       (fun k => τRight (M + k)) (N - M)
       hshiftAdjoint hshiftX hshiftY
-  simpa [xShift, yShift, Nat.add_sub_of_le hMN] using hconserve
+  have hxN : xShift (N - M) = x N := by
+    funext i
+    show x (M + (N - M)) i = x N i
+    rw [Nat.add_sub_of_le hMN]
+  have hyN : yShift (N - M) = y N := by
+    funext i
+    show y (M + (N - M)) i = y N i
+    rw [Nat.add_sub_of_le hMN]
+  have hx0 : xShift 0 = x M := by
+    funext i
+    show x (M + 0) i = x M i
+    rw [Nat.add_zero]
+  have hy0 : yShift 0 = y M := by
+    funext i
+    show y (M + 0) i = y M i
+    rw [Nat.add_zero]
+  rw [hxN, hyN, hx0, hy0] at hconserve
+  exact hconserve
 
 end CRPCRD.Omnidirectional
