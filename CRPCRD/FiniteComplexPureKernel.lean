@@ -1480,4 +1480,96 @@ theorem finiteComplexPureKernelOperator_compose_trace_eq_overlap_normSq_iff_orth
   · rw [htrace, hoverlap, complexMulStar_eq_normSq]
     simp [Complex.normSq_eq_zero]
 
+
+/-- The finite trace of a cyclic product of three pure-kernel
+operators factors into the three oriented pairings of their feature
+vectors. This is the finite cyclic three-state overlap invariant,
+retaining its complex phase rather than only its magnitude.
+
+**Assumptions:** arbitrary finite complex feature vectors. No
+normalization, nonzero, or coordinatewise support assumptions are
+imposed. -/
+theorem finiteComplexPureKernelOperator_triple_compose_trace_cyclic_factorization
+    {N : ℕ} (ψ φ χ : Fin N → ℂ) :
+    (∑ i, ∑ j, ∑ k,
+      finiteComplexPureKernel ψ i j *
+        finiteComplexPureKernel φ j k *
+        finiteComplexPureKernel χ k i) =
+      (∑ i, star (ψ i) * χ i) *
+        (∑ j, ψ j * star (φ j)) *
+          (∑ k, φ k * star (χ k)) := by
+  calc
+    (∑ i, ∑ j, ∑ k,
+        finiteComplexPureKernel ψ i j *
+          finiteComplexPureKernel φ j k *
+          finiteComplexPureKernel χ k i) =
+      ∑ i, ∑ j,
+        ((star (ψ i) * χ i) * (ψ j * star (φ j))) *
+          (∑ k, φ k * star (χ k)) := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            apply Finset.sum_congr rfl
+            intro j hj
+            simp only [finiteComplexPureKernel]
+            calc
+              (∑ k,
+                  (star (ψ i) * ψ j) *
+                    (star (φ j) * φ k) *
+                    (star (χ k) * χ i)) =
+                ∑ k,
+                  ((star (ψ i) * χ i) *
+                    (ψ j * star (φ j))) *
+                    (φ k * star (χ k)) := by
+                      apply Finset.sum_congr rfl
+                      intro k hk
+                      ring
+              _ = ((star (ψ i) * χ i) *
+                    (ψ j * star (φ j))) *
+                    (∑ k, φ k * star (χ k)) := by
+                      rw [Finset.mul_sum]
+    _ = ∑ i,
+        ((star (ψ i) * χ i) *
+          (∑ k, φ k * star (χ k))) *
+          (∑ j, ψ j * star (φ j)) := by
+            apply Finset.sum_congr rfl
+            intro i hi
+            calc
+              (∑ j,
+                  ((star (ψ i) * χ i) *
+                    (ψ j * star (φ j))) *
+                    (∑ k, φ k * star (χ k))) =
+                ∑ j,
+                  (((star (ψ i) * χ i) *
+                    (∑ k, φ k * star (χ k))) *
+                    (ψ j * star (φ j))) := by
+                      apply Finset.sum_congr rfl
+                      intro j hj
+                      ring
+              _ = ((star (ψ i) * χ i) *
+                    (∑ k, φ k * star (χ k))) *
+                    (∑ j, ψ j * star (φ j)) := by
+                      rw [Finset.mul_sum]
+    _ = (∑ i, star (ψ i) * χ i) *
+        ((∑ j, ψ j * star (φ j)) *
+          (∑ k, φ k * star (χ k))) := by
+            calc
+              (∑ i,
+                  ((star (ψ i) * χ i) *
+                    (∑ k, φ k * star (χ k))) *
+                    (∑ j, ψ j * star (φ j))) =
+                ∑ i,
+                  (star (ψ i) * χ i) *
+                    ((∑ j, ψ j * star (φ j)) *
+                      (∑ k, φ k * star (χ k))) := by
+                        apply Finset.sum_congr rfl
+                        intro i hi
+                        ring
+              _ = (∑ i, star (ψ i) * χ i) *
+                    ((∑ j, ψ j * star (φ j)) *
+                      (∑ k, φ k * star (χ k))) := by
+                        rw [Finset.sum_mul]
+    _ = (∑ i, star (ψ i) * χ i) *
+        (∑ j, ψ j * star (φ j)) *
+          (∑ k, φ k * star (χ k)) := by ring
+
 end CRPCRD.Omnidirectional
