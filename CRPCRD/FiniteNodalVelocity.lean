@@ -783,42 +783,6 @@ imaginary gradients, and the same two differentiated nodal
 constraints for every member of both ensembles. The weights need not
 be nonnegative. -/
 
-/-- The weighted dispersion of an admissible finite nodal-velocity
-ensemble about its normalized barycenter is exactly the squared
-length of the common nodal tangent times the weighted variance of
-the individual tangential coefficients. This combines the explicit
-barycenter decomposition with the ensemble variance law, expressing
-the dispersion directly around the observable ensemble mean.
-
-**Assumptions:** a finite ensemble, arbitrary signed real weights
-with nonzero total mass, nonzero linearly independent real and
-imaginary gradients, and common differentiated nodal constraints
-for every ensemble member. -/
-theorem finiteNodalVelocity_normalized_barycenter_variance_identity
-    {k : ℕ} (g h : Vec3) (v : Fin k → Vec3)
-    (α : Fin k → ℝ) (dbdt dcdt : ℝ)
-    (hg : g ≠ 0)
-    (hindependent : ¬ ∃ r : ℝ, h = r • g)
-    (hreal : ∀ a, dot3 g (v a) = -dbdt)
-    (himaginary : ∀ a, dot3 h (v a) = -dcdt)
-    (hmass : (∑ a, α a) ≠ 0) :
-    (∑ a, α a *
-      normSq3 (v a - (∑ b, (α b / (∑ c, α c)) • v b))) =
-      normSq3 (cross3 g h) *
-        ∑ a, α a *
-          (finiteNodalTangentialCoefficient g h (v a) -
-            (∑ b, α b *
-              finiteNodalTangentialCoefficient g h (v b)) /
-              (∑ b, α b)) ^ 2 := by
-  have hbary :=
-    finiteNodalVelocity_normalized_weighted_ensemble_decomposition
-      g h v α dbdt dcdt hg hindependent hreal himaginary hmass
-  have hvariance :=
-    finiteNodalVelocity_weighted_ensemble_variance_decomposition
-      g h v α dbdt dcdt hg hindependent hreal himaginary hmass
-  rw [hbary]
-  exact hvariance
-
 theorem finiteNodalVelocity_weighted_ensemble_cross_covariance
     {k : ℕ} (g h : Vec3) (v w : Fin k → Vec3)
     (α : Fin k → ℝ) (dbdt dcdt : ℝ)
@@ -896,6 +860,53 @@ theorem finiteNodalVelocity_weighted_ensemble_cross_covariance
           intro a ha
           ring
 
+
+/-- The weighted dispersion of an admissible finite nodal-velocity
+ensemble about its normalized barycenter is exactly the squared
+length of the common nodal tangent times the weighted variance of
+the individual tangential coefficients. This combines the explicit
+barycenter decomposition with the ensemble variance law, expressing
+the dispersion directly around the observable ensemble mean.
+
+**Assumptions:** a finite ensemble, arbitrary signed real weights
+with nonzero total mass, nonzero linearly independent real and
+imaginary gradients, and common differentiated nodal constraints
+for every ensemble member. -/
+theorem finiteNodalVelocity_normalized_barycenter_variance_identity
+    {k : ℕ} (g h : Vec3) (v : Fin k → Vec3)
+    (α : Fin k → ℝ) (dbdt dcdt : ℝ)
+    (hg : g ≠ 0)
+    (hindependent : ¬ ∃ r : ℝ, h = r • g)
+    (hreal : ∀ a, dot3 g (v a) = -dbdt)
+    (himaginary : ∀ a, dot3 h (v a) = -dcdt)
+    (hmass : (∑ a, α a) ≠ 0) :
+    (∑ a, α a *
+      normSq3 (v a - (∑ b, (α b / (∑ c, α c)) • v b))) =
+      normSq3 (cross3 g h) *
+        ∑ a, α a *
+          (finiteNodalTangentialCoefficient g h (v a) -
+            (∑ b, α b *
+              finiteNodalTangentialCoefficient g h (v b)) /
+              (∑ b, α b)) ^ 2 := by
+  have hbary :=
+    finiteNodalVelocity_normalized_weighted_ensemble_decomposition
+      g h v α dbdt dcdt hg hindependent hreal himaginary hmass
+  have hvariance :=
+    finiteNodalVelocity_weighted_ensemble_variance_decomposition
+      g h v α dbdt dcdt hg hindependent hreal himaginary hmass
+  rw [hbary]
+  have hmean :
+      (∑ a, (α a / (∑ b, α b)) *
+        finiteNodalTangentialCoefficient g h (v a)) =
+      (∑ a, α a *
+        finiteNodalTangentialCoefficient g h (v a)) /
+        (∑ a, α a) := by
+    rw [Finset.sum_div]
+    apply Finset.sum_congr rfl
+    intro a ha
+    ring
+  rw [hmean]
+  exact hvariance
 
 /-- With strictly positive ensemble weights, the centered nodal
 velocity variance vanishes exactly when every admissible velocity has
