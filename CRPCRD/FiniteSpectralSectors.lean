@@ -7226,4 +7226,44 @@ theorem finiteModeCoupling_implicitMidpoint_weightedEnergy_finite_interval_conse
   · linarith
 
 
+/-- The absolute change of weighted quadratic energy over a finite
+implicit-midpoint interval is bounded by the sum of the absolute
+stepwise weighted midpoint-power contributions. Unlike the signed
+energy ledger, this estimate does not rely on cancellation between
+positive and negative steps, and remains valid for arbitrary real
+weights, time-dependent couplings, and step sizes.
+
+**Assumptions:** a finite coordinate type, arbitrary real weights,
+time-dependent real coupling matrices and step sizes, a state history
+satisfying every implicit-midpoint update, and ordered interval
+endpoints. No positivity, symmetry, skew-adjointness, or nonzero-step
+assumption is imposed. -/
+theorem finiteModeCoupling_implicitMidpoint_weightedEnergy_finite_interval_abs_power_bound
+    {n : ℕ} (w : Fin n → ℝ)
+    (x : ℕ → Fin n → ℝ)
+    (V : ℕ → Fin n → Fin n → ℝ)
+    (τ : ℕ → ℝ) (M N : ℕ) (hMN : M ≤ N)
+    (hstep : ∀ k i,
+      x (k + 1) i - x k i =
+        τ k * finiteModeCoupling (V k)
+          (fun j => (x (k + 1) j + x k j) / 2) i) :
+    |(∑ i : Fin n, w i * x N i ^ 2) -
+        ∑ i : Fin n, w i * x M i ^ 2| ≤
+      ∑ k ∈ Finset.range (N - M),
+        |2 * τ (M + k) *
+          (∑ i : Fin n,
+            w i * ((x (M + k + 1) i + x (M + k) i) / 2) *
+              finiteModeCoupling (V (M + k))
+                (fun j => (x (M + k + 1) j + x (M + k) j) / 2) i)| := by
+  rw [finiteModeCoupling_implicitMidpoint_weightedEnergy_finite_interval_balance
+    w x V τ M N hMN hstep]
+  exact Finset.abs_sum_le_sum_abs
+    (fun k => 2 * τ (M + k) *
+      (∑ i : Fin n,
+        w i * ((x (M + k + 1) i + x (M + k) i) / 2) *
+          finiteModeCoupling (V (M + k))
+            (fun j => (x (M + k + 1) j + x (M + k) j) / 2) i))
+    (Finset.range (N - M))
+
+
 end CRPCRD.Omnidirectional
