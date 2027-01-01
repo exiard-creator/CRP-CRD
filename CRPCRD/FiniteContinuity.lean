@@ -2061,6 +2061,119 @@ theorem finiteComplexCutFlux_finite_partition_additive
 
 
 
+
+/-- For an arbitrary finite complex directed current, the sum of the
+outward fluxes of a finite disjoint partition differs from the flux of
+the union by exactly the directed current carried between distinct
+blocks. The correction is written as the total ordered block-pair
+current minus the within-block current.
+
+**Assumptions:** finite vertex and block-index types, an arbitrary
+complex directed edge current, and a finite region exactly covered by
+pairwise disjoint blocks. No antisymmetry, Hermiticity, positivity,
+connectedness, or nonvanishing assumption is imposed. -/
+theorem finiteComplexCutFlux_finite_partition_cross_current
+    {n m : ℕ} (J : Fin n → Fin n → ℂ)
+    (S : Finset (Fin n)) (A : Finset (Fin m))
+    (R : Fin m → Finset (Fin n))
+    (hcontained : ∀ a ∈ A, R a ⊆ S)
+    (hcover : ∀ i ∈ S, ∃ a ∈ A, i ∈ R a)
+    (hdisj : ∀ a ∈ A, ∀ b ∈ A, a ≠ b →
+      Disjoint (R a) (R b)) :
+    (∑ a ∈ A, finiteComplexCutFlux J (R a)) =
+      finiteComplexCutFlux J S +
+        (∑ a ∈ A, ∑ b ∈ A, ∑ i ∈ R a, ∑ j ∈ R b, J i j) -
+        (∑ a ∈ A, ∑ i ∈ R a, ∑ j ∈ R a, J i j) := by
+  classical
+  have hunion : A.biUnion R = S := by
+    ext i
+    simp only [Finset.mem_biUnion]
+    constructor
+    · rintro ⟨a, ha, hi⟩
+      exact hcontained a ha hi
+    · intro hi
+      obtain ⟨a, ha, hi⟩ := hcover i hi
+      exact ⟨a, ha, hi⟩
+  have hflux (T : Finset (Fin n)) :
+      finiteComplexCutFlux J T =
+        (∑ i ∈ T, finiteComplexDivergence J i) -
+          (∑ i ∈ T, ∑ j ∈ T, J i j) := by
+    unfold finiteComplexCutFlux finiteComplexDivergence
+    have hsplit (i : Fin n) :
+        (∑ j ∈ Tᶜ, J i j) =
+          (∑ j, J i j) - (∑ j ∈ T, J i j) := by
+      have hsum :
+          (∑ j, J i j) =
+            (∑ j ∈ T, J i j) + (∑ j ∈ Tᶜ, J i j) := by
+        calc
+          (∑ j, J i j) = ∑ j ∈ T ∪ Tᶜ, J i j := by
+            rw [Finset.union_compl]
+          _ = (∑ j ∈ T, J i j) + (∑ j ∈ Tᶜ, J i j) := by
+            exact Finset.sum_union (Finset.disjoint_compl_right)
+      exact (eq_sub_iff_add_eq).2 (by
+        simpa [add_comm] using hsum.symm)
+    calc
+      (∑ i ∈ T, ∑ j ∈ Tᶜ, J i j) =
+          ∑ i ∈ T,
+            ((∑ j, J i j) - (∑ j ∈ T, J i j)) := by
+              apply Finset.sum_congr rfl
+              intro i hi
+              exact hsplit i
+      _ = (∑ i ∈ T, ∑ j, J i j) -
+          (∑ i ∈ T, ∑ j ∈ T, J i j) := by
+            rw [Finset.sum_sub_distrib]
+  have hblockDiv :
+      (∑ a ∈ A, ∑ i ∈ R a, finiteComplexDivergence J i) =
+        ∑ i ∈ S, finiteComplexDivergence J i := by
+    rw [← hunion]
+    exact Finset.sum_biUnion hdisj
+  have hpair :
+      (∑ a ∈ A, ∑ b ∈ A, ∑ i ∈ R a, ∑ j ∈ R b, J i j) =
+        ∑ i ∈ S, ∑ j ∈ S, J i j := by
+    calc
+      (∑ a ∈ A, ∑ b ∈ A, ∑ i ∈ R a, ∑ j ∈ R b, J i j) =
+          ∑ a ∈ A, ∑ i ∈ R a, ∑ j ∈ S, J i j := by
+            apply Finset.sum_congr rfl
+            intro a ha
+            rw [Finset.sum_comm]
+            apply Finset.sum_congr rfl
+            intro i hi
+            rw [← hunion]
+            exact Finset.sum_biUnion hdisj
+      _ = ∑ i ∈ S, ∑ j ∈ S, J i j := by
+            rw [← hunion]
+            exact Finset.sum_biUnion hdisj
+  have hcombine :
+      finiteComplexCutFlux J S +
+          (∑ a ∈ A, ∑ b ∈ A, ∑ i ∈ R a, ∑ j ∈ R b, J i j) =
+        ∑ i ∈ S, finiteComplexDivergence J i := by
+    rw [hflux S, hpair]
+    simp
+  calc
+    (∑ a ∈ A, finiteComplexCutFlux J (R a)) =
+        ∑ a ∈ A,
+          ((∑ i ∈ R a, finiteComplexDivergence J i) -
+            (∑ i ∈ R a, ∑ j ∈ R a, J i j)) := by
+              apply Finset.sum_congr rfl
+              intro a ha
+              exact hflux (R a)
+    _ = (∑ a ∈ A, ∑ i ∈ R a, finiteComplexDivergence J i) -
+        (∑ a ∈ A, ∑ i ∈ R a, ∑ j ∈ R a, J i j) := by
+          rw [Finset.sum_sub_distrib]
+    _ = (∑ i ∈ S, finiteComplexDivergence J i) -
+        (∑ a ∈ A, ∑ i ∈ R a, ∑ j ∈ R a, J i j) := by
+          rw [hblockDiv]
+    _ = (finiteComplexCutFlux J S +
+          (∑ a ∈ A, ∑ b ∈ A, ∑ i ∈ R a, ∑ j ∈ R b, J i j)) -
+        (∑ a ∈ A, ∑ i ∈ R a, ∑ j ∈ R a, J i j) := by
+          rw [← hcombine]
+    _ = finiteComplexCutFlux J S +
+          (∑ a ∈ A, ∑ b ∈ A, ∑ i ∈ R a, ∑ j ∈ R b, J i j) -
+        (∑ a ∈ A, ∑ i ∈ R a, ∑ j ∈ R a, J i j) := by
+          ring
+
+
+
 /-- For a finite disjoint partition, the total symmetric-current
 defect on the region is exactly the sum of all ordered block-pair
 defects. Thus the region-level defect is reconstructed without loss
