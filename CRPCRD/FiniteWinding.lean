@@ -306,6 +306,37 @@ theorem finitePhaseWindingFrom_total_unique
   exact_mod_cast hcast
 
 
+/--
+For a fixed winding label on the first segment, the winding label
+on the second segment is forced by the total winding label, and
+this subtraction rule is also sufficient to recover the total.
+This is an exact converse to finite winding-label concatenation.
+
+**Assumptions:** an arbitrary real-valued phase path, two consecutive
+finite intervals, and a specified integer winding label on the
+first interval. No nonzero-length assumption is required.
+-/
+theorem finitePhaseWindingFrom_split_iff_second_segment_label_subtract
+    (θ : ℕ → ℝ) (start firstLength secondLength : ℕ)
+    (first total : ℤ)
+    (hfirst : HasFinitePhaseWindingFrom θ start firstLength first) :
+    HasFinitePhaseWindingFrom θ start
+        (firstLength + secondLength) total ↔
+      HasFinitePhaseWindingFrom θ (start + firstLength)
+        secondLength (total - first) := by
+  constructor
+  · intro htotal
+    unfold HasFinitePhaseWindingFrom at hfirst htotal ⊢
+    rw [finitePhaseIncrementSumFrom_split, hfirst] at htotal
+    push_cast at htotal ⊢
+    linarith
+  · intro hsecond
+    unfold HasFinitePhaseWindingFrom at hfirst hsecond ⊢
+    rw [finitePhaseIncrementSumFrom_split, hfirst, hsecond]
+    push_cast
+    ring
+
+
 /-- Sum of sampled connection increments on a finite interval
 with an arbitrary starting index. -/
 def finiteConnectionIncrementSumFrom
