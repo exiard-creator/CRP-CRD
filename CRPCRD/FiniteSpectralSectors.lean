@@ -6974,4 +6974,31 @@ theorem finiteModeCoupling_implicitMidpoint_mixedWeightedPairing_interval_eq
   rw [hxN, hyN, hx0, hy0] at hconserve
   exact hconserve
 
+
+/-- A finite list of real-time diagonal Schrödinger steps with a common
+spectral profile composes exactly into one evolution whose time is the
+sum of all step times. The order and length of the schedule are
+arbitrary; no spectral-sign, nonzero, or normalization assumption is
+needed.
+
+**Assumptions:** a finite coordinate type, an arbitrary list of real
+step times, an arbitrary real diagonal spectral profile, and an
+arbitrary complex initial amplitude profile. -/
+theorem finiteDiagonalSchrodingerEvolution_real_time_finite_schedule_compose
+    {n : ℕ} (times : List ℝ) (eigenvalue : Fin n → ℝ)
+    (f : Fin n → ℂ) :
+    times.foldr
+        (fun t state =>
+          finiteDiagonalSchrodingerEvolution (t : ℂ) eigenvalue state)
+        f =
+      finiteDiagonalSchrodingerEvolution (times.sum : ℂ) eigenvalue f := by
+  induction times with
+  | nil =>
+      simp
+  | cons t rest ih =>
+      simp only [List.foldr_cons, List.sum_cons]
+      rw [ih]
+      exact (finiteDiagonalSchrodingerEvolution_real_time_compose
+        t rest.sum eigenvalue f).symm
+
 end CRPCRD.Omnidirectional
