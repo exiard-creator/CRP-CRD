@@ -662,9 +662,7 @@ theorem finiteVectorConnectionTrajectory_coordinatewise_joint_perturbation_bound
     (hq0 : ∀ i, 0 ≤ q i)
     (hr : ∀ i, |r i| ≤ q i)
     (hM : ∀ i, |a i - b i| ≤ M i)
-    (hM_nonneg : ∀ i, 0 ≤ M i)
-    (hD : ∀ k i, |j₁ k i - j₂ k i| ≤ D i)
-    (hD_nonneg : ∀ i, 0 ≤ D i) :
+    (hD : ∀ k i, |j₁ k i - j₂ k i| ≤ D i) :
     ∀ n i,
       |finiteVectorConnectionTrajectory r lam a j₁ n i -
         finiteVectorConnectionTrajectory r lam b j₂ n i| ≤
