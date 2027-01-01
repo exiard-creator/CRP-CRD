@@ -1726,6 +1726,54 @@ theorem finiteCoupledConnectionForcedTrajectory_affine_shift_iff_balance
 
 
 
+/-- Time-dependent affine-shift covariance criterion for a finite
+coupled forced recurrence. The translation may vary at every step:
+the shifted trajectory follows the original trajectory plus e n at
+all times exactly when each update satisfies A (e n) + lam * (c n)
+= e (n+1).
+
+**Assumptions:** a finite real coordinate space, an arbitrary real
+coupling matrix and feedback gain, an arbitrary initial vector and
+time-dependent forcing, and arbitrary time-dependent translation and
+forcing-correction vectors. No symmetry, positivity, contraction, or
+boundedness assumption is required. -/
+theorem finiteCoupledConnectionForcedTrajectory_time_varying_affine_shift_iff_balance
+    {m : ℕ} (A : Fin m → Fin m → ℝ) (lam : ℝ)
+    (a₀ : Fin m → ℝ) (f : ℕ → Fin m → ℝ)
+    (e c : ℕ → Fin m → ℝ) :
+    (∀ n,
+      finiteCoupledConnectionForcedTrajectory A lam
+        (fun i => a₀ i + e 0 i)
+        (fun k i => f k i + c k i) n =
+      fun i =>
+        finiteCoupledConnectionForcedTrajectory A lam a₀ f n i +
+          e n i) ↔
+    ∀ n i, (∑ j : Fin m, A i j * e n j) + lam * c n i =
+      e (n + 1) i := by
+  constructor
+  · intro h n i
+    have hnext := congrFun (h (n + 1)) i
+    have hcurr := h n
+    simp only [finiteCoupledConnectionForcedTrajectory] at hnext
+    rw [hcurr] at hnext
+    simp only [finiteCoupledConnectionForcedStep] at hnext
+    linear_combination hnext
+  · intro h n
+    induction n with
+    | zero =>
+        funext i
+        simp [finiteCoupledConnectionForcedTrajectory]
+    | succ n ih =>
+        funext i
+        simp only [finiteCoupledConnectionForcedTrajectory,
+          finiteCoupledConnectionForcedStep]
+        rw [ih]
+        simp only [finiteCoupledConnectionForcedStep]
+        exact h n i
+
+
+
+
 /-- Exact equilibrium criterion for a finite coupled recurrence with
 constant forcing. The trajectory remains at a prescribed state at
 every discrete time if and only if the coupling matrix applied to
