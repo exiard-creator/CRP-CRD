@@ -2109,7 +2109,7 @@ theorem finiteComplexCutFlux_finite_partition_cross_current
           (∑ j, J i j) = ∑ j ∈ T ∪ Tᶜ, J i j := by
             rw [Finset.union_compl]
           _ = (∑ j ∈ T, J i j) + (∑ j ∈ Tᶜ, J i j) := by
-            exact Finset.sum_union (Finset.disjoint_compl_right)
+            exact Finset.sum_union (disjoint_compl_right)
       exact (eq_sub_iff_add_eq).2 (by
         simpa [add_comm] using hsum.symm)
     calc
@@ -2126,7 +2126,7 @@ theorem finiteComplexCutFlux_finite_partition_cross_current
       (∑ a ∈ A, ∑ i ∈ R a, finiteComplexDivergence J i) =
         ∑ i ∈ S, finiteComplexDivergence J i := by
     rw [← hunion]
-    exact Finset.sum_biUnion hdisj
+    exact (Finset.sum_biUnion hdisj).symm
   have hpair :
       (∑ a ∈ A, ∑ b ∈ A, ∑ i ∈ R a, ∑ j ∈ R b, J i j) =
         ∑ i ∈ S, ∑ j ∈ S, J i j := by
@@ -2139,10 +2139,10 @@ theorem finiteComplexCutFlux_finite_partition_cross_current
             apply Finset.sum_congr rfl
             intro i hi
             rw [← hunion]
-            exact Finset.sum_biUnion hdisj
+            exact (Finset.sum_biUnion hdisj).symm
       _ = ∑ i ∈ S, ∑ j ∈ S, J i j := by
             rw [← hunion]
-            exact Finset.sum_biUnion hdisj
+            exact (Finset.sum_biUnion hdisj).symm
   have hcombine :
       finiteComplexCutFlux J S +
           (∑ a ∈ A, ∑ b ∈ A, ∑ i ∈ R a, ∑ j ∈ R b, J i j) =
