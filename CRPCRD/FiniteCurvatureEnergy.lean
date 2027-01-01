@@ -3529,6 +3529,50 @@ nonnegative squared increments.
 ordered natural-number endpoints s ≤ u ≤ v ≤ t. No update law,
 monotonicity, or sign condition is required. -/
 
+theorem finiteCurvatureEnergy_finite_interval_quadratic_variation_subinterval_le
+    (curvature : ℕ → ℝ) (s u v t : ℕ)
+    (hsu : s ≤ u) (huv : u ≤ v) (hvt : v ≤ t) :
+    (∑ j in Finset.range (v - u),
+      |curvature (u + j + 1) ^ 2 -
+        curvature (u + j) ^ 2| ^ 2) ≤
+    ∑ j in Finset.range (t - s),
+      |curvature (s + j + 1) ^ 2 -
+        curvature (s + j) ^ 2| ^ 2 := by
+  have huvSplit :=
+    finiteCurvatureEnergy_finite_interval_quadratic_variation_additive
+      curvature u v t huv hvt
+  have hstSplit :=
+    finiteCurvatureEnergy_finite_interval_quadratic_variation_additive
+      curvature s u t hsu (le_trans huv hvt)
+  have htail :
+      0 ≤ ∑ j in Finset.range (t - v),
+        |curvature (v + j + 1) ^ 2 -
+          curvature (v + j) ^ 2| ^ 2 :=
+    Finset.sum_nonneg fun j hj => sq_nonneg _
+  have hprefix :
+      0 ≤ ∑ j in Finset.range (u - s),
+        |curvature (s + j + 1) ^ 2 -
+          curvature (s + j) ^ 2| ^ 2 :=
+    Finset.sum_nonneg fun j hj => sq_nonneg _
+  calc
+    (∑ j in Finset.range (v - u),
+        |curvature (u + j + 1) ^ 2 -
+          curvature (u + j) ^ 2| ^ 2) ≤
+      ∑ j in Finset.range (t - u),
+        |curvature (u + j + 1) ^ 2 -
+          curvature (u + j) ^ 2| ^ 2 := by
+            rw [huvSplit]
+            linarith
+    _ ≤
+      ∑ j in Finset.range (t - s),
+        |curvature (s + j + 1) ^ 2 -
+          curvature (s + j) ^ 2| ^ 2 := by
+            rw [hstSplit]
+            linarith
+
+
+
+
 /-- The quadratic variation of squared-curvature energy on a finite
 window vanishes exactly when the energy is constant at every observed
 time relative to the initial time. This upgrades the adjacent-step
@@ -3582,49 +3626,6 @@ theorem finiteCurvatureEnergy_finite_interval_quadratic_variation_zero_iff_energ
         _ = E j := by simpa [E] using hleft.symm
     have hzero := hstep_iff.mpr hstep
     simpa [E] using hzero
-
-
-theorem finiteCurvatureEnergy_finite_interval_quadratic_variation_subinterval_le
-    (curvature : ℕ → ℝ) (s u v t : ℕ)
-    (hsu : s ≤ u) (huv : u ≤ v) (hvt : v ≤ t) :
-    (∑ j in Finset.range (v - u),
-      |curvature (u + j + 1) ^ 2 -
-        curvature (u + j) ^ 2| ^ 2) ≤
-    ∑ j in Finset.range (t - s),
-      |curvature (s + j + 1) ^ 2 -
-        curvature (s + j) ^ 2| ^ 2 := by
-  have huvSplit :=
-    finiteCurvatureEnergy_finite_interval_quadratic_variation_additive
-      curvature u v t huv hvt
-  have hstSplit :=
-    finiteCurvatureEnergy_finite_interval_quadratic_variation_additive
-      curvature s u t hsu (le_trans huv hvt)
-  have htail :
-      0 ≤ ∑ j in Finset.range (t - v),
-        |curvature (v + j + 1) ^ 2 -
-          curvature (v + j) ^ 2| ^ 2 :=
-    Finset.sum_nonneg fun j hj => sq_nonneg _
-  have hprefix :
-      0 ≤ ∑ j in Finset.range (u - s),
-        |curvature (s + j + 1) ^ 2 -
-          curvature (s + j) ^ 2| ^ 2 :=
-    Finset.sum_nonneg fun j hj => sq_nonneg _
-  calc
-    (∑ j in Finset.range (v - u),
-        |curvature (u + j + 1) ^ 2 -
-          curvature (u + j) ^ 2| ^ 2) ≤
-      ∑ j in Finset.range (t - u),
-        |curvature (u + j + 1) ^ 2 -
-          curvature (u + j) ^ 2| ^ 2 := by
-            rw [huvSplit]
-            linarith
-    _ ≤
-      ∑ j in Finset.range (t - s),
-        |curvature (s + j + 1) ^ 2 -
-          curvature (s + j) ^ 2| ^ 2 := by
-            rw [hstSplit]
-            linarith
-
 
 /-- The quadratic variation of squared-curvature energy is bounded by
 the square of its total variation on every finite interval. This
