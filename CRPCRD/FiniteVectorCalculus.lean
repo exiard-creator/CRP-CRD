@@ -742,17 +742,17 @@ theorem finiteVectorDivergenceGeneral_finiteCurlGeneral_zero_iff_all_commutator_
     {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     (D : FiniteLinearDifferenceTriple V) (F : V × V × V)
     (hxy :
-      inner
+      (inner
         (D.dx (D.dy F.2.2) - D.dy (D.dx F.2.2))
-        (D.dy (D.dz F.1) - D.dz (D.dy F.1)) = 0)
+        (D.dy (D.dz F.1) - D.dz (D.dy F.1)) : ℝ) = 0)
     (hxz :
-      inner
+      (inner
         (D.dx (D.dy F.2.2) - D.dy (D.dx F.2.2))
-        (D.dz (D.dx F.2.1) - D.dx (D.dz F.2.1)) = 0)
+        (D.dz (D.dx F.2.1) - D.dx (D.dz F.2.1)) : ℝ) = 0)
     (hyz :
-      inner
+      (inner
         (D.dy (D.dz F.1) - D.dz (D.dy F.1))
-        (D.dz (D.dx F.2.1) - D.dx (D.dz F.2.1)) = 0) :
+        (D.dz (D.dx F.2.1) - D.dx (D.dz F.2.1)) : ℝ) = 0) :
     (finiteVectorDivergenceGeneral D (finiteCurlGeneral D F) = 0) ↔
       (D.dx (D.dy F.2.2) - D.dy (D.dx F.2.2) = 0) ∧
       (D.dy (D.dz F.1) - D.dz (D.dy F.1) = 0) ∧
