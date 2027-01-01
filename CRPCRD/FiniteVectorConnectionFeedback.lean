@@ -2206,9 +2206,15 @@ theorem finiteVectorConnectionTrajectory_coordinatewise_geometric_energy_bound
   apply Finset.sum_le_sum
   intro i hi
   let B := |lam| * D i * finiteConnectionMemoryFactor (q i) n
-  have hB : 0 ≤ B := by
-    dsimp [B]
-    positivity
+  have hmem : ∀ k, 0 ≤ finiteConnectionMemoryFactor (q i) k := by
+    intro k
+    induction k with
+    | zero => simp [finiteConnectionMemoryFactor]
+    | succ k ih =>
+        rw [finiteConnectionMemoryFactor]
+        exact add_nonneg zero_le_one (mul_nonneg (hq0 i) ih)
+  have hB : 0 ≤ B :=
+    mul_nonneg (mul_nonneg (abs_nonneg lam) (hD_nonneg i)) (hmem n)
   have hbound := hcoord n i
   have hproduct :
       0 ≤ (B -
@@ -2219,6 +2225,8 @@ theorem finiteVectorConnectionTrajectory_coordinatewise_geometric_energy_bound
             finiteVectorConnectionTrajectory r lam a₀ j₂ n i|) :=
     mul_nonneg (sub_nonneg.mpr (by simpa [B] using hbound))
       (add_nonneg hB (abs_nonneg _))
+  show (finiteVectorConnectionTrajectory r lam a₀ j₁ n i -
+      finiteVectorConnectionTrajectory r lam a₀ j₂ n i) ^ 2 ≤ B ^ 2
   nlinarith [sq_abs
     (finiteVectorConnectionTrajectory r lam a₀ j₁ n i -
       finiteVectorConnectionTrajectory r lam a₀ j₂ n i), hproduct,
