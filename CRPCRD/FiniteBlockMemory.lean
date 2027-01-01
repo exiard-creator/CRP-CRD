@@ -1755,11 +1755,11 @@ theorem finiteDirectionalTemporalKernelResponse_rectangular_difference_strip_fac
     {D : Type*} [DecidableEq D]
     (leftDirections rightDirections : Finset D)
     (leftTimes rightTimes : Finset ℕ) :
-    (leftTimes.product leftDirections) \\
+    (leftTimes.product leftDirections) \
         (rightTimes.product rightDirections) =
-      ((leftTimes \\ rightTimes).product leftDirections) ∪
+      ((leftTimes \ rightTimes).product leftDirections) ∪
         ((leftTimes ∩ rightTimes).product
-          (leftDirections \\ rightDirections)) := by
+          (leftDirections \ rightDirections)) := by
   ext p
   rcases p with ⟨k, d⟩
   simp only [Finset.mem_sdiff, Finset.mem_product, Finset.mem_union,
