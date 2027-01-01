@@ -783,6 +783,10 @@ theorem finiteModeHeatEvolution_two_exposure_distinct_spectra_weighted_quadratic
             κ₂ * t₂ * eigenvalue₂ i)) * f i := by
           rw [← Real.exp_add]
           congr 2 <;> ring
+      _ = Real.exp (-1 * (κ₁ * t₁ * eigenvalue₁ i +
+            κ₂ * t₂ * eigenvalue₂ i)) * f i := by
+          congr 2
+          ring
   have hcombined : ∀ i, 0 ≤ combined i := by
     intro i
     dsimp [combined]
