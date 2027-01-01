@@ -337,6 +337,38 @@ theorem finitePhaseWindingFrom_split_iff_second_segment_label_subtract
     ring
 
 
+
+/--
+A three-segment finite phase path has a prescribed total winding
+label exactly when the final segment carries the residual label after
+the first two segment labels have been accumulated.
+
+**Assumptions:** an arbitrary real phase path, three consecutive
+finite intervals, and fixed integer winding labels on the first and
+second intervals. No nonzero-length, sign, or periodicity assumption
+is required.
+-/
+theorem finitePhaseWindingFrom_three_segment_iff_third_segment_residual_label
+    (θ : ℕ → ℝ) (start firstLength secondLength thirdLength : ℕ)
+    (first second total : ℤ)
+    (hfirst : HasFinitePhaseWindingFrom θ start firstLength first)
+    (hsecond : HasFinitePhaseWindingFrom θ
+      (start + firstLength) secondLength second) :
+    HasFinitePhaseWindingFrom θ start
+        (firstLength + secondLength + thirdLength) total ↔
+      HasFinitePhaseWindingFrom θ
+        (start + (firstLength + secondLength)) thirdLength
+        (total - (first + second)) := by
+  have hprefix :
+      HasFinitePhaseWindingFrom θ start
+        (firstLength + secondLength) (first + second) :=
+    finitePhaseWindingFrom_split θ start firstLength secondLength
+      first second hfirst hsecond
+  exact finitePhaseWindingFrom_split_iff_second_segment_label_subtract
+    θ start (firstLength + secondLength) thirdLength
+    (first + second) total hprefix
+
+
 /-- Sum of sampled connection increments on a finite interval
 with an arbitrary starting index. -/
 def finiteConnectionIncrementSumFrom
