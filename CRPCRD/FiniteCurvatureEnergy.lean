@@ -3700,4 +3700,89 @@ theorem finiteCurvatureEnergy_finite_window_cumulative_squared_excursion_le_leng
         have hmul := mul_le_mul_of_nonneg_left hlength' hnonneg
         simpa [mul_assoc] using hmul
 
+
+
+/-- The aggregate squared energy excursion from an arbitrary anchor
+time inside a finite observation window is bounded by four times the
+observation count, the window length, and the window quadratic
+variation. Unlike an estimate anchored only at the initial endpoint,
+this controls the entire profile relative to any selected reference
+state, including interior reference times.
+
+**Assumptions:** an arbitrary real-valued curvature trajectory,
+finite endpoints m ≤ n, and an anchor r in [m,n]. No update law,
+monotonicity, or sign condition is required. -/
+theorem finiteCurvatureEnergy_finite_window_arbitrary_anchor_cumulative_squared_excursion_le_four_length_count_quadratic_variation
+    (curvature : ℕ → ℝ) (m n r : ℕ)
+    (hmn : m ≤ n) (hmr : m ≤ r) (hrn : r ≤ n) :
+    (∑ j in Finset.range (n - m + 1),
+      |curvature (m + j) ^ 2 - curvature r ^ 2| ^ 2) ≤
+    (4 * (n - m + 1 : ℝ) * (n - m : ℝ)) *
+      (∑ i in Finset.range (n - m),
+        |curvature (m + i + 1) ^ 2 -
+          curvature (m + i) ^ 2| ^ 2) := by
+  let V : ℝ :=
+    ∑ i in Finset.range (n - m),
+      |curvature (m + i + 1) ^ 2 -
+        curvature (m + i) ^ 2|
+  have hV : 0 ≤ V := by
+    dsimp [V]
+    exact Finset.sum_nonneg fun i hi => abs_nonneg _
+  have hpoint :
+      ∀ j ∈ Finset.range (n - m + 1),
+        |curvature (m + j) ^ 2 - curvature r ^ 2| ^ 2 ≤
+          (2 * V) ^ 2 := by
+    intro j hj
+    have hjle : j ≤ n - m := by
+      have hj' := Finset.mem_range.mp hj
+      omega
+    have hosc :=
+      finiteCurvatureEnergy_finite_window_pairwise_oscillation_bound
+        curvature m (m + j) r n (by omega) (by omega) hmr hrn
+    have hosc' :
+        |curvature (m + j) ^ 2 - curvature r ^ 2| ≤ 2 * V := by
+      simpa [V] using hosc
+    have habs : 0 ≤ |curvature (m + j) ^ 2 - curvature r ^ 2| :=
+      abs_nonneg _
+    nlinarith
+  have hbudget :
+      (∑ j in Finset.range (n - m + 1),
+        |curvature (m + j) ^ 2 - curvature r ^ 2| ^ 2) ≤
+        (n - m + 1 : ℝ) * (2 * V) ^ 2 := by
+    calc
+      (∑ j in Finset.range (n - m + 1),
+          |curvature (m + j) ^ 2 - curvature r ^ 2| ^ 2) ≤
+        ∑ j in Finset.range (n - m + 1), (2 * V) ^ 2 := by
+          apply Finset.sum_le_sum
+          intro j hj
+          exact hpoint j hj
+      _ = (n - m + 1 : ℝ) * (2 * V) ^ 2 := by
+          simp [Finset.sum_const, Finset.card_range, nsmul_eq_mul,
+            Nat.cast_sub hmn]
+  have hlength :=
+    finiteCurvatureEnergy_finite_interval_total_variation_sq_le_length_mul_quadratic_variation
+      curvature m n hmn
+  have hlength' :
+      V ^ 2 ≤ (n - m : ℝ) *
+        (∑ i in Finset.range (n - m),
+          |curvature (m + i + 1) ^ 2 -
+            curvature (m + i) ^ 2| ^ 2) := by
+    simpa [V] using hlength
+  calc
+    (∑ j in Finset.range (n - m + 1),
+        |curvature (m + j) ^ 2 - curvature r ^ 2| ^ 2) ≤
+      (n - m + 1 : ℝ) * (2 * V) ^ 2 := hbudget
+    _ = (4 * (n - m + 1 : ℝ)) * V ^ 2 := by ring
+    _ ≤ (4 * (n - m + 1 : ℝ)) *
+        ((n - m : ℝ) *
+          (∑ i in Finset.range (n - m),
+            |curvature (m + i + 1) ^ 2 -
+              curvature (m + i) ^ 2| ^ 2)) := by
+        apply mul_le_mul_of_nonneg_left hlength'
+        positivity
+    _ = (4 * (n - m + 1 : ℝ) * (n - m : ℝ)) *
+        (∑ i in Finset.range (n - m),
+          |curvature (m + i + 1) ^ 2 -
+            curvature (m + i) ^ 2| ^ 2) := by ring
+
 end CRPCRD
