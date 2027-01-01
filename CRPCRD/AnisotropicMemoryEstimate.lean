@@ -259,4 +259,91 @@ theorem anisotropicMemoryResponse_split_norm_bound
   rw [anisotropicMemoryResponse_split_at_horizon]
   exact norm_add_le _ _
 
+
+/--
+A finite anisotropic memory response split at an intermediate horizon
+admits separate time-dependent input envelopes on its prefix and
+suffix contributions. The prefix retains the full-horizon lag, while
+the suffix uses its local lag and the corresponding shifted kernel
+index. This gives a two-envelope stability estimate without requiring
+a uniform input bound or a contraction condition.
+
+**Assumptions:** a normed ring, a nonnegative geometric kernel
+majorant, and nonnegative pointwise input envelopes over the finite
+horizon. No infinite-horizon convergence assumption is required.
+-/
+theorem anisotropicMemoryResponse_split_weighted_envelope_bound
+    (K f : ℕ → A) (b : ℕ → ℝ)
+    (c q : ℝ) (m n : ℕ)
+    (hc : 0 ≤ c) (hq : 0 ≤ q)
+    (hK : ∀ k, ‖K k‖ ≤ c * q ^ k)
+    (hb : ∀ j, j < m + n → 0 ≤ b j)
+    (hf : ∀ j, j < m + n → ‖f j‖ ≤ b j) :
+    ‖∑ k ∈ Finset.range (m + n),
+        K k * f (m + n - 1 - k)‖ ≤
+      (∑ k ∈ Finset.range m,
+        c * q ^ k * b (m + n - 1 - k)) +
+      (∑ j ∈ Finset.range n,
+        c * q ^ (m + j) * b (n - 1 - j)) := by
+  rw [anisotropicMemoryResponse_split_at_horizon]
+  have hprefix :
+      ‖∑ k ∈ Finset.range m,
+          K k * f (m + n - 1 - k)‖ ≤
+        ∑ k ∈ Finset.range m,
+          c * q ^ k * b (m + n - 1 - k) := by
+    calc
+      ‖∑ k ∈ Finset.range m,
+          K k * f (m + n - 1 - k)‖ ≤
+        ∑ k ∈ Finset.range m,
+          ‖K k * f (m + n - 1 - k)‖ := norm_sum_le _ _
+      _ ≤ ∑ k ∈ Finset.range m,
+          c * q ^ k * b (m + n - 1 - k) := by
+        apply Finset.sum_le_sum
+        intro k hk
+        have hklt : k < m := Finset.mem_range.mp hk
+        have hindex : m + n - 1 - k < m + n := by omega
+        calc
+          ‖K k * f (m + n - 1 - k)‖ ≤
+              ‖K k‖ * ‖f (m + n - 1 - k)‖ := norm_mul_le _ _
+          _ ≤ (c * q ^ k) * b (m + n - 1 - k) :=
+            mul_le_mul (hK k) (hf _ hindex)
+              (norm_nonneg _) (hb _ hindex)
+  have hsuffix :
+      ‖∑ j ∈ Finset.range n,
+          K (m + j) * f (n - 1 - j)‖ ≤
+        ∑ j ∈ Finset.range n,
+          c * q ^ (m + j) * b (n - 1 - j) := by
+    calc
+      ‖∑ j ∈ Finset.range n,
+          K (m + j) * f (n - 1 - j)‖ ≤
+        ∑ j ∈ Finset.range n,
+          ‖K (m + j) * f (n - 1 - j)‖ := norm_sum_le _ _
+      _ ≤ ∑ j ∈ Finset.range n,
+          c * q ^ (m + j) * b (n - 1 - j) := by
+        apply Finset.sum_le_sum
+        intro j hj
+        have hjlt : j < n := Finset.mem_range.mp hj
+        have hindex : n - 1 - j < m + n := by omega
+        calc
+          ‖K (m + j) * f (n - 1 - j)‖ ≤
+              ‖K (m + j)‖ * ‖f (n - 1 - j)‖ := norm_mul_le _ _
+          _ ≤ (c * q ^ (m + j)) * b (n - 1 - j) :=
+            mul_le_mul (hK (m + j)) (hf _ hindex)
+              (norm_nonneg _) (hb _ hindex)
+  calc
+    ‖(∑ k ∈ Finset.range m,
+        K k * f (m + n - 1 - k)) +
+      (∑ j ∈ Finset.range n,
+        K (m + j) * f (n - 1 - j))‖ ≤
+        ‖∑ k ∈ Finset.range m,
+          K k * f (m + n - 1 - k)‖ +
+        ‖∑ j ∈ Finset.range n,
+          K (m + j) * f (n - 1 - j)‖ := norm_add_le _ _
+    _ ≤
+        (∑ k ∈ Finset.range m,
+          c * q ^ k * b (m + n - 1 - k)) +
+        (∑ j ∈ Finset.range n,
+          c * q ^ (m + j) * b (n - 1 - j)) :=
+      add_le_add hprefix hsuffix
+
 end CRPCRD.Omnidirectional
