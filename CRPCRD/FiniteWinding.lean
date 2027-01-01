@@ -1532,4 +1532,52 @@ theorem finitePhaseWindingFrom_finite_superposition_label_iff_total_endpoint_def
     linarith
 
 
+/-- The absolute response of a finite covariant circulation under a
+finite superposition of phase and connection perturbations is bounded
+by the sum of the absolute local defects of every channel on every
+edge. This estimate discards all cancellation, both between channels
+and between edges, and therefore gives a channel-resolved robust
+upper bound.
+
+**Assumptions:** an arbitrary finite perturbation index type,
+arbitrary real phase and connection profiles, arbitrary real
+constants, and an arbitrary finite interval. No sign, nonzero-mass,
+periodicity, or endpoint-balance assumption is required. -/
+theorem finiteCovariantCirculationFrom_finite_superposition_response_abs_bound_by_channel_defects
+    {α : Type*} [Fintype α]
+    (hbar mass : ℝ) (θ A : ℕ → ℝ)
+    (δ B : α → ℕ → ℝ) (start length : ℕ) :
+    |finiteCovariantCirculationFrom hbar mass
+        (fun i => θ i + ∑ a : α, δ a i)
+        (fun i => A i + ∑ a : α, B a i) start length -
+      finiteCovariantCirculationFrom hbar mass θ A start length| ≤
+    ∑ i ∈ Finset.range length,
+      ∑ a : α,
+        |(hbar / mass) *
+            (δ a (start + i + 1) - δ a (start + i)) -
+          B a (start + i)| := by
+  rw [finiteCovariantCirculationFrom_finite_superposition_response_eq_sum_local_defect]
+  calc
+    |∑ i ∈ Finset.range length,
+        ∑ a : α,
+          ((hbar / mass) *
+              (δ a (start + i + 1) - δ a (start + i)) -
+            B a (start + i))| ≤
+      ∑ i ∈ Finset.range length,
+        |∑ a : α,
+          ((hbar / mass) *
+              (δ a (start + i + 1) - δ a (start + i)) -
+            B a (start + i))| := by
+          exact Finset.abs_sum_le_sum_abs _ _
+    _ ≤
+      ∑ i ∈ Finset.range length,
+        ∑ a : α,
+          |(hbar / mass) *
+              (δ a (start + i + 1) - δ a (start + i)) -
+            B a (start + i)| := by
+          apply Finset.sum_le_sum
+          intro i hi
+          exact Finset.abs_sum_le_sum_abs _ _
+
+
 end CRPCRD
