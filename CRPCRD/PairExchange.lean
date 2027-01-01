@@ -1341,6 +1341,37 @@ theorem pairExchangeFlow_finite_rate_time_schedule_weighted_graph_energy_invaria
   rw [pairExchangeFlow_finite_rate_time_schedule_pairwise_distance_invariant]
 
 
+/-- A finite heterogeneous rate-time schedule preserves the signed
+weighted sum of oriented areas carried by the edges of any finite
+directed graph. Unlike the graph energy invariant, this quantity
+retains orientation and is bilinear in the endpoint states.
+
+**Assumptions:** a finite edge-index type, arbitrary source and target
+vertex maps, arbitrary real edge weights and vertex states, and an
+arbitrary finite list of real rate-time pairs. Edge weights may have
+either sign; no positivity, normalization, or nonzero assumptions are
+imposed. -/
+theorem pairExchangeFlow_finite_rate_time_schedule_weighted_graph_oriented_area_invariant
+    {ι V : Type*}
+    (schedule : List (ℝ × ℝ)) (edges : Finset ι)
+    (weight : ι → ℝ) (source target : ι → V)
+    (state : V → RealPair) :
+    (∑ e ∈ edges, weight e *
+      ((schedule.foldr
+        (fun p x => pairExchangeFlow p.1 p.2 x) (state (source e))).1 *
+       (schedule.foldr
+        (fun p x => pairExchangeFlow p.1 p.2 x) (state (target e))).2 -
+       (schedule.foldr
+        (fun p x => pairExchangeFlow p.1 p.2 x) (state (source e))).2 *
+       (schedule.foldr
+        (fun p x => pairExchangeFlow p.1 p.2 x) (state (target e))).1)) =
+    ∑ e ∈ edges, weight e *
+      ((state (source e)).1 * (state (target e)).2 -
+       (state (source e)).2 * (state (target e)).1) := by
+  apply Finset.sum_congr rfl
+  intro e he
+  rw [pairExchangeFlow_finite_rate_time_schedule_orientedArea_invariant]
+
 
 /-- A finite heterogeneous rate-time schedule preserves the
 real-weighted cross inner product between two independent assignments
