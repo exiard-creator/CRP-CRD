@@ -1440,4 +1440,47 @@ theorem finitePhaseWindingFrom_finite_superposition_label_add
           ring
 
 
+/--
+For an arbitrary finite family of additive phase perturbations, the
+superposed path has the base winding label shifted by a prescribed
+integer exactly when the sum of the perturbations' endpoint defects
+is that integer multiple of the phase period. Unlike the finite
+label-addition theorem, no individual perturbation is required to
+carry an integer winding label.
+
+**Assumptions:** a finite index type, arbitrary real base and
+perturbation paths, a finite interval, a base winding label, and a
+prescribed integer label shift. No sign, periodicity, or
+nonzero-length assumption is imposed.
+-/
+theorem finitePhaseWindingFrom_finite_superposition_label_iff_total_endpoint_defect
+    {α : Type*} [Fintype α]
+    (θ : ℕ → ℝ) (δ : α → ℕ → ℝ)
+    (start length : ℕ) (m q : ℤ)
+    (hbase : HasFinitePhaseWindingFrom θ start length m) :
+    HasFinitePhaseWindingFrom
+        (fun i => θ i + ∑ a : α, δ a i)
+        start length (m + q) ↔
+      (∑ a : α,
+        (δ a (start + length) - δ a start)) =
+          2 * Real.pi * (q : ℝ) := by
+  classical
+  unfold HasFinitePhaseWindingFrom at hbase ⊢
+  rw [finitePhaseIncrementSumFrom_eq_endpoint_difference] at hbase ⊢
+  have hsum :
+      (∑ a : α, (δ a (start + length) - δ a start)) =
+        (∑ a : α, δ a (start + length)) -
+          ∑ a : α, δ a start := by
+    rw [Finset.sum_sub_distrib]
+  constructor
+  · intro h
+    rw [← hsum]
+    push_cast at hbase h ⊢
+    linarith
+  · intro h
+    rw [hsum] at h
+    push_cast at hbase h ⊢
+    linarith
+
+
 end CRPCRD
