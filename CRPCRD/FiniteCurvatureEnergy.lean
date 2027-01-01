@@ -3897,4 +3897,54 @@ theorem finiteCurvatureEnergy_finite_interval_endpoint_gap_le_total_variation
             (Finset.abs_sum_le_sum_abs
               (fun j => f (j + 1) - f j) (Finset.range (t - s)))
 
+
+/-- The squared endpoint energy displacement on a finite interval is
+bounded by the interval length times the quadratic variation of the
+squared-curvature energy. This is a direct endpoint stability estimate:
+it combines the path-length lower bound with the finite
+Cauchy--Schwarz bound, and is sharper than an estimate through the
+square of total variation.
+
+**Assumptions:** an arbitrary real-valued curvature trajectory and
+ordered natural-number endpoints s ≤ t. No update law, monotonicity,
+or sign condition is required. -/
+theorem finiteCurvatureEnergy_finite_interval_endpoint_gap_sq_le_length_mul_quadratic_variation
+    (curvature : ℕ → ℝ) (s t : ℕ) (hst : s ≤ t) :
+    |curvature t ^ 2 - curvature s ^ 2| ^ 2 ≤
+      (t - s : ℝ) *
+        (∑ j in Finset.range (t - s),
+          |curvature (s + j + 1) ^ 2 -
+            curvature (s + j) ^ 2| ^ 2) := by
+  let gap : ℝ := |curvature t ^ 2 - curvature s ^ 2|
+  let variation : ℝ :=
+    ∑ j in Finset.range (t - s),
+      |curvature (s + j + 1) ^ 2 -
+        curvature (s + j) ^ 2|
+  have hgap_nonneg : 0 ≤ gap := by
+    exact abs_nonneg _
+  have hvariation_nonneg : 0 ≤ variation := by
+    dsimp [variation]
+    exact Finset.sum_nonneg fun j hj => abs_nonneg _
+  have hgap_le : gap ≤ variation := by
+    simpa [gap, variation] using
+      finiteCurvatureEnergy_finite_interval_endpoint_gap_le_total_variation
+        curvature s t hst
+  have hvariation_sq :
+      variation ^ 2 ≤
+        (t - s : ℝ) *
+          (∑ j in Finset.range (t - s),
+            |curvature (s + j + 1) ^ 2 -
+              curvature (s + j) ^ 2| ^ 2) := by
+    simpa [variation] using
+      finiteCurvatureEnergy_finite_interval_total_variation_sq_le_length_mul_quadratic_variation
+        curvature s t hst
+  calc
+    gap ^ 2 ≤ variation ^ 2 := by
+      nlinarith
+    _ ≤ (t - s : ℝ) *
+          (∑ j in Finset.range (t - s),
+            |curvature (s + j + 1) ^ 2 -
+              curvature (s + j) ^ 2| ^ 2) := hvariation_sq
+
+
 end CRPCRD
