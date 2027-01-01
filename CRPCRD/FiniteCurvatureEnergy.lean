@@ -3860,6 +3860,61 @@ theorem finiteCurvatureEnergy_finite_interval_monotone_total_variation_eq_endpoi
         simp [f, Nat.add_sub_of_le hst]
 
 
+/-- On a finite interval where squared curvature energy is
+nonincreasing at every adjacent step, its total variation is exactly
+the absolute endpoint energy decrease. This is the decreasing
+counterpart of the monotone total-variation identity and requires no
+strictness or update-law assumption.
+
+**Assumptions:** an arbitrary real-valued curvature trajectory,
+natural-number endpoints s ≤ t, and pointwise nonincrease of squared
+curvature energy at every step in the interval. -/
+theorem finiteCurvatureEnergy_finite_interval_nonincreasing_total_variation_eq_endpoint_gap
+    (curvature : ℕ → ℝ) (s t : ℕ) (hst : s ≤ t)
+    (hmono : ∀ j ∈ Finset.range (t - s),
+      curvature (s + j + 1) ^ 2 ≤ curvature (s + j) ^ 2) :
+    (∑ j in Finset.range (t - s),
+      |curvature (s + j + 1) ^ 2 -
+        curvature (s + j) ^ 2|) =
+      |curvature t ^ 2 - curvature s ^ 2| := by
+  let f : ℕ → ℝ := fun j => curvature (s + j) ^ 2
+  have htel : ∀ q : ℕ,
+      (∑ j in Finset.range q, (f j - f (j + 1))) =
+        f 0 - f q := by
+    intro q
+    induction q with
+    | zero => simp
+    | succ q ih =>
+        rw [Finset.sum_range_succ, ih]
+        ring
+  have hdecrease : f (t - s) ≤ f 0 := by
+    have hsum : 0 ≤
+        ∑ j in Finset.range (t - s), (f j - f (j + 1)) := by
+      apply Finset.sum_nonneg
+      intro j hj
+      exact sub_nonneg.mpr (hmono j hj)
+    rw [htel] at hsum
+    linarith
+  calc
+    (∑ j in Finset.range (t - s),
+        |curvature (s + j + 1) ^ 2 -
+          curvature (s + j) ^ 2|) =
+      ∑ j in Finset.range (t - s), (f j - f (j + 1)) := by
+        apply Finset.sum_congr rfl
+        intro j hj
+        have hstep := hmono j hj
+        simp only [f]
+        rw [abs_of_nonpos (sub_nonpos.mpr hstep)]
+        ring
+    _ = f 0 - f (t - s) := htel (t - s)
+    _ = |curvature t ^ 2 - curvature s ^ 2| := by
+      rw [abs_of_nonpos]
+      · simp [f, Nat.add_sub_of_le hst]
+      · have hstep : curvature t ^ 2 ≤ curvature s ^ 2 := by
+          simpa [f, Nat.add_sub_of_le hst] using hdecrease
+        exact sub_nonpos.mpr hstep
+
+
 /-- The total variation of squared-curvature energy on a finite
 interval dominates the absolute net energy change between its
 endpoints. This is the finite path-length bound: intermediate
