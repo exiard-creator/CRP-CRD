@@ -3567,5 +3567,42 @@ theorem finiteCurvatureEnergy_finite_interval_quadratic_variation_le_total_varia
   dsimp [V] at hbound ⊢
   simpa [pow_two] using hbound
 
-end CRPCRD
 
+/-- On a finite interval, the square of total variation is bounded
+by the number of steps times the quadratic variation. Together with
+the reverse estimate by the square of total variation, this gives a
+two-sided comparison between the linear and quadratic variation
+budgets, with the interval length as the sharp dimensional factor.
+
+**Assumptions:** an arbitrary real-valued curvature trajectory and
+ordered natural-number endpoints s ≤ t. No update law, monotonicity,
+or sign condition is required. -/
+theorem finiteCurvatureEnergy_finite_interval_total_variation_sq_le_length_mul_quadratic_variation
+    (curvature : ℕ → ℝ) (s t : ℕ) (hst : s ≤ t) :
+    (∑ j in Finset.range (t - s),
+      |curvature (s + j + 1) ^ 2 -
+        curvature (s + j) ^ 2|) ^ 2 ≤
+    (t - s : ℝ) *
+      (∑ j in Finset.range (t - s),
+        |curvature (s + j + 1) ^ 2 -
+          curvature (s + j) ^ 2| ^ 2) := by
+  let f : ℕ → ℝ := fun j =>
+    |curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2|
+  have hgeneral : ∀ q : ℕ,
+      (∑ j in Finset.range q, f j) ^ 2 ≤
+        (q : ℝ) * (∑ j in Finset.range q, (f j) ^ 2) := by
+    intro q
+    induction q with
+    | zero =>
+        simp
+    | succ q ih =>
+        rw [Finset.sum_range_succ, Finset.sum_range_succ]
+        have hsum : 0 ≤ ∑ j in Finset.range q, f j := by
+          apply Finset.sum_nonneg
+          intro j hj
+          exact abs_nonneg _
+        have hterm : 0 ≤ f q := abs_nonneg _
+        nlinarith [sq_nonneg ((∑ j in Finset.range q, f j) - f q)]
+  simpa [f] using hgeneral (t - s)
+
+end CRPCRD
