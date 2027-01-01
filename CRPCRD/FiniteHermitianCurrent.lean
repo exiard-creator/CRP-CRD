@@ -1091,6 +1091,47 @@ theorem finiteQuantumDensityDerivative_region_weak_zero_iff_pointwise_zero
     simp [h i hi]
 
 
+
+/-- Vanishing of the regional density-rate pairing against every
+complex-valued test function is equivalent to pointwise vanishing of
+the real density rate on that region. Complex singleton-supported
+tests separate each coordinate, so this is the complex weak-to-strong
+criterion on an arbitrary finite control volume.
+
+**Assumptions:** a finite vertex type, an arbitrary complex coupling
+matrix and amplitude, and an arbitrary finite vertex region. -/
+theorem finiteComplexDensityDerivative_region_weak_zero_iff_pointwise_zero
+    {n : ℕ} (H : Fin n → Fin n → ℂ) (ψ : Fin n → ℂ)
+    (S : Finset (Fin n)) :
+    (∀ φ : Fin n → ℂ,
+      (∑ i ∈ S, φ i *
+        (finiteQuantumDensityDerivative H ψ i : ℂ)) = 0) ↔
+      ∀ i ∈ S, finiteQuantumDensityDerivative H ψ i = 0 := by
+  classical
+  constructor
+  · intro h i hi
+    have htest := h (fun j => if j = i then 1 else 0)
+    have hsum :
+        (∑ j ∈ S,
+          (if j = i then (1 : ℂ) else 0) *
+            (finiteQuantumDensityDerivative H ψ j : ℂ)) =
+          (finiteQuantumDensityDerivative H ψ i : ℂ) := by
+      rw [Finset.sum_eq_single i]
+      · simp
+      · intro j hj hji
+        simp [hji]
+      · intro hnot
+        exact (hnot hi).elim
+    have hzero : (finiteQuantumDensityDerivative H ψ i : ℂ) = 0 := by
+      rw [← hsum]
+      exact htest
+    exact_mod_cast hzero
+  · intro h φ
+    apply Finset.sum_eq_zero
+    intro i hi
+    simp [h i hi]
+
+
 /-- A regional density-rate pairing is invariant under adding an
 arbitrary constant to every test-function value if and only if the
 total density rate inside that region vanishes. This is the exact
