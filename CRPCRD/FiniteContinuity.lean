@@ -2191,5 +2191,50 @@ theorem finiteComplexDensityDerivative_region_weak_zero_iff_pointwise_zero
     simp [hzero i hi]
 
 
+/-- For an antisymmetric finite complex edge current, the density
+rate vanishes pointwise throughout a finite region exactly when every
+subregion has zero outward complex cut flux. The reverse implication
+is detected by singleton subregions, giving a local characterization
+from all finite control volumes.
+
+**Assumptions:** a finite vertex type, an arbitrary complex directed
+edge current satisfying pairwise antisymmetry, and a finite vertex
+region. No Hermiticity, positivity, or nonvanishing assumption is
+required. -/
+theorem finiteComplexDensityDerivative_region_pointwise_zero_iff_all_subregion_flux_zero
+    {n : ℕ} (J : Fin n → Fin n → ℂ)
+    (hanti : ∀ i j, J j i = -J i j)
+    (S : Finset (Fin n)) :
+    (∀ i ∈ S, finiteComplexDensityDerivative J i = 0) ↔
+    ∀ T : Finset (Fin n), T ⊆ S → finiteComplexCutFlux J T = 0 := by
+  constructor
+  · intro hzero T hTS
+    have hdiv := finiteComplexDivergence_sum_eq_cutFlux J hanti T
+    have hrate :
+        (∑ i ∈ T, finiteComplexDensityDerivative J i) =
+          -finiteComplexCutFlux J T := by
+      simp only [finiteComplexDensityDerivative,
+        Finset.sum_neg_distrib, hdiv]
+    have hsum :
+        (∑ i ∈ T, finiteComplexDensityDerivative J i) = 0 := by
+      apply Finset.sum_eq_zero
+      intro i hi
+      exact hzero i (hTS hi)
+    rw [hsum] at hrate
+    exact neg_eq_zero.mp hrate.symm
+  · intro hall i hi
+    have hsingle := hall {i} (by
+      intro j hj
+      simpa using hj ▸ hi)
+    have hdiv := finiteComplexDivergence_sum_eq_cutFlux J hanti ({i} : Finset (Fin n))
+    have hrate :
+        (∑ j ∈ ({i} : Finset (Fin n)),
+          finiteComplexDensityDerivative J j) =
+          -finiteComplexCutFlux J {i} := by
+      simp only [finiteComplexDensityDerivative,
+        Finset.sum_neg_distrib, hdiv]
+    simpa using (hrate.trans (by rw [hsingle]; simp))
+
+
 
 end CRPCRD
