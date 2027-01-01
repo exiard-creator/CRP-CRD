@@ -1756,7 +1756,25 @@ theorem finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normal
     P (left ∪ middle ∪ right ∪ fourth) *
         P ((left ∩ fourth) ∪ (middle ∩ fourth) ∪ (right ∩ fourth)) =
       P (left ∪ middle ∪ right) * P fourth at hunionProduct
-  rw [hquad] at hthreeD
+  have hpair1 :
+      (left ∩ fourth) ∩ (middle ∩ fourth) =
+        left ∩ middle ∩ fourth := by
+    ext b
+    simp only [Finset.mem_inter]
+    tauto
+  have hpair2 :
+      (left ∩ fourth) ∩ (right ∩ fourth) =
+        left ∩ right ∩ fourth := by
+    ext b
+    simp only [Finset.mem_inter]
+    tauto
+  have hpair3 :
+      (middle ∩ fourth) ∩ (right ∩ fourth) =
+        middle ∩ right ∩ fourth := by
+    ext b
+    simp only [Finset.mem_inter]
+    tauto
+  rw [hquad, hpair1, hpair2, hpair3] at hthreeD
   calc
     P (left ∪ middle ∪ right ∪ fourth) *
         P (left ∩ middle) * P (left ∩ right) *
@@ -1764,44 +1782,42 @@ theorem finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normal
         P (middle ∩ fourth) * P (right ∩ fourth) *
         P (left ∩ middle ∩ right ∩ fourth)
         =
-      P (left ∪ middle ∪ right ∪ fourth) *
-        (P (left ∩ fourth) * P (middle ∩ fourth) *
-          P (right ∩ fourth) *
-          P (left ∩ middle ∩ right ∩ fourth)) *
-        (P (left ∩ middle) * P (left ∩ right) *
-          P (middle ∩ right)) := by
-            ring
-    _ =
-      P (left ∪ middle ∪ right ∪ fourth) *
-        (P ((left ∩ fourth) ∪ (middle ∩ fourth) ∪
-          (right ∩ fourth)) *
-          P ((left ∩ fourth) ∩ (middle ∩ fourth)) *
-          P ((left ∩ fourth) ∩ (right ∩ fourth)) *
-          P ((middle ∩ fourth) ∩ (right ∩ fourth))) *
-        (P (left ∩ middle) * P (left ∩ right) *
-          P (middle ∩ right)) := by
-            rw [← hthreeD]
-    _ =
       (P (left ∪ middle ∪ right ∪ fourth) *
         P ((left ∩ fourth) ∪ (middle ∩ fourth) ∪
           (right ∩ fourth))) *
         (P (left ∩ middle) * P (left ∩ right) *
-          P (middle ∩ right)) := by
-            ring
+          P (middle ∩ right)) *
+        (P (left ∩ middle ∩ fourth) *
+          P (left ∩ right ∩ fourth) *
+          P (middle ∩ right ∩ fourth)) := by
+            linear_combination
+              -(P (left ∪ middle ∪ right ∪ fourth) *
+                P (left ∩ middle) * P (left ∩ right) *
+                P (middle ∩ right)) * hthreeD
     _ =
       (P (left ∪ middle ∪ right) * P fourth) *
         (P (left ∩ middle) * P (left ∩ right) *
-          P (middle ∩ right)) := by
-            rw [hunionProduct]
-    _ =
-      (P (left ∪ middle ∪ right) *
-        P (left ∩ middle) * P (left ∩ right) *
-        P (middle ∩ right)) * P fourth := by
-          ring
+          P (middle ∩ right)) *
+        (P (left ∩ middle ∩ fourth) *
+          P (left ∩ right ∩ fourth) *
+          P (middle ∩ right ∩ fourth)) := by
+            linear_combination
+              (P (left ∩ middle) * P (left ∩ right) *
+                P (middle ∩ right) *
+                P (left ∩ middle ∩ fourth) *
+                P (left ∩ right ∩ fourth) *
+                P (middle ∩ right ∩ fourth)) * hunionProduct
     _ =
       (P left * P middle * P right *
-        P (left ∩ middle ∩ right)) * P fourth := by
-          rw [hthree]
+        P (left ∩ middle ∩ right)) * P fourth *
+        (P (left ∩ middle ∩ fourth) *
+          P (left ∩ right ∩ fourth) *
+          P (middle ∩ right ∩ fourth)) := by
+            linear_combination
+              (P fourth *
+                P (left ∩ middle ∩ fourth) *
+                P (left ∩ right ∩ fourth) *
+                P (middle ∩ right ∩ fourth)) * hthree
     _ =
       P left * P middle * P right * P fourth *
         P (left ∩ middle ∩ right) *
