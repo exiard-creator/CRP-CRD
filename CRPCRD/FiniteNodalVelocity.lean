@@ -2627,4 +2627,43 @@ theorem finiteWeightedCrossCovariance_finite_affine_schedule_preserves_nonzero_g
     exact mul_pos hfactor_pos hbase'
 
 
+
+/-- A finite affine schedule preserves strict positivity of the
+weighted covariance Gram determinant exactly when every stage matrix
+has nonzero determinant. This is the stage-by-stage nonsingularity
+criterion corresponding to the cumulative squared-determinant law.
+
+**Assumptions:** a finite profile index type, arbitrary real ensemble
+weights with nonzero total mass, a strictly positive initial covariance
+Gram determinant, and two profile histories satisfying the stated
+affine update at every step. No positivity assumption on the weights
+is imposed. -/
+theorem finiteWeightedCrossCovariance_finite_affine_schedule_stagewise_nonsingular_iff
+    {k : ℕ} (c d : Fin k → ℝ) (α : Fin k → ℝ)
+    (p q r s u v : ℕ → ℝ)
+    (x y : ℕ → Fin k → ℝ) (N : ℕ)
+    (hmass : (∑ a, α a) ≠ 0)
+    (hx0 : x 0 = c) (hy0 : y 0 = d)
+    (hxstep : ∀ t a,
+      x (t + 1) a = p t * x t a + q t * y t a + u t)
+    (hystep : ∀ t a,
+      y (t + 1) a = r t * x t a + s t * y t a + v t)
+    (hbase :
+      (let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun f g =>
+        ∑ a, α a *
+          (f a - (∑ b, α b * f b) / (∑ b, α b)) *
+          (g a - (∑ b, α b * g b) / (∑ b, α b));
+        cov c c * cov d d - cov c d * cov d c > 0)) :
+    (let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun f g =>
+      ∑ a, α a *
+        (f a - (∑ b, α b * f b) / (∑ b, α b)) *
+        (g a - (∑ b, α b * g b) / (∑ b, α b));
+     cov (x N) (x N) * cov (y N) (y N) -
+       cov (x N) (y N) * cov (y N) (x N) > 0) ↔
+      ∀ t ∈ Finset.range N, (p t * s t - q t * r t) ^ 2 ≠ 0 := by
+  classical
+  rw [finiteWeightedCrossCovariance_finite_affine_schedule_preserves_nonzero_gram_iff
+    c d α p q r s u v x y N hmass hx0 hy0 hxstep hystep hbase]
+  exact Finset.prod_ne_zero_iff
+
 end CRPCRD.SpatialClosure
