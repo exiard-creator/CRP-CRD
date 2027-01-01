@@ -860,6 +860,119 @@ theorem finiteVectorConnectionTrajectory_time_varying_forcing_energy_bound
       finiteVectorConnectionTrajectory r lam a₀ j₂ n i), hproduct,
     sq_nonneg B]
 
+/--
+Finite-dimensional energy stability for simultaneous coordinatewise
+initial-state errors and time-varying forcing errors in a diagonally
+damped vector connection. Each coordinate and each forcing time has
+its own nonnegative error budget; the estimate retains the exact
+mode-dependent damping powers in the finite convolution.
+
+**Assumptions:** a finite real coordinate type, arbitrary real
+modewise damping factors and feedback gain, coordinatewise initial
+error bounds M i, and nonnegative time- and coordinate-dependent
+forcing error bounds D k i. No contraction or uniform-in-time bound
+is required.
+-/
+theorem finiteVectorConnectionTrajectory_coordinatewise_time_varying_joint_perturbation_energy_bound
+    {m : ℕ} (r M : Fin m → ℝ) (D : ℕ → Fin m → ℝ) (lam : ℝ)
+    (a b : Fin m → ℝ)
+    (j₁ j₂ : ℕ → Fin m → ℝ)
+    (hM : ∀ i, |a i - b i| ≤ M i)
+    (hD : ∀ k i, |j₁ k i - j₂ k i| ≤ D k i)
+    (hM_nonneg : ∀ i, 0 ≤ M i)
+    (hD_nonneg : ∀ k i, 0 ≤ D k i) :
+    ∀ n,
+      finiteConnectionEnergy
+        (fun i =>
+          finiteVectorConnectionTrajectory r lam a j₁ n i -
+            finiteVectorConnectionTrajectory r lam b j₂ n i) ≤
+      ∑ i : Fin m,
+        (|r i| ^ n * M i +
+          |lam| * (∑ k ∈ Finset.range n,
+            |r i| ^ (n - 1 - k) * D k i)) ^ 2 := by
+  have hcoord : ∀ n i,
+      |finiteVectorConnectionTrajectory r lam a j₁ n i -
+        finiteVectorConnectionTrajectory r lam b j₂ n i| ≤
+      |r i| ^ n * M i +
+        |lam| * (∑ k ∈ Finset.range n,
+          |r i| ^ (n - 1 - k) * D k i) := by
+    intro n i
+    have hformula :=
+      finiteVectorConnectionTrajectory_interval_difference_convolution
+        r lam a b j₁ j₂ 0 n i
+    have hformula' :
+        finiteVectorConnectionTrajectory r lam a j₁ n i -
+          finiteVectorConnectionTrajectory r lam b j₂ n i =
+        r i ^ n * (a i - b i) +
+          lam * (∑ k ∈ Finset.range n,
+            r i ^ (n - 1 - k) * (j₁ k i - j₂ k i)) := by
+      simpa [finiteVectorConnectionTrajectory_zero] using hformula
+    rw [hformula']
+    calc
+      |r i ^ n * (a i - b i) +
+          lam * (∑ k ∈ Finset.range n,
+            r i ^ (n - 1 - k) * (j₁ k i - j₂ k i))| ≤
+        |r i ^ n * (a i - b i)| +
+          |lam * (∑ k ∈ Finset.range n,
+            r i ^ (n - 1 - k) * (j₁ k i - j₂ k i))| := abs_add _ _
+      _ ≤ |r i| ^ n * M i +
+          |lam| * (∑ k ∈ Finset.range n,
+            |r i| ^ (n - 1 - k) * D k i) := by
+        rw [abs_mul, abs_pow, abs_mul]
+        apply add_le_add
+        · exact mul_le_mul_of_nonneg_left (hM i)
+            (pow_nonneg (abs_nonneg (r i)) n)
+        · apply mul_le_mul_of_nonneg_left _ (abs_nonneg lam)
+          calc
+            |∑ k ∈ Finset.range n,
+                r i ^ (n - 1 - k) * (j₁ k i - j₂ k i)| ≤
+              ∑ k ∈ Finset.range n,
+                |r i ^ (n - 1 - k) * (j₁ k i - j₂ k i)| :=
+              Finset.abs_sum_le_sum_abs _ _
+            _ ≤ ∑ k ∈ Finset.range n,
+                |r i| ^ (n - 1 - k) * D k i := by
+              apply Finset.sum_le_sum
+              intro k hk
+              rw [abs_mul, abs_pow]
+              exact mul_le_mul_of_nonneg_left (hD k i)
+                (pow_nonneg (abs_nonneg (r i)) _)
+  intro n
+  unfold finiteConnectionEnergy
+  apply Finset.sum_le_sum
+  intro i hi
+  let B : ℝ :=
+    |r i| ^ n * M i +
+      |lam| * (∑ k ∈ Finset.range n,
+        |r i| ^ (n - 1 - k) * D k i)
+  have hB : 0 ≤ B := by
+    dsimp [B]
+    apply add_nonneg
+    · exact mul_nonneg
+        (pow_nonneg (abs_nonneg (r i)) n) (hM_nonneg i)
+    · exact mul_nonneg (abs_nonneg lam)
+        (Finset.sum_nonneg fun k hk =>
+          mul_nonneg
+            (pow_nonneg (abs_nonneg (r i)) _)
+            (hD_nonneg k i))
+  have hbound := hcoord n i
+  have hproduct :
+      0 ≤
+        (B -
+          |finiteVectorConnectionTrajectory r lam a j₁ n i -
+            finiteVectorConnectionTrajectory r lam b j₂ n i|) *
+        (B +
+          |finiteVectorConnectionTrajectory r lam a j₁ n i -
+            finiteVectorConnectionTrajectory r lam b j₂ n i|) :=
+    mul_nonneg (sub_nonneg.mpr (by simpa [B] using hbound))
+      (add_nonneg hB (abs_nonneg _))
+  show
+    (finiteVectorConnectionTrajectory r lam a j₁ n i -
+      finiteVectorConnectionTrajectory r lam b j₂ n i) ^ 2 ≤ B ^ 2
+  nlinarith [sq_abs
+    (finiteVectorConnectionTrajectory r lam a j₁ n i -
+      finiteVectorConnectionTrajectory r lam b j₂ n i), hproduct,
+    sq_nonneg B]
+
 /-- Every iterate of an arbitrary coupled matrix contracts at the
 geometric rate q^(2n), provided its one-step energy contraction
 inequality holds. -/
