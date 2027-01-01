@@ -273,9 +273,7 @@ theorem finiteComplexPureKernelOperator_compose_cross_factorization
           (∑ k, φ k * f k) := by
             rw [Finset.sum_mul]
   rw [hpair]
-  ring
-
-
+ 
 /-- A normalized finite complex pure state gives an idempotent
 rank-one operator. -/
 theorem finiteComplexPureKernelOperator_idempotent_of_normalized
