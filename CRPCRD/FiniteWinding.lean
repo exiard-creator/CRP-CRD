@@ -1408,7 +1408,9 @@ theorem finitePhaseWindingFrom_finite_superposition_label_add
       start length (m + ∑ a : α, k a) := by
   classical
   unfold HasFinitePhaseWindingFrom at hbase hperturbations ⊢
-  rw [finitePhaseIncrementSumFrom_eq_endpoint_difference] at hbase hperturbations ⊢
+  rw [finitePhaseIncrementSumFrom_eq_endpoint_difference] at hbase
+  simp only [finitePhaseIncrementSumFrom_eq_endpoint_difference] at hperturbations
+  rw [finitePhaseIncrementSumFrom_eq_endpoint_difference]
   have hsum :
       (∑ a : α, δ a (start + length)) -
           (∑ a : α, δ a start) =
@@ -1425,7 +1427,6 @@ theorem finitePhaseWindingFrom_finite_superposition_label_add
       _ = 2 * Real.pi * ((∑ a : α, k a : ℤ) : ℝ) := by
             congr 1
             simp
-  rw [Finset.sum_sub_distrib] at hsum
   calc
     (θ (start + length) + ∑ a : α, δ a (start + length)) -
         (θ start + ∑ a : α, δ a start) =
