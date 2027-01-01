@@ -443,8 +443,9 @@ theorem finiteModeHeatEvolution_weighted_quadratic_energy_nonincreasing
   intro i hi
   have hexp : Real.exp (-(2 * κ * t * eigenvalue i)) ≤ 1 := by
     apply Real.exp_le_one_iff.mpr
-    have hprod : 0 ≤ 2 * κ * t * eigenvalue i := by
-      positivity
+    have hprod : 0 ≤ 2 * κ * t * eigenvalue i :=
+      mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hκ) ht)
+        (heigenvalue i)
     linarith
   have hfactor :
       (Real.exp (-κ * t * eigenvalue i)) ^ 2 ≤ 1 := by
@@ -453,7 +454,7 @@ theorem finiteModeHeatEvolution_weighted_quadratic_energy_nonincreasing
   have hsq : 0 ≤ f i ^ 2 := sq_nonneg _
   have hterm := mul_le_mul_of_nonneg_left
     (mul_le_mul_of_nonneg_right hfactor hsq) (hweight i)
-  simpa [finiteModeHeatEvolution] using hterm
+  simpa [finiteModeHeatEvolution, mul_pow] using hterm
 
 /--
 The finite diagonal heat-evolution map is bijective for every real
