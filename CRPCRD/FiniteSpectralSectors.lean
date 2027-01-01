@@ -465,6 +465,87 @@ opposite time, by the additive-time semigroup law.
 arbitrary real spectral values, and arbitrary real time. No
 nonnegativity, nonzero-mode, or normalization assumption is required.
 -/
+/--
+The weighted quadratic energy strictly decreases under a finite
+diagonal heat evolution exactly when at least one positively weighted,
+initially active mode has a positive eigenvalue, provided damping and
+time are strictly positive. All other modes contribute nonpositive
+defects, so strictness cannot be cancelled.
+
+**Assumptions:** a finite coordinate type, strictly positive damping
+and time, nonnegative eigenvalues and coordinate weights, and an
+arbitrary real initial profile. Strict decrease is characterized by
+one coordinate with positive weight, nonzero initial amplitude, and
+positive eigenvalue.
+-/
+theorem finiteModeHeatEvolution_weighted_quadratic_energy_strict_iff_exists_active_positive_mode
+    {n : ℕ} (κ t : ℝ) (eigenvalue weight f : Fin n → ℝ)
+    (hκ : 0 < κ) (ht : 0 < t)
+    (heigenvalue : ∀ i, 0 ≤ eigenvalue i)
+    (hweight : ∀ i, 0 ≤ weight i) :
+    (∑ i : Fin n, weight i *
+      (finiteModeHeatEvolution κ t eigenvalue f i) ^ 2) <
+      ∑ i : Fin n, weight i * f i ^ 2 ↔
+    ∃ i, 0 < weight i ∧ f i ≠ 0 ∧ 0 < eigenvalue i := by
+  rw [finiteModeHeatEvolution_weighted_quadratic_energy_exact_defect]
+  constructor
+  · intro hdec
+    by_contra hnone
+    push_neg at hnone
+    have hterm : ∀ i : Fin n,
+        0 ≤ weight i *
+          ((Real.exp (-(2 * κ * t * eigenvalue i)) - 1) * f i ^ 2) := by
+      intro i
+      have harg : 0 ≤ 2 * κ * t * eigenvalue i :=
+        mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hκ.le) ht.le)
+          (heigenvalue i)
+      have hexp : Real.exp (-(2 * κ * t * eigenvalue i)) ≤ 1 :=
+        (Real.exp_le_one_iff).2 (by linarith)
+      have hsq : 0 ≤ f i ^ 2 := sq_nonneg _
+      have hgap : Real.exp (-(2 * κ * t * eigenvalue i)) - 1 ≤ 0 :=
+        by linarith
+      exact mul_nonpos_of_nonneg_of_nonpos (hweight i)
+        (mul_nonpos_of_nonpos_of_nonneg hgap hsq)
+    have hsum : 0 ≤ ∑ i : Fin n,
+        weight i *
+          ((Real.exp (-(2 * κ * t * eigenvalue i)) - 1) * f i ^ 2) :=
+      Finset.sum_nonneg fun i hi => hterm i
+    linarith
+  · rintro ⟨i, hwi, hfi, hei⟩
+    have harg : 0 < 2 * κ * t * eigenvalue i :=
+      mul_pos (mul_pos (mul_pos (by norm_num) hκ) ht) hei
+    have hexp : Real.exp (-(2 * κ * t * eigenvalue i)) < 1 :=
+      (Real.exp_lt_one_iff).2 (by linarith)
+    have hgap :
+        Real.exp (-(2 * κ * t * eigenvalue i)) - 1 < 0 := by linarith
+    have hsq : 0 < f i ^ 2 := sq_pos_of_ne_zero hfi
+    have hstrict :
+        weight i *
+          ((Real.exp (-(2 * κ * t * eigenvalue i)) - 1) * f i ^ 2) < 0 :=
+      mul_neg_of_pos_of_neg hwi (mul_neg_of_neg_of_pos hgap hsq)
+    have hle : ∀ j : Fin n,
+        weight j *
+          ((Real.exp (-(2 * κ * t * eigenvalue j)) - 1) * f j ^ 2) ≤ 0 := by
+      intro j
+      have hargj : 0 ≤ 2 * κ * t * eigenvalue j :=
+        mul_nonneg (mul_nonneg (mul_nonneg (by norm_num) hκ.le) ht.le)
+          (heigenvalue j)
+      have hexpj : Real.exp (-(2 * κ * t * eigenvalue j)) ≤ 1 :=
+        (Real.exp_le_one_iff).2 (by linarith)
+      have hgapj : Real.exp (-(2 * κ * t * eigenvalue j)) - 1 ≤ 0 :=
+        by linarith
+      exact mul_nonpos_of_nonneg_of_nonpos (hweight j)
+        (mul_nonpos_of_nonpos_of_nonneg hgapj (sq_nonneg _))
+    have hsum : (∑ j : Fin n,
+        weight j *
+          ((Real.exp (-(2 * κ * t * eigenvalue j)) - 1) * f j ^ 2)) < 0 := by
+      have hlt := Finset.sum_lt_sum
+        (s := Finset.univ)
+        (fun j hj => hle j)
+        ⟨i, Finset.mem_univ _, hstrict⟩
+      simpa using hlt
+    linarith
+
 theorem finiteModeHeatEvolution_bijective
     {n : ℕ} (κ t : ℝ) (eigenvalue : Fin n → ℝ) :
     Function.Bijective
