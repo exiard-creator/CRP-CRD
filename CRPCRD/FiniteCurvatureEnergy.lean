@@ -4088,4 +4088,107 @@ theorem finiteCurvatureEnergy_finite_window_pairwise_endpoint_gap_sq_le_global_q
   exact le_trans hlocal hbudget
 
 
+
+/--
+The total variation of squared-curvature energy on a finite interval
+equals the absolute endpoint energy gap if and only if the energy
+profile is monotone in one direction throughout the interval. This
+characterizes exactly when the finite path-length lower bound is
+saturated, allowing either nondecreasing or nonincreasing evolution.
+
+**Assumptions:** an arbitrary real-valued curvature trajectory and
+ordered natural-number endpoints s ≤ t. No update law or sign
+restriction on the curvature is required.
+-/
+theorem finiteCurvatureEnergy_finite_interval_total_variation_eq_endpoint_gap_iff_monotone
+    (curvature : ℕ → ℝ) (s t : ℕ) (hst : s ≤ t) :
+    (∑ j in Finset.range (t - s),
+      |curvature (s + j + 1) ^ 2 -
+        curvature (s + j) ^ 2|) =
+      |curvature t ^ 2 - curvature s ^ 2| ↔
+    (∀ j ∈ Finset.range (t - s),
+      curvature (s + j) ^ 2 ≤ curvature (s + j + 1) ^ 2) ∨
+    (∀ j ∈ Finset.range (t - s),
+      curvature (s + j + 1) ^ 2 ≤ curvature (s + j) ^ 2) := by
+  let f : ℕ → ℝ := fun j => curvature (s + j) ^ 2
+  have htel : ∀ q : ℕ,
+      (∑ j in Finset.range q, (f (j + 1) - f j)) =
+        f q - f 0 := by
+    intro q
+    induction q with
+    | zero => simp
+    | succ q ih =>
+        rw [Finset.sum_range_succ, ih]
+        ring
+  have hgap : f (t - s) - f 0 =
+      curvature t ^ 2 - curvature s ^ 2 := by
+    simp [f, Nat.add_sub_of_le hst]
+  constructor
+  · intro hvariation
+    have hsign_gap := hgap
+    by_cases hnonneg : 0 ≤ curvature t ^ 2 - curvature s ^ 2
+    · left
+      have hsign : 0 ≤ f (t - s) - f 0 := by
+        rw [hgap]
+        exact hnonneg
+      have hzero :
+          (∑ j in Finset.range (t - s),
+            (|f (j + 1) - f j| - (f (j + 1) - f j))) = 0 := by
+        rw [Finset.sum_sub_distrib, hvariation, htel,
+          abs_of_nonneg hsign]
+        ring
+      have hterms :=
+        (Finset.sum_eq_zero_iff_of_nonneg
+          (fun j hj => sub_nonneg.mpr (le_abs_self _))).mp hzero
+      intro j hj
+      have habs : |f (j + 1) - f j| = f (j + 1) - f j :=
+        sub_eq_zero.mp (hterms j hj)
+      have hstep : 0 ≤ f (j + 1) - f j := by
+        simpa [habs] using abs_nonneg (f (j + 1) - f j)
+      simpa [f, Nat.add_assoc] using hstep
+    · right
+      have hsign : f (t - s) - f 0 ≤ 0 := by
+        rw [hgap]
+        exact le_of_not_ge hnonneg
+      have hzero :
+          (∑ j in Finset.range (t - s),
+            (|f (j + 1) - f j| + (f (j + 1) - f j))) = 0 := by
+        rw [Finset.sum_add_distrib, hvariation, htel,
+          abs_of_nonpos hsign]
+        ring
+      have hterms :=
+        (Finset.sum_eq_zero_iff_of_nonneg
+          (fun j hj => by
+            have h := neg_le_abs (f (j + 1) - f j)
+            linarith)).mp hzero
+      intro j hj
+      have hstep :
+          f (j + 1) - f j ≤ 0 := by
+        have hterm := hterms j hj
+        have habs :
+            |f (j + 1) - f j| + (f (j + 1) - f j) = 0 := hterm
+        have habs_nonneg := abs_nonneg (f (j + 1) - f j)
+        linarith
+      simpa [f, Nat.add_assoc] using hstep
+  · intro hmono
+    rcases hmono with hinc | hdec
+    · have hidentity :=
+        finiteCurvatureEnergy_finite_interval_monotone_total_variation_eq_endpoint_gap
+          curvature s t hst hinc
+      have hgap_nonneg : 0 ≤ curvature t ^ 2 - curvature s ^ 2 := by
+        have hsum := Finset.sum_nonneg
+          (fun j hj => sub_nonneg.mpr (hinc j hj))
+        rw [htel] at hsum
+        simpa [f, Nat.add_sub_of_le hst] using hsum
+      calc
+        (∑ j in Finset.range (t - s),
+          |curvature (s + j + 1) ^ 2 -
+            curvature (s + j) ^ 2|) =
+          curvature t ^ 2 - curvature s ^ 2 := hidentity
+        _ = |curvature t ^ 2 - curvature s ^ 2| :=
+          (abs_of_nonneg hgap_nonneg).symm
+    · exact
+        finiteCurvatureEnergy_finite_interval_nonincreasing_total_variation_eq_endpoint_gap
+          curvature s t hst hdec
+
 end CRPCRD
