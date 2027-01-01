@@ -760,7 +760,7 @@ theorem finiteVectorDivergenceGeneral_finiteCurlGeneral_zero_iff_all_commutator_
   have hpolar :=
     finiteVectorDivergenceGeneral_finiteCurlGeneral_norm_sq_exact_commutator_polarization
       D F
-  rw [hxy, hxz, hyz, add_zero, mul_zero, add_zero, add_zero] at hpolar
+  simp [hxy, hxz, hyz] at hpolar
   constructor
   · intro hzero
     have hsum :
