@@ -6702,4 +6702,65 @@ theorem finiteModeCoupling_implicitMidpoint_mixedWeightedPairing_finite_schedule
                 (fun i => hstepY N i)
         _ = ∑ i : Fin n, w i * x 0 i * y 0 i := ih
 
+
+/--
+Interval form of finite-schedule conservation for mixed weighted
+pairings under independently varying implicit-midpoint generators.
+The pairing at any later horizon equals its value at any earlier
+horizon, provided each intervening step satisfies the weighted
+cross-adjoint condition and both midpoint update equations.
+
+**Assumptions:** a finite coordinate type, arbitrary real coordinate
+weights, two arbitrary real coupling-matrix histories, two arbitrary
+real step-size histories, two real state histories satisfying their
+implicit-midpoint updates at every step, a stepwise scaled cross-adjoint
+condition, and ordered finite horizons. No positivity, nondegeneracy,
+or fixed-step assumption is required.
+-/
+theorem finiteModeCoupling_implicitMidpoint_mixedWeightedPairing_interval_eq
+    {n : ℕ} (w : Fin n → ℝ)
+    (x y : ℕ → Fin n → ℝ)
+    (VLeft VRight : ℕ → Fin n → Fin n → ℝ)
+    (τLeft τRight : ℕ → ℝ) (M N : ℕ)
+    (hMN : M ≤ N)
+    (hscaledCrossAdjoint : ∀ k i j,
+      w i * (τLeft k * VLeft k i j) =
+        -(w j * (τRight k * VRight k j i)))
+    (hstepX : ∀ k i,
+      x (k + 1) i - x k i =
+        τLeft k * finiteModeCoupling (VLeft k)
+          (fun j => (x (k + 1) j + x k j) / 2) i)
+    (hstepY : ∀ k i,
+      y (k + 1) i - y k i =
+        τRight k * finiteModeCoupling (VRight k)
+          (fun j => (y (k + 1) j + y k j) / 2) i) :
+    (∑ i : Fin n, w i * x N i * y N i) =
+      ∑ i : Fin n, w i * x M i * y M i := by
+  let xShift : ℕ → Fin n → ℝ := fun k => x (M + k)
+  let yShift : ℕ → Fin n → ℝ := fun k => y (M + k)
+  have hshiftX : ∀ k i,
+      xShift (k + 1) i - xShift k i =
+        τLeft (M + k) * finiteModeCoupling (VLeft (M + k))
+          (fun j => (xShift (k + 1) j + xShift k j) / 2) i := by
+    intro k i
+    simpa [xShift, Nat.add_succ] using hstepX (M + k) i
+  have hshiftY : ∀ k i,
+      yShift (k + 1) i - yShift k i =
+        τRight (M + k) * finiteModeCoupling (VRight (M + k))
+          (fun j => (yShift (k + 1) j + yShift k j) / 2) i := by
+    intro k i
+    simpa [yShift, Nat.add_succ] using hstepY (M + k) i
+  have hshiftAdjoint : ∀ k i j,
+      w i * (τLeft (M + k) * VLeft (M + k) i j) =
+        -(w j * (τRight (M + k) * VRight (M + k) j i)) := by
+    intro k i j
+    exact hscaledCrossAdjoint (M + k) i j
+  have hconserve :=
+    finiteModeCoupling_implicitMidpoint_mixedWeightedPairing_finite_schedule_eq
+      w xShift yShift (fun k => VLeft (M + k))
+      (fun k => VRight (M + k)) (fun k => τLeft (M + k))
+      (fun k => τRight (M + k)) (N - M)
+      hshiftAdjoint hshiftX hshiftY
+  simpa [xShift, yShift, Nat.add_sub_of_le hMN] using hconserve
+
 end CRPCRD.Omnidirectional
