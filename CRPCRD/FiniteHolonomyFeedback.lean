@@ -1571,4 +1571,112 @@ theorem finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normal
   linarith
 
 
+/-- Multiplicative three-family inclusion-exclusion for
+background-normalized holonomy over arbitrary overlapping finite
+channel-block families. The union product, corrected by all three
+pairwise-intersection products, equals the product of the three
+individual family aggregates and the triple-intersection product.
+Thus repeated block incidence is retained exactly at the holonomy
+level, not only in the additive phase ledger.
+
+**Assumptions:** a finite channel type with decidable equality, three
+arbitrary finite families of finite channel blocks, a common finite
+path and background connection, and arbitrary real channel
+parameters and edge cochains. No disjointness, positivity, or
+nonvanishing assumption is required. -/
+theorem finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normalized_multiplicative_inclusion_exclusion_three_families
+    {V ι : Type*} [DecidableEq ι]
+    (A₀ : DiscreteConnection V)
+    (damping returned : ι → DiscreteConnection V)
+    (Φ : DiscreteGaugeParameter V)
+    (start : V) (vertices : List V)
+    (τ η coupling : ι → ℝ)
+    (left middle right : Finset (Finset ι)) :
+    let factor : Finset ι → ℂ := fun b =>
+      ∏ k ∈ b,
+        (discretePathHolonomy
+          (finiteAffineConnection A₀
+            (finiteHolonomyFeedbackVelocity (η k) (coupling k)
+              (damping k) (returned k) Φ) (τ k))
+          start vertices /
+          discretePathHolonomy A₀ start vertices)
+    (∏ b ∈ left ∪ middle ∪ right, factor b) *
+      (∏ b ∈ left ∩ middle, factor b) *
+      (∏ b ∈ left ∩ right, factor b) *
+      (∏ b ∈ middle ∩ right, factor b) =
+    (∏ b ∈ left, factor b) *
+      (∏ b ∈ middle, factor b) *
+      (∏ b ∈ right, factor b) *
+      (∏ b ∈ left ∩ middle ∩ right, factor b) := by
+  classical
+  let factor : Finset ι → ℂ := fun b =>
+    ∏ k ∈ b,
+      (discretePathHolonomy
+        (finiteAffineConnection A₀
+          (finiteHolonomyFeedbackVelocity (η k) (coupling k)
+            (damping k) (returned k) Φ) (τ k))
+        start vertices /
+        discretePathHolonomy A₀ start vertices)
+  have hAB :=
+    Finset.prod_union_inter (s₁ := left) (s₂ := middle)
+      (f := factor)
+  have hABC :=
+    Finset.prod_union_inter (s₁ := left ∪ middle) (s₂ := right)
+      (f := factor)
+  have hABCinter :=
+    Finset.prod_union_inter (s₁ := left ∩ right)
+      (s₂ := middle ∩ right) (f := factor)
+  have hunion :
+      (left ∪ middle) ∩ right =
+        (left ∩ right) ∪ (middle ∩ right) := by
+    ext b
+    simp only [Finset.mem_inter, Finset.mem_union]
+    tauto
+  have hinter :
+      (left ∩ right) ∩ (middle ∩ right) =
+        left ∩ middle ∩ right := by
+    ext b
+    simp only [Finset.mem_inter]
+    tauto
+  rw [hunion] at hABCinter
+  rw [hinter] at hABCinter
+  dsimp [factor]
+  calc
+    (∏ b ∈ left ∪ middle ∪ right,
+        ∏ k ∈ b,
+          (discretePathHolonomy
+            (finiteAffineConnection A₀
+              (finiteHolonomyFeedbackVelocity (η k) (coupling k)
+                (damping k) (returned k) Φ) (τ k))
+            start vertices /
+            discretePathHolonomy A₀ start vertices)) *
+      (∏ b ∈ left ∩ middle,
+        ∏ k ∈ b,
+          (discretePathHolonomy
+            (finiteAffineConnection A₀
+              (finiteHolonomyFeedbackVelocity (η k) (coupling k)
+                (damping k) (returned k) Φ) (τ k))
+            start vertices /
+            discretePathHolonomy A₀ start vertices)) *
+      (∏ b ∈ left ∩ right,
+        ∏ k ∈ b,
+          (discretePathHolonomy
+            (finiteAffineConnection A₀
+              (finiteHolonomyFeedbackVelocity (η k) (coupling k)
+                (damping k) (returned k) Φ) (τ k))
+            start vertices /
+            discretePathHolonomy A₀ start vertices)) *
+      (∏ b ∈ middle ∩ right,
+        ∏ k ∈ b,
+          (discretePathHolonomy
+            (finiteAffineConnection A₀
+              (finiteHolonomyFeedbackVelocity (η k) (coupling k)
+                (damping k) (returned k) Φ) (τ k))
+            start vertices /
+            discretePathHolonomy A₀ start vertices)) =
+        _ := by
+          rw [← hABCinter, ← hABC, ← hAB]
+          ring
+
+
 end CRPCRD.Omnidirectional
