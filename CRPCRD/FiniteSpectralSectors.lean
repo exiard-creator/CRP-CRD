@@ -7762,6 +7762,46 @@ theorem finiteDiagonalSchrodingerEvolution_heterogeneous_finite_schedule_compose
             0) f)
 
 
+/--
+Independent heterogeneous finite schedules preserve the magnitude
+of each coordinate's cross-coherence, even when the two states use
+different spectra and different durations at every stage. The
+relative phase may change, but its modulus remains one.
+
+**Assumptions:** a finite coordinate type, two arbitrary finite lists
+of real-duration/real-spectrum pairs, two arbitrary complex initial
+amplitude profiles, and one selected coordinate. No positivity,
+nonzero, spectral nondegeneracy, or normalization assumption is
+required.
+-/
+theorem finiteDiagonalSchrodingerEvolution_heterogeneous_finite_schedules_preserve_pointwise_coherence_magnitude
+    {n : ℕ} (leftSchedule rightSchedule : List (ℝ × (Fin n → ℝ)))
+    (f g : Fin n → ℂ) (i : Fin n) :
+    ‖star
+        (leftSchedule.foldr
+          (fun (step : ℝ × (Fin n → ℝ)) state =>
+            finiteDiagonalSchrodingerEvolution
+              (step.1 : ℂ) step.2 state) f i) *
+      rightSchedule.foldr
+        (fun (step : ℝ × (Fin n → ℝ)) state =>
+          finiteDiagonalSchrodingerEvolution
+            (step.1 : ℂ) step.2 state) g i‖ =
+    ‖star (f i) * g i‖ := by
+  rw [finiteDiagonalSchrodingerEvolution_heterogeneous_finite_schedule_compose
+      leftSchedule f,
+    finiteDiagonalSchrodingerEvolution_heterogeneous_finite_schedule_compose
+      rightSchedule g]
+  exact finiteDiagonalSchrodingerEvolution_real_time_preserves_pointwise_coherence_magnitude
+    1 1
+    (fun j => leftSchedule.foldr
+      (fun (step : ℝ × (Fin n → ℝ)) acc =>
+        step.1 * step.2 j + acc) 0)
+    (fun j => rightSchedule.foldr
+      (fun (step : ℝ × (Fin n → ℝ)) acc =>
+        step.1 * step.2 j + acc) 0)
+    f g i
+
+
 /-- Exact finite-horizon energy ledger for a fully varying sequence of
 implicit-midpoint updates. The total change in arbitrary weighted
 quadratic energy is the sum of the stepwise weighted midpoint powers,
