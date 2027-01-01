@@ -365,11 +365,11 @@ theorem indexedHodgeDegree_bounded_fixed_point_card_eq_one_iff_even
           {k : {d : ℕ // d ≤ n} //
             indexedHodgeDegree n k.1 q = k.1} := by
       refine ⟨fun x => ?_⟩
-      have hEven : Even n :=
-        ⟨k := x.1.1, ?_⟩
-      · exact hn hEven
-      · change n - x.1.1 = x.1.1 at x.2
+      have hEven : Even n := by
+        refine ⟨x.1.1, ?_⟩
+        change n - x.1.1 = x.1.1 at x.2
         omega
+      exact hn hEven
     have hcard :
         Fintype.card
           {k : {d : ℕ // d ≤ n} //
