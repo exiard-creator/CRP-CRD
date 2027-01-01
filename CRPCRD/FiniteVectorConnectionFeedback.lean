@@ -3244,4 +3244,168 @@ theorem finiteCoupledConnectionForcedTrajectory_weighted_ensemble_centered_energ
     using hcenter
 
 
+/--
+Weighted centered cross-inner-product decomposition for two finite
+ensembles of coupled forced connection trajectories. The weighted
+cross-inner product of the two ensembles after subtracting their
+respective normalized barycenters equals the raw weighted cross
+inner product minus the cross inner product of the two aggregate
+states divided by the total weight.
+
+**Assumptions:** a finite real coordinate space and finite ensemble,
+an arbitrary real coupling matrix and feedback gain, arbitrary signed
+real weights with nonzero total weight, two arbitrary families of
+initial vectors and time-dependent forcing histories, and a finite
+horizon. No positivity, symmetry, contraction, or boundedness
+assumption is required.
+-/
+theorem finiteCoupledConnectionForcedTrajectory_weighted_ensemble_centered_cross_inner_product_identity
+    {m ι : ℕ} (A : Fin m → Fin m → ℝ) (lam : ℝ)
+    (w : Fin ι → ℝ)
+    (a b : Fin ι → Fin m → ℝ)
+    (f g : Fin ι → ℕ → Fin m → ℝ) (n : ℕ)
+    (hW : (∑ p : Fin ι, w p) ≠ 0) :
+    (∑ p : Fin ι, w p *
+      (∑ i : Fin m,
+        (finiteCoupledConnectionForcedTrajectory A lam (a p)
+            (fun t => f p t) n i -
+          (∑ q : Fin ι, w q *
+            finiteCoupledConnectionForcedTrajectory A lam (a q)
+              (fun t => f q t) n i) /
+            (∑ q : Fin ι, w q)) *
+        (finiteCoupledConnectionForcedTrajectory A lam (b p)
+            (fun t => g p t) n i -
+          (∑ q : Fin ι, w q *
+            finiteCoupledConnectionForcedTrajectory A lam (b q)
+              (fun t => g q t) n i) /
+            (∑ q : Fin ι, w q)))) =
+      (∑ p : Fin ι, w p *
+        (∑ i : Fin m,
+          finiteCoupledConnectionForcedTrajectory A lam (a p)
+            (fun t => f p t) n i *
+          finiteCoupledConnectionForcedTrajectory A lam (b p)
+            (fun t => g p t) n i)) -
+      (∑ i : Fin m,
+        (∑ p : Fin ι, w p *
+          finiteCoupledConnectionForcedTrajectory A lam (a p)
+            (fun t => f p t) n i) *
+        (∑ p : Fin ι, w p *
+          finiteCoupledConnectionForcedTrajectory A lam (b p)
+            (fun t => g p t) n i)) /
+        (∑ p : Fin ι, w p) := by
+  let W : ℝ := ∑ p : Fin ι, w p
+  let X : Fin ι → Fin m → ℝ := fun p i =>
+    finiteCoupledConnectionForcedTrajectory A lam (a p)
+      (fun t => f p t) n i
+  let Y : Fin ι → Fin m → ℝ := fun p i =>
+    finiteCoupledConnectionForcedTrajectory A lam (b p)
+      (fun t => g p t) n i
+  let SX : Fin m → ℝ := fun i => ∑ p : Fin ι, w p * X p i
+  let SY : Fin m → ℝ := fun i => ∑ p : Fin ι, w p * Y p i
+  have hW' : W ≠ 0 := hW
+  have hcoord (i : Fin m) :
+      (∑ p : Fin ι, w p * (X p i - SX i / W) * (Y p i - SY i / W)) =
+        (∑ p : Fin ι, w p * X p i * Y p i) -
+          SX i * SY i / W := by
+    have hsumX : (∑ p : Fin ι, w p * X p i) = SX i := by
+      rfl
+    have hsumY : (∑ p : Fin ι, w p * Y p i) = SY i := by
+      rfl
+    calc
+      (∑ p : Fin ι, w p * (X p i - SX i / W) * (Y p i - SY i / W)) =
+          ∑ p : Fin ι,
+            (w p * X p i * Y p i -
+              (SX i / W) * (w p * Y p i) -
+              (SY i / W) * (w p * X p i) +
+              w p * (SX i / W) * (SY i / W)) := by
+            apply Finset.sum_congr rfl
+            intro p hp
+            ring
+      _ = (∑ p : Fin ι, w p * X p i * Y p i) -
+            (SX i / W) * (∑ p : Fin ι, w p * Y p i) -
+            (SY i / W) * (∑ p : Fin ι, w p * X p i) +
+            (SX i / W) * (SY i / W) * W := by
+            rw [Finset.sum_add_distrib, Finset.sum_sub_distrib]
+            rw [← Finset.mul_sum, ← Finset.mul_sum, Finset.sum_mul]
+      _ = (∑ p : Fin ι, w p * X p i * Y p i) -
+            SX i * SY i / W := by
+            rw [hsumX, hsumY]
+            field_simp [hW']
+            ring
+  unfold finiteConnectionEnergy
+  dsimp [W, X, Y, SX, SY]
+  calc
+    (∑ p : Fin ι, w p *
+      (∑ i : Fin m,
+        (finiteCoupledConnectionForcedTrajectory A lam (a p)
+            (fun t => f p t) n i -
+          (∑ q : Fin ι, w q *
+            finiteCoupledConnectionForcedTrajectory A lam (a q)
+              (fun t => f q t) n i) /
+            (∑ q : Fin ι, w q)) *
+        (finiteCoupledConnectionForcedTrajectory A lam (b p)
+            (fun t => g p t) n i -
+          (∑ q : Fin ι, w q *
+            finiteCoupledConnectionForcedTrajectory A lam (b q)
+              (fun t => g q t) n i) /
+            (∑ q : Fin ι, w q))) =
+        ∑ i : Fin m, ∑ p : Fin ι,
+          w p *
+            (finiteCoupledConnectionForcedTrajectory A lam (a p)
+                (fun t => f p t) n i -
+              (∑ q : Fin ι, w q *
+                finiteCoupledConnectionForcedTrajectory A lam (a q)
+                  (fun t => f q t) n i) /
+                (∑ q : Fin ι, w q)) *
+            (finiteCoupledConnectionForcedTrajectory A lam (b p)
+                (fun t => g p t) n i -
+              (∑ q : Fin ι, w q *
+                finiteCoupledConnectionForcedTrajectory A lam (b q)
+                  (fun t => g q t) n i) /
+                (∑ q : Fin ι, w q)) := by
+          simp_rw [Finset.mul_sum]
+          rw [Finset.sum_comm]
+    _ = ∑ i : Fin m,
+          ((∑ p : Fin ι,
+              w p *
+                finiteCoupledConnectionForcedTrajectory A lam (a p)
+                  (fun t => f p t) n i *
+                finiteCoupledConnectionForcedTrajectory A lam (b p)
+                  (fun t => g p t) n i) -
+            (∑ p : Fin ι, w p *
+              finiteCoupledConnectionForcedTrajectory A lam (a p)
+                (fun t => f p t) n i) *
+            (∑ p : Fin ι, w p *
+              finiteCoupledConnectionForcedTrajectory A lam (b p)
+                (fun t => g p t) n i) /
+              (∑ p : Fin ι, w p)) := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          exact hcoord i
+    _ = (∑ p : Fin ι, w p *
+          (∑ i : Fin m,
+            finiteCoupledConnectionForcedTrajectory A lam (a p)
+              (fun t => f p t) n i *
+            finiteCoupledConnectionForcedTrajectory A lam (b p)
+              (fun t => g p t) n i)) -
+        (∑ i : Fin m,
+          (∑ p : Fin ι, w p *
+            finiteCoupledConnectionForcedTrajectory A lam (a p)
+              (fun t => f p t) n i) *
+          (∑ p : Fin ι, w p *
+            finiteCoupledConnectionForcedTrajectory A lam (b p)
+              (fun t => g p t) n i)) /
+          (∑ p : Fin ι, w p) := by
+          rw [Finset.sum_sub_distrib, Finset.sum_comm]
+          congr 1
+          · apply Finset.sum_congr rfl
+            intro p hp
+            rw [Finset.mul_sum]
+          · rw [Finset.sum_div]
+            apply Finset.sum_congr rfl
+            intro i hi
+            field_simp [hW]
+            ring
+
+
 end CRPCRD.Omnidirectional
