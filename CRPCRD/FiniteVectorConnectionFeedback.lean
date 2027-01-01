@@ -3098,15 +3098,9 @@ theorem finiteCoupledConnectionForcedTrajectory_weighted_ensemble_centered_energ
           (∑ p : Fin ι, w p * (X p i) ^ 2) -
             (2 * (S i / W)) * (∑ p : Fin ι, w p * X p i) +
             (S i / W) ^ 2 * W := by
-      simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib]
-      rw [← Finset.mul_sum, ← Finset.sum_mul]
-      congr 1
-      · apply Finset.sum_congr rfl
-        intro p hp
-        ring
-      · apply Finset.sum_congr rfl
-        intro p hp
-        ring
+      rw [Finset.sum_add_distrib, Finset.sum_sub_distrib,
+        ← Finset.mul_sum, ← Finset.sum_mul]
+      ring
     calc
       (∑ p : Fin ι, w p * (X p i - S i / W) ^ 2) =
           ∑ p : Fin ι,
@@ -3125,16 +3119,26 @@ theorem finiteCoupledConnectionForcedTrajectory_weighted_ensemble_centered_energ
         ring
   unfold finiteConnectionEnergy
   dsimp [W, X, S]
-  rw [Finset.sum_comm]
   calc
-    (∑ i : Fin m, ∑ p : Fin ι,
-        w p *
+    (∑ p : Fin ι,
+        w p * ∑ i : Fin m,
           (finiteCoupledConnectionForcedTrajectory A lam (a p)
               (fun t => f p t) n i -
             (∑ q : Fin ι, w q *
               finiteCoupledConnectionForcedTrajectory A lam (a q)
                 (fun t => f q t) n i) /
               (∑ q : Fin ι, w q)) ^ 2) =
+        (∑ i : Fin m, ∑ p : Fin ι,
+          w p *
+            (finiteCoupledConnectionForcedTrajectory A lam (a p)
+                (fun t => f p t) n i -
+              (∑ q : Fin ι, w q *
+                finiteCoupledConnectionForcedTrajectory A lam (a q)
+                  (fun t => f q t) n i) /
+                (∑ q : Fin ι, w q) ^ 2) := by
+          simp_rw [Finset.mul_sum]
+          rw [Finset.sum_comm]
+    _ =
         ∑ i : Fin m,
           ((∑ p : Fin ι,
               w p * (finiteCoupledConnectionForcedTrajectory A lam
@@ -3161,9 +3165,9 @@ theorem finiteCoupledConnectionForcedTrajectory_weighted_ensemble_centered_energ
           · apply Finset.sum_congr rfl
             intro p hp
             rw [Finset.mul_sum]
-          · simp_rw [div_pow]
-            simp_rw [show (∑ p : Fin ι, w p) ^ 2 =
-              (∑ p : Fin ι, w p) * (∑ p : Fin ι, w p) by ring]
+          · rw [Finset.sum_div]
+            apply Finset.sum_congr rfl
+            intro i hi
             field_simp [hW]
             ring
     _ = (∑ p : Fin ι,
