@@ -3476,5 +3476,56 @@ theorem finiteCurvatureEnergy_interval_quadratic_variation_zero_iff_stepwise_ene
     intro j hj
     simp [hstep j hj]
 
+
+/-- Quadratic variation of squared-curvature energy is monotone under
+restriction to a subinterval. The contribution from any selected
+subinterval cannot exceed the contribution from the containing
+interval, because the omitted prefix and suffix contribute
+nonnegative squared increments.
+
+**Assumptions:** an arbitrary real-valued curvature trajectory and
+ordered natural-number endpoints s ≤ u ≤ v ≤ t. No update law,
+monotonicity, or sign condition is required. -/
+theorem finiteCurvatureEnergy_finite_interval_quadratic_variation_subinterval_le
+    (curvature : ℕ → ℝ) (s u v t : ℕ)
+    (hsu : s ≤ u) (huv : u ≤ v) (hvt : v ≤ t) :
+    (∑ j in Finset.range (v - u),
+      |curvature (u + j + 1) ^ 2 -
+        curvature (u + j) ^ 2| ^ 2) ≤
+    ∑ j in Finset.range (t - s),
+      |curvature (s + j + 1) ^ 2 -
+        curvature (s + j) ^ 2| ^ 2 := by
+  have huvSplit :=
+    finiteCurvatureEnergy_finite_interval_quadratic_variation_additive
+      curvature u v t huv hvt
+  have hstSplit :=
+    finiteCurvatureEnergy_finite_interval_quadratic_variation_additive
+      curvature s u t hsu (le_trans huv hvt)
+  have htail :
+      0 ≤ ∑ j in Finset.range (t - v),
+        |curvature (v + j + 1) ^ 2 -
+          curvature (v + j) ^ 2| ^ 2 :=
+    Finset.sum_nonneg fun j hj => sq_nonneg _
+  have hprefix :
+      0 ≤ ∑ j in Finset.range (u - s),
+        |curvature (s + j + 1) ^ 2 -
+          curvature (s + j) ^ 2| ^ 2 :=
+    Finset.sum_nonneg fun j hj => sq_nonneg _
+  calc
+    (∑ j in Finset.range (v - u),
+        |curvature (u + j + 1) ^ 2 -
+          curvature (u + j) ^ 2| ^ 2) ≤
+      ∑ j in Finset.range (t - u),
+        |curvature (u + j + 1) ^ 2 -
+          curvature (u + j) ^ 2| ^ 2 := by
+            rw [huvSplit]
+            linarith
+    _ ≤
+      ∑ j in Finset.range (t - s),
+        |curvature (s + j + 1) ^ 2 -
+          curvature (s + j) ^ 2| ^ 2 := by
+            rw [hstSplit]
+            linarith
+
 end CRPCRD
 
