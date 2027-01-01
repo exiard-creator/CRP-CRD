@@ -1520,7 +1520,7 @@ theorem pairExchangeFlow_finite_rate_time_schedule_normalized_weighted_center_eq
   exact congrArg
     (fun z : RealPair => (∑ v ∈ vertices, weight v)⁻¹ • z)
     (pairExchangeFlow_finite_rate_time_schedule_weighted_sum
-      schedule (vertices.toList.map (fun v => (weight v, state v)))
+      schedule (vertices.toList.map (fun v => (weight v, state v))))
 
 
 theorem pairExchangeFlow_finite_rate_time_schedule_weighted_centered_variance_invariant
