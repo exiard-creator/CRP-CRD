@@ -4607,4 +4607,69 @@ theorem finiteWeightedVariance_positive_iff_two_positive_weight_coordinates_diff
     exact hneq hequal
 
 
+
+
+
+/--
+The centered finite weighted variance is covariant under affine
+changes of the profile: translation does not affect it, while
+multiplication by a real scale multiplies it by the square of that
+scale.
+
+**Assumptions:** a finite coordinate type, arbitrary real weights
+with nonzero total mass, and arbitrary real affine parameters. The
+weights need not be nonnegative.
+-/
+theorem finiteWeightedVariance_affine_covariant
+    {k : ℕ} (c : Fin k → ℝ) (α : Fin k → ℝ)
+    (r s : ℝ) (hmass : (∑ a, α a) ≠ 0) :
+    (∑ a, α a *
+      ((r * c a + s) -
+        (∑ b, α b * (r * c b + s)) / (∑ b, α b)) ^ 2) =
+      r ^ 2 *
+        (∑ a, α a *
+          (c a - (∑ b, α b * c b) / (∑ b, α b)) ^ 2) := by
+  classical
+  let mass : ℝ := ∑ a, α a
+  let mean : ℝ := (∑ a, α a * c a) / mass
+  have hmean :
+      (∑ a, α a * (r * c a + s)) / mass = r * mean + s := by
+    have hnum :
+        (∑ a, α a * (r * c a + s)) =
+          r * (∑ a, α a * c a) + s * mass := by
+      calc
+        (∑ a, α a * (r * c a + s)) =
+            ∑ a, (r * (α a * c a) + α a * s) := by
+              apply Finset.sum_congr rfl
+              intro a _
+              ring
+        _ = r * (∑ a, α a * c a) + s * mass := by
+              simp [mass, Finset.sum_add_distrib, ← Finset.mul_sum]
+              ring
+    dsimp [mean]
+    rw [hnum]
+    field_simp [mass, hmass]
+    <;> ring
+  calc
+    (∑ a, α a *
+      ((r * c a + s) -
+        (∑ b, α b * (r * c b + s)) / (∑ b, α b)) ^ 2) =
+        ∑ a, α a * (r * (c a - mean)) ^ 2 := by
+          apply Finset.sum_congr rfl
+          intro a _
+          rw [hmean]
+          dsimp [mean]
+          ring
+    _ = r ^ 2 *
+        (∑ a, α a * (c a - mean) ^ 2) := by
+          simp_rw [mul_pow]
+          rw [Finset.mul_sum]
+          apply Finset.sum_congr rfl
+          intro a _
+          ring
+    _ = r ^ 2 *
+        (∑ a, α a *
+          (c a - (∑ b, α b * c b) / (∑ b, α b)) ^ 2) := by
+          rfl
+
 end CRPCRD.SpatialClosure
