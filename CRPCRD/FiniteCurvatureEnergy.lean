@@ -7230,4 +7230,75 @@ theorem finiteCurvatureEnergy_finite_interval_min_opposing_variation_superadditi
   linarith
 
 
+
+/--
+The superadditivity gap of the minimum opposing-variation budget
+under a finite interval cut is exactly half the triangle-inequality
+defect of the two endpoint energy changes. This quantifies precisely
+how much additional opposing variation is created by joining the
+subintervals.
+
+**Assumptions:** an arbitrary real-valued curvature trajectory and
+ordered natural endpoints m ≤ k ≤ n. No update law, monotonicity,
+or sign restriction is imposed.
+-/
+theorem finiteCurvatureEnergy_finite_interval_min_opposing_variation_superadditivity_defect_identity
+    (curvature : ℕ → ℝ) (m k n : ℕ)
+    (hmk : m ≤ k) (hkn : k ≤ n) :
+    (let positive : ℕ → ℕ → ℝ := fun a b =>
+      ∑ j in Finset.range (b - a),
+        (|curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2| +
+          (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)) / 2
+     let negative : ℕ → ℕ → ℝ := fun a b =>
+      ∑ j in Finset.range (b - a),
+        (|curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2| -
+          (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)) / 2
+     min (positive m n) (negative m n) =
+       min (positive m k) (negative m k) +
+         min (positive k n) (negative k n) +
+         (|(curvature k ^ 2 - curvature m ^ 2)| +
+           |(curvature n ^ 2 - curvature k ^ 2)| -
+           |(curvature n ^ 2 - curvature m ^ 2)|) / 2) := by
+  let positive : ℕ → ℕ → ℝ := fun a b =>
+    ∑ j in Finset.range (b - a),
+      (|curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2| +
+        (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)) / 2
+  let negative : ℕ → ℕ → ℝ := fun a b =>
+    ∑ j in Finset.range (b - a),
+      (|curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2| -
+        (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)) / 2
+  let total : ℕ → ℕ → ℝ := fun a b =>
+    ∑ j in Finset.range (b - a),
+      |curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2|
+  let net : ℕ → ℕ → ℝ := fun a b => curvature b ^ 2 - curvature a ^ 2
+  change min (positive m n) (negative m n) =
+    min (positive m k) (negative m k) +
+      min (positive k n) (negative k n) +
+      (|net m k| + |net k n| - |net m n|) / 2
+  have hwhole :=
+    finiteCurvatureEnergy_finite_interval_min_opposing_variation_eq_half_total_variation_gap
+      curvature m n (le_trans hmk hkn)
+  have hleft :=
+    finiteCurvatureEnergy_finite_interval_min_opposing_variation_eq_half_total_variation_gap
+      curvature m k hmk
+  have hright :=
+    finiteCurvatureEnergy_finite_interval_min_opposing_variation_eq_half_total_variation_gap
+      curvature k n hkn
+  change min (positive m n) (negative m n) =
+    (total m n - |net m n|) / 2 at hwhole
+  change min (positive m k) (negative m k) =
+    (total m k - |net m k|) / 2 at hleft
+  change min (positive k n) (negative k n) =
+    (total k n - |net k n|) / 2 at hright
+  have htotal :=
+    finiteCurvatureEnergy_finite_interval_total_variation_additive
+      curvature m k n hmk hkn
+  change total m n = total m k + total k n at htotal
+  have hnet : net m n = net m k + net k n := by
+    dsimp [net]
+    ring
+  rw [hwhole, hleft, hright, htotal, hnet]
+  ring
+
+
 end CRPCRD
