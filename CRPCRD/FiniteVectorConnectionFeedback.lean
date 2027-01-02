@@ -3727,4 +3727,110 @@ theorem finiteCoupledConnectionForcedTrajectory_weighted_ensemble_centered_cross
   simpa only [finiteCoupledConnectionForcedTrajectory_restart_shifted_forcing]
     using hcenter
 
+
+/--
+Independent-restart centered cross-inner-product decomposition for a
+finite weighted ensemble of coupled forced connection trajectories.
+The two members of each paired ensemble may be restarted at different
+intermediate times. After centering each side by its own normalized
+weighted barycenter, the cross-inner product over the common subsequent
+horizon equals the raw weighted cross-inner product minus the product
+of the two independently restarted weighted aggregate states divided
+by the total ensemble weight.
+
+**Assumptions:** a finite real coordinate space and finite ensemble,
+an arbitrary real coupling matrix and feedback gain, arbitrary signed
+real weights with nonzero total weight, two families of initial vectors
+and time-dependent forcing histories, two independent natural-number
+restart times, and a common finite subsequent horizon. No positivity,
+symmetry, contraction, or boundedness assumption is required.
+-/
+theorem finiteCoupledConnectionForcedTrajectory_weighted_ensemble_centered_cross_inner_product_independent_restart_intervals_identity
+    {m ι : ℕ} (A : Fin m → Fin m → ℝ) (lam : ℝ)
+    (w : Fin ι → ℝ)
+    (a b : Fin ι → Fin m → ℝ)
+    (f g : Fin ι → ℕ → Fin m → ℝ) (n₁ n₂ k : ℕ)
+    (hW : (∑ p : Fin ι, w p) ≠ 0) :
+    (∑ p : Fin ι, w p *
+      (∑ i : Fin m,
+        (finiteCoupledConnectionForcedTrajectory A lam
+            (a p) (fun t => f p t) (n₁ + k) i -
+          (∑ q : Fin ι, w q *
+            finiteCoupledConnectionForcedTrajectory A lam
+              (a q) (fun t => f q t) (n₁ + k) i) /
+            (∑ q : Fin ι, w q)) *
+        (finiteCoupledConnectionForcedTrajectory A lam
+            (b p) (fun t => g p t) (n₂ + k) i -
+          (∑ q : Fin ι, w q *
+            finiteCoupledConnectionForcedTrajectory A lam
+              (b q) (fun t => g q t) (n₂ + k) i) /
+            (∑ q : Fin ι, w q)))) =
+      (∑ p : Fin ι, w p *
+        (∑ i : Fin m,
+          finiteCoupledConnectionForcedTrajectory A lam
+            (a p) (fun t => f p t) (n₁ + k) i *
+          finiteCoupledConnectionForcedTrajectory A lam
+            (b p) (fun t => g p t) (n₂ + k) i)) -
+      (∑ i : Fin m,
+        finiteCoupledConnectionForcedTrajectory A lam
+          (fun i => ∑ p : Fin ι, w p *
+            finiteCoupledConnectionForcedTrajectory A lam
+              (a p) (fun t => f p t) n₁ i)
+          (fun t i => ∑ p : Fin ι, w p * f p (n₁ + t) i) k i *
+        finiteCoupledConnectionForcedTrajectory A lam
+          (fun i => ∑ p : Fin ι, w p *
+            finiteCoupledConnectionForcedTrajectory A lam
+              (b p) (fun t => g p t) n₂ i)
+          (fun t i => ∑ p : Fin ι, w p * g p (n₂ + t) i) k i) /
+        (∑ p : Fin ι, w p) := by
+  have hcenter :=
+    finiteCoupledConnectionForcedTrajectory_weighted_ensemble_centered_cross_inner_product_identity
+      A lam w
+      (fun p i =>
+        finiteCoupledConnectionForcedTrajectory A lam
+          (a p) (fun t => f p t) n₁ i)
+      (fun p i =>
+        finiteCoupledConnectionForcedTrajectory A lam
+          (b p) (fun t => g p t) n₂ i)
+      (fun p t i => f p (n₁ + t) i)
+      (fun p t i => g p (n₂ + t) i)
+      k hW
+  have haggregateA :=
+    finiteCoupledConnectionForcedTrajectory_weighted_finite_sum_restart_interval
+      A lam w a f n₁ k
+  have haggregateB :=
+    finiteCoupledConnectionForcedTrajectory_weighted_finite_sum_restart_interval
+      A lam w b g n₂ k
+  have haggregateA_coord (i : Fin m) :
+      (∑ p : Fin ι, w p *
+        finiteCoupledConnectionForcedTrajectory A lam
+          (finiteCoupledConnectionForcedTrajectory A lam (a p)
+            (fun t => f p t) n₁)
+          (fun t => f p (n₁ + t)) k i) =
+      finiteCoupledConnectionForcedTrajectory A lam
+        (fun i => ∑ p : Fin ι, w p *
+          finiteCoupledConnectionForcedTrajectory A lam
+            (a p) (fun t => f p t) n₁ i)
+        (fun t i => ∑ p : Fin ι, w p * f p (n₁ + t) i) k i := by
+    have h := congrFun haggregateA i
+    exact h.symm
+  have haggregateB_coord (i : Fin m) :
+      (∑ p : Fin ι, w p *
+        finiteCoupledConnectionForcedTrajectory A lam
+          (finiteCoupledConnectionForcedTrajectory A lam (b p)
+            (fun t => g p t) n₂)
+          (fun t => g p (n₂ + t)) k i) =
+      finiteCoupledConnectionForcedTrajectory A lam
+        (fun i => ∑ p : Fin ι, w p *
+          finiteCoupledConnectionForcedTrajectory A lam
+            (b p) (fun t => g p t) n₂ i)
+        (fun t i => ∑ p : Fin ι, w p * g p (n₂ + t) i) k i := by
+    have h := congrFun haggregateB i
+    exact h.symm
+  rw [Finset.sum_div]
+  have hcenter' := hcenter
+  apply (by
+    simpa only [← finiteCoupledConnectionForcedTrajectory_restart_shifted_forcing,
+      haggregateA_coord, haggregateB_coord] using hcenter')
+
 end CRPCRD.Omnidirectional
