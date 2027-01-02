@@ -6934,7 +6934,7 @@ theorem finiteCurvatureEnergy_finite_interval_directional_variation_product_pos_
     push_neg at hdecreasing hincreasing
     rcases hincreasing with ⟨j, hj, hjlt⟩
     rcases hdecreasing with ⟨k, hk, hklt⟩
-    exact ⟨⟨j, hj, by linarith⟩, ⟨k, hk, by linarith⟩⟩
+    exact ⟨⟨k, hk, by linarith⟩, ⟨j, hj, by linarith⟩⟩
   · rintro ⟨⟨j, hj, hup⟩, ⟨k, hk, hdown⟩⟩
     have hnot :
         ¬ ((∀ i ∈ Finset.range (t - s),
