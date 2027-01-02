@@ -8831,7 +8831,8 @@ theorem finiteModeHeatEvolution_two_distinct_spectra_weighted_quadratic_energy_n
           (Real.exp (-(2 * (κ₁ * t₁ * eigenvalue₁ i +
             κ₂ * t₂ * eigenvalue₂ i))) - 1) * f i ^ 2 ≤ 0 :=
         mul_nonpos_of_nonpos_of_nonneg (by linarith) (sq_nonneg _)
-      exact mul_nonpos_of_nonneg_of_nonpos (hweight i) hgap
+      simpa [one_mul, mul_one] using
+        (mul_nonpos_of_nonneg_of_nonpos (hweight i) hgap)
 
 /--
 Two successive finite diagonal heat exposures with distinct spectral
