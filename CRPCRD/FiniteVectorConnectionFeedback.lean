@@ -3796,11 +3796,19 @@ theorem finiteCoupledConnectionForcedTrajectory_weighted_ensemble_centered_cross
       (fun p t i => g p (n₂ + t) i)
       k hW
   have haggregateA :=
-    finiteCoupledConnectionForcedTrajectory_weighted_finite_sum_restart_interval
-      A lam w a f n₁ k
+    finiteCoupledConnectionForcedTrajectory_weighted_finite_sum
+      A lam w
+      (fun p i =>
+        finiteCoupledConnectionForcedTrajectory A lam
+          (a p) (fun t => f p t) n₁ i)
+      (fun p t i => f p (n₁ + t) i) k
   have haggregateB :=
-    finiteCoupledConnectionForcedTrajectory_weighted_finite_sum_restart_interval
-      A lam w b g n₂ k
+    finiteCoupledConnectionForcedTrajectory_weighted_finite_sum
+      A lam w
+      (fun p i =>
+        finiteCoupledConnectionForcedTrajectory A lam
+          (b p) (fun t => g p t) n₂ i)
+      (fun p t i => g p (n₂ + t) i) k
   have haggregateA_coord (i : Fin m) :
       (∑ p : Fin ι, w p *
         finiteCoupledConnectionForcedTrajectory A lam
@@ -3827,7 +3835,7 @@ theorem finiteCoupledConnectionForcedTrajectory_weighted_ensemble_centered_cross
         (fun t i => ∑ p : Fin ι, w p * g p (n₂ + t) i) k i := by
     have h := congrFun haggregateB i
     exact h.symm
-  simpa only [← finiteCoupledConnectionForcedTrajectory_restart_shifted_forcing,
+  simpa only [finiteCoupledConnectionForcedTrajectory_restart_shifted_forcing,
     haggregateA_coord, haggregateB_coord] using hcenter
 
 end CRPCRD.Omnidirectional
