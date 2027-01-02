@@ -315,4 +315,50 @@ theorem groupTransportedKernel_general_loop_factor
             simp only [base]
             group
 
+
+/-- Inserting a finite loop into a path leaves the transported
+relational kernel unchanged if and only if the loop holonomy is the
+identity. This gives the converse to null-loop cancellation without
+assuming that the loop holonomy is central.
+
+**Assumptions:** an arbitrary group-valued edge transport and vertex
+field; finite prefix, loop, and suffix; and an exact return condition
+for the inserted loop with specified holonomy z. No centrality,
+inverse-edge law, or positivity assumption is required. -/
+theorem groupTransportedKernel_inserted_loop_invariant_iff_trivial_holonomy
+    (g : V → V → G) (ψ : V → G)
+    (start : V) (pre loop suffix : List V)
+    (z : G)
+    (hloop :
+      pathTransport g (pathTransport g start pre).2 loop =
+        (z, (pathTransport g start pre).2)) :
+    (groupTransportedKernel g ψ start
+      ((pre ++ loop) ++ suffix) =
+      groupTransportedKernel g ψ
+        (pathTransport g start pre).2 suffix *
+      groupTransportedKernel g ψ start (pre ++ suffix)) ↔
+    z = 1 := by
+  have hfactor := groupTransportedKernel_general_loop_factor
+    g ψ start pre loop suffix z hloop
+  rw [hfactor]
+  constructor
+  · intro h
+    rw [mul_assoc] at h
+    have hcancel :=
+      mul_left_cancel h
+    have hconj :
+        (ψ (pathTransport g start pre).2)⁻¹ * z *
+          ψ (pathTransport g start pre).2 = 1 :=
+      mul_right_cancel hcancel
+    calc
+      z = ψ (pathTransport g start pre).2 *
+          ((ψ (pathTransport g start pre).2)⁻¹ * z *
+            ψ (pathTransport g start pre).2) *
+          (ψ (pathTransport g start pre).2)⁻¹ := by
+            group
+      _ = 1 := by rw [hconj]; group
+  · intro hz
+    rw [hz]
+    group
+
 end CRPCRD.Omnidirectional
