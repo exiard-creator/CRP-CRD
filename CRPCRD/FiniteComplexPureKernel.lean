@@ -357,6 +357,75 @@ theorem finiteComplexPureKernelOperator_triple_compose_factorization
   ring
 
 
+
+/-- Three successive finite pure-kernel operators annihilate every
+input exactly when at least one endpoint feature vanishes or one of
+the two adjacent oriented feature overlaps vanishes.
+
+**Assumptions:** arbitrary finite complex feature vectors. Zero
+features and zero overlaps are allowed; no normalization, support,
+or nonvanishing assumptions are imposed. -/
+theorem finiteComplexPureKernelOperator_triple_compose_eq_zero_iff_chain_annihilation
+    {N : ℕ} (ψ φ χ : Fin N → ℂ) :
+    (∀ f, finiteComplexPureKernelOperator ψ
+        (finiteComplexPureKernelOperator φ
+          (finiteComplexPureKernelOperator χ f)) = 0) ↔
+      ψ = 0 ∨
+        (∑ j, ψ j * star (φ j) = 0) ∨
+          (∑ k, φ k * star (χ k) = 0) ∨
+            χ = 0 := by
+  constructor
+  · intro hzero
+    by_cases hψ : ψ = 0
+    · exact Or.inl hψ
+    · by_cases hχ : χ = 0
+      · exact Or.inr (Or.inr (Or.inr hχ))
+      · obtain ⟨i, hψi⟩ : ∃ i, ψ i ≠ 0 := by
+          by_contra h
+          push_neg at h
+          apply hψ
+          funext k
+          exact h k
+        obtain ⟨l, hχl⟩ : ∃ l, χ l ≠ 0 := by
+          by_contra h
+          push_neg at h
+          apply hχ
+          funext k
+          exact h k
+        let f : Fin N → ℂ := fun k =>
+          if k = l then (χ l)⁻¹ else 0
+        have hinput : (∑ k, χ k * f k) = 1 := by
+          simp [f, hχl]
+        have hcomp := hzero f
+        rw [finiteComplexPureKernelOperator_triple_compose_factorization,
+          hinput] at hcomp
+        have hcoord := congrFun hcomp i
+        have hprod :
+            ((∑ j, ψ j * star (φ j)) *
+              (∑ k, φ k * star (χ k))) * star (ψ i) = 0 := by
+          simpa [Pi.smul_apply, smul_eq_mul] using hcoord
+        rcases mul_eq_zero.mp hprod with hab | hstar
+        · rcases mul_eq_zero.mp hab with hfirst | hsecond
+          · exact Or.inr (Or.inl hfirst)
+          · exact Or.inr (Or.inr (Or.inl hsecond))
+        · exact False.elim ((star_ne_zero.mpr hψi) hstar)
+  · rintro (hψ | hfirst | hsecond | hχ)
+    · intro f
+      subst ψ
+      rw [finiteComplexPureKernelOperator_triple_compose_factorization]
+      simp
+    · intro f
+      rw [finiteComplexPureKernelOperator_triple_compose_factorization,
+        hfirst, zero_mul, zero_mul, zero_smul]
+    · intro f
+      rw [finiteComplexPureKernelOperator_triple_compose_factorization,
+        hsecond, mul_zero, zero_mul, zero_smul]
+    · intro f
+      subst χ
+      rw [finiteComplexPureKernelOperator_triple_compose_factorization]
+      simp
+
+
 /-- The squared output norm of three successively composed finite
 pure-kernel operators is the outer feature energy multiplied by the
 squared magnitudes of both intermediate feature overlaps and the
