@@ -636,4 +636,56 @@ theorem finiteDiagonalReduction_gramKernel_quadratic_eq_feature_energy
   intro k hk
   simp [Complex.normSq, Complex.mul_re, Complex.conj_re, Complex.conj_im]
 
+
+/-- The Hilbert--Schmidt distance lost by complete diagonal
+dephasing is exactly the squared distance between the erased
+off-diagonal parts. This gives a quantitative defect formula,
+rather than only a contractivity or equality criterion.
+
+**Assumptions:** two arbitrary finite complex kernels of the same
+dimension. No positivity, Hermiticity, or normalization assumption
+is required. -/
+theorem finiteDiagonalReduction_pairwise_hilbertSchmidt_offDiagonal_defect
+    {N : ℕ} (K L : Fin N → Fin N → ℂ) :
+    (∑ i, ∑ j, Complex.normSq (K i j - L i j)) =
+      (∑ i, ∑ j,
+        Complex.normSq
+          (finiteDiagonalReduction K i j -
+            finiteDiagonalReduction L i j)) +
+      (∑ i, ∑ j,
+        if i ≠ j then Complex.normSq (K i j - L i j) else 0) := by
+  have hpyth :=
+    finiteDiagonalReduction_hilbertSchmidt_pairwise_pythagorean K L
+  have hdiag :
+      (∑ i, ∑ j,
+        Complex.normSq
+          (finiteDiagonalReduction K i j -
+            finiteDiagonalReduction L i j)) =
+        ∑ i, Complex.normSq (K i i - L i i) := by
+    apply Finset.sum_congr rfl
+    intro i hi
+    rw [Finset.sum_eq_single i]
+    · simp [finiteDiagonalReduction]
+    · intro j hj hji
+      simp [finiteDiagonalReduction, Ne.symm hji]
+    · intro hi'
+      exact absurd (Finset.mem_univ i) hi'
+  have hoff :
+      (∑ i, ∑ j,
+        Complex.normSq
+          ((K i j - finiteDiagonalReduction K i j) -
+            (L i j - finiteDiagonalReduction L i j))) =
+      ∑ i, ∑ j,
+        if i ≠ j then Complex.normSq (K i j - L i j) else 0 := by
+    apply Finset.sum_congr rfl
+    intro i hi
+    apply Finset.sum_congr rfl
+    intro j hj
+    by_cases hij : i = j
+    · subst j
+      simp [finiteDiagonalReduction]
+    · simp [finiteDiagonalReduction, hij]
+  rw [← hdiag, hoff] at hpyth
+  exact hpyth
+
 end CRPCRD.Omnidirectional
