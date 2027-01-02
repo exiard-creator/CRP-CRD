@@ -5229,4 +5229,40 @@ theorem finiteCurvatureEnergy_finite_interval_quadratic_variation_subinterval_st
 
 
 
+/--
+The total variation of squared-curvature energy on a finite interval
+decomposes exactly into the contributions of a prefix, a middle
+subinterval, and a suffix. The identity is independent of the signs
+and ordering of the energy increments, so oscillations in distinct
+blocks cannot cancel one another in the variation budget.
+
+**Assumptions:** an arbitrary real-valued curvature trajectory and
+ordered natural-number endpoints s ≤ u ≤ v ≤ t. No update law,
+monotonicity, or sign restriction is required.
+-/
+theorem finiteCurvatureEnergy_finite_interval_total_variation_three_block_decomposition
+    (curvature : ℕ → ℝ) (s u v t : ℕ)
+    (hsu : s ≤ u) (huv : u ≤ v) (hvt : v ≤ t) :
+    (∑ j in Finset.range (t - s),
+      |curvature (s + j + 1) ^ 2 -
+        curvature (s + j) ^ 2|) =
+      (∑ j in Finset.range (u - s),
+        |curvature (s + j + 1) ^ 2 -
+          curvature (s + j) ^ 2|) +
+      (∑ j in Finset.range (v - u),
+        |curvature (u + j + 1) ^ 2 -
+          curvature (u + j) ^ 2|) +
+      (∑ j in Finset.range (t - v),
+        |curvature (v + j + 1) ^ 2 -
+          curvature (v + j) ^ 2|) := by
+  have hleft :=
+    finiteCurvatureEnergy_finite_interval_total_variation_additive
+      curvature s u t hsu (le_trans huv hvt)
+  have hright :=
+    finiteCurvatureEnergy_finite_interval_total_variation_additive
+      curvature u v t huv hvt
+  rw [hleft, hright]
+  ring
+
+
 end CRPCRD
