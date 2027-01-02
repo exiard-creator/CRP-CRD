@@ -717,7 +717,6 @@ theorem finiteModeHeatEvolution_weighted_quadratic_energy_strict_iff_positive_ex
         finiteModeHeatEvolution (κ * t) 1 eigenvalue f := by
     funext i
     simp [finiteModeHeatEvolution]
-    ring
   rw [hprofile]
   exact finiteModeHeatEvolution_weighted_quadratic_energy_strict_iff_exists_active_positive_mode
     (κ * t) 1 eigenvalue weight f hexposure (by norm_num)
