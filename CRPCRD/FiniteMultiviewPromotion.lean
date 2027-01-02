@@ -189,14 +189,17 @@ theorem finiteMultiviewObjective_two_direction_quadratic_expansion
     calc
       dot3 (H u) v = dot3 u (H v) := hself u v
       _ = dot3 (H v) u := multiview_dot3_comm u (H v)
+  have hsmul (a c : ℝ) (w z : Vec3) :
+      dot3 (a • w) (c • z) = a * c * dot3 w z := by
+    simp only [dot3, Pi.smul_apply, smul_eq_mul]
+    ring
   have hquad :
       dot3 (H (s • u + t • v)) (s • u + t • v) =
         s ^ 2 * dot3 (H u) u +
           2 * s * t * dot3 (H u) v +
           t ^ 2 * dot3 (H v) v := by
     simp only [map_add, map_smul,
-      multiview_dot3_add_left, multiview_dot3_add_right,
-      dot3, Pi.smul_apply, smul_eq_mul]
+      multiview_dot3_add_left, multiview_dot3_add_right, hsmul]
     rw [hcross]
     ring
   have hdisp :
