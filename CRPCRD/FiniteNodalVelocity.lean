@@ -4517,11 +4517,17 @@ theorem finiteWeightedVariance_zero_iff_pairwise_equal_on_support
     apply hsupport.mpr
     obtain ⟨a₀, ha₀⟩ : ∃ a, α a ≠ 0 := by
       by_contra hnone
+      have hall : ∀ a, α a = 0 := by
+        intro a
+        by_contra ha
+        exact hnone ⟨a, ha⟩
       apply hmass
-      simp only [Finset.sum_eq_zero_iff_of_nonneg] at *
-      apply Finset.sum_eq_zero
-      intro a _
-      exact (hnone a) ▸ (mul_zero _)
+      calc
+        (∑ a, α a) = ∑ a, (0 : ℝ) := by
+          apply Finset.sum_congr rfl
+          intro a _
+          exact hall a
+        _ = 0 := by simp
     intro a ha
     have hconst : ∀ b, α b ≠ 0 → c b = c a₀ := by
       intro b hb
