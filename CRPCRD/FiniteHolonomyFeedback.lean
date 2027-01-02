@@ -1627,11 +1627,11 @@ path and background connection, and arbitrary real channel
 parameters and edge cochains. No disjointness, positivity, or
 nonvanishing assumption is required. -/
 /--
-Additive four-family inclusion-exclusion for the accumulated feedback
+Four-family additive inclusion-exclusion for the accumulated feedback
 phase over arbitrary overlapping finite channel-block families. The
-phase of the four-way union, corrected by all six pairwise intersections
-and the four-way intersection, equals the sum of the four individual
-phases and all four triple intersections.
+union phase, all six pairwise intersection phases, and the four-way
+intersection phase balance the four individual phases and all four
+triple-intersection phases.
 
 **Assumptions:** a finite channel type with decidable equality, four
 arbitrary finite families of finite channel blocks, a finite path,
@@ -1767,6 +1767,18 @@ theorem finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normal
   linear_combination hunionFourth + hbase - hinter
 
 
+/--
+Additive four-family inclusion-exclusion for the accumulated feedback
+phase over arbitrary overlapping finite channel-block families. The
+phase of the four-way union, corrected by all six pairwise intersections
+and the four-way intersection, equals the sum of the four individual
+phases and all four triple intersections.
+
+**Assumptions:** a finite channel type with decidable equality, four
+arbitrary finite families of finite channel blocks, a finite path,
+and arbitrary real channel parameters and edge cochains. No
+disjointness, positivity, or nonvanishing assumption is required.
+-/
 theorem finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normalized_multiplicative_inclusion_exclusion_three_families
     {V ι : Type*} [DecidableEq ι]
     (A₀ : DiscreteConnection V)
