@@ -741,4 +741,57 @@ theorem indexedHodgeDegree_bounded_complement_even_observable_centered_first_mom
     (mul_eq_zero.mp hdouble).resolve_left (by norm_num)
   simpa [H] using hzero
 
+
+/--
+The complete finite two-point aggregate of an arbitrary complex
+observable on pairs of Hodge degrees is unchanged when the degree
+complement is applied independently in both arguments. This gives a
+simultaneous reindexing law for finite pair-correlation or interaction
+kernels, without requiring symmetry or factorization of the kernel.
+
+**Assumptions:** a natural physical dimension, an angular label, and
+an arbitrary complex-valued function on pairs of degrees bounded by
+that dimension. No symmetry, positivity, normalization, or geometric
+Hodge-operator assumption is required.
+-/
+theorem indexedHodgeDegree_bounded_double_sum_simultaneous_complement_invariant
+    (n : ℕ) (q : AngularDomain)
+    (F : {d : ℕ // d ≤ n} → {d : ℕ // d ≤ n} → ℂ) :
+    (∑ k : {d : ℕ // d ≤ n},
+      ∑ l : {d : ℕ // d ≤ n},
+        F
+          ⟨indexedHodgeDegree n k.1 q, by
+            simp [indexedHodgeDegree, physicalHodgeDegree]⟩
+          ⟨indexedHodgeDegree n l.1 q, by
+            simp [indexedHodgeDegree, physicalHodgeDegree]⟩) =
+    ∑ k : {d : ℕ // d ≤ n},
+      ∑ l : {d : ℕ // d ≤ n}, F k l := by
+  classical
+  let comp : {d : ℕ // d ≤ n} → {d : ℕ // d ≤ n} :=
+    fun k =>
+      ⟨indexedHodgeDegree n k.1 q, by
+        simp [indexedHodgeDegree, physicalHodgeDegree]⟩
+  let G : {d : ℕ // d ≤ n} → ℂ :=
+    fun k => ∑ l : {d : ℕ // d ≤ n}, F k l
+  have hinner (k : {d : ℕ // d ≤ n}) :
+      (∑ l : {d : ℕ // d ≤ n}, F (comp k) (comp l)) =
+        ∑ l : {d : ℕ // d ≤ n}, F (comp k) l := by
+    simpa [comp] using
+      (indexedHodgeDegree_bounded_finite_sum_invariant n q
+        (fun l : {d : ℕ // d ≤ n} => F (comp k) l))
+  calc
+    (∑ k : {d : ℕ // d ≤ n},
+      ∑ l : {d : ℕ // d ≤ n}, F (comp k) (comp l)) =
+        ∑ k : {d : ℕ // d ≤ n}, G (comp k) := by
+          apply Finset.sum_congr rfl
+          intro k hk
+          exact hinner k
+    _ = ∑ k : {d : ℕ // d ≤ n}, G k :=
+      indexedHodgeDegree_bounded_finite_sum_invariant n q G
+    _ = ∑ k : {d : ℕ // d ≤ n},
+          ∑ l : {d : ℕ // d ≤ n}, F k l := by
+          apply Finset.sum_congr rfl
+          intro k hk
+          rfl
+
 end CRPCRD.Omnidirectional
