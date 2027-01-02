@@ -1700,6 +1700,47 @@ theorem finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normal
       (∏ b ∈ left ∩ middle, factor b)) * hABCinter
 
 
+
+/--
+Multiplicative inclusion-exclusion for two arbitrary overlapping
+families of finite channel blocks. The normalized holonomy product over
+their union, multiplied by the product over their intersection, equals
+the product of the two family products. This is the exact two-family
+overlap correction, with each block retaining its own background
+normalization.
+
+**Assumptions:** a channel type with decidable equality, two arbitrary
+finite families of finite channel blocks, a common finite path and
+background connection, and arbitrary real channel parameters and edge
+cochains. No disjointness, positivity, or nonvanishing assumption is
+required.
+-/
+theorem finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normalized_multiplicative_inclusion_exclusion_two_families
+    {V ι : Type*} [DecidableEq ι]
+    (A₀ : DiscreteConnection V)
+    (damping returned : ι → DiscreteConnection V)
+    (Φ : DiscreteGaugeParameter V)
+    (start : V) (vertices : List V)
+    (τ η coupling : ι → ℝ)
+    (left right : Finset (Finset ι)) :
+    let factor : Finset ι → ℂ := fun b =>
+      ∏ k ∈ b,
+        (discretePathHolonomy
+          (finiteAffineConnection A₀
+            (finiteHolonomyFeedbackVelocity (η k) (coupling k)
+              (damping k) (returned k) Φ) (τ k))
+          start vertices /
+          discretePathHolonomy A₀ start vertices)
+    (∏ b ∈ left ∪ right, factor b) *
+      (∏ b ∈ left ∩ right, factor b) =
+    (∏ b ∈ left, factor b) *
+      (∏ b ∈ right, factor b) := by
+  classical
+  simpa using
+    (finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normalized_multiplicative_inclusion_exclusion_three_families
+      A₀ damping returned Φ start vertices τ η coupling left right
+      (∅ : Finset (Finset ι)))
+
 /--
 Multiplicative four-family inclusion-exclusion for background-normalized
 holonomy over arbitrary overlapping finite channel-block families.
