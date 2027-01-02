@@ -575,17 +575,6 @@ theorem finiteCutFlux_finite_partition_additive
       hdisj a (Finset.mem_coe.mp ha) b (Finset.mem_coe.mp hb) hab)
 
 
-/-- A weighted density-rate observable is exactly additive over any
-finite partition of a region into pairwise disjoint subregions. The
-partition may be indexed by an arbitrary finite type; the result does
-not require an antisymmetric current or a Hermitian coupling.
-
-**Assumptions:** a finite vertex type and finite partition-index type,
-an arbitrary real directed edge current, a real vertex test function,
-a finite target region, subregions contained in the target, exhaustive
-coverage of the target, and pairwise disjointness of distinct pieces.
-No sign, symmetry, or nonvanishing condition is imposed. -/
-
 /--
 For an arbitrary directed finite edge current, the excess of the sum
 of the outward fluxes of a disjoint partition over the outward flux
@@ -631,7 +620,7 @@ theorem finiteCutFlux_finite_partition_interface_defect
         (∑ j, J i j) = ∑ j ∈ T ∪ Tᶜ, J i j := by
           rw [Finset.union_compl]
         _ = (∑ j ∈ T, J i j) + (∑ j ∈ Tᶜ, J i j) := by
-          rw [Finset.sum_union (Finset.disjoint_compl_right)]
+          rw [Finset.sum_union (disjoint_compl_right)]
     calc
       (∑ i ∈ T, ∑ j, J i j) =
           ∑ i ∈ T,
@@ -650,9 +639,9 @@ theorem finiteCutFlux_finite_partition_interface_defect
       (∑ a ∈ A, ∑ i ∈ R a, finiteDivergence J i) =
         ∑ i ∈ S, finiteDivergence J i := by
     rw [← hunion]
-    exact Finset.sum_biUnion
+    exact (Finset.sum_biUnion
       (fun a ha b hb hab =>
-        hdisj a (Finset.mem_coe.mp ha) b (Finset.mem_coe.mp hb) hab)
+        hdisj a (Finset.mem_coe.mp ha) b (Finset.mem_coe.mp hb) hab)).symm
   have hpieces :
       (∑ a ∈ A, finiteCutFlux J (R a)) =
         (∑ i ∈ S, finiteDivergence J i) -
@@ -673,6 +662,17 @@ theorem finiteCutFlux_finite_partition_interface_defect
   rw [hpieces, hwhole]
   ring
 
+
+/-- A weighted density-rate observable is exactly additive over any
+finite partition of a region into pairwise disjoint subregions. The
+partition may be indexed by an arbitrary finite type; the result does
+not require an antisymmetric current or a Hermitian coupling.
+
+**Assumptions:** a finite vertex type and finite partition-index type,
+an arbitrary real directed edge current, a real vertex test function,
+a finite target region, subregions contained in the target, exhaustive
+coverage of the target, and pairwise disjointness of distinct pieces.
+No sign, symmetry, or nonvanishing condition is imposed. -/
 
 theorem finiteDensityDerivative_weighted_partition_additive
     {n m : ℕ} (J : Fin n → Fin n → ℝ)
