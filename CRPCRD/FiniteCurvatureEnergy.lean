@@ -6324,8 +6324,7 @@ theorem finiteCurvatureEnergy_finite_interval_total_variation_strictly_exceeds_e
     push_neg at hdecreasing hincreasing
     rcases hincreasing with ⟨j, hj, hjnot⟩
     rcases hdecreasing with ⟨k, hk, hknot⟩
-    exact ⟨⟨j, hj, lt_of_not_ge hjnot⟩,
-      ⟨k, hk, lt_of_not_ge hknot⟩⟩
+    exact ⟨⟨k, hk, hknot⟩, ⟨j, hj, hjnot⟩⟩
   · rintro ⟨⟨j, hj, hup⟩, ⟨k, hk, hdown⟩⟩
     have hnot :
         ¬ ((∀ i ∈ Finset.range (t - s),
@@ -6333,9 +6332,9 @@ theorem finiteCurvatureEnergy_finite_interval_total_variation_strictly_exceeds_e
             (∀ i ∈ Finset.range (t - s),
               curvature (s + i) ^ 2 ≤ curvature (s + i + 1) ^ 2)) := by
       rintro (hdec | hinc)
-      · have h := hdec k hk
+      · have h := hdec j hj
         linarith
-      · have h := hinc j hj
+      · have h := hinc k hk
         linarith
     have hne :
         (∑ i in Finset.range (t - s),
