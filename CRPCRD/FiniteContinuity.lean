@@ -1833,6 +1833,35 @@ theorem finiteComplexCutFlux_complement_defect
   simp_rw [Finset.sum_add_distrib]
   ring
 
+
+/-- For an arbitrary finite complex directed edge current, the
+complementary outward fluxes are negatives exactly when the aggregate
+symmetric-current defect across their shared boundary vanishes. This
+is a boundary-level necessary-and-sufficient criterion and does not
+require pointwise antisymmetry.
+
+**Assumptions:** a finite vertex type, an arbitrary complex directed
+edge current, and a finite vertex region. No pointwise antisymmetry,
+Hermiticity, positivity, or nonvanishing assumption is required. -/
+theorem finiteComplexCutFlux_complement_antisymmetry_iff_boundary_symmetric_defect_zero
+    {n : ℕ} (J : Fin n → Fin n → ℂ) (S : Finset (Fin n)) :
+    finiteComplexCutFlux J Sᶜ = -finiteComplexCutFlux J S ↔
+      (∑ i ∈ S, ∑ j ∈ Sᶜ, (J i j + J j i)) = 0 := by
+  have h := finiteComplexCutFlux_complement_defect J S
+  constructor
+  · intro hflux
+    calc
+      (∑ i ∈ S, ∑ j ∈ Sᶜ, (J i j + J j i)) =
+          finiteComplexCutFlux J Sᶜ + finiteComplexCutFlux J S :=
+        h.symm
+      _ = 0 := by rw [hflux]; simp
+  · intro hdefect
+    have hsum :
+        finiteComplexCutFlux J Sᶜ + finiteComplexCutFlux J S = 0 := by
+      rw [h]
+      exact hdefect
+    exact (eq_neg_iff_add_eq_zero).2 hsum
+
 /-- For an antisymmetric finite complex edge current, the sum of
 divergences over a region is exactly its outward complex cut flux.
 All internal directed-edge contributions cancel in reverse pairs.
