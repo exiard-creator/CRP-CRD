@@ -792,5 +792,39 @@ theorem realScalarLinearMap_visibleProjection_finite_fold_after_kernelProjection
   simp [realScalarLinearMap_visibleProjection, hkernel]
 
 
+/--
+A finite visible-projection fold followed by a finite invisible-kernel
+projection fold has an exact closed form: the kernel fold reduces to
+its first projection, while the visible fold preserves the original
+scalar readout used in the subtracted component.
+
+**Assumptions:** a real vector space, one real-linear scalar readout,
+a finite list of visible directions with nonzero readout, and a
+nonempty finite list of invisible-kernel projection directions with
+nonzero readout. No finite-dimensionality or inner product is required.
+-/
+theorem realScalarLinearMap_kernelProjection_finite_fold_after_visibleProjection_finite_fold
+    {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (B : V →ₗ[ℝ] ℝ)
+    (vs : List {x : V // B x ≠ 0})
+    (d : {x : V // B x ≠ 0})
+    (ds : List {x : V // B x ≠ 0}) (v : V) :
+    List.foldl
+        (fun w q =>
+          realScalarLinearMap_kernelProjection B q.1 q.2 w)
+        (List.foldl
+          (fun w q =>
+            realScalarLinearMap_visibleProjection B q.1 q.2 w)
+          v vs)
+        (d :: ds) =
+      List.foldl
+          (fun w q =>
+            realScalarLinearMap_visibleProjection B q.1 q.2 w)
+          v vs - (B v / B d.1) • d.1 := by
+  rw [realScalarLinearMap_kernelProjection_finite_fold_absorption]
+  exact realScalarLinearMap_kernelProjection_after_finite_visible_fold
+    B vs d v
+
+
 
 end CRPCRD.Omnidirectional
