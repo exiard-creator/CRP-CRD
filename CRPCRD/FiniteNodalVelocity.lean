@@ -5064,15 +5064,15 @@ theorem finiteWeightedCrossCovariance_finite_independent_affine_interval_gram_de
   · intro h
     have hP : P ≠ 0 := by
       intro hz
-      apply h
+      apply (ne_of_gt h)
       simp [hz]
     have hQ : Q ≠ 0 := by
       intro hz
-      apply h
+      apply (ne_of_gt h)
       simp [hz]
     have hG : gramDet (x a) (y a) ≠ 0 := by
       intro hz
-      apply h
+      apply (ne_of_gt h)
       simp [hz]
     exact ⟨hP, hQ, hG⟩
   · rintro ⟨hP, hQ, hG⟩
