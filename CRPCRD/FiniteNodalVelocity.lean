@@ -3704,4 +3704,88 @@ theorem finiteWeightedCrossCovariance_finite_sum_left_expansion
         _ = ∑ b ∈ insert j s, r b * cov (f b) d := by
               simp [Finset.sum_insert, hj]
 
+
+/--
+A weighted cross-covariance of two independently superposed finite
+families expands into the corresponding finite double sum of pairwise
+cross-covariances. This is the two-sided finite composition law,
+allowing arbitrary signed coefficients in both families.
+
+**Assumptions:** a finite coordinate ensemble, two arbitrary finite
+source index sets, arbitrary real profile families and coefficients,
+arbitrary real coordinate weights, and nonzero total coordinate mass.
+No positivity assumption is imposed on either family of coefficients
+or on the coordinate weights.
+-/
+theorem finiteWeightedCrossCovariance_finite_sum_both_expansion
+    {k : ℕ} {ι κ : Type*}
+    (s : Finset ι) (t : Finset κ)
+    (f : ι → Fin k → ℝ) (g : κ → Fin k → ℝ)
+    (r : ι → ℝ) (q : κ → ℝ) (α : Fin k → ℝ)
+    (hmass : (∑ a, α a) ≠ 0) :
+    (∑ a, α a *
+      ((∑ i ∈ s, r i * f i a) -
+        (∑ b, α b * (∑ i ∈ s, r i * f i b)) /
+          (∑ b, α b)) *
+      ((∑ j ∈ t, q j * g j a) -
+        (∑ b, α b * (∑ j ∈ t, q j * g j b)) /
+          (∑ b, α b))) =
+      ∑ i ∈ s, ∑ j ∈ t, (r i * q j) *
+        (∑ a, α a *
+          (f i a - (∑ b, α b * f i b) / (∑ b, α b)) *
+          (g j a - (∑ b, α b * g j b) / (∑ b, α b))) := by
+  classical
+  let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun x y =>
+    ∑ a, α a *
+      (x a - (∑ b, α b * x b) / (∑ b, α b)) *
+      (y a - (∑ b, α b * y b) / (∑ b, α b))
+  change
+    cov (fun a => ∑ i ∈ s, r i * f i a)
+      (fun a => ∑ j ∈ t, q j * g j a) =
+    ∑ i ∈ s, ∑ j ∈ t, (r i * q j) * cov (f i) (g j)
+  have hleft :
+      cov (fun a => ∑ i ∈ s, r i * f i a)
+        (fun a => ∑ j ∈ t, q j * g j a) =
+      ∑ i ∈ s, r i * cov (f i)
+        (fun a => ∑ j ∈ t, q j * g j a) := by
+    simpa [cov] using
+      (finiteWeightedCrossCovariance_finite_sum_left_expansion
+        (s := s) (f := f) (r := r)
+        (d := fun a => ∑ j ∈ t, q j * g j a)
+        (α := α) hmass)
+  have hright (i : ι) :
+      cov (f i) (fun a => ∑ j ∈ t, q j * g j a) =
+        ∑ j ∈ t, q j * cov (f i) (g j) := by
+    calc
+      cov (f i) (fun a => ∑ j ∈ t, q j * g j a) =
+          cov (fun a => ∑ j ∈ t, q j * g j a) (f i) := by
+            exact finiteWeightedCrossCovariance_symmetric
+              (c := f i)
+              (d := fun a => ∑ j ∈ t, q j * g j a)
+              (α := α) hmass
+      _ = ∑ j ∈ t, q j * cov (g j) (f i) := by
+            simpa [cov] using
+              (finiteWeightedCrossCovariance_finite_sum_left_expansion
+                (s := t) (f := g) (r := q) (d := f i)
+                (α := α) hmass)
+      _ = ∑ j ∈ t, q j * cov (f i) (g j) := by
+            apply Finset.sum_congr rfl
+            intro j hj
+            rw [finiteWeightedCrossCovariance_symmetric
+              (c := g j) (d := f i) (α := α) hmass]
+  rw [hleft]
+  calc
+    (∑ i ∈ s, r i * cov (f i)
+        (fun a => ∑ j ∈ t, q j * g j a)) =
+      ∑ i ∈ s, ∑ j ∈ t, r i * (q j * cov (f i) (g j)) := by
+        apply Finset.sum_congr rfl
+        intro i hi
+        rw [hright i, Finset.mul_sum]
+    _ = ∑ i ∈ s, ∑ j ∈ t, (r i * q j) * cov (f i) (g j) := by
+        apply Finset.sum_congr rfl
+        intro i hi
+        apply Finset.sum_congr rfl
+        intro j hj
+        ring
+
 end CRPCRD.SpatialClosure
