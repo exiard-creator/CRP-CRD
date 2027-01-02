@@ -135,6 +135,33 @@ theorem finiteMultiviewObjective_pairwise_gap_polarization
           rw [hdiff, hsum]
 
 
+/-- The objective gap around a normal-equation solution scales
+quadratically when the candidate displacement is multiplied by an
+arbitrary real factor. This gives an exact radial response law,
+including negative and zero scale factors.
+
+**Assumptions:** a real-linear self-adjoint information operator and
+a normal-equation solution H x₀ = b. No positivity, coercivity, or
+nonzero-displacement assumption is required. -/
+theorem finiteMultiviewObjective_radial_quadratic_scaling
+    (H : Vec3 →ₗ[ℝ] Vec3) (b x₀ x : Vec3) (t : ℝ)
+    (hself : ∀ u v, dot3 (H u) v = dot3 u (H v))
+    (hnormal : H x₀ = b) :
+    finiteMultiviewObjective H b (x₀ + t • (x - x₀)) -
+        finiteMultiviewObjective H b x₀ =
+      t ^ 2 *
+        (finiteMultiviewObjective H b x -
+          finiteMultiviewObjective H b x₀) := by
+  rw [finiteMultiviewObjective_difference
+      H b x₀ (x₀ + t • (x - x₀)) hself hnormal,
+    finiteMultiviewObjective_difference H b x₀ x hself hnormal]
+  have hdisp : (x₀ + t • (x - x₀)) - x₀ =
+      t • (x - x₀) := by
+    module
+  rw [hdisp, map_smul]
+  simp only [dot3, Pi.smul_apply, smul_eq_mul]
+  ring
+
 /-- The objective gaps at two candidate reconstructions satisfy an exact
 midpoint parallelogram identity around any solution of the normal
 equation. The correction term is one half of the information energy
