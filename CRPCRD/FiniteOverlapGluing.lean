@@ -426,14 +426,14 @@ theorem finiteTransitionCocycle_reference_anchor_change_composition
     (g r q * g q p ≠ 0) ∧
       (∀ i, g i p = g i r * (g r q * g q p)) ∧
       (∃! c : ℂ, c ≠ 0 ∧ ∀ i, g i p = g i r * c) := by
-  have hrp : g r p = g r q * g q p := hcompose r q p
+  have hrp : g r p = g r q * g q p := (hcompose r q p).symm
   have hrp0 : g r p ≠ 0 := by
     rw [hrp]
     exact mul_ne_zero hrq hqp
   refine ⟨mul_ne_zero hrq hqp, ?_, ?_⟩
   · intro i
     calc
-      g i p = g i q * g q p := hcompose i q p
+      g i p = g i q * g q p := (hcompose i q p).symm
       _ = (g i r * g r q) * g q p := by rw [← hcompose i r q]
       _ = g i r * (g r q * g q p) := by ring
   · exact finiteTransitionCocycle_reference_anchor_change_unique_scalar
