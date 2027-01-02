@@ -4750,6 +4750,8 @@ theorem finiteWeightedVariance_affine_strict_sign_preserved
   · rw [hcov]
     exact (mul_pos_iff_of_pos_left hscale)
   · rw [hcov]
-    exact (mul_neg_iff_of_pos_left hscale)
+    simpa using (mul_lt_mul_left hscale
+      (b := ∑ a, α a * (c a - (∑ b, α b * c b) / (∑ b, α b)) ^ 2)
+      (c := (0 : ℝ)))
 
 end CRPCRD.SpatialClosure
