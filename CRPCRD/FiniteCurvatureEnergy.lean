@@ -4735,4 +4735,57 @@ theorem finiteCurvatureEnergy_finite_interval_directional_variation_subinterval_
     linarith
 
 
+
+/--
+The positive and negative directional variations on a subinterval are
+strictly smaller than their corresponding variations on the containing
+interval exactly when the omitted prefix and suffix carry a positive
+amount of that directional variation. This gives a precise criterion
+for strictness in the subinterval monotonicity theorem, separately for
+upward and downward energy changes.
+
+**Assumptions:** an arbitrary real-valued curvature trajectory and
+ordered natural-number endpoints s ≤ u ≤ v ≤ t. No update law,
+monotonicity, or sign restriction is required.
+-/
+theorem finiteCurvatureEnergy_finite_interval_directional_variation_subinterval_strict_iff_omitted_variation_positive
+    (curvature : ℕ → ℝ) (s u v t : ℕ)
+    (hsu : s ≤ u) (huv : u ≤ v) (hvt : v ≤ t) :
+    ((∑ j in Finset.range (v - u),
+        (|curvature (u + j + 1) ^ 2 - curvature (u + j) ^ 2| +
+          (curvature (u + j + 1) ^ 2 - curvature (u + j) ^ 2)) / 2) <
+      ∑ j in Finset.range (t - s),
+        (|curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| +
+          (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)) / 2 ↔
+      (∑ j in Finset.range (u - s),
+        (|curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| +
+          (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)) / 2) +
+      (∑ j in Finset.range (t - v),
+        (|curvature (v + j + 1) ^ 2 - curvature (v + j) ^ 2| +
+          (curvature (v + j + 1) ^ 2 - curvature (v + j) ^ 2)) / 2) > 0) ∧
+    ((∑ j in Finset.range (v - u),
+        (|curvature (u + j + 1) ^ 2 - curvature (u + j) ^ 2| -
+          (curvature (u + j + 1) ^ 2 - curvature (u + j) ^ 2)) / 2) <
+      ∑ j in Finset.range (t - s),
+        (|curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| -
+          (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)) / 2 ↔
+      (∑ j in Finset.range (u - s),
+        (|curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| -
+          (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)) / 2) +
+      (∑ j in Finset.range (t - v),
+        (|curvature (v + j + 1) ^ 2 - curvature (v + j) ^ 2| -
+          (curvature (v + j + 1) ^ 2 - curvature (v + j) ^ 2)) / 2) > 0) := by
+  have hst :=
+    finiteCurvatureEnergy_finite_interval_positive_negative_variation_additive
+      curvature s u t hsu (le_trans huv hvt)
+  have hut :=
+    finiteCurvatureEnergy_finite_interval_positive_negative_variation_additive
+      curvature u v t huv hvt
+  constructor
+  · rw [hst.1, hut.1]
+    constructor <;> intro h <;> nlinarith
+  · rw [hst.2, hut.2]
+    constructor <;> intro h <;> nlinarith
+
+
 end CRPCRD
