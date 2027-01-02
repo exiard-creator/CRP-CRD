@@ -5655,22 +5655,10 @@ theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_energy_decreas
               (coupling (m + j)) (curvature (m + j))
               (source (m + j)))‖ ^ 2) < 0 := by
       linarith
-    rcases lt_or_gt_of_ne (by
-      intro hzero
-      linarith) with hD | hD
-    · exact Or.inl hD
-    · by_cases hS : (∑ j in Finset.range (n - m),
-          (2 * τ (m + j) * coupling (m + j)) *
-            (inner (D.codifferential (curvature (m + j)))
-              (source (m + j)) : ℝ)) < 0
-      · exact Or.inr (Or.inl hS)
-      · right
-        right
-        have hS' : 0 ≤ (∑ j in Finset.range (n - m),
-            (2 * τ (m + j) * coupling (m + j)) *
-              (inner (D.codifferential (curvature (m + j)))
-                (source (m + j)) : ℝ)) := le_of_not_gt hS
-        linarith
+    by_contra hnone
+    push_neg at hnone
+    rcases hnone with ⟨hD, hS, hQ⟩
+    linarith
   · rintro (hD | hS | hQ)
     · linarith
     · linarith
