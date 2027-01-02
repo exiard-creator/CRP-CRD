@@ -4800,4 +4800,78 @@ theorem finiteWeightedCrossCovariance_finite_independent_affine_interval_zero_if
     · simp [hq]
     · simp [hinitial]
 
+
+/--
+The determinant of the two-profile weighted covariance Gram matrix
+scales by the square of the product of the two independent cumulative
+affine scale factors. Independent translations do not affect the
+centered covariance entries, while each profile's scale acts on its
+corresponding row and column.
+
+**Assumptions:** a finite profile index type, arbitrary signed real
+weights with nonzero total mass, two profile histories satisfying
+independent time-varying affine updates, and an ordered finite time
+interval. No positivity or nonzero condition is imposed on individual
+stage scales.
+-/
+theorem finiteWeightedCrossCovariance_finite_independent_affine_interval_gram_determinant_scaling
+    {k : ℕ} (α : Fin k → ℝ)
+    (p q u v : ℕ → ℝ)
+    (x y : ℕ → Fin k → ℝ) (a b : ℕ)
+    (hmass : (∑ i, α i) ≠ 0) (hab : a ≤ b)
+    (hxstep : ∀ t i, x (t + 1) i = p t * x t i + u t)
+    (hystep : ∀ t i, y (t + 1) i = q t * y t i + v t) :
+    (let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun f g =>
+      ∑ i, α i *
+        (f i - (∑ j, α j * f j) / (∑ j, α j)) *
+        (g i - (∑ j, α j * g j) / (∑ j, α j))
+     cov (x b) (x b) * cov (y b) (y b) -
+       cov (x b) (y b) * cov (y b) (x b)) =
+      ((∏ t ∈ Finset.range (b - a), p (a + t)) ^ 2 *
+        (∏ t ∈ Finset.range (b - a), q (a + t)) ^ 2) *
+      (let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun f g =>
+        ∑ i, α i *
+          (f i - (∑ j, α j * f j) / (∑ j, α j)) *
+          (g i - (∑ j, α j * g j) / (∑ j, α j))
+       cov (x a) (x a) * cov (y a) (y a) -
+         cov (x a) (y a) * cov (y a) (x a)) := by
+  classical
+  let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun f g =>
+    ∑ i, α i *
+      (f i - (∑ j, α j * f j) / (∑ j, α j)) *
+      (g i - (∑ j, α j * g j) / (∑ j, α j))
+  let gramDet : (Fin k → ℝ) → (Fin k → ℝ) → ℝ :=
+    fun f g => cov f f * cov g g - cov f g * cov g f
+  let P : ℝ := ∏ t ∈ Finset.range (b - a), p (a + t)
+  let Q : ℝ := ∏ t ∈ Finset.range (b - a), q (a + t)
+  have hxx :
+      cov (x b) (x b) = P * P * cov (x a) (x a) := by
+    simpa [cov, P] using
+      (finiteWeightedCrossCovariance_finite_independent_affine_interval_covariant
+        (α := α) (p := p) (q := p) (u := u) (v := u)
+        (x := x) (y := x) (a := a) (b := b) hmass hab hxstep hxstep)
+  have hyy :
+      cov (y b) (y b) = Q * Q * cov (y a) (y a) := by
+    simpa [cov, Q] using
+      (finiteWeightedCrossCovariance_finite_independent_affine_interval_covariant
+        (α := α) (p := q) (q := q) (u := v) (v := v)
+        (x := y) (y := y) (a := a) (b := b) hmass hab hystep hystep)
+  have hxy :
+      cov (x b) (y b) = P * Q * cov (x a) (y a) := by
+    simpa [cov, P, Q] using
+      (finiteWeightedCrossCovariance_finite_independent_affine_interval_covariant
+        (α := α) (p := p) (q := q) (u := u) (v := v)
+        (x := x) (y := y) (a := a) (b := b) hmass hab hxstep hystep)
+  have hyx :
+      cov (y b) (x b) = Q * P * cov (y a) (x a) := by
+    simpa [cov, P, Q] using
+      (finiteWeightedCrossCovariance_finite_independent_affine_interval_covariant
+        (α := α) (p := q) (q := p) (u := v) (v := u)
+        (x := y) (y := x) (a := a) (b := b) hmass hab hystep hxstep)
+  change gramDet (x b) (y b) =
+    (P ^ 2 * Q ^ 2) * gramDet (x a) (y a)
+  rw [hxx, hyy, hxy, hyx]
+  <;> dsimp [gramDet]
+  <;> ring
+
 end CRPCRD.SpatialClosure
