@@ -1201,38 +1201,6 @@ theorem finiteCutFlux_finite_partition_cross_current
 
 
 
-/-- For an arbitrary complex directed current and a finite pairwise
-disjoint family of blocks, additivity of the block cut fluxes relative
-to their own union is equivalent to cancellation of the aggregate
-symmetric-current defect between distinct blocks. Unlike the
-ambient-region formulation, the union is constructed directly from
-the blocks, so no separate containment or covering data is required.
-
-**Assumptions:** finite vertex and block-index types; an arbitrary
-complex directed edge current; and a finite family of pairwise
-disjoint vertex regions. No antisymmetry, Hermiticity, positivity,
-connectedness, or nonvanishing assumption is imposed. -/
-theorem finiteComplexCutFlux_biUnion_partition_additive_iff_symmetric_interface_defect_zero
-    {n m : ℕ} (J : Fin n → Fin n → ℂ)
-    (A : Finset (Fin m)) (R : Fin m → Finset (Fin n))
-    (hdisj : ∀ a ∈ A, ∀ b ∈ A, a ≠ b →
-      Disjoint (R a) (R b)) :
-    (∑ a ∈ A, finiteComplexCutFlux J (R a)) =
-      finiteComplexCutFlux J (A.biUnion R) ↔
-    (∑ a ∈ A, ∑ b ∈ A, ∑ i ∈ R a, ∑ j ∈ R b,
-      (J i j + J j i)) =
-    (∑ a ∈ A, ∑ i ∈ R a, ∑ j ∈ R a,
-      (J i j + J j i)) := by
-  classical
-  exact finiteComplexCutFlux_finite_partition_additive_iff_symmetric_interface_defect_zero
-    J (A.biUnion R) A R
-    (by
-      intro a ha i hi
-      exact Finset.mem_biUnion.mpr ⟨a, ha, hi⟩)
-    (by
-      intro i hi
-      exact Finset.mem_biUnion.mp hi)
-    hdisj
 
 end CRPCRD
 
@@ -3499,5 +3467,37 @@ theorem finiteComplexCutFlux_weighted_block_flux_equals_weighted_divergence_iff_
       intro a ha
       simp [hzero a ha]
     linear_combination -hsum
+/-- For an arbitrary complex directed current and a finite pairwise
+disjoint family of blocks, additivity of the block cut fluxes relative
+to their own union is equivalent to cancellation of the aggregate
+symmetric-current defect between distinct blocks. Unlike the
+ambient-region formulation, the union is constructed directly from
+the blocks, so no separate containment or covering data is required.
+
+**Assumptions:** finite vertex and block-index types; an arbitrary
+complex directed edge current; and a finite family of pairwise
+disjoint vertex regions. No antisymmetry, Hermiticity, positivity,
+connectedness, or nonvanishing assumption is imposed. -/
+theorem finiteComplexCutFlux_biUnion_partition_additive_iff_symmetric_interface_defect_zero
+    {n m : ℕ} (J : Fin n → Fin n → ℂ)
+    (A : Finset (Fin m)) (R : Fin m → Finset (Fin n))
+    (hdisj : ∀ a ∈ A, ∀ b ∈ A, a ≠ b →
+      Disjoint (R a) (R b)) :
+    (∑ a ∈ A, finiteComplexCutFlux J (R a)) =
+      finiteComplexCutFlux J (A.biUnion R) ↔
+    (∑ a ∈ A, ∑ b ∈ A, ∑ i ∈ R a, ∑ j ∈ R b,
+      (J i j + J j i)) =
+    (∑ a ∈ A, ∑ i ∈ R a, ∑ j ∈ R a,
+      (J i j + J j i)) := by
+  classical
+  exact finiteComplexCutFlux_finite_partition_additive_iff_symmetric_interface_defect_zero
+    J (A.biUnion R) A R
+    (by
+      intro a ha i hi
+      exact Finset.mem_biUnion.mpr ⟨a, ha, hi⟩)
+    (by
+      intro i hi
+      exact Finset.mem_biUnion.mp hi)
+    hdisj
 
 end CRPCRD
