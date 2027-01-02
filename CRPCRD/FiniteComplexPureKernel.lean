@@ -314,6 +314,66 @@ theorem finiteComplexPureKernelOperator_compose_output_normSq_cross_gain
   rw [hpair, Complex.normSq_mul]
   ring
 
+
+
+/-- The composition of two finite pure-kernel operators is the zero
+operator exactly when the outer feature vanishes, the oriented
+cross-feature overlap vanishes, or the inner feature vanishes. This
+separates the three distinct mechanisms that annihilate a rank-one
+composition.
+
+**Assumptions:** arbitrary finite complex feature vectors. No
+normalization, nonzero, or support assumptions are imposed. -/
+theorem finiteComplexPureKernelOperator_compose_eq_zero_iff_outer_zero_or_overlap_zero_or_inner_zero
+    {N : ℕ} (ψ φ : Fin N → ℂ) :
+    (∀ f, finiteComplexPureKernelOperator ψ
+        (finiteComplexPureKernelOperator φ f) = 0) ↔
+      ψ = 0 ∨
+        (∑ j, ψ j * star (φ j) = 0) ∨
+          φ = 0 := by
+  constructor
+  · intro hzero
+    by_cases hψ : ψ = 0
+    · exact Or.inl hψ
+    · by_cases hφ : φ = 0
+      · exact Or.inr (Or.inr hφ)
+      · obtain ⟨i, hψi⟩ : ∃ i, ψ i ≠ 0 := by
+          by_contra h
+          push_neg at h
+          apply hψ
+          funext k
+          exact h k
+        obtain ⟨j, hφj⟩ : ∃ j, φ j ≠ 0 := by
+          by_contra h
+          push_neg at h
+          apply hφ
+          funext k
+          exact h k
+        let f : Fin N → ℂ := fun k =>
+          if k = j then (φ j)⁻¹ else 0
+        have hinput : (∑ k, φ k * f k) = 1 := by
+          simp [f, hφj]
+        have hcomp := hzero f
+        rw [finiteComplexPureKernelOperator_compose_cross_factorization]
+          at hcomp
+        have hcoord := congrFun hcomp i
+        have hprod :
+            (∑ k, ψ k * star (φ k)) * star (ψ i) = 0 := by
+          simpa [Pi.smul_apply, smul_eq_mul, hinput] using hcoord
+        rcases mul_eq_zero.mp hprod with hoverlap | hstar
+        · exact Or.inr (Or.inl hoverlap)
+        · exact False.elim ((star_ne_zero.mpr hψi) hstar)
+  · rintro (hψ | hoverlap | hφ)
+    · intro f
+      subst ψ
+      simp [finiteComplexPureKernelOperator, finiteComplexPureKernel]
+    · intro f
+      rw [finiteComplexPureKernelOperator_compose_cross_factorization]
+      simp [hoverlap]
+    · intro f
+      subst φ
+      simp [finiteComplexPureKernelOperator, finiteComplexPureKernel]
+
 /-- The finite trace of the composition of two pure-kernel
 operators is the product of their opposite cross-feature pairings.
 
