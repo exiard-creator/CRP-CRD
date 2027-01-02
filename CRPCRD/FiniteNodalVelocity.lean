@@ -4484,6 +4484,7 @@ theorem finiteWeightedVariance_zero_iff_constant_on_support
         rw [hconstant a hα]
         dsimp [mean]
         ring
+      dsimp [mean] at hcenter
       simp [hcenter]
 
 
