@@ -729,6 +729,8 @@ theorem finiteVectorConnectionTrajectory_coordinatewise_joint_perturbation_bound
 
 
 
+end CRPCRD.Omnidirectional
+
 /-!
 ## General coupled contraction
 
