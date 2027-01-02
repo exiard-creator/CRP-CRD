@@ -996,63 +996,6 @@ theorem finiteComplexPartitionTwoSidedWeightedSymmetryDefect_total_eq_block_pair
 
 
 
-/-- A two-sided vertex-weighted symmetric-current defect is exactly
-reconstructed after finite blocks are grouped by an arbitrary coarse
-label. Each coarse class retains all ordered fine-block interactions,
-including cross-block terms; the identity therefore remains valid for
-non-antisymmetric complex currents.
-
-**Assumptions:** finite vertex, fine-block, and coarse-label types;
-an arbitrary complex directed edge current; two arbitrary complex
-vertex weights; a finite region exactly covered by pairwise disjoint
-blocks; and an arbitrary coarse-label weight. No antisymmetry,
-Hermiticity, positivity, surjectivity, or nonvanishing assumption is
-required. -/
-theorem finiteComplexPartitionTwoSidedWeightedSymmetryDefect_coarsening_exact
-    {n m k : ℕ} (J : Fin n → Fin n → ℂ)
-    (φ ψ : Fin n → ℂ)
-    (S : Finset (Fin n)) (A : Finset (Fin m))
-    (R : Fin m → Finset (Fin n)) (q : Fin m → Fin k)
-    (d : Fin k → ℂ)
-    (hcontained : ∀ a ∈ A, R a ⊆ S)
-    (hcover : ∀ i ∈ S, ∃ a ∈ A, i ∈ R a)
-    (hdisj : ∀ a ∈ A, ∀ b ∈ A, a ≠ b →
-      Disjoint (R a) (R b)) :
-    (∑ b ∈ A.image q,
-      d b * (∑ i ∈ (A.filter (fun a => q a = b)).biUnion R,
-        ∑ j ∈ (A.filter (fun a => q a = b)).biUnion R,
-          φ i * ψ j * (J i j + J j i))) =
-    (∑ b ∈ A.image q,
-      d b * (∑ a ∈ A.filter (fun a => q a = b),
-        ∑ c ∈ A.filter (fun a => q c = b),
-          ∑ i ∈ R a, ∑ j ∈ R c,
-            φ i * ψ j * (J i j + J j i))) := by
-  classical
-  have hfiber (b : Fin k) :
-      (∑ i ∈ (A.filter (fun a => q a = b)).biUnion R,
-        ∑ j ∈ (A.filter (fun a => q a = b)).biUnion R,
-          φ i * ψ j * (J i j + J j i)) =
-      (∑ a ∈ A.filter (fun a => q a = b),
-        ∑ c ∈ A.filter (fun a => q a = b),
-          ∑ i ∈ R a, ∑ j ∈ R c,
-            φ i * ψ j * (J i j + J j i)) := by
-    exact finiteComplexPartitionTwoSidedWeightedSymmetryDefect_total_eq_block_pair_sum
-      J φ ψ
-      ((A.filter (fun a => q a = b)).biUnion R)
-      (A.filter (fun a => q a = b)) R
-      (by
-        intro a ha i hi
-        exact Finset.mem_biUnion.mpr ⟨a, ha, hi⟩)
-      (by
-        intro i hi
-        exact Finset.mem_biUnion.mp hi)
-      (by
-        intro a ha c hc hac
-        exact hdisj a (Finset.mem_filter.mp ha).1
-          c (Finset.mem_filter.mp hc).1 hac)
-  apply Finset.sum_congr rfl
-  intro b hb
-  rw [hfiber b]
 
 
 end CRPCRD
@@ -2798,6 +2741,65 @@ theorem finiteComplexCutFlux_weighted_coarsening_additive_of_antisymmetric
       intro a ha c hc hac
       exact hdisj a (Finset.mem_filter.mp ha).1
         c (Finset.mem_filter.mp hc).1 hac)]
+
+
+/-- A two-sided vertex-weighted symmetric-current defect is exactly
+reconstructed after finite blocks are grouped by an arbitrary coarse
+label. Each coarse class retains all ordered fine-block interactions,
+including cross-block terms; the identity therefore remains valid for
+non-antisymmetric complex currents.
+
+**Assumptions:** finite vertex, fine-block, and coarse-label types;
+an arbitrary complex directed edge current; two arbitrary complex
+vertex weights; a finite region exactly covered by pairwise disjoint
+blocks; and an arbitrary coarse-label weight. No antisymmetry,
+Hermiticity, positivity, surjectivity, or nonvanishing assumption is
+required. -/
+theorem finiteComplexPartitionTwoSidedWeightedSymmetryDefect_coarsening_exact
+    {n m k : ℕ} (J : Fin n → Fin n → ℂ)
+    (φ ψ : Fin n → ℂ)
+    (S : Finset (Fin n)) (A : Finset (Fin m))
+    (R : Fin m → Finset (Fin n)) (q : Fin m → Fin k)
+    (d : Fin k → ℂ)
+    (hcontained : ∀ a ∈ A, R a ⊆ S)
+    (hcover : ∀ i ∈ S, ∃ a ∈ A, i ∈ R a)
+    (hdisj : ∀ a ∈ A, ∀ b ∈ A, a ≠ b →
+      Disjoint (R a) (R b)) :
+    (∑ b ∈ A.image q,
+      d b * (∑ i ∈ (A.filter (fun a => q a = b)).biUnion R,
+        ∑ j ∈ (A.filter (fun a => q a = b)).biUnion R,
+          φ i * ψ j * (J i j + J j i))) =
+    (∑ b ∈ A.image q,
+      d b * (∑ a ∈ A.filter (fun a => q a = b),
+        ∑ c ∈ A.filter (fun a => q c = b),
+          ∑ i ∈ R a, ∑ j ∈ R c,
+            φ i * ψ j * (J i j + J j i))) := by
+  classical
+  have hfiber (b : Fin k) :
+      (∑ i ∈ (A.filter (fun a => q a = b)).biUnion R,
+        ∑ j ∈ (A.filter (fun a => q a = b)).biUnion R,
+          φ i * ψ j * (J i j + J j i)) =
+      (∑ a ∈ A.filter (fun a => q a = b),
+        ∑ c ∈ A.filter (fun a => q a = b),
+          ∑ i ∈ R a, ∑ j ∈ R c,
+            φ i * ψ j * (J i j + J j i)) := by
+    exact finiteComplexPartitionTwoSidedWeightedSymmetryDefect_total_eq_block_pair_sum
+      J φ ψ
+      ((A.filter (fun a => q a = b)).biUnion R)
+      (A.filter (fun a => q a = b)) R
+      (by
+        intro a ha i hi
+        exact Finset.mem_biUnion.mpr ⟨a, ha, hi⟩)
+      (by
+        intro i hi
+        exact Finset.mem_biUnion.mp hi)
+      (by
+        intro a ha c hc hac
+        exact hdisj a (Finset.mem_filter.mp ha).1
+          c (Finset.mem_filter.mp hc).1 hac)
+  apply Finset.sum_congr rfl
+  intro b hb
+  rw [hfiber b]
 
 
 end CRPCRD
