@@ -334,13 +334,11 @@ theorem groupTransportedKernel_inserted_loop_invariant_iff_trivial_holonomy
         (z, (pathTransport g start pre).2)) :
     (groupTransportedKernel g ψ start
       ((pre ++ loop) ++ suffix) =
-      groupTransportedKernel g ψ
-        (pathTransport g start pre).2 suffix *
       groupTransportedKernel g ψ start (pre ++ suffix)) ↔
     z = 1 := by
   have hfactor := groupTransportedKernel_general_loop_factor
     g ψ start pre loop suffix z hloop
-  rw [hfactor]
+  rw [hfactor, groupTransportedKernel_append]
   constructor
   · intro h
     rw [mul_assoc] at h
@@ -349,7 +347,7 @@ theorem groupTransportedKernel_inserted_loop_invariant_iff_trivial_holonomy
     have hconj :
         (ψ (pathTransport g start pre).2)⁻¹ * z *
           ψ (pathTransport g start pre).2 = 1 :=
-      mul_right_cancel hcancel
+      mul_right_cancel (b := groupTransportedKernel g ψ start pre) (by simpa using hcancel)
     calc
       z = ψ (pathTransport g start pre).2 *
           ((ψ (pathTransport g start pre).2)⁻¹ * z *
