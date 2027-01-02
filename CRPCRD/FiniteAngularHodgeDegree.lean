@@ -919,3 +919,72 @@ theorem indexedHodgeDegree_bounded_two_character_pairing_zero_of_product_ne_one
 
 
 end CRPCRD.Omnidirectional
+
+namespace CRPCRD.Omnidirectional
+
+/-- For a complement-invariant complex observable on the finite
+Hodge-degree spectrum, the centered cubic degree moment vanishes.
+The degree-complement involution reverses the centered degree
+coordinate, so its odd cubic contribution cancels in the finite sum.
+
+**Assumptions:** a natural physical dimension, an angular label, and
+an arbitrary complex-valued observable on the bounded degree subtype
+that is invariant under degree complementation. No positivity,
+normalization, or geometric Hodge-operator assumption is required. -/
+theorem indexedHodgeDegree_bounded_complement_even_observable_centered_cubic_moment_eq_zero
+    (n : ℕ) (q : AngularDomain)
+    (F : {d : ℕ // d ≤ n} → ℂ)
+    (hinvariant : ∀ k,
+      F ⟨indexedHodgeDegree n k.1 q, by
+        simp [indexedHodgeDegree, physicalHodgeDegree]⟩ = F k) :
+    (∑ k : {d : ℕ // d ≤ n},
+      ((2 : ℂ) * (↑k.1 : ℂ) - ↑n) ^ 3 * F k) = 0 := by
+  classical
+  let comp : {d : ℕ // d ≤ n} → {d : ℕ // d ≤ n} :=
+    fun k =>
+      ⟨indexedHodgeDegree n k.1 q, by
+        simp [indexedHodgeDegree, physicalHodgeDegree]⟩
+  have hcomp (k : {d : ℕ // d ≤ n}) : comp (comp k) = k := by
+    apply Subtype.ext
+    change indexedHodgeDegree n
+      (indexedHodgeDegree n k.1 q) q = k.1
+    exact indexedHodgeDegree_double_complement n k.1 k.2 q
+  let H : {d : ℕ // d ≤ n} → ℂ :=
+    fun k => ((2 : ℂ) * (↑k.1 : ℂ) - ↑n) ^ 3 * F k
+  have hsum := indexedHodgeDegree_bounded_finite_sum_invariant n q H
+  have hneg :
+      (∑ k : {d : ℕ // d ≤ n}, H k) =
+        -(∑ k : {d : ℕ // d ≤ n}, H k) := by
+    calc
+      (∑ k : {d : ℕ // d ≤ n}, H k) =
+          ∑ k : {d : ℕ // d ≤ n}, H (comp k) := hsum.symm
+      _ = ∑ k : {d : ℕ // d ≤ n}, -H k := by
+        apply Finset.sum_congr rfl
+        intro k hk
+        have hinv : F (comp k) = F k := by
+          simpa [comp] using hinvariant k
+        calc
+          H (comp k) =
+              ((2 : ℂ) * (↑(n - k.1) : ℂ) - ↑n) ^ 3 * F k := by
+                have hdeg : (comp k).1 = n - k.1 := by
+                  simp [comp, indexedHodgeDegree, physicalHodgeDegree]
+                simp only [H]
+                rw [hdeg, hinv]
+          _ = -H k := by
+                simp only [H]
+                rw [Nat.cast_sub k.2]
+                push_cast
+                ring
+      _ = -(∑ k : {d : ℕ // d ≤ n}, H k) := by simp
+  have hdouble :
+      (2 : ℂ) * (∑ k : {d : ℕ // d ≤ n}, H k) = 0 := by
+    calc
+      (2 : ℂ) * (∑ k : {d : ℕ // d ≤ n}, H k) =
+          (∑ k : {d : ℕ // d ≤ n}, H k) +
+            (∑ k : {d : ℕ // d ≤ n}, H k) := by ring
+      _ = 0 := by linear_combination hneg
+  have hzero : (∑ k : {d : ℕ // d ≤ n}, H k) = 0 :=
+    (mul_eq_zero.mp hdouble).resolve_left (by norm_num)
+  simpa [H] using hzero
+
+end CRPCRD.Omnidirectional
