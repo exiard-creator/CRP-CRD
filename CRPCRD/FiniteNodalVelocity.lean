@@ -4644,7 +4644,8 @@ theorem finiteWeightedVariance_affine_covariant
               intro a _
               ring
         _ = r * (∑ a, α a * c a) + s * mass := by
-              simp [mass, Finset.sum_add_distrib, ← Finset.mul_sum]
+              rw [Finset.sum_add_distrib, ← Finset.mul_sum,
+                ← Finset.sum_mul]
               ring
     dsimp [mean]
     rw [hnum]
