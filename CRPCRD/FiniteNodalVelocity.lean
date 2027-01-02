@@ -4316,7 +4316,7 @@ theorem finiteWeightedCrossCovariance_pairwise_difference_identity
             intro a _
             rw [← Finset.sum_mul]
       _ = mass * moment := by
-            simp [mass, moment, Finset.mul_sum]
+            simp [mass, moment, Finset.mul_sum, mul_assoc]
   have hdd :
       (∑ a, ∑ b, α a * α b * (c b * d b)) =
         mass * moment := by
@@ -4330,12 +4330,29 @@ theorem finiteWeightedCrossCovariance_pairwise_difference_identity
             intro b _
             ring
       _ = mass * moment := by
-            simp [mass, moment, ← Finset.sum_mul]
+            simp [mass, moment, ← Finset.sum_mul, mul_assoc]
   have hcross :
       (∑ a, ∑ b, (α a * c a) * (α b * d b)) =
         firstC * firstD := by
     rw [Finset.sum_mul_sum]
-    simp [firstC, firstD]
+  have hcross1 :
+      (∑ a, ∑ b, α a * α b * (c a * d b)) =
+        firstC * firstD := by
+    rw [← hcross]
+    apply Finset.sum_congr rfl
+    intro a _
+    apply Finset.sum_congr rfl
+    intro b _
+    ring
+  have hcross2 :
+      (∑ a, ∑ b, α a * α b * (c b * d a)) =
+        firstC * firstD := by
+    rw [Finset.sum_comm, ← hcross1]
+    apply Finset.sum_congr rfl
+    intro a _
+    apply Finset.sum_congr rfl
+    intro b _
+    ring
   have hpair :
       (∑ a, ∑ b, α a * α b * (c a - c b) * (d a - d b)) =
         2 * mass * moment - 2 * firstC * firstD := by
@@ -4343,14 +4360,19 @@ theorem finiteWeightedCrossCovariance_pairwise_difference_identity
       (∑ a, ∑ b, α a * α b * (c a - c b) * (d a - d b)) =
           (∑ a, ∑ b, α a * α b * (c a * d a)) +
           (∑ a, ∑ b, α a * α b * (c b * d b)) -
-          2 * (∑ a, ∑ b, (α a * c a) * (α b * d b)) := by
+          (∑ a, ∑ b, α a * α b * (c a * d b)) -
+          (∑ a, ∑ b, α a * α b * (c b * d a)) := by
+            rw [← Finset.sum_add_distrib, ← Finset.sum_sub_distrib,
+              ← Finset.sum_sub_distrib]
             apply Finset.sum_congr rfl
             intro a _
+            rw [← Finset.sum_add_distrib, ← Finset.sum_sub_distrib,
+              ← Finset.sum_sub_distrib]
             apply Finset.sum_congr rfl
             intro b _
             ring
       _ = 2 * mass * moment - 2 * firstC * firstD := by
-            rw [hcc, hdd, hcross]
+            rw [hcc, hdd, hcross1, hcross2]
             ring
   have hraw :=
     finiteWeightedCrossCovariance_centered_eq_raw_moment
