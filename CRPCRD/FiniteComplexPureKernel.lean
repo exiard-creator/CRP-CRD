@@ -1982,6 +1982,7 @@ theorem finiteComplexPureKernelOperator_triple_compose_trace_adjacent_swap_eq_st
     apply Finset.sum_congr rfl
     intro i hi
     simp only [star_mul, star_star]
+    ring
   have hfirst :
       (∑ i, star (φ i) * χ i) =
         star (∑ i, φ i * star (χ i)) := by
