@@ -4716,4 +4716,40 @@ theorem finiteWeightedVariance_affine_invariant_iff_unit_scale_or_zero
     · rw [hcov, hvariance]
       ring
 
+
+/--
+Every nondegenerate real affine change of a finite profile preserves
+the strict sign of its centered weighted variance, including for
+signed weights: positive variance remains positive and negative
+variance remains negative. The nonzero scale assumption is essential,
+since a zero scale collapses every profile to zero variance.
+
+**Assumptions:** a finite coordinate type, an arbitrary real profile,
+arbitrary signed real weights with nonzero total mass, and a nonzero
+real affine scale; the translation parameter is unrestricted.
+-/
+theorem finiteWeightedVariance_affine_strict_sign_preserved
+    {k : ℕ} (c : Fin k → ℝ) (α : Fin k → ℝ)
+    (r s : ℝ) (hmass : (∑ a, α a) ≠ 0) (hr : r ≠ 0) :
+    (0 <
+      ∑ a, α a *
+        ((r * c a + s) -
+          (∑ b, α b * (r * c b + s)) / (∑ b, α b)) ^ 2 ↔
+      0 <
+        ∑ a, α a *
+          (c a - (∑ b, α b * c b) / (∑ b, α b)) ^ 2) ∧
+    ((∑ a, α a *
+        ((r * c a + s) -
+          (∑ b, α b * (r * c b + s)) / (∑ b, α b)) ^ 2) < 0 ↔
+      (∑ a, α a *
+        (c a - (∑ b, α b * c b) / (∑ b, α b)) ^ 2) < 0) := by
+  have hcov := finiteWeightedVariance_affine_covariant
+    (c := c) (α := α) (r := r) (s := s) hmass
+  have hscale : 0 < r ^ 2 := sq_pos_of_ne_zero hr
+  constructor
+  · rw [hcov]
+    exact (mul_pos_iff_of_pos_left hscale)
+  · rw [hcov]
+    exact (mul_neg_iff_of_pos_left hscale)
+
 end CRPCRD.SpatialClosure
