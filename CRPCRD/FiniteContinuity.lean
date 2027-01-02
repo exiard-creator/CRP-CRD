@@ -2924,4 +2924,64 @@ theorem finiteComplexPartitionTwoSidedWeightedSymmetryDefect_coarsening_exact
   rw [hfiber b]
 
 
+
+/--
+For a finite family of possibly overlapping blocks, equality between
+the weighted sum of outward cut fluxes and the weighted sum of block
+divergences holds for every complex block weight exactly when each
+block's total internal directed current vanishes. The universal
+complex weights separate the individual block defects, so cancellation
+between different blocks cannot hide a nonzero internal contribution.
+
+**Assumptions:** finite vertex and block-index types, an arbitrary
+complex directed edge current, and an arbitrary finite family of
+vertex regions. No antisymmetry, disjointness, covering, Hermiticity,
+positivity, or nonvanishing assumption is imposed.
+-/
+theorem finiteComplexCutFlux_weighted_block_flux_equals_weighted_divergence_iff_each_block_internal_current_zero
+    {n m : ℕ} (J : Fin n → Fin n → ℂ)
+    (A : Finset (Fin m)) (R : Fin m → Finset (Fin n)) :
+    (∀ w : Fin m → ℂ,
+      (∑ a ∈ A, w a * finiteComplexCutFlux J (R a)) =
+        (∑ a ∈ A, w a *
+          (∑ i ∈ R a, finiteComplexDivergence J i))) ↔
+    ∀ a ∈ A, (∑ i ∈ R a, ∑ j ∈ R a, J i j) = 0 := by
+  classical
+  constructor
+  · intro hall a ha
+    let pick : Fin m → ℂ := fun b => if b = a then 1 else 0
+    have h := hall pick
+    rw [finiteComplexCutFlux_weighted_block_internal_defect] at h
+    have hdiv :
+        (∑ b ∈ A, pick b *
+          (∑ i ∈ R b, finiteComplexDivergence J i)) =
+          (∑ i ∈ R a, finiteComplexDivergence J i) := by
+      rw [Finset.sum_eq_single a]
+      · simp [pick]
+      · intro b hb hba
+        simp [pick, hba]
+      · intro hnot
+        exact (hnot ha).elim
+    have hint :
+        (∑ b ∈ A, pick b *
+          (∑ i ∈ R b, ∑ j ∈ R b, J i j)) =
+          (∑ i ∈ R a, ∑ j ∈ R a, J i j) := by
+      rw [Finset.sum_eq_single a]
+      · simp [pick]
+      · intro b hb hba
+        simp [pick, hba]
+      · intro hnot
+        exact (hnot ha).elim
+    rw [hdiv, hint] at h
+    linear_combination h
+  · intro hzero w
+    rw [finiteComplexCutFlux_weighted_block_internal_defect]
+    have hsum :
+        (∑ a ∈ A, w a *
+          (∑ i ∈ R a, ∑ j ∈ R a, J i j)) = 0 := by
+      apply Finset.sum_eq_zero
+      intro a ha
+      simp [hzero a ha]
+    linear_combination hsum
+
 end CRPCRD
