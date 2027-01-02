@@ -477,6 +477,57 @@ theorem finiteComplexPureKernelOperator_triple_compose_output_normSq_gain
   ring
 
 
+
+/-- Three successive finite pure-kernel operators are covariant
+under independent complex rescaling of their feature vectors: the
+whole composed output is multiplied by the product of the three
+squared scalar magnitudes.
+
+**Assumptions:** arbitrary finite complex feature vectors, arbitrary
+finite complex input, and arbitrary complex scaling factors. Zero
+features and zero scalars are allowed; no normalization or
+nonvanishing assumptions are imposed. -/
+theorem finiteComplexPureKernelOperator_triple_compose_independent_scalar_covariant
+    {N : ℕ} (ψ φ χ f : Fin N → ℂ) (a b c : ℂ) :
+    finiteComplexPureKernelOperator (fun i => a * ψ i)
+      (finiteComplexPureKernelOperator (fun i => b * φ i)
+        (finiteComplexPureKernelOperator (fun i => c * χ i) f)) =
+      ((Complex.normSq a : ℂ) * Complex.normSq b *
+        Complex.normSq c) •
+          finiteComplexPureKernelOperator ψ
+            (finiteComplexPureKernelOperator φ
+              (finiteComplexPureKernelOperator χ f)) := by
+  rw [finiteComplexPureKernelOperator_triple_compose_factorization,
+    finiteComplexPureKernelOperator_triple_compose_factorization]
+  ext i
+  simp only [Pi.smul_apply, smul_eq_mul]
+  rw [star_mul]
+  calc
+    (star a * star (ψ i)) *
+        ((star a * b * (∑ j, ψ j * star (φ j))) *
+          (star b * c * (∑ k, φ k * star (χ k))) *
+          (star c * c * (∑ l, χ l * f l))) =
+      ((star a * a) * (star b * b) * (star c * c)) *
+        (star (ψ i) *
+          ((∑ j, ψ j * star (φ j)) *
+            ((∑ k, φ k * star (χ k)) *
+              (∑ l, χ l * f l)))) := by ring
+    _ = ((Complex.normSq a : ℂ) * Complex.normSq b *
+          Complex.normSq c) *
+        (star (ψ i) *
+          ((∑ j, ψ j * star (φ j)) *
+            ((∑ k, φ k * star (χ k)) *
+              (∑ l, χ l * f l)))) := by
+          rw [complexStarMul_eq_normSq a,
+            complexStarMul_eq_normSq b,
+            complexStarMul_eq_normSq c]
+    _ = ((Complex.normSq a : ℂ) * Complex.normSq b *
+          Complex.normSq c) *
+        ((∑ j, ψ j * star (φ j)) *
+          ((∑ k, φ k * star (χ k)) *
+            (∑ l, χ l * f l)) * star (ψ i)) := by ring
+
+
 /-- The composition of two finite pure-kernel operators is the zero
 operator exactly when the outer feature vanishes, the oriented
 cross-feature overlap vanishes, or the inner feature vanishes. This
