@@ -1940,7 +1940,6 @@ theorem finiteComplexPureKernelOperator_triple_compose_trace_reverse_eq_star
     apply Finset.sum_congr rfl
     intro i hi
     simp only [star_mul, star_star]
-    ring
   have hsecond :
       (∑ i, χ i * star (φ i)) =
         star (∑ i, φ i * star (χ i)) := by
@@ -1948,7 +1947,6 @@ theorem finiteComplexPureKernelOperator_triple_compose_trace_reverse_eq_star
     apply Finset.sum_congr rfl
     intro i hi
     simp only [star_mul, star_star]
-    ring
   have hthird :
       (∑ i, φ i * star (ψ i)) =
         star (∑ i, ψ i * star (φ i)) := by
@@ -1956,9 +1954,7 @@ theorem finiteComplexPureKernelOperator_triple_compose_trace_reverse_eq_star
     apply Finset.sum_congr rfl
     intro i hi
     simp only [star_mul, star_star]
-    ring
-  rw [hfirst, hsecond, hthird]
-  simp only [map_mul]
+  rw [hfirst, hsecond, hthird, star_mul, star_mul]
   ring
 
 end CRPCRD.Omnidirectional
