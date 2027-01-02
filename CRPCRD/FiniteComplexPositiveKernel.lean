@@ -2767,11 +2767,13 @@ theorem finiteWeightedSamplePositiveKernelChain_normalized_minor_zero_iff_origin
   · intro h
     have hmul := congrArg
       (fun x : ℝ => x * ((K.kernel i i).re * (K.kernel j j).re)) h
-    field_simp at hmul
+    field_simp [hnonzero] at hmul
     nlinarith
   · intro h
-    rw [h]
-    field_simp
+    have hC : ‖K.kernel i j‖ ^ 2 =
+        (K.kernel i i).re * (K.kernel j j).re := by linarith
+    rw [hC]
+    field_simp [hnonzero]
 
 
 end CRPCRD.Omnidirectional
