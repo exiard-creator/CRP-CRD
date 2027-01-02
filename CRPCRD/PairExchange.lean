@@ -2023,4 +2023,55 @@ theorem pairExchangeFlow_finite_rate_time_schedules_equal_total_phase_weighted_b
     congrArg (fun z : ℂ => (leftWeight v * rightWeight w : ℂ) * z) hpair
 
 
+/-- A finite heterogeneous rate-time schedule preserves not only
+weighted superpositions but also the exact zero-sum constraint of a
+finite signed ensemble. The transported weighted sum vanishes if and
+only if the original weighted sum vanishes; thus invertible pair
+evolution cannot create or erase a balance constraint among samples.
+
+**Assumptions:** an arbitrary finite list of real rate-time pairs
+and an arbitrary finite list of real-weighted real-pair samples.
+Weights, rates, and times may be zero or negative; no normalization
+or nondegeneracy condition is imposed. -/
+theorem pairExchangeFlow_finite_rate_time_schedule_weighted_sum_zero_iff_initial_sum_zero
+    (schedule : List (ℝ × ℝ))
+    (samples : List (ℝ × RealPair)) :
+    (samples.map
+      (fun p =>
+        p.1 • schedule.foldr
+          (fun q state => pairExchangeFlow q.1 q.2 state) p.2)).sum =
+        (0, 0) ↔
+      (samples.map (fun p => p.1 • p.2)).sum = (0, 0) := by
+  rw [← pairExchangeFlow_finite_rate_time_schedule_weighted_sum]
+  let inverseSchedule :=
+    schedule.reverse.map (fun p : ℝ × ℝ => (p.1, -p.2))
+  constructor
+  · intro hzero
+    have hinv := congrArg
+      (fun z : RealPair =>
+        inverseSchedule.foldr
+          (fun p state => pairExchangeFlow p.1 p.2 state) z) hzero
+    have hcancel :
+        inverseSchedule.foldr
+          (fun p state => pairExchangeFlow p.1 p.2 state)
+          (schedule.foldr
+            (fun p state => pairExchangeFlow p.1 p.2 state)
+            ((samples.map (fun p => p.1 • p.2)).sum)) =
+          (samples.map (fun p => p.1 • p.2)).sum :=
+      pairExchangeFlow_finite_rate_time_schedule_inverse
+        schedule ((samples.map (fun p => p.1 • p.2)).sum)
+    have hzeroInv :
+        inverseSchedule.foldr
+          (fun p state => pairExchangeFlow p.1 p.2 state) (0, 0) = (0, 0) := by
+      rw [pairExchangeFlow_finite_rate_time_schedule]
+      simp [pairExchangeFlow, pairRotation]
+    rw [hzeroInv] at hinv
+    exact hcancel.symm.trans hinv
+  · intro hzero
+    rw [hzero]
+    simp only [pairExchangeFlow_finite_rate_time_schedule]
+    simp [pairExchangeFlow, pairRotation]
+
+
+
 end CRPCRD
