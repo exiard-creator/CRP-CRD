@@ -8748,7 +8748,7 @@ theorem finiteModeHeatEvolution_two_distinct_spectra_weighted_quadratic_energy_n
     (∀ f : Fin n → ℝ,
       (∑ i : Fin n, weight i *
         (finiteModeHeatEvolution κ₁ t₁ eigenvalue₁
-          (finiteModeHeatEvolution κ₂ t₂ eigenvalue₂ f i) i) ^ 2) ≤
+          (finiteModeHeatEvolution κ₂ t₂ eigenvalue₂ f) i) ^ 2) ≤
       ∑ i : Fin n, weight i * f i ^ 2) ↔
     ∀ i, weight i = 0 ∨
       0 ≤ κ₁ * t₁ * eigenvalue₁ i +
@@ -8801,7 +8801,7 @@ theorem finiteModeHeatEvolution_two_distinct_spectra_weighted_quadratic_energy_n
       have hle :
           (∑ j : Fin n, weight j *
             (finiteModeHeatEvolution κ₁ t₁ eigenvalue₁
-              (finiteModeHeatEvolution κ₂ t₂ eigenvalue₂ f j) j) ^ 2) -
+              (finiteModeHeatEvolution κ₂ t₂ eigenvalue₂ f) j) ^ 2) -
             (∑ j : Fin n, weight j * f j ^ 2) ≤ 0 := by
         exact sub_nonpos.mpr htest
       rw [hbalance] at hle
@@ -8811,6 +8811,7 @@ theorem finiteModeHeatEvolution_two_distinct_spectra_weighted_quadratic_energy_n
               (κ₁ * t₁ * eigenvalue₁ j +
                 κ₂ * t₂ * eigenvalue₂ j))) - 1) * f j ^ 2) := by
         simpa using hsum
+      simp only [one_mul, mul_one] at hle
       linarith
   · intro hexposure f
     rw [← sub_nonpos]
