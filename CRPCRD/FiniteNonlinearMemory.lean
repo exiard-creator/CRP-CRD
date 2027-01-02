@@ -1558,4 +1558,67 @@ theorem finiteNonlinearUnresolvedErrorEnvelope_difference_abs_bound_of_initial_d
           simp only [abs_mul]
 
 
+/-- Compositional finite-horizon stability estimate for two nonlinear
+memory envelopes. The discrepancy at the end of a suffix interval is
+bounded by the propagated discrepancy already present at the split,
+plus the absolute propagated input discrepancies introduced within
+that suffix. This separates inherited uncertainty from newly injected
+uncertainty and permits signed, time-varying feedback and gains.
+
+**Assumptions:** arbitrary real feedback coefficients and input gains,
+two real input-error profiles, a common real initial bound, and
+natural split time and suffix length; no contraction or sign
+assumptions are required.
+-/
+theorem finiteNonlinearUnresolvedErrorEnvelope_difference_split_abs_bound
+    (r c δ₁ δ₂ : ℕ → ℝ) (D₀ : ℝ) (N L : ℕ) :
+    |finiteNonlinearUnresolvedErrorEnvelope r c δ₁ D₀ (N + L) -
+      finiteNonlinearUnresolvedErrorEnvelope r c δ₂ D₀ (N + L)| ≤
+      |finiteNonlinearUnresolvedPropagator r N L| *
+        |finiteNonlinearUnresolvedErrorEnvelope r c δ₁ D₀ N -
+          finiteNonlinearUnresolvedErrorEnvelope r c δ₂ D₀ N| +
+      ∑ j ∈ Finset.range L,
+        (|c (N + j)| * |δ₁ (N + j) - δ₂ (N + j)| *
+          |finiteNonlinearUnresolvedPropagator r (N + j + 1)
+            (L - 1 - j)|) := by
+  rw [finiteNonlinearUnresolvedErrorEnvelope_difference_split_at_horizon]
+  calc
+    |finiteNonlinearUnresolvedPropagator r N L *
+        (finiteNonlinearUnresolvedErrorEnvelope r c δ₁ D₀ N -
+          finiteNonlinearUnresolvedErrorEnvelope r c δ₂ D₀ N) +
+      ∑ j ∈ Finset.range L,
+        (c (N + j) * (δ₁ (N + j) - δ₂ (N + j)) *
+          finiteNonlinearUnresolvedPropagator r (N + j + 1)
+            (L - 1 - j))| ≤
+      |finiteNonlinearUnresolvedPropagator r N L *
+        (finiteNonlinearUnresolvedErrorEnvelope r c δ₁ D₀ N -
+          finiteNonlinearUnresolvedErrorEnvelope r c δ₂ D₀ N)| +
+      |∑ j ∈ Finset.range L,
+        (c (N + j) * (δ₁ (N + j) - δ₂ (N + j)) *
+          finiteNonlinearUnresolvedPropagator r (N + j + 1)
+            (L - 1 - j))| := abs_add _ _
+    _ ≤
+      |finiteNonlinearUnresolvedPropagator r N L| *
+        |finiteNonlinearUnresolvedErrorEnvelope r c δ₁ D₀ N -
+          finiteNonlinearUnresolvedErrorEnvelope r c δ₂ D₀ N| +
+      ∑ j ∈ Finset.range L,
+        |c (N + j) * (δ₁ (N + j) - δ₂ (N + j)) *
+          finiteNonlinearUnresolvedPropagator r (N + j + 1)
+            (L - 1 - j)| := by
+          exact add_le_add (by rw [abs_mul])
+            (Finset.abs_sum_le_sum_abs _ _)
+    _ =
+      |finiteNonlinearUnresolvedPropagator r N L| *
+        |finiteNonlinearUnresolvedErrorEnvelope r c δ₁ D₀ N -
+          finiteNonlinearUnresolvedErrorEnvelope r c δ₂ D₀ N| +
+      ∑ j ∈ Finset.range L,
+        (|c (N + j)| * |δ₁ (N + j) - δ₂ (N + j)| *
+          |finiteNonlinearUnresolvedPropagator r (N + j + 1)
+            (L - 1 - j)|) := by
+          congr 1
+          apply Finset.sum_congr rfl
+          intro j hj
+          simp only [abs_mul]
+
+
 end CRPCRD.Omnidirectional
