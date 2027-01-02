@@ -5454,6 +5454,67 @@ theorem finiteCurvatureEnergy_finite_interval_directional_variation_product_iden
 
 
 
+/--
+For a finite squared-curvature energy path, the product of upward
+and downward variation is at most one quarter of the square of total
+variation. This sharp bound is attained exactly when the net endpoint
+energy change vanishes. It quantifies the maximal coexistence of
+oppositely directed variation at fixed total variation.
+
+**Assumptions:** an arbitrary real-valued curvature trajectory and
+natural endpoints s ≤ t. No update law, monotonicity, or sign
+restriction is required.
+-/
+theorem finiteCurvatureEnergy_finite_interval_directional_variation_product_le_quarter_total_variation_sq_iff_zero_net_change
+    (curvature : ℕ → ℝ) (s t : ℕ) (hst : s ≤ t) :
+    (∑ j in Finset.range (t - s),
+      (|curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| +
+        (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)) / 2) *
+    (∑ j in Finset.range (t - s),
+      (|curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| -
+        (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)) / 2) ≤
+      (∑ j in Finset.range (t - s),
+        |curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2|) ^ 2 / 4 ∧
+    ((∑ j in Finset.range (t - s),
+      (|curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| +
+        (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)) / 2) *
+     (∑ j in Finset.range (t - s),
+      (|curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| -
+        (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)) / 2) =
+      (∑ j in Finset.range (t - s),
+        |curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2|) ^ 2 / 4
+      ↔ curvature t ^ 2 = curvature s ^ 2) := by
+  let positive : ℝ := ∑ j in Finset.range (t - s),
+    (|curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| +
+      (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)) / 2
+  let negative : ℝ := ∑ j in Finset.range (t - s),
+    (|curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| -
+      (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)) / 2
+  let total : ℝ := ∑ j in Finset.range (t - s),
+    |curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2|
+  let net : ℝ := curvature t ^ 2 - curvature s ^ 2
+  have hproduct :=
+    finiteCurvatureEnergy_finite_interval_directional_variation_product_identity
+      curvature s t hst
+  change positive * negative ≤ total ^ 2 / 4 ∧
+    (positive * negative = total ^ 2 / 4 ↔
+      curvature t ^ 2 = curvature s ^ 2)
+  have hidentity :
+      positive * negative = (total ^ 2 - net ^ 2) / 4 := by
+    simpa [positive, negative, total, net] using hproduct
+  constructor
+  · nlinarith [sq_nonneg net]
+  · constructor
+    · intro heq
+      nlinarith [sq_nonneg net]
+    · intro hnet
+      have hnet' : net = 0 := by
+        dsimp [net]
+        linarith
+      rw [hnet'] at hidentity
+      nlinarith
+
+
 
 /-- Under componentwise nonpositivity of the damping, source-injection,
 and quadratic-correction contributions at every step, exact energy
