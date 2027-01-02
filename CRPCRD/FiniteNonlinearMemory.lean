@@ -1835,7 +1835,7 @@ theorem finiteNonlinearUnresolvedErrorEnvelope_difference_split_lower_bound
           ∑ j ∈ Finset.range L,
             (c (N + j) * (δ₁ (N + j) - δ₂ (N + j)) *
               finiteNonlinearUnresolvedPropagator r (N + j + 1)
-                (L - 1 - j))| := by
+                (L - 1 - j)))| := by
                   congr 1
                   ring
       _ ≤
@@ -1849,7 +1849,7 @@ theorem finiteNonlinearUnresolvedErrorEnvelope_difference_split_lower_bound
         |-(∑ j ∈ Finset.range L,
             (c (N + j) * (δ₁ (N + j) - δ₂ (N + j)) *
               finiteNonlinearUnresolvedPropagator r (N + j + 1)
-                (L - 1 - j))| := abs_add _ _
+                (L - 1 - j)))| := abs_add _ _
       _ = _ := by simp
   rw [finiteNonlinearUnresolvedErrorEnvelope_difference_split_at_horizon]
   have hprod :
@@ -1860,7 +1860,7 @@ theorem finiteNonlinearUnresolvedErrorEnvelope_difference_split_lower_bound
           |finiteNonlinearUnresolvedErrorEnvelope r c δ₁ D₀ N -
             finiteNonlinearUnresolvedErrorEnvelope r c δ₂ D₀ N| := by
     rw [abs_mul]
-  rw [hprod]
+  rw [hprod] at htriangle
   have hsum :
       ∑ j ∈ Finset.range L,
           |c (N + j) * (δ₁ (N + j) - δ₂ (N + j)) *
@@ -1873,7 +1873,7 @@ theorem finiteNonlinearUnresolvedErrorEnvelope_difference_split_lower_bound
     apply Finset.sum_congr rfl
     intro j hj
     simp only [abs_mul]
-  rw [hsum]
+  rw [hsum] at hsource
   linarith [hsource, htriangle]
 
 
