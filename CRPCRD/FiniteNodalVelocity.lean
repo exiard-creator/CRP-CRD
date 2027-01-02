@@ -3990,4 +3990,179 @@ theorem finiteWeightedCauchySchwarz_nonnegative_weights_equality_iff_constant_on
     exact hz
 
 
+/--
+For nonnegative finite weights, equality in the centered covariance
+Cauchy--Schwarz inequality is equivalent to linear dependence of the
+two centered profiles on the support of the weights. Coordinates with
+zero weight are unrestricted, so this criterion covers degenerate
+sampling measures without imposing strict positivity.
+
+**Assumptions:** a finite index type, two arbitrary real profiles,
+nonnegative real weights with nonzero total mass. No restriction is
+placed on profile values at zero-weight coordinates.
+-/
+theorem finiteWeightedCrossCovariance_cauchy_schwarz_eq_iff_dependent_on_support
+    {k : ℕ} (c d : Fin k → ℝ) (α : Fin k → ℝ)
+    (hnonnegative : ∀ a, 0 ≤ α a)
+    (hmass : (∑ a, α a) ≠ 0) :
+    (∑ a, α a *
+      (c a - (∑ b, α b * c b) / (∑ b, α b)) *
+      (d a - (∑ b, α b * d b) / (∑ b, α b))) ^ 2 =
+    (∑ a, α a *
+      (c a - (∑ b, α b * c b) / (∑ b, α b)) ^ 2) *
+    (∑ a, α a *
+      (d a - (∑ b, α b * d b) / (∑ b, α b)) ^ 2) ↔
+    (∃ r : ℝ, ∀ a, α a ≠ 0 →
+      c a - (∑ b, α b * c b) / (∑ b, α b) =
+        r * (d a - (∑ b, α b * d b) / (∑ b, α b))) ∨
+    (∃ r : ℝ, ∀ a, α a ≠ 0 →
+      d a - (∑ b, α b * d b) / (∑ b, α b) =
+        r * (c a - (∑ b, α b * c b) / (∑ b, α b))) := by
+  classical
+  let x : Fin k → ℝ := fun a =>
+    c a - (∑ b, α b * c b) / (∑ b, α b)
+  let y : Fin k → ℝ := fun a =>
+    d a - (∑ b, α b * d b) / (∑ b, α b)
+  let A : ℝ := ∑ a, α a * (x a) ^ 2
+  let B : ℝ := ∑ a, α a * x a * y a
+  let C : ℝ := ∑ a, α a * (y a) ^ 2
+  have hA : 0 ≤ A := by
+    dsimp [A]
+    apply Finset.sum_nonneg
+    intro a ha
+    exact mul_nonneg (hnonnegative a) (sq_nonneg (x a))
+  have hC : 0 ≤ C := by
+    dsimp [C]
+    apply Finset.sum_nonneg
+    intro a ha
+    exact mul_nonneg (hnonnegative a) (sq_nonneg (y a))
+  constructor
+  · intro heq
+    have hdet : B ^ 2 = A * C := by
+      simpa [A, B, C, x, y] using heq
+    by_cases hAzero : A = 0
+    · left
+      refine ⟨0, ?_⟩
+      have hterms : ∀ a, α a * (x a) ^ 2 = 0 := by
+        have hn : ∀ a ∈ (Finset.univ : Finset (Fin k)),
+            0 ≤ α a * (x a) ^ 2 := by
+          intro a ha
+          exact mul_nonneg (hnonnegative a) (sq_nonneg _)
+        intro a
+        exact (Finset.sum_eq_zero_iff_of_nonneg hn).mp hAzero a
+          (Finset.mem_univ a)
+      intro a ha
+      have hs : (x a) ^ 2 = 0 := by
+        rcases mul_eq_zero.mp (hterms a) with hα | hs
+        · exact False.elim (ha hα)
+        · exact hs
+      have hx : x a = 0 := sq_eq_zero_iff.mp hs
+      simp [x, hx]
+    · have hApos : 0 < A := lt_of_le_of_ne hA (Ne.symm hAzero)
+      by_cases hCzero : C = 0
+      · right
+        refine ⟨0, ?_⟩
+        have hterms : ∀ a, α a * (y a) ^ 2 = 0 := by
+          have hn : ∀ a ∈ (Finset.univ : Finset (Fin k)),
+              0 ≤ α a * (y a) ^ 2 := by
+            intro a ha
+            exact mul_nonneg (hnonnegative a) (sq_nonneg _)
+          intro a
+          exact (Finset.sum_eq_zero_iff_of_nonneg hn).mp hCzero a
+            (Finset.mem_univ a)
+        intro a ha
+        have hs : (y a) ^ 2 = 0 := by
+          rcases mul_eq_zero.mp (hterms a) with hα | hs
+          · exact False.elim (ha hα)
+          · exact hs
+        have hy : y a = 0 := sq_eq_zero_iff.mp hs
+        simp [y, hy]
+      · have hCpos : 0 < C := lt_of_le_of_ne hC (Ne.symm hCzero)
+        let t : ℝ := -B / C
+        have hpoly : A + 2 * t * B + t ^ 2 * C = 0 := by
+          dsimp [t]
+          field_simp [ne_of_gt hCpos]
+          nlinarith [hdet]
+        have hexpand :
+            (∑ a, α a * (x a + t * y a) ^ 2) =
+              A + 2 * t * B + t ^ 2 * C := by
+          dsimp [A, B, C]
+          calc
+            (∑ a, α a * (x a + t * y a) ^ 2) =
+                ∑ a, (α a * x a ^ 2 +
+                  2 * t * (α a * x a * y a) +
+                  t ^ 2 * (α a * y a ^ 2)) := by
+                    apply Finset.sum_congr rfl
+                    intro a ha
+                    ring
+            _ = (∑ a, α a * x a ^ 2) +
+                  2 * t * (∑ a, α a * x a * y a) +
+                  t ^ 2 * (∑ a, α a * y a ^ 2) := by
+                    simp only [Finset.sum_add_distrib]
+                    rw [← Finset.mul_sum, ← Finset.mul_sum]
+        have hsumzero : ∑ a, α a * (x a + t * y a) ^ 2 = 0 := by
+          calc
+            _ = A + 2 * t * B + t ^ 2 * C := hexpand
+            _ = 0 := hpoly
+        have hterms : ∀ a, α a * (x a + t * y a) ^ 2 = 0 := by
+          have hn : ∀ a ∈ (Finset.univ : Finset (Fin k)),
+              0 ≤ α a * (x a + t * y a) ^ 2 := by
+            intro a ha
+            exact mul_nonneg (hnonnegative a) (sq_nonneg _)
+          intro a
+          exact (Finset.sum_eq_zero_iff_of_nonneg hn).mp hsumzero a
+            (Finset.mem_univ a)
+        left
+        refine ⟨-t, ?_⟩
+        intro a ha
+        have hs : (x a + t * y a) ^ 2 = 0 := by
+          rcases mul_eq_zero.mp (hterms a) with hα | hs
+          · exact False.elim (ha hα)
+          · exact hs
+        have hz : x a + t * y a = 0 := sq_eq_zero_iff.mp hs
+        dsimp [x, y] at hz ⊢
+        linarith
+  · rintro (⟨r, hr⟩ | ⟨r, hr⟩)
+    · change B ^ 2 = A * C
+      have hAeq : A = r ^ 2 * C := by
+        dsimp [A, C]
+        rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro a ha
+        by_cases hα : α a = 0
+        · simp [hα]
+        · rw [hr a hα]
+          ring
+      have hBeq : B = r * C := by
+        dsimp [B, C]
+        rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro a ha
+        by_cases hα : α a = 0
+        · simp [hα]
+        · rw [hr a hα]
+          ring
+      rw [hAeq, hBeq]
+      ring
+    · change B ^ 2 = A * C
+      have hBeq : B = r * A := by
+        dsimp [A, B]
+        rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro a ha
+        by_cases hα : α a = 0
+        · simp [hα]
+        · rw [hr a hα]
+          ring
+      have hCeq : C = r ^ 2 * A := by
+        dsimp [C, A]
+        rw [Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro a ha
+        by_cases hα : α a = 0
+        · simp [hα]
+        · rw [hr a hα]
+          ring
+
+
 end CRPCRD.SpatialClosure
