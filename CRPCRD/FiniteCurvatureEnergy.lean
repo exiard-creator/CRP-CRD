@@ -6082,4 +6082,67 @@ theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_energy_decreas
     · exact Or.inr (Or.inl ⟨j, hj, hSneg⟩)
     · exact Or.inr (Or.inr ⟨j, hj, hQneg⟩)
 
+
+/--
+The product of the positive and negative squared-curvature variation
+budgets over a finite interval decomposes into the two within-block
+products and the two cross-block interaction products when the interval
+is split at an intermediate time. The cross terms quantify directional
+variation interactions between the two subintervals.
+
+**Assumptions:** an arbitrary real-valued curvature trajectory and
+ordered natural endpoints m ≤ k ≤ n. No update law, monotonicity,
+or sign restriction is assumed.
+-/
+theorem finiteCurvatureEnergy_finite_interval_directional_variation_product_two_block_decomposition
+    (curvature : ℕ → ℝ) (m k n : ℕ)
+    (hmk : m ≤ k) (hkn : k ≤ n) :
+    (∑ j in Finset.range (n - m),
+      (|curvature (m + j + 1) ^ 2 - curvature (m + j) ^ 2| +
+        (curvature (m + j + 1) ^ 2 - curvature (m + j) ^ 2)) / 2) *
+    (∑ j in Finset.range (n - m),
+      (|curvature (m + j + 1) ^ 2 - curvature (m + j) ^ 2| -
+        (curvature (m + j + 1) ^ 2 - curvature (m + j) ^ 2)) / 2) =
+      (∑ j in Finset.range (k - m),
+        (|curvature (m + j + 1) ^ 2 - curvature (m + j) ^ 2| +
+          (curvature (m + j + 1) ^ 2 - curvature (m + j) ^ 2)) / 2) *
+      (∑ j in Finset.range (k - m),
+        (|curvature (m + j + 1) ^ 2 - curvature (m + j) ^ 2| -
+          (curvature (m + j + 1) ^ 2 - curvature (m + j) ^ 2)) / 2) +
+      (∑ j in Finset.range (n - k),
+        (|curvature (k + j + 1) ^ 2 - curvature (k + j) ^ 2| +
+          (curvature (k + j + 1) ^ 2 - curvature (k + j) ^ 2)) / 2) *
+      (∑ j in Finset.range (n - k),
+        (|curvature (k + j + 1) ^ 2 - curvature (k + j) ^ 2| -
+          (curvature (k + j + 1) ^ 2 - curvature (k + j) ^ 2)) / 2) +
+      (∑ j in Finset.range (k - m),
+        (|curvature (m + j + 1) ^ 2 - curvature (m + j) ^ 2| +
+          (curvature (m + j + 1) ^ 2 - curvature (m + j) ^ 2)) / 2) *
+      (∑ j in Finset.range (n - k),
+        (|curvature (k + j + 1) ^ 2 - curvature (k + j) ^ 2| -
+          (curvature (k + j + 1) ^ 2 - curvature (k + j) ^ 2)) / 2) +
+      (∑ j in Finset.range (n - k),
+        (|curvature (k + j + 1) ^ 2 - curvature (k + j) ^ 2| +
+          (curvature (k + j + 1) ^ 2 - curvature (k + j) ^ 2)) / 2) *
+      (∑ j in Finset.range (k - m),
+        (|curvature (m + j + 1) ^ 2 - curvature (m + j) ^ 2| -
+          (curvature (m + j + 1) ^ 2 - curvature (m + j) ^ 2)) / 2) := by
+  let positive : ℕ → ℕ → ℝ := fun a b =>
+    ∑ j in Finset.range (b - a),
+      (|curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2| +
+        (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)) / 2
+  let negative : ℕ → ℕ → ℝ := fun a b =>
+    ∑ j in Finset.range (b - a),
+      (|curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2| -
+        (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)) / 2
+  have hadd :=
+    finiteCurvatureEnergy_finite_interval_positive_negative_variation_additive
+      curvature m k n hmk hkn
+  change positive m n * negative m n =
+    positive m k * negative m k + positive k n * negative k n +
+      positive m k * negative k n + positive k n * negative m k
+  rw [hadd.1, hadd.2]
+  ring
+
+
 end CRPCRD
