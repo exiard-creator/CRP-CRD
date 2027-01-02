@@ -4976,7 +4976,7 @@ theorem finiteCurvatureEnergy_finite_interval_directional_variation_positive_iff
       have hmono : ∀ j ∈ Finset.range (t - s),
           curvature (s + j + 1) ^ 2 ≤ curvature (s + j) ^ 2 := by
         intro j hj
-        exact le_of_not_gt (hno j hj)
+        exact hno j hj
       have hz := (hzero.1).2 hmono
       linarith
     · rintro ⟨j, hj, hstep⟩
@@ -4996,7 +4996,7 @@ theorem finiteCurvatureEnergy_finite_interval_directional_variation_positive_iff
       have hmono : ∀ j ∈ Finset.range (t - s),
           curvature (s + j) ^ 2 ≤ curvature (s + j + 1) ^ 2 := by
         intro j hj
-        exact le_of_not_gt (hno j hj)
+        exact hno j hj
       have hz := (hzero.2).2 hmono
       linarith
     · rintro ⟨j, hj, hstep⟩
