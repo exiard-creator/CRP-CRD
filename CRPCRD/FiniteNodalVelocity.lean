@@ -3611,4 +3611,26 @@ theorem finiteWeightedCrossCovariance_parallelogram_identity
   ring
 
 
+/--
+The finite weighted covariance Gram matrix is positive semidefinite:
+every real linear combination of two centered profiles has
+nonnegative weighted squared norm. This is the quadratic-form
+positivity statement underlying the covariance Cauchy--Schwarz and
+Gram-determinant inequalities.
+
+**Assumptions:** a finite index type, two arbitrary real profiles,
+strictly positive real weights, and arbitrary real coefficients.
+-/
+theorem finiteWeightedCrossCovariance_gram_quadratic_form_nonnegative
+    {k : ℕ} (c d : Fin k → ℝ) (α : Fin k → ℝ)
+    (r s : ℝ) (hpositive : ∀ a, 0 < α a) :
+    0 ≤
+      ∑ a, α a *
+        (r * (c a - (∑ b, α b * c b) / (∑ b, α b)) +
+          s * (d a - (∑ b, α b * d b) / (∑ b, α b))) ^ 2 := by
+  apply Finset.sum_nonneg
+  intro a ha
+  exact mul_nonneg (le_of_lt (hpositive a)) (sq_nonneg _)
+
+
 end CRPCRD.SpatialClosure
