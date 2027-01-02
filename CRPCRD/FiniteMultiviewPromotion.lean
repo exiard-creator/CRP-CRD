@@ -260,11 +260,13 @@ theorem finiteMultiviewObjective_three_point_barycentric_identity
       multiview_dot3_add_left, multiview_dot3_add_right,
       multiview_dot3_sub_left, multiview_dot3_sub_right, hsmul]
     rw [hcrossxy, hcrossxz, hcrossyz]
-    ring
+    linear_combination
+      (p * dot3 (H x) x + q * dot3 (H y) y +
+        r * dot3 (H z) z) * hweights
   have hlinear :
       dot3 b (p • x + q • y + r • z) =
         p * dot3 b x + q * dot3 b y + r * dot3 b z := by
-    simp only [dot3, Pi.smul_apply, smul_eq_mul]
+    simp only [dot3, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
     ring
   unfold finiteMultiviewObjective
   rw [hquad, hlinear]
