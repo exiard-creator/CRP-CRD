@@ -1768,18 +1768,6 @@ theorem finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normal
 
 
 /--
-Additive four-family inclusion-exclusion for the accumulated feedback
-phase over arbitrary overlapping finite channel-block families. The
-phase of the four-way union, corrected by all six pairwise intersections
-and the four-way intersection, equals the sum of the four individual
-phases and all four triple intersections.
-
-**Assumptions:** a finite channel type with decidable equality, four
-arbitrary finite families of finite channel blocks, a finite path,
-and arbitrary real channel parameters and edge cochains. No
-disjointness, positivity, or nonvanishing assumption is required.
--/
-/--
 Multiplicative three-family inclusion-exclusion for
 background-normalized holonomy over arbitrary overlapping finite
 channel-block families. The union product, corrected by all three
