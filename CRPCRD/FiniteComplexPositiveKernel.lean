@@ -2747,6 +2747,7 @@ theorem finiteWeightedSamplePositiveKernelChain_normalized_minor_zero_iff_origin
         (Real.sqrt (K.kernel j j).re : ℂ)‖ ^ 2 =
         (K.kernel i i).re * (K.kernel j j).re := by
     simp [Complex.norm_mul, Complex.norm_real,
+      abs_of_nonneg (Real.sqrt_nonneg _), mul_pow,
       Real.sq_sqrt (le_of_lt hdiag_i),
       Real.sq_sqrt (le_of_lt hdiag_j)]
   have hnorm :
