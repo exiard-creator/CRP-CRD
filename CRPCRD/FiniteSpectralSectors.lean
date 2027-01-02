@@ -624,13 +624,19 @@ theorem finiteModeHeatEvolution_weighted_quadratic_energy_nonincreasing_iff_nonn
         · intro j hj hji
           simp [f, hji]
         · intro hi
-          exact (Finset.mem_univ i)
+          exact (hi (Finset.mem_univ i)).elim
       have hbalance :=
         finiteModeHeatEvolution_weighted_quadratic_energy_exact_defect
           κ t eigenvalue weight f
-      rw [hbalance] at htest
+      have hle :
+          (∑ j : Fin n, weight j *
+            (finiteModeHeatEvolution κ t eigenvalue f j) ^ 2) -
+            (∑ j : Fin n, weight j * f j ^ 2) ≤ 0 := by
+        exact sub_nonpos.mpr htest
+      rw [hbalance] at hle
       linarith
   · intro hexposure f
+    rw [← sub_nonpos]
     rw [finiteModeHeatEvolution_weighted_quadratic_energy_exact_defect]
     apply Finset.sum_nonpos
     intro i hi
