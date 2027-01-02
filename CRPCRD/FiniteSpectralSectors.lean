@@ -8941,4 +8941,80 @@ theorem finiteModeHeatEvolution_two_distinct_spectra_weighted_cross_pairing_exac
   rw [hexp]
   ring
 
+
+/--
+For two successive finite diagonal heat exposures with distinct
+spectra, the weighted quadratic energy of a fixed initial profile is
+unchanged exactly when no coordinate is simultaneously positively
+weighted, initially active, and subject to positive combined
+exposure. Under nonnegative stage exposures, cancellation between
+spectral contributions is included through their coordinatewise sum.
+
+**Assumptions:** a finite coordinate type, arbitrary real damping
+coefficients and times with nonnegative products, pointwise
+nonnegative spectral profiles and coordinate weights, and an
+arbitrary real initial profile.
+-/
+theorem finiteModeHeatEvolution_two_exposure_distinct_spectra_weighted_quadratic_energy_equal_iff_no_active_positive_combined_exposure
+    {n : ℕ} (κ₁ κ₂ t₁ t₂ : ℝ)
+    (eigenvalue₁ eigenvalue₂ weight f : Fin n → ℝ)
+    (hExposure₁ : 0 ≤ κ₁ * t₁)
+    (hExposure₂ : 0 ≤ κ₂ * t₂)
+    (heigenvalue₁ : ∀ i, 0 ≤ eigenvalue₁ i)
+    (heigenvalue₂ : ∀ i, 0 ≤ eigenvalue₂ i)
+    (hweight : ∀ i, 0 ≤ weight i) :
+    (∑ i : Fin n, weight i *
+      (finiteModeHeatEvolution κ₁ t₁ eigenvalue₁
+        (finiteModeHeatEvolution κ₂ t₂ eigenvalue₂ f) i) ^ 2) =
+      ∑ i : Fin n, weight i * f i ^ 2 ↔
+    ¬ ∃ i, 0 < weight i ∧ f i ≠ 0 ∧
+      0 < κ₁ * t₁ * eigenvalue₁ i +
+        κ₂ * t₂ * eigenvalue₂ i := by
+  let combined : Fin n → ℝ := fun i =>
+    κ₁ * t₁ * eigenvalue₁ i + κ₂ * t₂ * eigenvalue₂ i
+  have hcombined : ∀ i, 0 ≤ combined i := by
+    intro i
+    dsimp [combined]
+    exact add_nonneg
+      (mul_nonneg hExposure₁ (heigenvalue₁ i))
+      (mul_nonneg hExposure₂ (heigenvalue₂ i))
+  have hnonincrease :
+      (∑ i : Fin n, weight i *
+        (finiteModeHeatEvolution κ₁ t₁ eigenvalue₁
+          (finiteModeHeatEvolution κ₂ t₂ eigenvalue₂ f) i) ^ 2) ≤
+        ∑ i : Fin n, weight i * f i ^ 2 := by
+    have hcondition : ∀ i,
+        weight i = 0 ∨
+          0 ≤ κ₁ * t₁ * eigenvalue₁ i +
+            κ₂ * t₂ * eigenvalue₂ i := by
+      intro i
+      exact Or.inr (hcombined i)
+    exact
+      (finiteModeHeatEvolution_two_distinct_spectra_weighted_quadratic_energy_nonincreasing_for_all_profiles_iff_nonnegative_combined_exposure_on_weight_support
+        κ₁ κ₂ t₁ t₂ eigenvalue₁ eigenvalue₂ weight hweight).2
+        hcondition f
+  have hstrict :=
+    finiteModeHeatEvolution_two_exposure_distinct_spectra_weighted_quadratic_energy_strict_iff_positive_combined_exposure
+      κ₁ κ₂ t₁ t₂ eigenvalue₁ eigenvalue₂ weight f
+      hExposure₁ hExposure₂ heigenvalue₁ heigenvalue₂ hweight
+  constructor
+  · intro heq hexists
+    have hlt :
+        (∑ i : Fin n, weight i *
+          (finiteModeHeatEvolution κ₁ t₁ eigenvalue₁
+            (finiteModeHeatEvolution κ₂ t₂ eigenvalue₂ f) i) ^ 2) <
+          ∑ i : Fin n, weight i * f i ^ 2 :=
+      hstrict.2 hexists
+    linarith
+  · intro hnone
+    apply le_antisymm hnonincrease
+    by_contra hnot
+    have hlt :
+        (∑ i : Fin n, weight i *
+          (finiteModeHeatEvolution κ₁ t₁ eigenvalue₁
+            (finiteModeHeatEvolution κ₂ t₂ eigenvalue₂ f) i) ^ 2) <
+          ∑ i : Fin n, weight i * f i ^ 2 :=
+      lt_of_not_ge hnot
+    exact hnone (hstrict.1 hlt)
+
 end CRPCRD.Omnidirectional
