@@ -8106,6 +8106,46 @@ theorem finiteModeCoupling_implicitMidpoint_weightedEnergy_finite_schedule_nonin
   constructor <;> intro hmono <;> linarith
 
 
+/-- The absolute endpoint change of an arbitrary weighted
+quadratic energy along a finite time-varying implicit-midpoint schedule
+is bounded by the sum of the absolute stepwise weighted midpoint-power
+contributions. Unlike a monotonicity criterion, this estimate allows
+arbitrary cancellation and does not require a sign for any individual
+step or for the total power.
+
+**Assumptions:** a finite coordinate type, arbitrary real weights,
+arbitrary time-dependent real coupling matrices and step sizes, and a
+state history satisfying every implicit-midpoint update equation. No
+positivity, symmetry, skew-adjointness, or nonzero-step assumption is
+imposed. -/
+theorem finiteModeCoupling_implicitMidpoint_weightedEnergy_finite_schedule_abs_total_change_le_total_absolute_power
+    {n : ℕ} (w : Fin n → ℝ)
+    (x : ℕ → Fin n → ℝ)
+    (V : ℕ → Fin n → Fin n → ℝ)
+    (τ : ℕ → ℝ) (N : ℕ)
+    (hstep : ∀ k i,
+      x (k + 1) i - x k i =
+        τ k * finiteModeCoupling (V k)
+          (fun j => (x (k + 1) j + x k j) / 2) i) :
+    |(∑ i : Fin n, w i * x N i ^ 2) -
+        ∑ i : Fin n, w i * x 0 i ^ 2| ≤
+      ∑ k ∈ Finset.range N,
+        |2 * τ k *
+          (∑ i : Fin n,
+            w i * ((x (k + 1) i + x k i) / 2) *
+              finiteModeCoupling (V k)
+                (fun j => (x (k + 1) j + x k j) / 2) i)| := by
+  rw [finiteModeCoupling_implicitMidpoint_weightedEnergy_finite_schedule_balance
+    w x V τ N hstep]
+  exact Finset.abs_sum_le_sum_abs
+    (fun k => 2 * τ k *
+      (∑ i : Fin n,
+        w i * ((x (k + 1) i + x k i) / 2) *
+          finiteModeCoupling (V k)
+            (fun j => (x (k + 1) j + x k j) / 2) i))
+    (Finset.range N)
+
+
 /-- Exact energy ledger on any finite subinterval of a
 time-dependent implicit-midpoint trajectory. The energy difference
 between the selected endpoints is the sum of the weighted midpoint
