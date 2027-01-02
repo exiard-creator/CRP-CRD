@@ -5004,4 +5004,86 @@ theorem finiteWeightedCrossCovariance_finite_independent_affine_interval_gram_de
     _ = gramDet (x a) (y a) *
         ((P ^ 2 * Q ^ 2) * gramDet (x a) (y a)) := by ring
 
+
+
+/--
+The product of the initial and final weighted covariance Gram
+determinants is strictly positive exactly when the initial Gram
+determinant and both cumulative independent affine scale products are
+nonzero. Thus strict sign coherence is characterized by the absence
+of every possible degeneracy, not merely by nonnegativity.
+
+**Assumptions:** a finite profile index type, arbitrary signed real
+weights with nonzero total mass, two profile histories satisfying
+independent affine recurrences on an ordered finite time interval.
+Individual stage scales may vanish; no positivity assumption is made.
+-/
+theorem finiteWeightedCrossCovariance_finite_independent_affine_interval_gram_determinant_product_positive_iff_nonzero_scales_and_initial
+    {k : ℕ} (α : Fin k → ℝ)
+    (p q u v : ℕ → ℝ)
+    (x y : ℕ → Fin k → ℝ) (a b : ℕ)
+    (hmass : (∑ i, α i) ≠ 0) (hab : a ≤ b)
+    (hxstep : ∀ t i, x (t + 1) i = p t * x t i + u t)
+    (hystep : ∀ t i, y (t + 1) i = q t * y t i + v t) :
+    (let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun f g =>
+      ∑ i, α i *
+        (f i - (∑ j, α j * f j) / (∑ j, α j)) *
+        (g i - (∑ j, α j * g j) / (∑ j, α j)
+     let gramDet : (Fin k → ℝ) → (Fin k → ℝ) → ℝ :=
+       fun f g => cov f f * cov g g - cov f g * cov g f
+     gramDet (x a) (y a) * gramDet (x b) (y b)) > 0 ↔
+      (∏ t ∈ Finset.range (b - a), p (a + t)) ≠ 0 ∧
+      (∏ t ∈ Finset.range (b - a), q (a + t)) ≠ 0 ∧
+      (let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun f g =>
+        ∑ i, α i *
+          (f i - (∑ j, α j * f j) / (∑ j, α j)) *
+          (g i - (∑ j, α j * g j) / (∑ j, α j)
+       let gramDet : (Fin k → ℝ) → (Fin k → ℝ) → ℝ :=
+         fun f g => cov f f * cov g g - cov f g * cov g f
+       gramDet (x a) (y a) ≠ 0) := by
+  classical
+  let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun f g =>
+    ∑ i, α i *
+      (f i - (∑ j, α j * f j) / (∑ j, α j)) *
+      (g i - (∑ j, α j * g j) / (∑ j, α j))
+  let gramDet : (Fin k → ℝ) → (Fin k → ℝ) → ℝ :=
+    fun f g => cov f f * cov g g - cov f g * cov g f
+  let P : ℝ := ∏ t ∈ Finset.range (b - a), p (a + t)
+  let Q : ℝ := ∏ t ∈ Finset.range (b - a), q (a + t)
+  have hscale :=
+    finiteWeightedCrossCovariance_finite_independent_affine_interval_gram_determinant_scaling
+      (α := α) (p := p) (q := q) (u := u) (v := v)
+      (x := x) (y := y) (a := a) (b := b) hmass hab hxstep hystep
+  change gramDet (x a) (y a) * gramDet (x b) (y b) > 0 ↔
+    P ≠ 0 ∧ Q ≠ 0 ∧ gramDet (x a) (y a) ≠ 0
+  have hscale' :
+      gramDet (x b) (y b) =
+        P ^ 2 * Q ^ 2 * gramDet (x a) (y a) := hscale
+  rw [hscale']
+  constructor
+  · intro h
+    have hP : P ≠ 0 := by
+      intro hz
+      apply h
+      simp [hz]
+    have hQ : Q ≠ 0 := by
+      intro hz
+      apply h
+      simp [hz]
+    have hG : gramDet (x a) (y a) ≠ 0 := by
+      intro hz
+      apply h
+      simp [hz]
+    exact ⟨hP, hQ, hG⟩
+  · rintro ⟨hP, hQ, hG⟩
+    have hP' : 0 < P ^ 2 := sq_pos_of_ne_zero hP
+    have hQ' : 0 < Q ^ 2 := sq_pos_of_ne_zero hQ
+    have hG' : 0 < gramDet (x a) (y a) ^ 2 :=
+      sq_pos_of_ne_zero hG
+    calc
+      0 < (P ^ 2 * Q ^ 2) * gramDet (x a) (y a) ^ 2 :=
+        mul_pos (mul_pos hP' hQ') hG'
+      _ = gramDet (x a) (y a) *
+          (P ^ 2 * Q ^ 2 * gramDet (x a) (y a)) := by ring
+
 end CRPCRD.SpatialClosure
