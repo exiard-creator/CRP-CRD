@@ -573,6 +573,78 @@ theorem finiteModeHeatEvolution_weighted_quadratic_energy_nonincreasing
     (mul_le_mul_of_nonneg_right hfactor hsq) (hweight i)
   simpa [finiteModeHeatEvolution, mul_pow] using hterm
 
+
+/--
+A finite diagonal heat evolution is nonincreasing for every
+nonnegative weighted quadratic energy and every initial profile
+exactly when its effective exposure is nonnegative on the support
+of the weights. The damping coefficient and time may have either
+sign separately; only their product with each spectral value matters.
+
+**Assumptions:** a finite coordinate type, arbitrary real damping,
+time, and spectral profile, nonnegative coordinate weights, and
+an arbitrary real initial profile. The universal monotonicity
+criterion is equivalent to nonnegative effective exposure at every
+coordinate with nonzero weight.
+-/
+theorem finiteModeHeatEvolution_weighted_quadratic_energy_nonincreasing_iff_nonnegative_exposure_on_weight_support
+    {n : ℕ} (κ t : ℝ) (eigenvalue weight : Fin n → ℝ)
+    (hweight : ∀ i, 0 ≤ weight i) :
+    (∀ f : Fin n → ℝ,
+      (∑ i : Fin n, weight i *
+        (finiteModeHeatEvolution κ t eigenvalue f i) ^ 2) ≤
+      ∑ i : Fin n, weight i * f i ^ 2) ↔
+    ∀ i, weight i = 0 ∨ 0 ≤ κ * t * eigenvalue i := by
+  constructor
+  · intro h i
+    by_cases hw : weight i = 0
+    · exact Or.inl hw
+    · right
+      have hwpos : 0 < weight i :=
+        lt_of_le_of_ne (hweight i) (Ne.symm hw)
+      by_contra hexposure
+      have hexposure_neg : κ * t * eigenvalue i < 0 :=
+        lt_of_not_ge hexposure
+      let f : Fin n → ℝ := fun j => if j = i then 1 else 0
+      have htest := h f
+      have hexp : 1 < Real.exp (-(2 * κ * t * eigenvalue i)) :=
+        Real.one_lt_exp_iff.mpr (by nlinarith)
+      have hterm :
+          0 < weight i *
+            ((Real.exp (-(2 * κ * t * eigenvalue i)) - 1) * (1 : ℝ) ^ 2) := by
+        have hgap :
+            0 < Real.exp (-(2 * κ * t * eigenvalue i)) - 1 := by
+          linarith
+        positivity
+      have hsum :
+          0 < ∑ j : Fin n, weight j *
+            ((Real.exp (-(2 * κ * t * eigenvalue j)) - 1) * f j ^ 2) := by
+        rw [Finset.sum_eq_single i]
+        · simpa [f] using hterm
+        · intro j hj hji
+          simp [f, hji]
+        · intro hi
+          exact (Finset.mem_univ i)
+      have hbalance :=
+        finiteModeHeatEvolution_weighted_quadratic_energy_exact_defect
+          κ t eigenvalue weight f
+      rw [hbalance] at htest
+      linarith
+  · intro hexposure f
+    rw [finiteModeHeatEvolution_weighted_quadratic_energy_exact_defect]
+    apply Finset.sum_nonpos
+    intro i hi
+    rcases hexposure i with hw | he
+    · simp [hw]
+    · have harg : -(2 * κ * t * eigenvalue i) ≤ 0 := by
+        nlinarith
+      have hexp : Real.exp (-(2 * κ * t * eigenvalue i)) ≤ 1 :=
+        Real.exp_le_one_iff.mpr harg
+      have hgap :
+          (Real.exp (-(2 * κ * t * eigenvalue i)) - 1) * f i ^ 2 ≤ 0 :=
+        mul_nonpos_of_nonpos_of_nonneg (by linarith) (sq_nonneg _)
+      exact mul_nonpos_of_nonneg_of_nonpos (hweight i) hgap
+
 /--
 The finite diagonal heat-evolution map is bijective for every real
 time, including negative time. Its inverse is the evolution at the
