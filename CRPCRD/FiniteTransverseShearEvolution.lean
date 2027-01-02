@@ -626,4 +626,38 @@ theorem finiteCross3_opposite_increment_response_inner_product_balance
     gradρ dGradρ phase dPhase t (-t)]
   ring
 
+
+
+
+/-- The Gram determinant of the two transverse-shear states generated
+by opposite finite increments is exactly the squared area of the
+plane spanned by the even response (background plus quadratic
+interaction) and the first variation, multiplied by four times the
+squared increment. This identifies how the odd first-order response
+creates the oriented area between the two opposite-increment states.
+
+**Assumptions:** arbitrary real three-dimensional background and
+perturbation vectors and an arbitrary real increment. No zero-shear,
+nonzero-increment, regularity, or nondegeneracy assumption is required. -/
+theorem finiteCross3_opposite_increment_response_gram_determinant_factorization
+    (gradρ dGradρ phase dPhase : Vec3) (t : ℝ) :
+    let responsePlus :=
+      cross3 (gradρ + t • dGradρ) (phase + t • dPhase)
+    let responseMinus :=
+      cross3 (gradρ + (-t) • dGradρ) (phase + (-t) • dPhase)
+    normSq3 responsePlus * normSq3 responseMinus -
+        (dot3 responsePlus responseMinus) ^ 2 =
+      4 * t ^ 2 *
+        normSq3
+          (cross3
+            (cross3 gradρ phase +
+              t ^ 2 • cross3 dGradρ dPhase)
+            (finiteCross3FirstVariation gradρ dGradρ phase dPhase)) := by
+  dsimp
+  rw [finiteCross3_exact_increment gradρ dGradρ phase dPhase t,
+    finiteCross3_exact_increment gradρ dGradρ phase dPhase (-t)]
+  simp [normSq3, dot3, Pi.add_apply, Pi.smul_apply,
+    finiteCross3FirstVariation, cross3]
+  <;> ring
+
 end CRPCRD.SpatialClosure
