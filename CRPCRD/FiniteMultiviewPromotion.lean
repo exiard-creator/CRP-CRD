@@ -187,11 +187,12 @@ theorem finiteMultiviewObjective_affine_interpolation_identity
   have hquad :
       dot3 (H ((1 - t) • e + t • f))
           ((1 - t) • e + t • f) =
-        (1 - t) ^ 2 * dot3 (H e) e +
-          2 * (1 - t) * t * dot3 (H e) f +
-          t ^ 2 * dot3 (H f) f := by
-    simp only [map_add, map_smul, multiview_dot3_add_left,
-      multiview_dot3_add_right]
+        (1 - t) * dot3 (H e) e +
+          t * dot3 (H f) f -
+          t * (1 - t) * dot3 (H (e - f)) (e - f) := by
+    simp only [map_add, map_smul, map_sub,
+      multiview_dot3_add_left, multiview_dot3_add_right,
+      multiview_dot3_sub_left, multiview_dot3_sub_right]
     simp only [dot3, Pi.smul_apply, smul_eq_mul]
     rw [hcross]
     ring
