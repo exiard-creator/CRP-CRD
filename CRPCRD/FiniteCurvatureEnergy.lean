@@ -4788,4 +4788,52 @@ theorem finiteCurvatureEnergy_finite_interval_directional_variation_subinterval_
     constructor <;> intro h <;> nlinarith
 
 
+
+
+/--
+The total variation on a finite subinterval is strictly smaller than
+the total variation on its containing interval exactly when the
+omitted prefix and suffix together carry positive variation. This
+gives a necessary-and-sufficient strictness criterion for restriction,
+without requiring monotonicity or a sign condition.
+
+**Assumptions:** an arbitrary real-valued curvature trajectory and
+ordered natural-number endpoints s ≤ u ≤ v ≤ t. No update law,
+monotonicity, or sign restriction is required.
+-/
+theorem finiteCurvatureEnergy_finite_interval_total_variation_subinterval_strict_iff_omitted_variation_positive
+    (curvature : ℕ → ℝ) (s u v t : ℕ)
+    (hsu : s ≤ u) (huv : u ≤ v) (hvt : v ≤ t) :
+    (∑ j in Finset.range (v - u),
+      |curvature (u + j + 1) ^ 2 - curvature (u + j) ^ 2|) <
+      (∑ j in Finset.range (t - s),
+        |curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2|) ↔
+    (∑ j in Finset.range (u - s),
+      |curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2|) +
+    (∑ j in Finset.range (t - v),
+      |curvature (v + j + 1) ^ 2 - curvature (v + j) ^ 2|) > 0 := by
+  let V : ℕ → ℕ → ℝ := fun a b =>
+    ∑ j in Finset.range (b - a),
+      |curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2|
+  change V u v < V s t ↔ V s u + V v t > 0
+  have hst :=
+    finiteCurvatureEnergy_finite_interval_total_variation_additive
+      curvature s u t hsu (le_trans huv hvt)
+  have hut :=
+    finiteCurvatureEnergy_finite_interval_total_variation_additive
+      curvature u v t huv hvt
+  have hdecomp : V s t = V s u + V u v + V v t := by
+    dsimp [V] at hst hut ⊢
+    rw [hst, hut]
+    ring
+  constructor
+  · intro h
+    have hp : 0 ≤ V s u :=
+      Finset.sum_nonneg fun j hj => abs_nonneg _
+    have hs : 0 ≤ V v t :=
+      Finset.sum_nonneg fun j hj => abs_nonneg _
+    linarith
+  · intro h
+    linarith
+
 end CRPCRD
