@@ -4531,7 +4531,7 @@ theorem finiteWeightedVariance_zero_iff_pairwise_equal_on_support
     intro a ha
     have hconst : ∀ b, α b ≠ 0 → c b = c a₀ := by
       intro b hb
-      exact (hpairs b a₀ hb ha₀).symm
+      exact hpairs b a₀ hb ha₀
     have hnum :
         (∑ b, α b * c b) = c a₀ * (∑ b, α b) := by
       calc
