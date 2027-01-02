@@ -447,4 +447,26 @@ theorem anisotropicMemoryResponse_split_piecewise_kernel_envelope_bound
           cSuffix * qSuffix ^ (m + j) * bSuffix (n - 1 - j)) :=
       add_le_add hprefix hsuffix
 
+
+/--
+The finite causal memory response is jointly distributive in the
+kernel and the input history: replacing both by sums of two channels
+expands the response into the four corresponding kernel-input
+responses. This is a finite bilinear superposition law and requires
+no commutativity of the normed ring.
+
+**Assumptions:** an arbitrary normed ring, four arbitrary sequences,
+and a finite horizon. No decay, positivity, or boundedness assumptions
+are required.
+-/
+theorem anisotropicMemoryResponse_finite_bilinear_superposition_expansion
+    (K₁ K₂ f₁ f₂ : ℕ → A) (n : ℕ) :
+    (∑ k ∈ Finset.range n,
+      (K₁ k + K₂ k) * (f₁ (n - 1 - k) + f₂ (n - 1 - k))) =
+      (∑ k ∈ Finset.range n, K₁ k * f₁ (n - 1 - k)) +
+      (∑ k ∈ Finset.range n, K₁ k * f₂ (n - 1 - k)) +
+      (∑ k ∈ Finset.range n, K₂ k * f₁ (n - 1 - k)) +
+      (∑ k ∈ Finset.range n, K₂ k * f₂ (n - 1 - k)) := by
+  simp only [add_mul, mul_add, Finset.sum_add_distrib]
+
 end CRPCRD.Omnidirectional
