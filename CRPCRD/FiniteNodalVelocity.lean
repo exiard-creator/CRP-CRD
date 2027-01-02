@@ -4782,7 +4782,7 @@ theorem finiteWeightedCrossCovariance_finite_independent_affine_interval_zero_if
       (∏ t ∈ Finset.range (b - a), q (a + t)) = 0 ∨
       (∑ i, α i *
         (x a i - (∑ j, α j * x a j) / (∑ j, α j)) *
-        (y a i - (∑ j, α j * y j) / (∑ j, α j))) = 0 := by
+        (y a i - (∑ j, α j * y a j) / (∑ j, α j))) = 0 := by
   have htransport :=
     finiteWeightedCrossCovariance_finite_independent_affine_interval_covariant
       (α := α) (p := p) (q := q) (u := u) (v := v)
