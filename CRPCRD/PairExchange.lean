@@ -2095,7 +2095,7 @@ theorem pairExchangeFlow_finite_rate_time_schedule_edgewise_equal_phase_complex_
     {ι V : Type*}
     (sourceSchedules targetSchedules : ι → List (ℝ × ℝ))
     (hphase : ∀ e,
-      (sourceSchedules e).map (fun p : ℝ × ℝ => p.1 * p.2) |>.sum =
+      ((sourceSchedules e).map (fun p : ℝ × ℝ => p.1 * p.2)).sum =
         ((targetSchedules e).map (fun p : ℝ × ℝ => p.1 * p.2)).sum)
     (edges : Finset ι) (weight : ι → ℝ)
     (source target : ι → V) (state : V → RealPair) :
