@@ -209,6 +209,27 @@ theorem finiteCutFlux_complement_defect
   simp_rw [Finset.sum_add_distrib]
   ring
 
+/-- For an arbitrary finite real directed edge current, equality
+of complementary outward fluxes with opposite signs is equivalent to
+vanishing of the aggregate symmetric-current defect across the shared
+boundary. This is weaker than requiring pointwise antisymmetry and
+therefore gives an exact boundary-level criterion.
+
+**Assumptions:** a finite vertex type, an arbitrary real directed
+edge current, and a finite vertex region. No pointwise
+antisymmetry, sign, Hermiticity, or nonvanishing assumption is
+imposed. -/
+theorem finiteCutFlux_complement_antisymmetry_iff_boundary_symmetric_defect_zero
+    {n : ℕ} (J : Fin n → Fin n → ℝ) (S : Finset (Fin n)) :
+    finiteCutFlux J Sᶜ = -finiteCutFlux J S ↔
+      (∑ i ∈ S, ∑ j ∈ Sᶜ, (J i j + J j i)) = 0 := by
+  have h := finiteCutFlux_complement_defect J S
+  constructor
+  · intro hflux
+    linarith
+  · intro hdefect
+    linarith
+
 /-- The density-rate sums on a region and its complement cancel
 exactly. This is the partition form of finite global conservation. -/
 theorem finiteDensityDerivative_region_complement
