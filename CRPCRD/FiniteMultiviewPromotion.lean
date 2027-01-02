@@ -156,6 +156,52 @@ theorem finiteMultiviewObjective_midpoint_parallelogram_identity
   dsimp only [e, f, m] at hx hy hmobj hquad
   linear_combination hx + hy - 2 * hmobj + hquad
 
+/-- The finite multiview objective obeys an exact weighted
+quadratic interpolation law along every segment between two candidate
+reconstructions. The correction is the product of the two interpolation
+weights times the information energy of the endpoint difference.
+
+**Assumptions:** a self-adjoint real-linear information operator on
+the finite coordinate space and a normal-equation solution H x₀ = b.
+The interpolation parameter is arbitrary real; no positivity,
+coercivity, or nonzero-displacement assumption is required. -/
+theorem finiteMultiviewObjective_affine_interpolation_identity
+    (H : Vec3 →ₗ[ℝ] Vec3) (b x₀ x y : Vec3) (t : ℝ)
+    (hself : ∀ u v, dot3 (H u) v = dot3 u (H v))
+    (hnormal : H x₀ = b) :
+    finiteMultiviewObjective H b
+        (x₀ + (1 - t) • (x - x₀) + t • (y - x₀)) =
+      (1 - t) * finiteMultiviewObjective H b x +
+        t * finiteMultiviewObjective H b y -
+        t * (1 - t) * dot3 (H (x - y)) (x - y) := by
+  let e := x - x₀
+  let f := y - x₀
+  let z := x₀ + (1 - t) • e + t • f
+  have hz : z - x₀ = (1 - t) • e + t • f := by
+    dsimp [z]
+    abel
+  have hcross : dot3 (H e) f = dot3 (H f) e := by
+    calc
+      dot3 (H e) f = dot3 e (H f) := hself e f
+      _ = dot3 (H f) e := multiview_dot3_comm e (H f)
+  have hquad :
+      dot3 (H ((1 - t) • e + t • f))
+          ((1 - t) • e + t • f) =
+        (1 - t) ^ 2 * dot3 (H e) e +
+          2 * (1 - t) * t * dot3 (H e) f +
+          t ^ 2 * dot3 (H f) f := by
+    simp only [map_add, map_smul, multiview_dot3_add_left,
+      multiview_dot3_add_right]
+    simp only [dot3, Pi.smul_apply, smul_eq_mul]
+    rw [hcross]
+    ring
+  have hx := finiteMultiviewObjective_difference H b x₀ x hself hnormal
+  have hy := finiteMultiviewObjective_difference H b x₀ y hself hnormal
+  have hzobj := finiteMultiviewObjective_difference H b x₀ z hself hnormal
+  rw [hz] at hzobj
+  dsimp only [e, f, z] at hx hy hzobj hquad
+  linear_combination hzobj - (1 - t) * hx - t * hy + hquad
+
 /-- The objective gap is invariant under simultaneous translation
 of the candidate and normal-equation solution, provided the right-hand
 side is translated by the corresponding information-operator image.
