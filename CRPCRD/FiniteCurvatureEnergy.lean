@@ -5011,4 +5011,94 @@ theorem finiteCurvatureEnergy_finite_interval_directional_variation_positive_iff
       exact lt_of_le_of_ne hneg_nonneg (Ne.symm hnonzero)
 
 
+
+
+/--
+Restriction of the positive and negative directional variation
+ledgers to a subinterval preserves each full-interval ledger exactly
+iff the omitted prefix and suffix contribute zero to that same
+directional budget. Unlike total-variation equality, the two
+conditions distinguish the absence of upward and downward energy
+changes separately.
+
+**Assumptions:** an arbitrary real-valued curvature trajectory and
+ordered natural-number endpoints s ≤ u ≤ v ≤ t. No update law,
+monotonicity, or sign restriction is assumed.
+-/
+theorem finiteCurvatureEnergy_finite_interval_directional_variation_subinterval_eq_iff_omitted_directional_budget_zero
+    (curvature : ℕ → ℝ) (s u v t : ℕ)
+    (hsu : s ≤ u) (huv : u ≤ v) (hvt : v ≤ t) :
+    (let P : ℕ → ℕ → ℝ := fun a b =>
+      ∑ j in Finset.range (b - a),
+        (|curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2| +
+          (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)) / 2
+     let N : ℕ → ℕ → ℝ := fun a b =>
+      ∑ j in Finset.range (b - a),
+        (|curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2| -
+          (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)) / 2
+     (P u v = P s t ↔ P s u + P v t = 0) ∧
+     (N u v = N s t ↔ N s u + N v t = 0)) := by
+  dsimp
+  let P : ℕ → ℕ → ℝ := fun a b =>
+    ∑ j in Finset.range (b - a),
+      (|curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2| +
+        (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)) / 2
+  let N : ℕ → ℕ → ℝ := fun a b =>
+    ∑ j in Finset.range (b - a),
+      (|curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2| -
+        (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)) / 2
+  have hst :=
+    finiteCurvatureEnergy_finite_interval_positive_negative_variation_additive
+      curvature s u t hsu (le_trans huv hvt)
+  have hut :=
+    finiteCurvatureEnergy_finite_interval_positive_negative_variation_additive
+      curvature u v t huv hvt
+  have hdecompP : P s t = P s u + P u v + P v t := by
+    dsimp [P] at hst hut ⊢
+    rw [hst.1, hut.1]
+    ring
+  have hdecompN : N s t = N s u + N u v + N v t := by
+    dsimp [N] at hst hut ⊢
+    rw [hst.2, hut.2]
+    ring
+  have hPnonneg (a b : ℕ) : 0 ≤ P a b := by
+    dsimp [P]
+    apply Finset.sum_nonneg
+    intro j hj
+    apply div_nonneg
+    · have hd := neg_le_abs
+        (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)
+      linarith
+    · norm_num
+  have hNnonneg (a b : ℕ) : 0 ≤ N a b := by
+    dsimp [N]
+    apply Finset.sum_nonneg
+    intro j hj
+    apply div_nonneg
+    · have hd := le_abs_self
+        (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)
+      linarith
+    · norm_num
+  constructor
+  · constructor
+    · constructor
+      · intro heq
+        have hzero : P s u + P v t = 0 := by
+          rw [← hdecompP]
+          linarith
+        exact hzero
+      · intro hzero
+        rw [hdecompP]
+        linarith
+    · constructor
+      · intro heq
+        have hzero : N s u + N v t = 0 := by
+          rw [← hdecompN]
+          linarith
+        exact hzero
+      · intro hzero
+        rw [hdecompN]
+        linarith
+
+
 end CRPCRD
