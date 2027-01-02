@@ -3771,8 +3771,9 @@ theorem finiteWeightedCrossCovariance_finite_sum_both_expansion
       _ = ∑ j ∈ t, q j * cov (f i) (g j) := by
             apply Finset.sum_congr rfl
             intro j hj
-            rw [finiteWeightedCrossCovariance_symmetric
-              (c := g j) (d := f i) (α := α) hmass]
+            congr 1
+            exact finiteWeightedCrossCovariance_symmetric
+              (c := g j) (d := f i) (α := α) hmass
   rw [hleft]
   calc
     (∑ i ∈ s, r i * cov (f i)
