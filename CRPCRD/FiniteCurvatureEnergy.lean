@@ -3123,7 +3123,7 @@ theorem finiteCurvatureEnergy_finite_window_pairwise_oscillation_le_global_total
       finiteCurvatureEnergy_finite_interval_total_variation_subinterval_le
         curvature s u v t hsu huv hvt
     exact le_trans (by simpa [abs_sub_comm] using hgap) hbudget
-  · have hvu : v ≤ u := Nat.le_of_not_ge huv
+  · have hvu : v ≤ u := by omega
     have hgap :=
       finiteCurvatureEnergy_finite_interval_endpoint_gap_le_total_variation
         curvature v u hvu
