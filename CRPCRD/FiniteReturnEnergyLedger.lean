@@ -667,8 +667,6 @@ theorem finiteResolvedReturnWork_heterogeneous_weighted_family_pos_iff_positive_
       ∃ j, 0 <
         w j * (finiteLedgerNormSq (y₀ j) -
           finiteLedgerNormSq (y₁ j)) - 2 * νᵧ j * Dᵧ j := by
-  rw [finiteResolvedReturnWork_heterogeneous_weighted_family_ledger_identity
-    x₀ x₁ w y₀ y₁ νᵧ Dᵧ ν Dₓ hfull]
   have hsum :
       (∑ j, (w j * (finiteLedgerNormSq (y₀ j) -
           finiteLedgerNormSq (y₁ j)) - 2 * νᵧ j * Dᵧ j)) =
@@ -676,7 +674,7 @@ theorem finiteResolvedReturnWork_heterogeneous_weighted_family_pos_iff_positive_
           finiteLedgerWeightedFamilyNormSq w y₁ -
           2 * ∑ j, νᵧ j * Dᵧ j := by
     unfold finiteLedgerWeightedFamilyNormSq
-    rw [Finset.sum_sub_distrib, Finset.mul_sum]
+    rw [Finset.sum_sub_distrib]
     have hdist :
         (∑ j, w j * (finiteLedgerNormSq (y₀ j) -
             finiteLedgerNormSq (y₁ j))) =
@@ -689,11 +687,11 @@ theorem finiteResolvedReturnWork_heterogeneous_weighted_family_pos_iff_positive_
     have htwo :
         (∑ j, 2 * νᵧ j * Dᵧ j) =
           2 * ∑ j, νᵧ j * Dᵧ j := by
-      rw [← Finset.mul_sum]
+      rw [Finset.mul_sum]
       apply Finset.sum_congr rfl
       intro j hj
       ring
-    linarith
+    linear_combination hdist - htwo
   have hpositive :
       0 < finiteResolvedReturnWork x₀ x₁ ν Dₓ ↔
         0 < ∑ j,
@@ -703,12 +701,24 @@ theorem finiteResolvedReturnWork_heterogeneous_weighted_family_pos_iff_positive_
       x₀ x₁ w y₀ y₁ νᵧ Dᵧ ν Dₓ hfull, hsum]
     constructor <;> intro h <;> linarith
   rw [hpositive]
-  exact (Finset.sum_pos_iff_of_nonneg
-    (s := Finset.univ)
-    (f := fun j =>
-      w j * (finiteLedgerNormSq (y₀ j) -
-        finiteLedgerNormSq (y₁ j)) - 2 * νᵧ j * Dᵧ j)
-    (fun j hj => hdeficit j))
+  constructor
+  · intro hs
+    by_contra hnone
+    push_neg at hnone
+    have hz : ∀ j,
+        w j * (finiteLedgerNormSq (y₀ j) -
+          finiteLedgerNormSq (y₁ j)) - 2 * νᵧ j * Dᵧ j = 0 :=
+      fun j => le_antisymm (hnone j) (hdeficit j)
+    simp [hz] at hs
+  · rintro ⟨j, hj⟩
+    have hle := Finset.single_le_sum
+      (s := Finset.univ)
+      (f := fun j =>
+        w j * (finiteLedgerNormSq (y₀ j) -
+          finiteLedgerNormSq (y₁ j)) - 2 * νᵧ j * Dᵧ j)
+      (fun j hj => hdeficit j) (Finset.mem_univ j)
+    simp only [] at hle
+    linarith)
 
 
 end CRPCRD.Omnidirectional
