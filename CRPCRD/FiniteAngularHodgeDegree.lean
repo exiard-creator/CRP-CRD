@@ -857,4 +857,65 @@ theorem indexedHodgeDegree_bounded_antisymmetric_observable_weighted_sum_eq_zero
     (mul_eq_zero.mp hdouble).resolve_left (by norm_num)
   simpa [H] using hzero
 
+
+/--
+Two finite observables transforming by scalar characters under
+Hodge-degree complementation have zero total bilinear pairing whenever
+the product of their characters is not one. This extends the
+invariant/antisymmetric cancellation rule to arbitrary complex
+characters and to two independently transforming observables.
+
+**Assumptions:** a natural physical dimension, an angular label,
+two complex-valued observables on the bounded finite degree subtype,
+two fixed complex character scalars, and pointwise character laws
+under degree complementation. The product of the character scalars
+must differ from one. No positivity, normalization, or geometric
+Hodge-operator assumption is required.
+-/
+theorem indexedHodgeDegree_bounded_two_character_pairing_zero_of_product_ne_one
+    (n : ℕ) (q : AngularDomain)
+    (F G : {d : ℕ // d ≤ n} → ℂ) (c d : ℂ)
+    (hF : ∀ k,
+      F ⟨indexedHodgeDegree n k.1 q, by
+        simp [indexedHodgeDegree, physicalHodgeDegree]⟩ = c * F k)
+    (hG : ∀ k,
+      G ⟨indexedHodgeDegree n k.1 q, by
+        simp [indexedHodgeDegree, physicalHodgeDegree]⟩ = d * G k)
+    (hcd : c * d ≠ 1) :
+    (∑ k : {d : ℕ // d ≤ n}, F k * G k) = 0 := by
+  classical
+  let comp : {d : ℕ // d ≤ n} → {d : ℕ // d ≤ n} :=
+    fun k =>
+      ⟨indexedHodgeDegree n k.1 q, by
+        simp [indexedHodgeDegree, physicalHodgeDegree]⟩
+  let H : {d : ℕ // d ≤ n} → ℂ := fun k => F k * G k
+  have hsum := indexedHodgeDegree_bounded_finite_sum_invariant n q H
+  have hscale :
+      (∑ k : {d : ℕ // d ≤ n}, H k) =
+        (c * d) * (∑ k : {d : ℕ // d ≤ n}, H k) := by
+    calc
+      (∑ k : {d : ℕ // d ≤ n}, H k) =
+          ∑ k : {d : ℕ // d ≤ n}, H (comp k) := hsum.symm
+      _ = ∑ k : {d : ℕ // d ≤ n}, (c * d) * H k := by
+        apply Finset.sum_congr rfl
+        intro k hk
+        have hfk : F (comp k) = c * F k := by
+          simpa [comp] using hF k
+        have hgk : G (comp k) = d * G k := by
+          simpa [comp] using hG k
+        simp only [H, hfk, hgk]
+        ring
+      _ = (c * d) * (∑ k : {d : ℕ // d ≤ n}, H k) := by
+        rw [← Finset.mul_sum]
+  have hzero :
+      (1 - c * d) * (∑ k : {d : ℕ // d ≤ n}, H k) = 0 := by
+    linear_combination hscale
+  have hcoef : 1 - c * d ≠ 0 :=
+    sub_ne_zero.mpr (Ne.symm hcd)
+  have hsumzero :
+      (∑ k : {d : ℕ // d ≤ n}, H k) = 0 :=
+    (mul_eq_zero.mp hzero).resolve_left hcoef
+  simpa [H] using hsumzero
+
+
 end CRPCRD.Omnidirectional
