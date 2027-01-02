@@ -2381,4 +2381,159 @@ theorem finiteHolonomyFeedback_fullyVarying_overlapping_blocks_selective_source_
     congrArg (fun x : ℝ => (x : ℂ)) hphase
 
 
+
+/--
+Blockwise selective source-reversal for an arbitrary finite family
+of possibly overlapping channel blocks. The partner reverses the
+source coupling only inside selected blocks, rather than globally
+per channel. Thus a channel occurring in both selected and unselected
+blocks contributes cancellation on selected incidences and twice its
+source circulation on unselected incidences. Overlap multiplicity is
+preserved incidence by incidence.
+
+**Assumptions:** a finite channel type with decidable equality, a
+finite family of finite channel blocks, a selected subfamily of blocks,
+a common closed finite path, a common initial connection and
+temporal-gauge potential, and arbitrary real channelwise parameters
+and edge cochains. No disjointness, positivity, or nonvanishing
+assumption is required.
+-/
+theorem finiteHolonomyFeedback_fullyVarying_overlapping_blocks_blockwise_source_pair_cancellation
+    {V ι : Type*} [DecidableEq ι]
+    (A₀ : DiscreteConnection V)
+    (damping returned : ι → DiscreteConnection V)
+    (Φ : DiscreteGaugeParameter V)
+    (start : V) (vertices : List V)
+    (τ η coupling : ι → ℝ)
+    (blocks selectedBlocks : Finset (Finset ι))
+    (hclosed : discretePathEndpoint start vertices = start) :
+    (∏ b ∈ blocks,
+      ∏ k ∈ b,
+        (discretePathHolonomy
+          (finiteAffineConnection A₀
+            (finiteHolonomyFeedbackVelocity (η k) (coupling k)
+              (damping k) (returned k) Φ) (τ k))
+          start vertices /
+          discretePathHolonomy A₀ start vertices) *
+        (discretePathHolonomy
+          (finiteAffineConnection A₀
+            (finiteHolonomyFeedbackVelocity (η k)
+              (if b ∈ selectedBlocks then -coupling k else coupling k)
+              (damping k) (returned k) Φ) (τ k))
+          start vertices /
+          discretePathHolonomy A₀ start vertices)) =
+      Complex.exp
+        (Complex.I *
+          (((∑ b ∈ blocks, ∑ k ∈ b,
+              τ k *
+                (-2 * η k * discretePathIntegral (damping k) start vertices +
+                  (if b ∈ selectedBlocks then 0 else
+                    2 * coupling k *
+                      discretePathIntegral (returned k) start vertices))) : ℝ) : ℂ)) := by
+  classical
+  let adjustedCoupling (b : Finset ι) : ι → ℝ := fun k =>
+    if b ∈ selectedBlocks then -coupling k else coupling k
+  let plusPhase : ℝ :=
+    ∑ b ∈ blocks, ∑ k ∈ b,
+      τ k *
+        (-η k * discretePathIntegral (damping k) start vertices +
+          coupling k * discretePathIntegral (returned k) start vertices)
+  let adjustedPhase : ℝ :=
+    ∑ b ∈ blocks, ∑ k ∈ b,
+      τ k *
+        (-η k * discretePathIntegral (damping k) start vertices +
+          adjustedCoupling b k *
+            discretePathIntegral (returned k) start vertices)
+  let residualPhase : ℝ :=
+    ∑ b ∈ blocks, ∑ k ∈ b,
+      τ k *
+        (-2 * η k * discretePathIntegral (damping k) start vertices +
+          (if b ∈ selectedBlocks then 0 else
+            2 * coupling k *
+              discretePathIntegral (returned k) start vertices))
+  have hplus :=
+    finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normalized
+      A₀ damping returned Φ start vertices τ η coupling blocks hclosed
+  have hadjusted :
+      (∏ b ∈ blocks,
+        ∏ k ∈ b,
+          (discretePathHolonomy
+            (finiteAffineConnection A₀
+              (finiteHolonomyFeedbackVelocity (η k) (adjustedCoupling b k)
+                (damping k) (returned k) Φ) (τ k))
+            start vertices /
+            discretePathHolonomy A₀ start vertices)) =
+        Complex.exp (Complex.I * (adjustedPhase : ℂ)) := by
+    have hblock (b : Finset ι) :
+        (∏ k ∈ b,
+          (discretePathHolonomy
+            (finiteAffineConnection A₀
+              (finiteHolonomyFeedbackVelocity (η k) (adjustedCoupling b k)
+                (damping k) (returned k) Φ) (τ k))
+            start vertices /
+            discretePathHolonomy A₀ start vertices)) =
+          Complex.exp
+            (Complex.I *
+              (((∑ k ∈ b,
+                  τ k *
+                    (-η k * discretePathIntegral (damping k) start vertices +
+                      adjustedCoupling b k *
+                        discretePathIntegral (returned k) start vertices)) : ℝ) : ℂ)) := by
+      exact finiteHolonomyFeedback_fullyVarying_channel_product_background_normalized
+        A₀ damping returned Φ start vertices τ η (adjustedCoupling b) b hclosed
+    have hfactor :
+        (∏ b ∈ blocks,
+          ∏ k ∈ b,
+            (discretePathHolonomy
+              (finiteAffineConnection A₀
+                (finiteHolonomyFeedbackVelocity (η k) (adjustedCoupling b k)
+                  (damping k) (returned k) Φ) (τ k))
+              start vertices /
+              discretePathHolonomy A₀ start vertices)) =
+          ∏ b ∈ blocks,
+            Complex.exp
+              (Complex.I *
+                (((∑ k ∈ b,
+                    τ k *
+                      (-η k * discretePathIntegral (damping k) start vertices +
+                        adjustedCoupling b k *
+                          discretePathIntegral (returned k) start vertices)) : ℝ) : ℂ)) := by
+      apply Finset.prod_congr rfl
+      intro b hb
+      exact hblock b
+    rw [hfactor, ← Complex.exp_sum]
+    congr 1
+    dsimp [adjustedPhase]
+    push_cast
+    rw [Finset.mul_sum]
+  have hphase : plusPhase + adjustedPhase = residualPhase := by
+    dsimp [plusPhase, adjustedPhase, residualPhase, adjustedCoupling]
+    rw [← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro b hb
+    rw [← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro k hk
+    by_cases hs : b ∈ selectedBlocks <;> simp [hs] <;> ring
+  have hplus' :
+      (∏ b ∈ blocks,
+        ∏ k ∈ b,
+          (discretePathHolonomy
+            (finiteAffineConnection A₀
+              (finiteHolonomyFeedbackVelocity (η k) (coupling k)
+                (damping k) (returned k) Φ) (τ k))
+            start vertices /
+            discretePathHolonomy A₀ start vertices)) =
+        Complex.exp (Complex.I * (plusPhase : ℂ)) := by
+    simpa [plusPhase] using hplus
+  simp only [Finset.prod_mul_distrib]
+  rw [hplus', hadjusted, ← Complex.exp_add]
+  congr 1
+  rw [← mul_add]
+  congr 1
+  rw [← Complex.ofReal_add]
+  simpa [residualPhase] using
+    congrArg (fun x : ℝ => (x : ℂ)) hphase
+
+
 end CRPCRD.Omnidirectional
