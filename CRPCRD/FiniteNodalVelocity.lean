@@ -3396,4 +3396,107 @@ theorem finiteWeightedCrossCovariance_biscalar_homogeneous
   field_simp [hmass]
   <;> ring
 
+
+/--
+The weighted cross-covariance is bilinear across four independent
+finite profiles: mixing the first argument from two profiles and the
+second argument from two other profiles expands into the four
+corresponding cross-covariances. This is the full finite four-profile
+bilinear composition law, not restricted to a shared pair of source
+profiles.
+
+**Assumptions:** a finite index type, four arbitrary real profiles,
+arbitrary signed real weights with nonzero total mass, and four
+arbitrary real mixing coefficients. No positivity assumption on the
+weights is required.
+-/
+theorem finiteWeightedCrossCovariance_four_profile_bilinear_expansion
+    {k : ℕ} (c d e f : Fin k → ℝ) (α : Fin k → ℝ)
+    (r s u v : ℝ) (hmass : (∑ i, α i) ≠ 0) :
+    (∑ i, α i *
+      ((r * c i + s * d i) -
+        (∑ j, α j * (r * c j + s * d j)) / (∑ j, α j)) *
+      ((u * e i + v * f i) -
+        (∑ j, α j * (u * e j + v * f j)) / (∑ j, α j))) =
+      r * u *
+        (∑ i, α i *
+          (c i - (∑ j, α j * c j) / (∑ j, α j)) *
+          (e i - (∑ j, α j * e j) / (∑ j, α j))) +
+      r * v *
+        (∑ i, α i *
+          (c i - (∑ j, α j * c j) / (∑ j, α j)) *
+          (f i - (∑ j, α j * f j) / (∑ j, α j))) +
+      s * u *
+        (∑ i, α i *
+          (d i - (∑ j, α j * d j) / (∑ j, α j)) *
+          (e i - (∑ j, α j * e j) / (∑ j, α j))) +
+      s * v *
+        (∑ i, α i *
+          (d i - (∑ j, α j * d j) / (∑ j, α j)) *
+          (f i - (∑ j, α j * f j) / (∑ j, α j))) := by
+  classical
+  let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun x y =>
+    ∑ i, α i *
+      (x i - (∑ j, α j * x j) / (∑ j, α j)) *
+      (y i - (∑ j, α j * y j) / (∑ j, α j))
+  have hfirst :
+      cov (fun i => r * c i + s * d i)
+        (fun i => u * e i + v * f i) =
+      cov (fun i => r * c i) (fun i => u * e i + v * f i) +
+        cov (fun i => s * d i) (fun i => u * e i + v * f i) := by
+    simpa [cov] using
+      (finiteWeightedCrossCovariance_additive_left
+        (c := fun i => r * c i) (e := fun i => s * d i)
+        (d := fun i => u * e i + v * f i) (α := α) hmass)
+  have hsecond₁ :
+      cov (fun i => r * c i) (fun i => u * e i + v * f i) =
+        cov (fun i => r * c i) (fun i => u * e i) +
+          cov (fun i => r * c i) (fun i => v * f i) := by
+    simpa [cov] using
+      (finiteWeightedCrossCovariance_additive_right
+        (c := fun i => r * c i) (d := fun i => u * e i)
+        (e := fun i => v * f i) (α := α) hmass)
+  have hsecond₂ :
+      cov (fun i => s * d i) (fun i => u * e i + v * f i) =
+        cov (fun i => s * d i) (fun i => u * e i) +
+          cov (fun i => s * d i) (fun i => v * f i) := by
+    simpa [cov] using
+      (finiteWeightedCrossCovariance_additive_right
+        (c := fun i => s * d i) (d := fun i => u * e i)
+        (e := fun i => v * f i) (α := α) hmass)
+  have hru :
+      cov (fun i => r * c i) (fun i => u * e i) =
+        (r * u) * cov c e := by
+    simpa [cov] using
+      (finiteWeightedCrossCovariance_independent_affine_covariant
+        (c := c) (d := e) (α := α) (p := r) (q := u)
+        (r := 0) (s := 0) hmass)
+  have hrv :
+      cov (fun i => r * c i) (fun i => v * f i) =
+        (r * v) * cov c f := by
+    simpa [cov] using
+      (finiteWeightedCrossCovariance_independent_affine_covariant
+        (c := c) (d := f) (α := α) (p := r) (q := v)
+        (r := 0) (s := 0) hmass)
+  have hsu :
+      cov (fun i => s * d i) (fun i => u * e i) =
+        (s * u) * cov d e := by
+    simpa [cov] using
+      (finiteWeightedCrossCovariance_independent_affine_covariant
+        (c := d) (d := e) (α := α) (p := s) (q := u)
+        (r := 0) (s := 0) hmass)
+  have hsv :
+      cov (fun i => s * d i) (fun i => v * f i) =
+        (s * v) * cov d f := by
+    simpa [cov] using
+      (finiteWeightedCrossCovariance_independent_affine_covariant
+        (c := d) (d := f) (α := α) (p := s) (q := v)
+        (r := 0) (s := 0) hmass)
+  change cov (fun i => r * c i + s * d i)
+      (fun i => u * e i + v * f i) =
+    r * u * cov c e + r * v * cov c f +
+      s * u * cov d e + s * v * cov d f
+  rw [hfirst, hsecond₁, hsecond₂, hru, hrv, hsu, hsv]
+  ring
+
 end CRPCRD.SpatialClosure
