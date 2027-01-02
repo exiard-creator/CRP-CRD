@@ -2888,6 +2888,98 @@ theorem finiteComplexCutFlux_weighted_block_internal_defect
 /-- Coarsening a finite disjoint partition changes the weighted sum
 of block cut fluxes by exactly the directed current crossing between
 distinct fine blocks that receive the same coarse label. This gives
+the interface correction for arbitrary real currents, for which
+internal interfaces need not cancel.
+
+**Assumptions:** finite vertex, fine-block, and coarse-label types;
+an arbitrary real directed edge current; a finite region exactly
+covered by pairwise disjoint fine blocks; and arbitrary complex
+coarse-label weights. No antisymmetry, Hermiticity, positivity,
+surjectivity, or nonvanishing assumption is imposed. -/
+theorem finiteCutFlux_coarsening_interface_correction
+    {n m k : ℕ} (J : Fin n → Fin n → ℝ)
+    (S : Finset (Fin n)) (A : Finset (Fin m))
+    (R : Fin m → Finset (Fin n)) (q : Fin m → Fin k)
+    (d : Fin k → ℝ)
+    (hcontained : ∀ a ∈ A, R a ⊆ S)
+    (hcover : ∀ i ∈ S, ∃ a ∈ A, i ∈ R a)
+    (hdisj : ∀ a ∈ A, ∀ b ∈ A, a ≠ b →
+      Disjoint (R a) (R b)) :
+    (∑ b ∈ A.image q,
+      d b * finiteCutFlux J
+        ((A.filter (fun a => q a = b)).biUnion R)) =
+    (∑ b ∈ A.image q,
+      d b * (∑ a ∈ A.filter (fun a => q a = b),
+        finiteCutFlux J (R a))) -
+    (∑ b ∈ A.image q,
+      d b *
+        ((∑ a ∈ A.filter (fun a => q a = b),
+          ∑ c ∈ A.filter (fun a => q a = b),
+            ∑ i ∈ R a, ∑ j ∈ R c, J i j) -
+         (∑ a ∈ A.filter (fun a => q a = b),
+            ∑ i ∈ R a, ∑ j ∈ R a, J i j))) := by
+  classical
+  have hcoarse (b : Fin k) :
+      finiteCutFlux J
+          ((A.filter (fun a => q a = b)).biUnion R) =
+        (∑ a ∈ A.filter (fun a => q a = b),
+          finiteCutFlux J (R a)) -
+        ((∑ a ∈ A.filter (fun a => q a = b),
+            ∑ c ∈ A.filter (fun a => q a = b),
+              ∑ i ∈ R a, ∑ j ∈ R c, J i j) -
+         (∑ a ∈ A.filter (fun a => q a = b),
+            ∑ i ∈ R a, ∑ j ∈ R a, J i j)) := by
+    linear_combination -
+      finiteCutFlux_finite_partition_cross_current
+        J ((A.filter (fun a => q a = b)).biUnion R)
+        (A.filter (fun a => q a = b)) R
+        (by
+          intro a ha i hi
+          exact Finset.mem_biUnion.mpr ⟨a, ha, hi⟩)
+        (by
+          intro i hi
+          exact Finset.mem_biUnion.mp hi)
+        (by
+          intro a ha c hc hac
+          exact hdisj a (Finset.mem_filter.mp ha).1
+            c (Finset.mem_filter.mp hc).1 hac)
+  calc
+    (∑ b ∈ A.image q,
+        d b * finiteCutFlux J
+          ((A.filter (fun a => q a = b)).biUnion R)) =
+      ∑ b ∈ A.image q,
+        d b *
+          ((∑ a ∈ A.filter (fun a => q a = b),
+              finiteCutFlux J (R a)) -
+           ((∑ a ∈ A.filter (fun a => q a = b),
+              ∑ c ∈ A.filter (fun a => q a = b),
+                ∑ i ∈ R a, ∑ j ∈ R c, J i j) -
+            (∑ a ∈ A.filter (fun a => q a = b),
+              ∑ i ∈ R a, ∑ j ∈ R a, J i j))) := by
+                apply Finset.sum_congr rfl
+                intro b hb
+                rw [hcoarse]
+    _ =
+      (∑ b ∈ A.image q,
+        d b * (∑ a ∈ A.filter (fun a => q a = b),
+          finiteCutFlux J (R a))) -
+      (∑ b ∈ A.image q,
+        d b *
+          ((∑ a ∈ A.filter (fun a => q a = b),
+            ∑ c ∈ A.filter (fun a => q a = b),
+              ∑ i ∈ R a, ∑ j ∈ R c, J i j) -
+           (∑ a ∈ A.filter (fun a => q a = b),
+              ∑ i ∈ R a, ∑ j ∈ R a, J i j))) := by
+                rw [← Finset.sum_sub_distrib]
+                apply Finset.sum_congr rfl
+                intro b hb
+                rw [mul_sub]
+
+
+
+/-- Coarsening a finite disjoint partition changes the weighted sum
+of block cut fluxes by exactly the directed current crossing between
+distinct fine blocks that receive the same coarse label. This gives
 the interface correction for arbitrary complex currents, for which
 internal interfaces need not cancel.
 
