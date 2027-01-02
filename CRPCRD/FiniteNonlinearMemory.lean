@@ -1412,7 +1412,7 @@ theorem finiteNonlinearUnresolvedErrorEnvelope_equal_at_horizon_iff_initial_sour
   rw [← sub_eq_zero,
     finiteNonlinearUnresolvedErrorEnvelope_eq_propagator_sum,
     finiteNonlinearUnresolvedErrorEnvelope_eq_propagator_sum]
-  calc
+  have hdiff := calc
     (finiteNonlinearUnresolvedPropagator r 0 n * D₁ +
         ∑ k ∈ Finset.range n,
           c k * δ₁ k *
@@ -1439,6 +1439,7 @@ theorem finiteNonlinearUnresolvedErrorEnvelope_equal_at_horizon_iff_initial_sour
           apply Finset.sum_congr rfl
           intro k hk
           ring
+  rw [hdiff]
 
 
 end CRPCRD.Omnidirectional
