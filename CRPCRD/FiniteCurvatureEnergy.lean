@@ -6852,4 +6852,105 @@ theorem finiteCurvatureEnergy_finite_interval_directional_product_strict_iff_opp
       exact ⟨hright.1.mpr hn, hleft.2.mpr hp⟩
 
 
+
+/--
+The product of the positive and negative squared-curvature variation
+budgets is strictly positive exactly when the finite interval contains
+at least one strictly increasing energy step and at least one strictly
+decreasing energy step. This gives a direct witness characterization
+of mixed-direction energy variation.
+
+**Assumptions:** an arbitrary real-valued curvature trajectory and
+natural endpoints s ≤ t. No update law, monotonicity, or sign
+restriction is assumed.
+-/
+theorem finiteCurvatureEnergy_finite_interval_directional_variation_product_pos_iff_bidirectional_energy_steps
+    (curvature : ℕ → ℝ) (s t : ℕ) (hst : s ≤ t) :
+    (∑ j in Finset.range (t - s),
+      (|curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| +
+        (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)) / 2) *
+    (∑ j in Finset.range (t - s),
+      (|curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| -
+        (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)) / 2) > 0 ↔
+    (∃ j ∈ Finset.range (t - s),
+      curvature (s + j) ^ 2 < curvature (s + j + 1) ^ 2) ∧
+    (∃ j ∈ Finset.range (t - s),
+      curvature (s + j + 1) ^ 2 < curvature (s + j) ^ 2) := by
+  let positive : ℝ := ∑ j in Finset.range (t - s),
+    (|curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| +
+      (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)) / 2
+  let negative : ℝ := ∑ j in Finset.range (t - s),
+    (|curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| -
+      (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)) / 2
+  change 0 < positive * negative ↔ _
+  have hzero :=
+    finiteCurvatureEnergy_finite_interval_directional_variation_product_zero_iff_monotone
+      curvature s t hst
+  change positive * negative = 0 ↔
+    (∀ j ∈ Finset.range (t - s),
+      curvature (s + j + 1) ^ 2 ≤ curvature (s + j) ^ 2) ∨
+    (∀ j ∈ Finset.range (t - s),
+      curvature (s + j) ^ 2 ≤ curvature (s + j + 1) ^ 2) at hzero
+  have hpositive : 0 ≤ positive := by
+    dsimp [positive]
+    apply Finset.sum_nonneg
+    intro j hj
+    apply div_nonneg
+    · have hx := neg_le_abs
+        (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)
+      linarith
+    · norm_num
+  have hnegative : 0 ≤ negative := by
+    dsimp [negative]
+    apply Finset.sum_nonneg
+    intro j hj
+    apply div_nonneg
+    · have hx := le_abs_self
+        (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)
+      linarith
+    · norm_num
+  have hproduct : 0 ≤ positive * negative :=
+    mul_nonneg hpositive hnegative
+  constructor
+  · intro hprod
+    have hnot :
+        ¬ ((∀ j ∈ Finset.range (t - s),
+              curvature (s + j + 1) ^ 2 ≤ curvature (s + j) ^ 2) ∨
+            (∀ j ∈ Finset.range (t - s),
+              curvature (s + j) ^ 2 ≤ curvature (s + j + 1) ^ 2)) := by
+      intro hmono
+      have hz := hzero.mpr hmono
+      linarith
+    have hdecreasing :
+        ¬ ∀ j ∈ Finset.range (t - s),
+          curvature (s + j + 1) ^ 2 ≤ curvature (s + j) ^ 2 := by
+      intro hdec
+      exact hnot (Or.inl hdec)
+    have hincreasing :
+        ¬ ∀ j ∈ Finset.range (t - s),
+          curvature (s + j) ^ 2 ≤ curvature (s + j + 1) ^ 2 := by
+      intro hinc
+      exact hnot (Or.inr hinc)
+    push_neg at hdecreasing hincreasing
+    rcases hincreasing with ⟨j, hj, hjlt⟩
+    rcases hdecreasing with ⟨k, hk, hklt⟩
+    exact ⟨⟨j, hj, by linarith⟩, ⟨k, hk, by linarith⟩⟩
+  · rintro ⟨⟨j, hj, hup⟩, ⟨k, hk, hdown⟩⟩
+    have hnot :
+        ¬ ((∀ i ∈ Finset.range (t - s),
+              curvature (s + i + 1) ^ 2 ≤ curvature (s + i) ^ 2) ∨
+            (∀ i ∈ Finset.range (t - s),
+              curvature (s + i) ^ 2 ≤ curvature (s + i + 1) ^ 2)) := by
+      rintro (hdec | hinc)
+      · have h := hdec j hj
+        linarith
+      · have h := hinc k hk
+        linarith
+    have hne : positive * negative ≠ 0 := by
+      intro hz
+      exact hnot (hzero.mp hz)
+    exact lt_of_le_of_ne hproduct (Ne.symm hne)
+
+
+
 end CRPCRD
