@@ -6347,4 +6347,84 @@ theorem finiteCurvatureEnergy_finite_interval_total_variation_strictly_exceeds_e
 
 
 
+/--
+The product of positive and negative squared-curvature variation is
+additive across a finite interval split exactly when there is no
+cross-directional interaction between the two subintervals. The
+criterion separates the two possible cross terms: positive variation
+before the split paired with negative variation after it, and
+negative variation before the split paired with positive variation
+after it.
+
+**Assumptions:** an arbitrary real-valued curvature trajectory and
+ordered natural endpoints m ≤ k ≤ n. No update law, monotonicity,
+or sign restriction is imposed.
+-/
+theorem finiteCurvatureEnergy_finite_interval_directional_variation_product_additive_iff_no_cross_directional_interaction
+    (curvature : ℕ → ℝ) (m k n : ℕ)
+    (hmk : m ≤ k) (hkn : k ≤ n) :
+    let positive : ℕ → ℕ → ℝ := fun a b =>
+      ∑ j in Finset.range (b - a),
+        (|curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2| +
+          (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)) / 2
+    let negative : ℕ → ℕ → ℝ := fun a b =>
+      ∑ j in Finset.range (b - a),
+        (|curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2| -
+          (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)) / 2
+    positive m n * negative m n =
+      positive m k * negative m k + positive k n * negative k n ↔
+    positive m k * negative k n = 0 ∧
+      positive k n * negative m k = 0 := by
+  dsimp only
+  let positive : ℕ → ℕ → ℝ := fun a b =>
+    ∑ j in Finset.range (b - a),
+      (|curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2| +
+        (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)) / 2
+  let negative : ℕ → ℕ → ℝ := fun a b =>
+    ∑ j in Finset.range (b - a),
+      (|curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2| -
+        (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)) / 2
+  have hdecomp :=
+    finiteCurvatureEnergy_finite_interval_directional_variation_product_two_block_decomposition
+      curvature m k n hmk hkn
+  have hdecomp' :
+      positive m n * negative m n =
+        positive m k * negative m k + positive k n * negative k n +
+          positive m k * negative k n + positive k n * negative m k := by
+    simpa [positive, negative] using hdecomp
+  have hpos_nonneg (a b : ℕ) : 0 ≤ positive a b := by
+    dsimp [positive]
+    apply Finset.sum_nonneg
+    intro j hj
+    apply div_nonneg
+    · have h := neg_le_abs
+        (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)
+      linarith
+    · norm_num
+  have hneg_nonneg (a b : ℕ) : 0 ≤ negative a b := by
+    dsimp [negative]
+    apply Finset.sum_nonneg
+    intro j hj
+    apply div_nonneg
+    · have h := le_abs_self
+        (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)
+      linarith
+    · norm_num
+  have hcross₁ : 0 ≤ positive m k * negative k n :=
+    mul_nonneg (hpos_nonneg m k) (hneg_nonneg k n)
+  have hcross₂ : 0 ≤ positive k n * negative m k :=
+    mul_nonneg (hpos_nonneg k n) (hneg_nonneg m k)
+  constructor
+  · intro heq
+    have hsum :
+        positive m k * negative k n +
+          positive k n * negative m k = 0 := by
+      rw [hdecomp'] at heq
+      linarith
+    constructor <;> nlinarith
+  · rintro ⟨hcross₁zero, hcross₂zero⟩
+    rw [hdecomp', hcross₁zero, hcross₂zero]
+    ring
+
+
 end CRPCRD
