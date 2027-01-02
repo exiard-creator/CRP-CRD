@@ -3873,7 +3873,7 @@ theorem finiteCoupledConnectionForcedTrajectory_weighted_ensemble_centered_cross
           (∑ q : Fin ι, w q *
             finiteCoupledConnectionForcedTrajectory A lam (b q)
               (fun t => g q t) n i) /
-            (∑ q : Fin ι, w q))) =
+            (∑ q : Fin ι, w q)))) =
       (∑ p : Fin ι, w p *
         (∑ i : Fin m, d i *
           finiteCoupledConnectionForcedTrajectory A lam (a p)
@@ -3954,7 +3954,7 @@ theorem finiteCoupledConnectionForcedTrajectory_weighted_ensemble_centered_cross
                 d i * (∑ p : Fin ι,
                   w p * (X p i - SX i / W) *
                     (Y p i - SY i / W)) := by
-                  rw [← Finset.mul_sum]
+                  rw [Finset.mul_sum]
                   apply Finset.sum_congr rfl
                   intro p hp
                   ring
@@ -3964,17 +3964,20 @@ theorem finiteCoupledConnectionForcedTrajectory_weighted_ensemble_centered_cross
     _ = (∑ p : Fin ι, w p *
           (∑ i : Fin m, d i * X p i * Y p i)) -
         (∑ i : Fin m, d i * SX i * SY i) / W := by
+          simp_rw [mul_sub]
           rw [Finset.sum_sub_distrib]
+          simp_rw [← mul_div_assoc]
           rw [← Finset.sum_div]
           congr 1
-          · rw [Finset.sum_comm]
+          · simp_rw [Finset.mul_sum]
+            rw [Finset.sum_comm]
             apply Finset.sum_congr rfl
             intro p hp
-            rw [Finset.mul_sum]
             apply Finset.sum_congr rfl
             intro i hi
             ring
-          · apply Finset.sum_congr rfl
+          · congr 1
+            apply Finset.sum_congr rfl
             intro i hi
             ring
     _ = (∑ p : Fin ι, w p *
@@ -3992,6 +3995,5 @@ theorem finiteCoupledConnectionForcedTrajectory_weighted_ensemble_centered_cross
               (fun t => g p t) n i)) /
           (∑ p : Fin ι, w p) := by
           dsimp [W, X, Y, SX, SY]
-          rfl
 
 end CRPCRD.Omnidirectional
