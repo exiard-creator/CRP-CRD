@@ -4230,15 +4230,9 @@ theorem finiteWeightedVariance_pairwise_difference_identity
     calc
       (∑ a, ∑ b, (α a * c a) * (α b * c b)) =
           (∑ a, α a * c a) * (∑ b, α b * c b) := by
-            rw [Finset.sum_mul_sum, Finset.mul_sum]
-            apply Finset.sum_congr rfl
-            intro a _
-            rw [Finset.mul_sum]
-            apply Finset.sum_congr rfl
-            intro b _
-            ring
+            rw [Finset.sum_mul_sum]
       _ = first ^ 2 := by
-            simp [first]
+            simp [first, pow_two]
   have hpair :
       (∑ a, ∑ b, α a * α b * (c a - c b) ^ 2) =
         2 * mass * moment - 2 * first ^ 2 := by
@@ -4247,9 +4241,11 @@ theorem finiteWeightedVariance_pairwise_difference_identity
           (∑ a, ∑ b, α a * α b * c a ^ 2) +
             (∑ a, ∑ b, α a * α b * c b ^ 2) -
             2 * (∑ a, ∑ b, (α a * c a) * (α b * c b)) := by
-              simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib]
+              rw [Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
               apply Finset.sum_congr rfl
               intro a _
+              rw [Finset.mul_sum, ← Finset.sum_add_distrib,
+                ← Finset.sum_sub_distrib]
               apply Finset.sum_congr rfl
               intro b _
               ring
@@ -4268,7 +4264,7 @@ theorem finiteWeightedVariance_pairwise_difference_identity
               intro a _
               ring
       _ = moment - first * first / mass := by
-            simpa [mass, first, moment] using
+            simpa [mass, first, moment, pow_two, mul_assoc] using
               (finiteWeightedCrossCovariance_centered_eq_raw_moment
                 (c := c) (d := c) (α := α) hmass)
   change mass *
