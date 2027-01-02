@@ -6427,4 +6427,111 @@ theorem finiteCurvatureEnergy_finite_interval_directional_variation_product_addi
     ring
 
 
+/--
+The positive and negative directional-variation ledgers on a selected
+subinterval both equal their values on the containing interval exactly
+when every omitted prefix and suffix energy increment vanishes. The
+joint condition is therefore equivalent to pointwise constancy of
+squared-curvature energy on the omitted portions, not merely to
+cancellation of their net change.
+
+**Assumptions:** an arbitrary real-valued curvature trajectory and
+ordered natural endpoints s ≤ u ≤ v ≤ t. No update law,
+monotonicity, or sign restriction is imposed.
+-/
+theorem finiteCurvatureEnergy_finite_interval_directional_variation_pair_subinterval_eq_iff_omitted_steps_constant
+    (curvature : ℕ → ℝ) (s u v t : ℕ)
+    (hsu : s ≤ u) (huv : u ≤ v) (hvt : v ≤ t) :
+    (let P : ℕ → ℕ → ℝ := fun a b =>
+      ∑ j in Finset.range (b - a),
+        (|curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2| +
+          (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)) / 2
+     let N : ℕ → ℕ → ℝ := fun a b =>
+      ∑ j in Finset.range (b - a),
+        (|curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2| -
+          (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)) / 2
+     (P u v = P s t ∧ N u v = N s t) ↔
+       (∀ j ∈ Finset.range (u - s),
+          curvature (s + j + 1) ^ 2 = curvature (s + j) ^ 2) ∧
+       (∀ j ∈ Finset.range (t - v),
+          curvature (v + j + 1) ^ 2 = curvature (v + j) ^ 2)) := by
+  let P : ℕ → ℕ → ℝ := fun a b =>
+    ∑ j in Finset.range (b - a),
+      (|curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2| +
+        (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)) / 2
+  let N : ℕ → ℕ → ℝ := fun a b =>
+    ∑ j in Finset.range (b - a),
+      (|curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2| -
+        (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)) / 2
+  change (P u v = P s t ∧ N u v = N s t) ↔
+    (∀ j ∈ Finset.range (u - s),
+      curvature (s + j + 1) ^ 2 = curvature (s + j) ^ 2) ∧
+    (∀ j ∈ Finset.range (t - v),
+      curvature (v + j + 1) ^ 2 = curvature (v + j) ^ 2)
+  have hdir :=
+    finiteCurvatureEnergy_finite_interval_directional_variation_subinterval_eq_iff_omitted_directional_budgets_zero
+      curvature s u v t hsu huv hvt
+  change (P u v = P s t ↔ P s u + P v t = 0) ∧
+    (N u v = N s t ↔ N s u + N v t = 0) at hdir
+  constructor
+  · rintro ⟨hpeq, hneq⟩
+    have hpzero : P s u + P v t = 0 := hdir.1.mp hpeq
+    have hnzero : N s u + N v t = 0 := hdir.2.mp hneq
+    have htotal :=
+      finiteCurvatureEnergy_finite_interval_total_variation_subinterval_eq_iff_omitted_energy_steps_constant
+        curvature s u v t hsu huv hvt
+    have hsubTotal : P u v + N u v =
+        ∑ j in Finset.range (v - u),
+          |curvature (u + j + 1) ^ 2 - curvature (u + j) ^ 2| := by
+      dsimp [P, N]
+      have h :=
+        finiteCurvatureEnergy_finite_interval_positive_negative_variation_decomposition
+          curvature u v huv
+      linarith [h.1, h.2]
+    have hwholeTotal : P s t + N s t =
+        ∑ j in Finset.range (t - s),
+          |curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| := by
+      dsimp [P, N]
+      have h :=
+        finiteCurvatureEnergy_finite_interval_positive_negative_variation_decomposition
+          curvature s t (le_trans hsu (le_trans huv hvt))
+      linarith [h.1, h.2]
+    have htotalEq :
+        (∑ j in Finset.range (v - u),
+          |curvature (u + j + 1) ^ 2 - curvature (u + j) ^ 2|) =
+        ∑ j in Finset.range (t - s),
+          |curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| := by
+      calc
+        _ = P u v + N u v := hsubTotal.symm
+        _ = P s t + N s t := by rw [hpeq, hneq]
+        _ = _ := hwholeTotal
+    exact htotal.mp htotalEq
+  · rintro ⟨hprefix, hsuffix⟩
+    have hpref : P s u = 0 := by
+      dsimp [P]
+      apply Finset.sum_eq_zero
+      intro j hj
+      rw [hprefix j hj]
+      simp
+    have hsuff : P v t = 0 := by
+      dsimp [P]
+      apply Finset.sum_eq_zero
+      intro j hj
+      rw [hsuffix j hj]
+      simp
+    have npref : N s u = 0 := by
+      dsimp [N]
+      apply Finset.sum_eq_zero
+      intro j hj
+      rw [hprefix j hj]
+      simp
+    have nsuff : N v t = 0 := by
+      dsimp [N]
+      apply Finset.sum_eq_zero
+      intro j hj
+      rw [hsuffix j hj]
+      simp
+    exact ⟨hdir.1.mpr (by linarith), hdir.2.mpr (by linarith)⟩
+
+
 end CRPCRD
