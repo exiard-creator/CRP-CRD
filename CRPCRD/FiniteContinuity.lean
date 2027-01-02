@@ -3500,4 +3500,143 @@ theorem finiteComplexCutFlux_biUnion_partition_additive_iff_symmetric_interface_
       exact Finset.mem_biUnion.mp hi)
     hdisj
 
+
+/-- For arbitrary complex directed edge currents, weighted cut-flux
+additivity under finite block coarsening is equivalent to the vanishing
+of the weighted sum of symmetric interface defects. This replaces the
+directed-current correction by its orientation-symmetrized form, while
+still allowing nonzero classwise defects to cancel under the chosen
+coarse weights.
+
+**Assumptions:** finite vertex, fine-block, and coarse-label types;
+an arbitrary complex directed edge current; a finite region exactly
+covered by pairwise disjoint fine blocks; and arbitrary complex
+coarse-label weights. No antisymmetry, Hermiticity, positivity,
+surjectivity, or nonvanishing assumption is imposed. -/
+theorem finiteComplexCutFlux_weighted_coarsening_additive_iff_symmetric_interface_correction_zero
+    {n m k : ℕ} (J : Fin n → Fin n → ℂ)
+    (S : Finset (Fin n)) (A : Finset (Fin m))
+    (R : Fin m → Finset (Fin n)) (q : Fin m → Fin k)
+    (d : Fin k → ℂ)
+    (hcontained : ∀ a ∈ A, R a ⊆ S)
+    (hcover : ∀ i ∈ S, ∃ a ∈ A, i ∈ R a)
+    (hdisj : ∀ a ∈ A, ∀ b ∈ A, a ≠ b →
+      Disjoint (R a) (R b)) :
+    ((∑ b ∈ A.image q,
+        d b * finiteComplexCutFlux J
+          ((A.filter (fun a => q a = b)).biUnion R)) =
+      (∑ b ∈ A.image q,
+        d b * (∑ a ∈ A.filter (fun a => q a = b),
+          finiteComplexCutFlux J (R a)))) ↔
+    (∑ b ∈ A.image q,
+      d b *
+        ((∑ a ∈ A.filter (fun a => q a = b),
+          ∑ c ∈ A.filter (fun c => q c = b),
+            ∑ i ∈ R a, ∑ j ∈ R c, (J i j + J j i)) -
+         (∑ a ∈ A.filter (fun a => q a = b),
+            ∑ i ∈ R a, ∑ j ∈ R a, (J i j + J j i)))) = 0 := by
+  classical
+  have hsym (b : Fin k) :
+      (∑ a ∈ A.filter (fun a => q a = b),
+        ∑ c ∈ A.filter (fun c => q c = b),
+          ∑ i ∈ R a, ∑ j ∈ R c, (J i j + J j i)) -
+      (∑ a ∈ A.filter (fun a => q a = b),
+        ∑ i ∈ R a, ∑ j ∈ R a, (J i j + J j i)) =
+      2 *
+        ((∑ a ∈ A.filter (fun a => q a = b),
+            ∑ c ∈ A.filter (fun c => q c = b),
+              ∑ i ∈ R a, ∑ j ∈ R c, J i j) -
+         (∑ a ∈ A.filter (fun a => q a = b),
+            ∑ i ∈ R a, ∑ j ∈ R a, J i j)) := by
+    let B := A.filter (fun a => q a = b)
+    let C : ℂ := ∑ a ∈ B, ∑ c ∈ B, ∑ i ∈ R a, ∑ j ∈ R c, J i j
+    let I : ℂ := ∑ a ∈ B, ∑ i ∈ R a, ∑ j ∈ R a, J i j
+    have hreverse :
+        (∑ a ∈ B, ∑ c ∈ B, ∑ i ∈ R a, ∑ j ∈ R c, J j i) = C := by
+      dsimp [C]
+      rw [Finset.sum_comm]
+      apply Finset.sum_congr rfl
+      intro c hc
+      apply Finset.sum_congr rfl
+      intro a ha
+      rw [Finset.sum_comm]
+    have hwithinReverse :
+        (∑ a ∈ B, ∑ i ∈ R a, ∑ j ∈ R a, J j i) = I := by
+      dsimp [I]
+      apply Finset.sum_congr rfl
+      intro a ha
+      rw [Finset.sum_comm]
+    have hpair :
+        (∑ a ∈ B, ∑ c ∈ B, ∑ i ∈ R a, ∑ j ∈ R c,
+          (J i j + J j i)) = 2 * C := by
+      simp_rw [Finset.sum_add_distrib]
+      dsimp [C]
+      rw [hreverse]
+      ring
+    have hdiag :
+        (∑ a ∈ B, ∑ i ∈ R a, ∑ j ∈ R a,
+          (J i j + J j i)) = 2 * I := by
+      simp_rw [Finset.sum_add_distrib]
+      dsimp [I]
+      rw [hwithinReverse]
+      ring
+    dsimp [B]
+    rw [hpair, hdiag]
+    ring
+  have htwice :
+      (∑ b ∈ A.image q,
+        d b *
+          ((∑ a ∈ A.filter (fun a => q a = b),
+            ∑ c ∈ A.filter (fun c => q c = b),
+              ∑ i ∈ R a, ∑ j ∈ R c, (J i j + J j i)) -
+           (∑ a ∈ A.filter (fun a => q a = b),
+              ∑ i ∈ R a, ∑ j ∈ R a, (J i j + J j i)))) =
+      2 *
+      (∑ b ∈ A.image q,
+        d b *
+          ((∑ a ∈ A.filter (fun a => q a = b),
+            ∑ c ∈ A.filter (fun c => q c = b),
+              ∑ i ∈ R a, ∑ j ∈ R c, J i j) -
+           (∑ a ∈ A.filter (fun a => q a = b),
+              ∑ i ∈ R a, ∑ j ∈ R a, J i j))) := by
+    calc
+      _ = ∑ b ∈ A.image q,
+          d b *
+            (2 *
+              ((∑ a ∈ A.filter (fun a => q a = b),
+                ∑ c ∈ A.filter (fun c => q c = b),
+                  ∑ i ∈ R a, ∑ j ∈ R c, J i j) -
+               (∑ a ∈ A.filter (fun a => q a = b),
+                  ∑ i ∈ R a, ∑ j ∈ R a, J i j))) := by
+            apply Finset.sum_congr rfl
+            intro b hb
+            rw [hsym]
+      _ = 2 *
+          (∑ b ∈ A.image q,
+            d b *
+              ((∑ a ∈ A.filter (fun a => q a = b),
+                ∑ c ∈ A.filter (fun c => q c = b),
+                  ∑ i ∈ R a, ∑ j ∈ R c, J i j) -
+               (∑ a ∈ A.filter (fun a => q a = b),
+                  ∑ i ∈ R a, ∑ j ∈ R a, J i j))) := by
+            simp_rw [mul_assoc]
+            rw [← Finset.mul_sum]
+  rw [finiteComplexCutFlux_weighted_coarsening_additive_iff_interface_correction_zero
+    J S A R q d hcontained hcover hdisj]
+  constructor
+  · intro h
+    rw [← htwice]
+    simp [h]
+  · intro h
+    have hzero :
+        (∑ b ∈ A.image q,
+          d b *
+            ((∑ a ∈ A.filter (fun a => q a = b),
+              ∑ c ∈ A.filter (fun c => q c = b),
+                ∑ i ∈ R a, ∑ j ∈ R c, J i j) -
+             (∑ a ∈ A.filter (fun a => q a = b),
+                ∑ i ∈ R a, ∑ j ∈ R a, J i j))) = 0 := by
+      exact (mul_eq_zero.mp (by simpa [htwice] using h)).resolve_left (by norm_num)
+    exact hzero
+
 end CRPCRD
