@@ -9057,4 +9057,76 @@ theorem finiteModeHeatEvolution_two_exposure_distinct_spectra_weighted_quadratic
       lt_of_not_ge hnot
     exact hnone (hstrict.1 hlt)
 
+
+/--
+Two successive finite diagonal heat exposures with distinct spectra
+satisfy a uniform exponential decay estimate for every nonnegative
+weighted quadratic energy, provided the combined coordinatewise
+exposure is bounded below by a common nonnegative spectral gap. The
+two stage spectra and exposure parameters may differ independently.
+
+**Assumptions:** a finite coordinate type, arbitrary real damping
+coefficients and times, arbitrary real spectral profiles, a
+nonnegative real coordinate weight at each coordinate, an arbitrary
+real initial profile, and a common real lower bound on the sum of
+the two effective exposures.
+-/
+theorem finiteModeHeatEvolution_two_distinct_spectra_weighted_quadratic_energy_uniform_exponential_decay_bound
+    {n : ℕ} (κ₁ κ₂ t₁ t₂ δ : ℝ)
+    (eigenvalue₁ eigenvalue₂ weight f : Fin n → ℝ)
+    (hweight : ∀ i, 0 ≤ weight i)
+    (hlower : ∀ i,
+      δ ≤ κ₁ * t₁ * eigenvalue₁ i +
+        κ₂ * t₂ * eigenvalue₂ i) :
+    (∑ i : Fin n, weight i *
+      (finiteModeHeatEvolution κ₁ t₁ eigenvalue₁
+        (finiteModeHeatEvolution κ₂ t₂ eigenvalue₂ f) i) ^ 2) ≤
+      Real.exp (-2 * δ) *
+        (∑ i : Fin n, weight i * f i ^ 2) := by
+  have hprofile :=
+    finiteModeHeatEvolution_compose_distinct_spectra
+      κ₁ t₁ κ₂ t₂ eigenvalue₁ eigenvalue₂ f
+  rw [hprofile]
+  calc
+    (∑ i : Fin n, weight i *
+        (Real.exp (-(κ₁ * t₁ * eigenvalue₁ i +
+          κ₂ * t₂ * eigenvalue₂ i)) * f i) ^ 2) ≤
+      ∑ i : Fin n, weight i *
+        (Real.exp (-2 * δ) * f i ^ 2) := by
+          apply Finset.sum_le_sum
+          intro i hi
+          have hexp_eq :
+              Real.exp (-(κ₁ * t₁ * eigenvalue₁ i +
+                κ₂ * t₂ * eigenvalue₂ i)) ^ 2 =
+                Real.exp (-2 *
+                  (κ₁ * t₁ * eigenvalue₁ i +
+                    κ₂ * t₂ * eigenvalue₂ i)) := by
+            rw [← Real.exp_add]
+            congr 1
+            ring
+          have hexp_le :
+              Real.exp (-2 *
+                (κ₁ * t₁ * eigenvalue₁ i +
+                  κ₂ * t₂ * eigenvalue₂ i)) ≤
+                Real.exp (-2 * δ) :=
+            Real.exp_le_exp.mpr (by nlinarith [hlower i])
+          have hfactor :
+              Real.exp (-(κ₁ * t₁ * eigenvalue₁ i +
+                κ₂ * t₂ * eigenvalue₂ i)) ^ 2 ≤
+                Real.exp (-2 * δ) := by
+            rw [hexp_eq]
+            exact hexp_le
+          have hterm :=
+            mul_le_mul_of_nonneg_left
+              (mul_le_mul_of_nonneg_right hfactor (sq_nonneg (f i)))
+              (hweight i)
+          simpa [mul_pow] using hterm
+    _ = Real.exp (-2 * δ) *
+        (∑ i : Fin n, weight i * f i ^ 2) := by
+          rw [← Finset.mul_sum]
+          apply Finset.sum_congr rfl
+          intro i hi
+          ring
+
+
 end CRPCRD.Omnidirectional
