@@ -2813,13 +2813,22 @@ theorem finiteComplexCutFlux_coarsening_additive_for_all_weights_iff_each_interf
       · intro hnot
         exact (hnot hb).elim
     rw [hpick] at hsum
-    exact hsum
+    linear_combination -hsum
   · intro hzero d
     rw [finiteComplexCutFlux_coarsening_interface_correction
       J S A R q d hcontained hcover hdisj]
-    apply Finset.sum_eq_zero
-    intro b hb
-    simp [hzero b hb]
+    have hcorr :
+        (∑ b ∈ A.image q,
+          d b *
+            ((∑ a ∈ A.filter (fun a => q a = b),
+              ∑ c ∈ A.filter (fun c => q c = b),
+                ∑ i ∈ R a, ∑ j ∈ R c, J i j) -
+             (∑ a ∈ A.filter (fun a => q a = b),
+                ∑ i ∈ R a, ∑ j ∈ R a, J i j))) = 0 := by
+      apply Finset.sum_eq_zero
+      intro b hb
+      simp [hzero b hb]
+    linear_combination -hcorr
 
 
 
