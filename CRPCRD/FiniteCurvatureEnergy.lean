@@ -6201,6 +6201,114 @@ theorem finiteCurvatureEnergy_finite_interval_directional_variation_product_thre
   rw [hp₁, hp₂, hn₁, hn₂]
   ring
 
+/--
+The three-block positive-negative variation product equals the sum of
+the three within-block products exactly when every cross-block
+positive-negative interaction vanishes. Since each directional
+variation budget is nonnegative, no cancellation between distinct
+cross interactions can conceal a nonzero coupling.
+
+**Assumptions:** an arbitrary real-valued curvature trajectory and
+ordered natural endpoints m ≤ k ≤ l ≤ n. No update law,
+monotonicity, or sign restriction is assumed.
+-/
+theorem finiteCurvatureEnergy_finite_interval_directional_variation_product_three_block_diagonal_equality_iff_all_cross_interactions_zero
+    (curvature : ℕ → ℝ) (m k l n : ℕ)
+    (hmk : m ≤ k) (hkl : k ≤ l) (hln : l ≤ n) :
+    (let P : ℕ → ℕ → ℝ := fun a b =>
+      ∑ j in Finset.range (b - a),
+        (|curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2| +
+          (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)) / 2
+     let N : ℕ → ℕ → ℝ := fun a b =>
+      ∑ j in Finset.range (b - a),
+        (|curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2| -
+          (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)) / 2
+     P m n * N m n =
+       P m k * N m k + P k l * N k l + P l n * N l n) ↔
+    (let P : ℕ → ℕ → ℝ := fun a b =>
+      ∑ j in Finset.range (b - a),
+        (|curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2| +
+          (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)) / 2
+     let N : ℕ → ℕ → ℝ := fun a b =>
+      ∑ j in Finset.range (b - a),
+        (|curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2| -
+          (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)) / 2
+     P m k * N k l = 0 ∧
+       P m k * N l n = 0 ∧
+       P k l * N m k = 0 ∧
+       P k l * N l n = 0 ∧
+       P l n * N m k = 0 ∧
+       P l n * N k l = 0) := by
+  let P : ℕ → ℕ → ℝ := fun a b =>
+    ∑ j in Finset.range (b - a),
+      (|curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2| +
+        (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)) / 2
+  let N : ℕ → ℕ → ℝ := fun a b =>
+    ∑ j in Finset.range (b - a),
+      (|curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2| -
+        (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)) / 2
+  change (P m n * N m n =
+      P m k * N m k + P k l * N k l + P l n * N l n) ↔
+    (P m k * N k l = 0 ∧
+      P m k * N l n = 0 ∧
+      P k l * N m k = 0 ∧
+      P k l * N l n = 0 ∧
+      P l n * N m k = 0 ∧
+      P l n * N k l = 0)
+  have hdecomp :=
+    finiteCurvatureEnergy_finite_interval_directional_variation_product_three_block_decomposition
+      curvature m k l n hmk hkl hln
+  change P m n * N m n =
+    (P m k + P k l + P l n) * (N m k + N k l + N l n) at hdecomp
+  have hP (a b : ℕ) : 0 ≤ P a b := by
+    dsimp [P]
+    apply Finset.sum_nonneg
+    intro j hj
+    apply div_nonneg
+    · have hx := neg_le_abs
+        (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)
+      linarith
+    · norm_num
+  have hN (a b : ℕ) : 0 ≤ N a b := by
+    dsimp [N]
+    apply Finset.sum_nonneg
+    intro j hj
+    apply div_nonneg
+    · have hx := le_abs_self
+        (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)
+      linarith
+    · norm_num
+  have hc₁ : 0 ≤ P m k * N k l := mul_nonneg (hP m k) (hN k l)
+  have hc₂ : 0 ≤ P m k * N l n := mul_nonneg (hP m k) (hN l n)
+  have hc₃ : 0 ≤ P k l * N m k := mul_nonneg (hP k l) (hN m k)
+  have hc₄ : 0 ≤ P k l * N l n := mul_nonneg (hP k l) (hN l n)
+  have hc₅ : 0 ≤ P l n * N m k := mul_nonneg (hP l n) (hN m k)
+  have hc₆ : 0 ≤ P l n * N k l := mul_nonneg (hP l n) (hN k l)
+  constructor
+  · intro heq
+    have hcross :
+        P m k * N k l + P m k * N l n +
+          P k l * N m k + P k l * N l n +
+          P l n * N m k + P l n * N k l = 0 := by
+      rw [hdecomp] at heq
+      nlinarith
+    constructor
+    · nlinarith
+    constructor
+    · nlinarith
+    constructor
+    · nlinarith
+    constructor
+    · nlinarith
+    constructor
+    · nlinarith
+    · nlinarith
+  · rintro ⟨h₁, h₂, h₃, h₄, h₅, h₆⟩
+    rw [hdecomp]
+    simp [h₁, h₂, h₃, h₄, h₅, h₆]
+    ring
+
+
 
 /--
 The product of the positive and negative directional variation budgets
