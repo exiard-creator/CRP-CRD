@@ -1639,4 +1639,57 @@ theorem finiteComplexRelationalDirichlet_weighted_ensemble_barycenter_equality_i
     rw [hdecomp, hvariance]
     ring
 
+
+/-- The finite complex ensemble barycenter inequality is strict exactly
+when some ensemble member has a centered deviation that differs at two
+vertices connected by a path in the undirected positive-weight support.
+This is the strict counterpart of the componentwise equality criterion.
+
+**Assumptions:** finite vertex and ensemble types, strictly positive
+real coupling and ensemble coefficients, nonnegative directed edge
+weights, and positive total ensemble mass. No symmetry or global
+connectivity assumption is required.
+-/
+theorem finiteComplexRelationalDirichlet_weighted_ensemble_barycenter_strict_iff_componentwise_centered_profiles_nonconstant
+    {n k : ℕ} (γ : ℝ) (W : Fin n → Fin n → ℝ)
+    (ψ : Fin k → Fin n → ℂ) (β : Fin k → ℝ)
+    (hγ : 0 < γ) (hW : ∀ i j, 0 ≤ W i j)
+    (hβ : ∀ a, 0 < β a)
+    (hmass : 0 < ∑ a, β a) :
+    (∑ a, β a) *
+        finiteComplexRelationalDirichlet γ W
+          (fun i => (∑ a, β a * ψ a i) / (∑ a, β a)) <
+      ∑ a, β a * finiteComplexRelationalDirichlet γ W (ψ a) ↔
+      ∃ a i j,
+        Relation.ReflTransGen
+          (fun u v : Fin n => 0 < W u v ∨ 0 < W v u) i j ∧
+        ψ a i - (∑ b, β b * ψ b i) / (∑ b, β b) ≠
+          ψ a j - (∑ b, β b * ψ b j) / (∑ b, β b) := by
+  have hle :=
+    finiteComplexRelationalDirichlet_weighted_ensemble_barycenter_lower_bound
+      γ W ψ β (le_of_lt hγ) hW (fun a => le_of_lt (hβ a)) hmass
+  have heq_iff :=
+    finiteComplexRelationalDirichlet_weighted_ensemble_barycenter_equality_iff_componentwise_centered_profiles_constant
+      γ W ψ β hγ hW hβ hmass
+  constructor
+  · intro hstrict
+    by_contra hnone
+    push_neg at hnone
+    have heq :
+        (∑ a, β a) *
+            finiteComplexRelationalDirichlet γ W
+              (fun i => (∑ a, β a * ψ a i) / (∑ a, β a)) =
+          ∑ a, β a * finiteComplexRelationalDirichlet γ W (ψ a) :=
+      heq_iff.mpr hnone
+    linarith
+  · rintro ⟨a, i, j, hpath, hneq⟩
+    have hne :
+        (∑ a, β a) *
+            finiteComplexRelationalDirichlet γ W
+              (fun i => (∑ b, β b * ψ b i) / (∑ b, β b)) ≠
+          ∑ a, β a * finiteComplexRelationalDirichlet γ W (ψ a) := by
+      intro heq
+      exact hneq (heq_iff.mp heq a i j hpath)
+    exact lt_of_le_of_ne hle hne
+
 end CRPCRD.Omnidirectional
