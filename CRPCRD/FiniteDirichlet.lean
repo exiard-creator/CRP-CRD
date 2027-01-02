@@ -1508,6 +1508,6 @@ theorem finiteDirectionalDirichletForm_weighted_ensemble_barycenter_strict_iff_c
           ∑ a, α a * finiteDirectionalDirichletForm w (f a) := by
       intro heq
       exact hneq (heq_iff.mp heq a i j hpath)
-    exact lt_of_le_of_ne hle (Ne.symm hne)
+    exact lt_of_le_of_ne hle hne
 
 end CRPCRD.Omnidirectional
