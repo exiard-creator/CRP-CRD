@@ -1989,6 +1989,35 @@ theorem finiteComplexPureKernelOperator_triple_compose_trace_cyclic_factorizatio
           (∑ k, φ k * star (χ k)) := by ring
 
 
+/-- The finite trace of a product of three pure-kernel operators is
+invariant under cyclic permutation of the three factors. This gives
+the finite cyclic trace law independently of the explicit overlap
+factorization.
+
+**Assumptions:** three arbitrary finite complex feature vectors.
+No normalization, nonvanishing, or support assumptions are imposed. -/
+theorem finiteComplexPureKernelOperator_triple_compose_trace_cyclic_permutation_invariant
+    {N : ℕ} (ψ φ χ : Fin N → ℂ) :
+    (∑ i, ∑ j, ∑ k,
+      finiteComplexPureKernel ψ i j *
+        finiteComplexPureKernel φ j k *
+        finiteComplexPureKernel χ k i) =
+      (∑ i, ∑ j, ∑ k,
+        finiteComplexPureKernel φ i j *
+          finiteComplexPureKernel χ j k *
+          finiteComplexPureKernel ψ k i) := by
+  rw [finiteComplexPureKernelOperator_triple_compose_trace_cyclic_factorization,
+    finiteComplexPureKernelOperator_triple_compose_trace_cyclic_factorization]
+  have hfirst :
+      (∑ i, star (ψ i) * χ i) =
+        ∑ i, χ i * star (ψ i) := by
+    apply Finset.sum_congr rfl
+    intro i hi
+    ring
+  rw [hfirst]
+  ring
+
+
 /-- The cyclic triple trace of three finite pure-kernel operators
 vanishes exactly when at least one of the three oriented feature
 overlaps vanishes.
