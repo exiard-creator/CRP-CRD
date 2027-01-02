@@ -5827,4 +5827,198 @@ theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_energy_change_
       intro j hj
       simp [damping, injection, correction, mul_assoc]
 
+
+/--
+For a fully time-varying forced explicit-Euler curvature trajectory,
+strict energy decrease across a finite interval occurs exactly when
+at least one step has a strictly negative contribution from damping,
+source work, or the quadratic correction, provided every individual
+contribution in all three channels is nonpositive. This localizes the
+strict-decrease witness to a concrete step and mechanism, rather than
+only to a negative cumulative ledger.
+
+**Assumptions:** real inner-product spaces with the specified
+curvature/codifferential adjunction; an explicit-Euler trajectory;
+arbitrary time-dependent real step sizes, damping parameters, and
+source couplings; endpoints m ≤ n; and each of the three mechanism
+contributions is nonpositive at every step in the interval. No
+spectral-gap or small-step assumption is imposed.
+-/
+theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_energy_decrease_iff_some_step_has_negative_mechanism_contribution
+    {A F : Type*}
+    [NormedAddCommGroup A] [InnerProductSpace ℝ A]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    (D : FiniteCurvatureAdjunction A F)
+    (m n : ℕ) (τ η coupling : ℕ → ℝ)
+    (curvature : ℕ → F) (source : ℕ → A)
+    (hupdate : ∀ k,
+      curvature (k + 1) =
+        curvature k + τ k •
+          D.d (finiteConnectionVelocity D (η k) (coupling k)
+            (curvature k) (source k)))
+    (hmn : m ≤ n)
+    (hdamp : ∀ j ∈ Finset.range (n - m),
+      (-2 * τ (m + j) * η (m + j)) *
+        ‖D.codifferential (curvature (m + j))‖ ^ 2 ≤ 0)
+    (hsource : ∀ j ∈ Finset.range (n - m),
+      (2 * τ (m + j) * coupling (m + j)) *
+        (inner (D.codifferential (curvature (m + j)))
+          (source (m + j)) : ℝ) ≤ 0)
+    (hquad : ∀ j ∈ Finset.range (n - m),
+      (τ (m + j)) ^ 2 *
+        ‖D.d (finiteConnectionVelocity D (η (m + j))
+          (coupling (m + j)) (curvature (m + j))
+          (source (m + j)))‖ ^ 2 ≤ 0) :
+    ‖curvature n‖ ^ 2 < ‖curvature m‖ ^ 2 ↔
+      ∃ j ∈ Finset.range (n - m),
+        (-2 * τ (m + j) * η (m + j)) *
+            ‖D.codifferential (curvature (m + j))‖ ^ 2 < 0 ∨
+        (2 * τ (m + j) * coupling (m + j)) *
+            (inner (D.codifferential (curvature (m + j)))
+              (source (m + j)) : ℝ) < 0 ∨
+        (τ (m + j)) ^ 2 *
+            ‖D.d (finiteConnectionVelocity D (η (m + j))
+              (coupling (m + j)) (curvature (m + j))
+              (source (m + j)))‖ ^ 2 < 0 := by
+  have hbase :=
+    finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_energy_decrease_iff_one_separated_ledger_negative_of_componentwise_nonpos
+      D m n τ η coupling curvature source hupdate hmn hdamp hsource hquad
+  have hD :
+      (∑ j in Finset.range (n - m),
+        (-2 * τ (m + j) * η (m + j)) *
+          ‖D.codifferential (curvature (m + j))‖ ^ 2) < 0 ↔
+      ∃ j ∈ Finset.range (n - m),
+        (-2 * τ (m + j) * η (m + j)) *
+          ‖D.codifferential (curvature (m + j))‖ ^ 2 < 0 := by
+    constructor
+    · intro hneg
+      by_contra hnone
+      push_neg at hnone
+      have hzero : ∀ j ∈ Finset.range (n - m),
+          (-2 * τ (m + j) * η (m + j)) *
+            ‖D.codifferential (curvature (m + j))‖ ^ 2 = 0 := by
+        intro j hj
+        have hle := hdamp j hj
+        have hge := hnone j hj
+        linarith
+      have hsum :
+          (∑ j in Finset.range (n - m),
+            (-2 * τ (m + j) * η (m + j)) *
+              ‖D.codifferential (curvature (m + j))‖ ^ 2) = 0 := by
+        apply Finset.sum_eq_zero
+        intro j hj
+        exact hzero j hj
+      linarith
+    · rintro ⟨j, hj, hjneg⟩
+      have hsum :
+          (∑ j in Finset.range (n - m),
+            (-2 * τ (m + j) * η (m + j)) *
+              ‖D.codifferential (curvature (m + j))‖ ^ 2) <
+          ∑ j in Finset.range (n - m), (0 : ℝ) := by
+        apply Finset.sum_lt_sum
+        · intro i hi
+          exact hdamp i hi
+        · exact ⟨j, hj, hjneg⟩
+      simpa using hsum
+  have hS :
+      (∑ j in Finset.range (n - m),
+        (2 * τ (m + j) * coupling (m + j)) *
+          (inner (D.codifferential (curvature (m + j)))
+            (source (m + j)) : ℝ)) < 0 ↔
+      ∃ j ∈ Finset.range (n - m),
+        (2 * τ (m + j) * coupling (m + j)) *
+          (inner (D.codifferential (curvature (m + j)))
+            (source (m + j)) : ℝ) < 0 := by
+    constructor
+    · intro hneg
+      by_contra hnone
+      push_neg at hnone
+      have hzero : ∀ j ∈ Finset.range (n - m),
+          (2 * τ (m + j) * coupling (m + j)) *
+            (inner (D.codifferential (curvature (m + j)))
+              (source (m + j)) : ℝ) = 0 := by
+        intro j hj
+        have hle := hsource j hj
+        have hge := hnone j hj
+        linarith
+      have hsum :
+          (∑ j in Finset.range (n - m),
+            (2 * τ (m + j) * coupling (m + j)) *
+              (inner (D.codifferential (curvature (m + j)))
+                (source (m + j)) : ℝ)) = 0 := by
+        apply Finset.sum_eq_zero
+        intro j hj
+        exact hzero j hj
+      linarith
+    · rintro ⟨j, hj, hjneg⟩
+      have hsum :
+          (∑ j in Finset.range (n - m),
+            (2 * τ (m + j) * coupling (m + j)) *
+              (inner (D.codifferential (curvature (m + j)))
+                (source (m + j)) : ℝ)) <
+          ∑ j in Finset.range (n - m), (0 : ℝ) := by
+        apply Finset.sum_lt_sum
+        · intro i hi
+          exact hsource i hi
+        · exact ⟨j, hj, hjneg⟩
+      simpa using hsum
+  have hQ :
+      (∑ j in Finset.range (n - m),
+        (τ (m + j)) ^ 2 *
+          ‖D.d (finiteConnectionVelocity D (η (m + j))
+            (coupling (m + j)) (curvature (m + j))
+            (source (m + j)))‖ ^ 2) < 0 ↔
+      ∃ j ∈ Finset.range (n - m),
+        (τ (m + j)) ^ 2 *
+          ‖D.d (finiteConnectionVelocity D (η (m + j))
+            (coupling (m + j)) (curvature (m + j))
+            (source (m + j)))‖ ^ 2 < 0 := by
+    constructor
+    · intro hneg
+      by_contra hnone
+      push_neg at hnone
+      have hzero : ∀ j ∈ Finset.range (n - m),
+          (τ (m + j)) ^ 2 *
+            ‖D.d (finiteConnectionVelocity D (η (m + j))
+              (coupling (m + j)) (curvature (m + j))
+              (source (m + j)))‖ ^ 2 = 0 := by
+        intro j hj
+        have hle := hquad j hj
+        have hge := hnone j hj
+        linarith
+      have hsum :
+          (∑ j in Finset.range (n - m),
+            (τ (m + j)) ^ 2 *
+              ‖D.d (finiteConnectionVelocity D (η (m + j))
+                (coupling (m + j)) (curvature (m + j))
+                (source (m + j)))‖ ^ 2) = 0 := by
+        apply Finset.sum_eq_zero
+        intro j hj
+        exact hzero j hj
+      linarith
+    · rintro ⟨j, hj, hjneg⟩
+      have hsum :
+          (∑ j in Finset.range (n - m),
+            (τ (m + j)) ^ 2 *
+              ‖D.d (finiteConnectionVelocity D (η (m + j))
+                (coupling (m + j)) (curvature (m + j))
+                (source (m + j)))‖ ^ 2) <
+          ∑ j in Finset.range (n - m), (0 : ℝ) := by
+        apply Finset.sum_lt_sum
+        · intro i hi
+          exact hquad i hi
+        · exact ⟨j, hj, hjneg⟩
+      simpa using hsum
+  rw [hbase, hD, hS, hQ]
+  constructor
+  · rintro (⟨j, hj, hDneg⟩ | ⟨j, hj, hSneg⟩ | ⟨j, hj, hQneg⟩)
+    · exact ⟨j, hj, Or.inl hDneg⟩
+    · exact ⟨j, hj, Or.inr (Or.inl hSneg)⟩
+    · exact ⟨j, hj, Or.inr (Or.inr hQneg)⟩
+  · rintro ⟨j, hj, hneg⟩
+    rcases hneg with hDneg | hSneg | hQneg
+    · exact Or.inl ⟨j, hj, hDneg⟩
+    · exact Or.inr (Or.inl ⟨j, hj, hSneg⟩)
+    · exact Or.inr (Or.inr ⟨j, hj, hQneg⟩)
+
 end CRPCRD
