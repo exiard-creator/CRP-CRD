@@ -89,15 +89,6 @@ theorem finiteMultiviewObjective_difference
   simp [e, multiview_dot3_sub_left, multiview_dot3_sub_right]
   ring
 
-/-- The objective gap is invariant under simultaneous translation
-of the candidate and normal-equation solution, provided the right-hand
-side is translated by the corresponding information-operator image.
-This expresses that reconstruction error depends only on the displacement,
-not on the chosen affine origin.
-
-**Assumptions:** a self-adjoint finite-dimensional information operator,
-a normal-equation solution H x₀ = b, and an arbitrary translation c.
-No positivity or coercivity is needed. -/
 /-- The objective gaps at two candidate reconstructions satisfy an exact
 midpoint parallelogram identity around any solution of the normal
 equation. The correction term is one half of the information energy
@@ -131,19 +122,22 @@ theorem finiteMultiviewObjective_midpoint_parallelogram_identity
       _ = dot3 (H f) e := multiview_dot3_comm e (H f)
   have hscale (r : ℝ) (u v : Vec3) :
       dot3 (r • u) (r • v) = r ^ 2 * dot3 u v := by
-    simp [dot3, pow_two]
+    simp only [dot3, Pi.smul_apply, smul_eq_mul, pow_two]
+    ring
   have hsum :
       dot3 (H (e + f)) (e + f) =
         dot3 (H e) e + dot3 (H e) f +
           dot3 (H f) e + dot3 (H f) f := by
     simp only [map_add, multiview_dot3_add_left,
       multiview_dot3_add_right]
+    ring
   have hsub :
       dot3 (H (e - f)) (e - f) =
         dot3 (H e) e - dot3 (H e) f -
           dot3 (H f) e + dot3 (H f) f := by
     simp only [map_sub, multiview_dot3_sub_left,
       multiview_dot3_sub_right]
+    ring
   have hquad :
       dot3 (H e) e + dot3 (H f) f =
         2 * dot3 (H ((1 / 2 : ℝ) • (e + f)))
@@ -151,16 +145,26 @@ theorem finiteMultiviewObjective_midpoint_parallelogram_identity
           (1 / 2 : ℝ) * dot3 (H (e - f)) (e - f) := by
     rw [map_smul, hscale, hsum, hsub, hcross]
     ring
-  rw [finiteMultiviewObjective_difference H b x₀ x hself hnormal,
-    finiteMultiviewObjective_difference H b x₀ y hself hnormal,
-    finiteMultiviewObjective_difference H b x₀
-      (x₀ + (1 / 2 : ℝ) • ((x - x₀) + (y - x₀))) hself hnormal]
-  change dot3 (H e) e + dot3 (H f) f =
-    2 * dot3 (H (m - x₀)) (m - x₀) +
-      (1 / 2 : ℝ) * dot3 (H (x - y)) (x - y)
-  rw [hm, hdiff]
-  exact hquad
+  have hx :=
+    finiteMultiviewObjective_difference H b x₀ x hself hnormal
+  have hy :=
+    finiteMultiviewObjective_difference H b x₀ y hself hnormal
+  have hmobj :=
+    finiteMultiviewObjective_difference H b x₀ m hself hnormal
+  rw [hm] at hmobj
+  rw [hdiff] at hquad
+  dsimp only [e, f, m] at hx hy hmobj hquad
+  linear_combination hx + hy - 2 * hmobj + hquad
 
+/-- The objective gap is invariant under simultaneous translation
+of the candidate and normal-equation solution, provided the right-hand
+side is translated by the corresponding information-operator image.
+This expresses that reconstruction error depends only on the displacement,
+not on the chosen affine origin.
+
+**Assumptions:** a self-adjoint finite-dimensional information operator,
+a normal-equation solution H x₀ = b, and an arbitrary translation c.
+No positivity or coercivity is needed. -/
 theorem finiteMultiviewObjective_simultaneous_translation_invariant_gap
     (H : Vec3 →ₗ[ℝ] Vec3) (b x₀ x c : Vec3)
     (hself : ∀ u v, dot3 (H u) v = dot3 u (H v))
