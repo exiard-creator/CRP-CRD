@@ -2747,26 +2747,10 @@ theorem finiteComplexCutFlux_weighted_coarsening_additive_iff_interface_correcti
     J S A R q d hcontained hcover hdisj]
   constructor
   · intro h
-    have hzero :
-        (∑ b ∈ A.image q,
-          d b *
-            ((∑ a ∈ A.filter (fun a => q a = b),
-              ∑ c ∈ A.filter (fun c => q c = b),
-                ∑ i ∈ R a, ∑ j ∈ R c, J i j) -
-             (∑ a ∈ A.filter (fun a => q a = b),
-                ∑ i ∈ R a, ∑ j ∈ R a, J i j))) =
-          (∑ b ∈ A.image q,
-            d b * (∑ a ∈ A.filter (fun a => q a = b),
-              finiteComplexCutFlux J (R a))) -
-          (∑ b ∈ A.image q,
-            d b * (∑ a ∈ A.filter (fun a => q a = b),
-              finiteComplexCutFlux J (R a))) := by
-      rw [← h]
-      ring
-    simpa using hzero
+    linear_combination h
   · intro h
-    rw [h]
-    ring
+    linear_combination h
+
 
 
 /-- Under an antisymmetric complex edge current, grouping a finite
