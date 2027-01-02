@@ -2026,13 +2026,16 @@ theorem finiteComplexCutFlux_union_intersection_defect
   let B : Finset (Fin n) := T \ S
   have hSC : C ∪ A = S := by
     ext i
-    simp [C, A]
+    simp only [C, A, Finset.mem_union, Finset.mem_inter, Finset.mem_sdiff]
+    tauto
   have hTC : C ∪ B = T := by
     ext i
-    simp [C, B]
+    simp only [C, B, Finset.mem_union, Finset.mem_inter, Finset.mem_sdiff]
+    tauto
   have hUC : (C ∪ A) ∪ B = S ∪ T := by
     ext i
-    simp [C, A, B]
+    simp only [C, A, B, Finset.mem_union, Finset.mem_inter, Finset.mem_sdiff]
+    tauto
   have hCB : Disjoint C B := by
     apply Finset.disjoint_left.mpr
     intro i hiC hiB
@@ -2055,7 +2058,7 @@ theorem finiteComplexCutFlux_union_intersection_defect
   rw [hTC] at hCBflux
   have hCABflux :=
     finiteComplexCutFlux_disjoint_union_defect J (C ∪ A) B hCAB
-  rw [hUC, hSC, hcross] at hCABflux
+  rw [hcross, hUC, hSC] at hCABflux
   linear_combination hCABflux - hCBflux
 
 
