@@ -1877,4 +1877,31 @@ theorem finiteNonlinearUnresolvedErrorEnvelope_difference_split_lower_bound
   linarith [hsource, htriangle]
 
 
+
+
+/-- Exact cancellation criterion for two finite nonlinear-memory
+error envelopes across a split horizon. Their final discrepancy
+vanishes precisely when the propagated discrepancy already present
+at the split is cancelled by the total propagated input discrepancy
+introduced in the suffix interval.
+
+**Assumptions:** arbitrary real feedback coefficients and input
+gains, two real input-error profiles, a common real initial bound,
+and natural split time and suffix length. No sign, contraction, or
+nonvanishing assumptions are imposed.
+-/
+theorem finiteNonlinearUnresolvedErrorEnvelope_difference_split_iff_suffix_cancellation
+    (r c δ₁ δ₂ : ℕ → ℝ) (D₀ : ℝ) (N L : ℕ) :
+    (finiteNonlinearUnresolvedErrorEnvelope r c δ₁ D₀ (N + L) -
+      finiteNonlinearUnresolvedErrorEnvelope r c δ₂ D₀ (N + L) = 0) ↔
+      (finiteNonlinearUnresolvedPropagator r N L *
+        (finiteNonlinearUnresolvedErrorEnvelope r c δ₁ D₀ N -
+          finiteNonlinearUnresolvedErrorEnvelope r c δ₂ D₀ N) +
+        ∑ j ∈ Finset.range L,
+          (c (N + j) * (δ₁ (N + j) - δ₂ (N + j)) *
+            finiteNonlinearUnresolvedPropagator r (N + j + 1)
+              (L - 1 - j)) = 0) := by
+  rw [finiteNonlinearUnresolvedErrorEnvelope_difference_split_at_horizon]
+
+
 end CRPCRD.Omnidirectional
