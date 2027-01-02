@@ -357,6 +357,57 @@ theorem finiteComplexPureKernelOperator_triple_compose_factorization
   ring
 
 
+/-- The squared output norm of three successively composed finite
+pure-kernel operators is the outer feature energy multiplied by the
+squared magnitudes of both intermediate feature overlaps and the
+innermost input pairing. This is the exact finite gain law for a
+three-link rank-one chain.
+
+**Assumptions:** three arbitrary finite complex feature vectors and
+an arbitrary finite complex input vector. Zero features and zero
+pairings are allowed; no normalization or nonvanishing assumptions
+are imposed. -/
+theorem finiteComplexPureKernelOperator_triple_compose_output_normSq_gain
+    {N : ℕ} (ψ φ χ f : Fin N → ℂ) :
+    (∑ i, Complex.normSq
+      (finiteComplexPureKernelOperator ψ
+        (finiteComplexPureKernelOperator φ
+          (finiteComplexPureKernelOperator χ f)) i)) =
+      (∑ i, Complex.normSq (ψ i)) *
+        Complex.normSq (∑ j, ψ j * star (φ j)) *
+        Complex.normSq (∑ k, φ k * star (χ k)) *
+        Complex.normSq (∑ l, χ l * f l) := by
+  rw [finiteComplexPureKernelOperator_output_normSq_factorization]
+  have hmiddle :=
+    finiteComplexPureKernelOperator_compose_cross_factorization
+      φ χ f
+  have hpair :
+      (∑ j, ψ j *
+          finiteComplexPureKernelOperator φ
+            (finiteComplexPureKernelOperator χ f) j) =
+        (∑ j, ψ j * star (φ j)) *
+          ((∑ k, φ k * star (χ k)) *
+            (∑ l, χ l * f l)) := by
+    calc
+      (∑ j, ψ j *
+          finiteComplexPureKernelOperator φ
+            (finiteComplexPureKernelOperator χ f) j) =
+        ∑ j, (ψ j * star (φ j)) *
+          ((∑ k, φ k * star (χ k)) *
+            (∑ l, χ l * f l)) := by
+              apply Finset.sum_congr rfl
+              intro j hj
+              rw [hmiddle]
+              simp only [Pi.smul_apply, smul_eq_mul]
+              ring
+      _ = (∑ j, ψ j * star (φ j)) *
+          ((∑ k, φ k * star (χ k)) *
+            (∑ l, χ l * f l)) := by
+              rw [Finset.sum_mul]
+  rw [hpair, Complex.normSq_mul, Complex.normSq_mul]
+  ring
+
+
 /-- The composition of two finite pure-kernel operators is the zero
 operator exactly when the outer feature vanishes, the oriented
 cross-feature overlap vanishes, or the inner feature vanishes. This
