@@ -3239,6 +3239,67 @@ theorem finiteWeightedCrossCovariance_finite_independent_affine_interval_covaria
 
 
 /--
+The weighted cross-covariance is preserved across an arbitrary finite
+time interval exactly when the product of the two interval scale
+factors is one, or the initial interval cross-covariance is zero.
+This gives a necessary-and-sufficient interval criterion even when
+individual stage scales vanish or change sign.
+
+**Assumptions:** a finite profile index type, arbitrary signed real
+weights with nonzero total mass, two profile histories satisfying
+independent affine updates, and an ordered interval of natural times.
+No positivity or stagewise nonzero assumption is required.
+-/
+theorem finiteWeightedCrossCovariance_finite_independent_affine_interval_invariant_iff_unit_scale_or_zero
+    {k : ℕ} (α : Fin k → ℝ)
+    (p q u v : ℕ → ℝ)
+    (x y : ℕ → Fin k → ℝ) (a b : ℕ)
+    (hmass : (∑ i, α i) ≠ 0) (hab : a ≤ b)
+    (hxstep : ∀ t i, x (t + 1) i = p t * x t i + u t)
+    (hystep : ∀ t i, y (t + 1) i = q t * y t i + v t) :
+    (∑ i, α i *
+      (x b i - (∑ j, α j * x b j) / (∑ j, α j)) *
+      (y b i - (∑ j, α j * y b j) / (∑ j, α j))) =
+    (∑ i, α i *
+      (x a i - (∑ j, α j * x a j) / (∑ j, α j)) *
+      (y a i - (∑ j, α j * y a j) / (∑ j, α j))) ↔
+      (∏ t ∈ Finset.range (b - a), p (a + t)) *
+        (∏ t ∈ Finset.range (b - a), q (a + t)) = 1 ∨
+      (∑ i, α i *
+        (x a i - (∑ j, α j * x a j) / (∑ j, α j)) *
+        (y a i - (∑ j, α j * y a j) / (∑ j, α j))) = 0 := by
+  classical
+  let initial : ℝ :=
+    ∑ i, α i *
+      (x a i - (∑ j, α j * x a j) / (∑ j, α j)) *
+      (y a i - (∑ j, α j * y a j) / (∑ j, α j))
+  let scale : ℝ :=
+    (∏ t ∈ Finset.range (b - a), p (a + t)) *
+      (∏ t ∈ Finset.range (b - a), q (a + t))
+  have htransport :
+      (∑ i, α i *
+        (x b i - (∑ j, α j * x b j) / (∑ j, α j)) *
+        (y b i - (∑ j, α j * y b j) / (∑ j, α j))) =
+        scale * initial := by
+    simpa [scale, initial] using
+      finiteWeightedCrossCovariance_finite_independent_affine_interval_covariant
+        α p q u v x y a b hmass hab hxstep hystep
+  rw [htransport]
+  change scale * initial = initial ↔ scale = 1 ∨ initial = 0
+  constructor
+  · intro h
+    have hzero : (scale - 1) * initial = 0 := by nlinarith
+    rcases mul_eq_zero.mp hzero with hs | hi
+    · left
+      linarith
+    · exact Or.inr hi
+  · rintro (hs | hi)
+    · rw [hs, one_mul]
+    · rw [hi]
+      ring
+
+
+/--
 Finite weighted cross-covariance is additive in its second profile.
 Together with first-variable additivity and symmetry, this establishes
 the two-variable additive structure of the centered ensemble pairing.
