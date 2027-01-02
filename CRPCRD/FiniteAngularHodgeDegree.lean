@@ -469,4 +469,54 @@ theorem indexedHodgeDegree_bounded_eigen_observable_sum_eq_zero
     sub_ne_zero.mpr (Ne.symm hc)
   exact (mul_eq_zero.mp hzero).resolve_left hnonzero
 
+
+/--
+The involutive Hodge-degree complement permits only the two scalar
+characters whose square is one. More precisely, if an observable is
+multiplied by a fixed complex scalar under complementation, then
+either that scalar is an involutive character (its square is one),
+or the observable vanishes at every admissible degree.
+
+**Assumptions:** a natural physical dimension, an angular label, a
+complex-valued observable on the bounded degree subtype, and a fixed
+complex scalar describing its transformation under degree
+complementation. No nonvanishing, positivity, or geometric
+Hodge-operator assumption is required.
+-/
+theorem indexedHodgeDegree_bounded_eigen_observable_character_forces_zero_or_involution
+    (n : ℕ) (q : AngularDomain)
+    (F : {d : ℕ // d ≤ n} → ℂ) (c : ℂ)
+    (hcharacter : ∀ k,
+      F ⟨indexedHodgeDegree n k.1 q, by
+        simp [indexedHodgeDegree, physicalHodgeDegree]⟩ = c * F k) :
+    c ^ 2 = 1 ∨ ∀ k : {d : ℕ // d ≤ n}, F k = 0 := by
+  classical
+  let comp : {d : ℕ // d ≤ n} → {d : ℕ // d ≤ n} :=
+    fun k =>
+      ⟨indexedHodgeDegree n k.1 q, by
+        simp [indexedHodgeDegree, physicalHodgeDegree]⟩
+  have hcomp (k : {d : ℕ // d ≤ n}) : comp (comp k) = k := by
+    apply Subtype.ext
+    change indexedHodgeDegree n
+      (indexedHodgeDegree n k.1 q) q = k.1
+    exact indexedHodgeDegree_double_complement n k.1 k.2 q
+  by_cases hc : c ^ 2 = 1
+  · exact Or.inl hc
+  · right
+    intro k
+    have hfirst : F (comp k) = c * F k := by
+      simpa [comp] using hcharacter k
+    have hsecond : F k = c * F (comp k) := by
+      have h := hcharacter (comp k)
+      change F (comp (comp k)) = c * F (comp k) at h
+      rw [hcomp k] at h
+      exact h
+    have hmul : (1 - c ^ 2) * F k = 0 := by
+      calc
+        (1 - c ^ 2) * F k = F k - c * (c * F k) := by ring
+        _ = 0 := by rw [← hfirst, ← hsecond]; ring
+    have hcoef : 1 - c ^ 2 ≠ 0 :=
+      sub_ne_zero.mpr (Ne.symm hc)
+    exact (mul_eq_zero.mp hmul).resolve_left hcoef
+
 end CRPCRD.Omnidirectional
