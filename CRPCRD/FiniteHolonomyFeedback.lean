@@ -1613,19 +1613,7 @@ theorem finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normal
   linarith
 
 
-/-- Multiplicative three-family inclusion-exclusion for
-background-normalized holonomy over arbitrary overlapping finite
-channel-block families. The union product, corrected by all three
-pairwise-intersection products, equals the product of the three
-individual family aggregates and the triple-intersection product.
-Thus repeated block incidence is retained exactly at the holonomy
-level, not only in the additive phase ledger.
 
-**Assumptions:** a finite channel type with decidable equality, three
-arbitrary finite families of finite channel blocks, a common finite
-path and background connection, and arbitrary real channel
-parameters and edge cochains. No disjointness, positivity, or
-nonvanishing assumption is required. -/
 /--
 Four-family additive inclusion-exclusion for the accumulated feedback
 phase over arbitrary overlapping finite channel-block families. The
