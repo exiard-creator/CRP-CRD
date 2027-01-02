@@ -4131,7 +4131,8 @@ theorem finiteWeightedCrossCovariance_cauchy_schwarz_eq_iff_dependent_on_support
         intro a ha
         by_cases hα : α a = 0
         · simp [hα]
-        · rw [hr a hα]
+        · have hxy : x a = r * y a := hr a hα
+          rw [hxy]
           ring
       have hBeq : B = r * C := by
         dsimp [B, C]
@@ -4140,7 +4141,8 @@ theorem finiteWeightedCrossCovariance_cauchy_schwarz_eq_iff_dependent_on_support
         intro a ha
         by_cases hα : α a = 0
         · simp [hα]
-        · rw [hr a hα]
+        · have hxy : x a = r * y a := hr a hα
+          rw [hxy]
           ring
       rw [hAeq, hBeq]
       ring
@@ -4152,7 +4154,8 @@ theorem finiteWeightedCrossCovariance_cauchy_schwarz_eq_iff_dependent_on_support
         intro a ha
         by_cases hα : α a = 0
         · simp [hα]
-        · rw [hr a hα]
+        · have hyx : y a = r * x a := hr a hα
+          rw [hyx]
           ring
       have hCeq : C = r ^ 2 * A := by
         dsimp [C, A]
@@ -4161,8 +4164,11 @@ theorem finiteWeightedCrossCovariance_cauchy_schwarz_eq_iff_dependent_on_support
         intro a ha
         by_cases hα : α a = 0
         · simp [hα]
-        · rw [hr a hα]
+        · have hyx : y a = r * x a := hr a hα
+          rw [hyx]
           ring
+      rw [hBeq, hCeq]
+      ring
 
 
 end CRPCRD.SpatialClosure
