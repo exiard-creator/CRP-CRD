@@ -439,4 +439,35 @@ theorem finiteTransitionCocycle_reference_anchor_change_composition
   · exact finiteTransitionCocycle_reference_anchor_change_unique_scalar
       g hcompose p r hrp0
 
+
+/-- The multiplicative cocycle law is equivalent to reference-factor
+reconstruction simultaneously at every patch. Requiring every
+transition to be nonzero makes every patch an admissible anchor, so
+the criterion is independent of any distinguished reference choice.
+
+**Assumptions:** a finite nonempty patch index and a complex
+transition system whose every ordered transition is nonzero. -/
+theorem finiteTransitionCocycle_composition_iff_every_reference_factorization
+    {N : ℕ} [NeZero N] (g : FiniteTransitionSystem N)
+    (hnonzero : ∀ i j, g i j ≠ 0) :
+    (∀ i j k, g i j * g j k = g i k) ↔
+      ∀ r i j, g i j = g i r * (g j r)⁻¹ := by
+  constructor
+  · intro hcompose r i j
+    exact
+      (finiteTransitionCocycle_composition_iff_arbitrary_reference_factorization
+        g r (fun j => hnonzero j r)).mp hcompose i j
+  · intro hfactor i j k
+    rw [hfactor j i j, hfactor j j k]
+    calc
+      (g i j * (g j j)⁻¹) *
+          (g j j * (g k j)⁻¹) =
+        g i j * ((g j j)⁻¹ * g j j) *
+          (g k j)⁻¹ := by ring
+      _ = g i j * (g k j)⁻¹ := by
+        rw [inv_mul_cancel₀ (hnonzero j j)]
+      _ = g i k := by
+        rw [hfactor k i k]
+        field_simp [hnonzero k j]
+
 end CRPCRD.Omnidirectional
