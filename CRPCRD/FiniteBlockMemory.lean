@@ -1224,6 +1224,7 @@ theorem finiteDirectionalTemporalKernelResponse_sparse_rectangle_restriction
     (∑ k ∈ Finset.range N, ∑ d ∈ directions, K d k * u d k) =
         ∑ k ∈ Finset.range N ∩ selectedTimes,
           ∑ d ∈ directions, K d k * u d k := by
+      symm
       apply Finset.sum_subset Finset.inter_subset_left
       intro k hk hknot
       have hknotSelected : k ∉ selectedTimes := by
@@ -1232,7 +1233,7 @@ theorem finiteDirectionalTemporalKernelResponse_sparse_rectangle_restriction
       have hzero : ∀ d ∈ directions, K d k * u d k = 0 := by
         intro d hd
         exact hsupport k (Finset.mem_range.mp hk) d hd (Or.inr hknotSelected)
-      simp [hzero]
+      exact Finset.sum_eq_zero hzero
     _ = ∑ k ∈ Finset.range N ∩ selectedTimes,
           ∑ d ∈ directions ∩ selectedDirections, K d k * u d k := by
       apply Finset.sum_congr rfl
