@@ -2137,4 +2137,134 @@ theorem pairExchangeFlow_finite_rate_time_schedule_edgewise_equal_phase_complex_
     congrArg (fun z : ℂ => (weight e : ℂ) * z) hpair
 
 
+/--
+A finite heterogeneous rate-time schedule preserves the weighted
+centered cross-inner-product of two state fields on the same finite
+vertex family. The two weighted centers are transported by the same
+linear schedule, so the invariant measures cross-correlation about
+the moving ensemble centers rather than about the origin.
+
+**Assumptions:** an arbitrary finite vertex set, arbitrary real
+vertex weights, two arbitrary real-pair state fields, and an
+arbitrary finite list of real rate-time pairs. Weights may be signed
+or zero; no normalization or nonzero-mass condition is imposed.
+-/
+theorem pairExchangeFlow_finite_rate_time_schedule_weighted_centered_cross_inner_product_invariant
+    {V : Type*} (schedule : List (ℝ × ℝ))
+    (vertices : Finset V) (weight : V → ℝ)
+    (leftState rightState : V → RealPair) :
+    (vertices.toList.map (fun v =>
+      weight v *
+        (((schedule.foldr
+          (fun p x => pairExchangeFlow p.1 p.2 x)
+          (leftState v -
+            (vertices.toList.map
+              (fun w => weight w • leftState w)).sum)).1 *
+         (schedule.foldr
+          (fun p x => pairExchangeFlow p.1 p.2 x)
+          (rightState v -
+            (vertices.toList.map
+              (fun w => weight w • rightState w)).sum)).1) +
+        ((schedule.foldr
+          (fun p x => pairExchangeFlow p.1 p.2 x)
+          (leftState v -
+            (vertices.toList.map
+              (fun w => weight w • leftState w)).sum)).2 *
+         (schedule.foldr
+          (fun p x => pairExchangeFlow p.1 p.2 x)
+          (rightState v -
+            (vertices.toList.map
+              (fun w => weight w • rightState w)).sum)).2))).sum =
+    (vertices.toList.map (fun v =>
+      weight v *
+        ((leftState v -
+          (vertices.toList.map
+            (fun w => weight w • leftState w)).sum).1 *
+         (rightState v -
+          (vertices.toList.map
+            (fun w => weight w • rightState w)).sum).1 +
+         (leftState v -
+          (vertices.toList.map
+            (fun w => weight w • leftState w)).sum).2 *
+         (rightState v -
+          (vertices.toList.map
+            (fun w => weight w • rightState w)).sum).2)).sum := by
+  let leftCenter : RealPair :=
+    (vertices.toList.map (fun w => weight w • leftState w)).sum
+  let rightCenter : RealPair :=
+    (vertices.toList.map (fun w => weight w • rightState w)).sum
+  let movedLeftCenter : RealPair :=
+    (vertices.toList.map (fun w =>
+      weight w • schedule.foldr
+        (fun p x => pairExchangeFlow p.1 p.2 x) (leftState w))).sum
+  let movedRightCenter : RealPair :=
+    (vertices.toList.map (fun w =>
+      weight w • schedule.foldr
+        (fun p x => pairExchangeFlow p.1 p.2 x) (rightState w))).sum
+  have hleftCenter :
+      schedule.foldr
+        (fun p x => pairExchangeFlow p.1 p.2 x) leftCenter =
+        movedLeftCenter := by
+    simpa [leftCenter, movedLeftCenter] using
+      pairExchangeFlow_finite_rate_time_schedule_weighted_sum
+        schedule (vertices.toList.map (fun w => (weight w, leftState w)))
+  have hrightCenter :
+      schedule.foldr
+        (fun p x => pairExchangeFlow p.1 p.2 x) rightCenter =
+        movedRightCenter := by
+    simpa [rightCenter, movedRightCenter] using
+      pairExchangeFlow_finite_rate_time_schedule_weighted_sum
+        schedule (vertices.toList.map (fun w => (weight w, rightState w)))
+  have hleftDiff (v : V) :
+      schedule.foldr
+        (fun p x => pairExchangeFlow p.1 p.2 x)
+        (leftState v - leftCenter) =
+      schedule.foldr
+        (fun p x => pairExchangeFlow p.1 p.2 x) (leftState v) -
+        movedLeftCenter := by
+    rw [sub_eq_add_neg,
+      pairExchangeFlow_finite_rate_time_schedule_additive,
+      pairExchangeFlow_finite_rate_time_schedule_smul,
+      hleftCenter]
+    simp
+  have hrightDiff (v : V) :
+      schedule.foldr
+        (fun p x => pairExchangeFlow p.1 p.2 x)
+        (rightState v - rightCenter) =
+      schedule.foldr
+        (fun p x => pairExchangeFlow p.1 p.2 x) (rightState v) -
+        movedRightCenter := by
+    rw [sub_eq_add_neg,
+      pairExchangeFlow_finite_rate_time_schedule_additive,
+      pairExchangeFlow_finite_rate_time_schedule_smul,
+      hrightCenter]
+    simp
+  change
+    (vertices.toList.map (fun v =>
+      weight v *
+        (((schedule.foldr
+          (fun p x => pairExchangeFlow p.1 p.2 x)
+          (leftState v - leftCenter)).1 *
+         (schedule.foldr
+          (fun p x => pairExchangeFlow p.1 p.2 x)
+          (rightState v - rightCenter)).1) +
+        ((schedule.foldr
+          (fun p x => pairExchangeFlow p.1 p.2 x)
+          (leftState v - leftCenter)).2 *
+         (schedule.foldr
+          (fun p x => pairExchangeFlow p.1 p.2 x)
+          (rightState v - rightCenter)).2))).sum =
+    (vertices.toList.map (fun v =>
+      weight v *
+        ((leftState v - leftCenter).1 * (rightState v - rightCenter).1 +
+         (leftState v - leftCenter).2 * (rightState v - rightCenter).2))).sum
+  apply congrArg List.sum
+  apply List.map_congr_left
+  intro v hv
+  rw [← hleftDiff v, ← hrightDiff v]
+  exact congrArg (fun z : ℝ => weight v * z)
+    (pairExchangeFlow_finite_rate_time_schedule_innerProduct_invariant
+      schedule (leftState v - leftCenter) (rightState v - rightCenter))
+
+
 end CRPCRD
