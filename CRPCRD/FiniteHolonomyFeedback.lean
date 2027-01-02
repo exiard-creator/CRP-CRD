@@ -2159,7 +2159,8 @@ theorem finiteHolonomyFeedback_fullyVarying_channel_product_background_normalize
   congr 1
   rw [← mul_add]
   congr 1
-  exact_mod_cast hphase
+  rw [← Complex.ofReal_add]
+  simpa [dampingPhase] using congrArg (fun x : ℝ => (x : ℂ)) hphase
 
 
 end CRPCRD.Omnidirectional
