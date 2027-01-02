@@ -4501,4 +4501,58 @@ theorem finiteCurvatureEnergy_finite_interval_positive_negative_variation_decomp
       _ = _ := by rw [hnet]
 
 
+
+/--
+The positive and negative parts of squared-curvature energy variation
+are each additive under a split of a finite observation interval.
+Thus the two directional variation ledgers compose independently,
+without relying on cancellation between them.
+
+**Assumptions:** an arbitrary real-valued curvature trajectory and
+ordered finite endpoints m ≤ k ≤ n. No update law, monotonicity,
+or sign condition is required.
+-/
+theorem finiteCurvatureEnergy_finite_interval_positive_negative_variation_additive
+    (curvature : ℕ → ℝ) (m k n : ℕ)
+    (hmk : m ≤ k) (hkn : k ≤ n) :
+    (∑ j in Finset.range (n - m),
+      (|curvature (m + j + 1) ^ 2 - curvature (m + j) ^ 2| +
+        (curvature (m + j + 1) ^ 2 - curvature (m + j) ^ 2)) / 2) =
+      (∑ j in Finset.range (k - m),
+        (|curvature (m + j + 1) ^ 2 - curvature (m + j) ^ 2| +
+          (curvature (m + j + 1) ^ 2 - curvature (m + j) ^ 2)) / 2) +
+      (∑ j in Finset.range (n - k),
+        (|curvature (k + j + 1) ^ 2 - curvature (k + j) ^ 2| +
+          (curvature (k + j + 1) ^ 2 - curvature (k + j) ^ 2)) / 2) ∧
+    (∑ j in Finset.range (n - m),
+      (|curvature (m + j + 1) ^ 2 - curvature (m + j) ^ 2| -
+        (curvature (m + j + 1) ^ 2 - curvature (m + j) ^ 2)) / 2) =
+      (∑ j in Finset.range (k - m),
+        (|curvature (m + j + 1) ^ 2 - curvature (m + j) ^ 2| -
+          (curvature (m + j + 1) ^ 2 - curvature (m + j) ^ 2)) / 2) +
+      (∑ j in Finset.range (n - k),
+        (|curvature (k + j + 1) ^ 2 - curvature (k + j) ^ 2| -
+          (curvature (k + j + 1) ^ 2 - curvature (k + j) ^ 2)) / 2 := by
+  have hlen : n - m = (k - m) + (n - k) := by omega
+  have hsplit (g : ℕ → ℝ) :
+      (∑ j in Finset.range (n - m), g (m + j)) =
+        (∑ j in Finset.range (k - m), g (m + j)) +
+        (∑ j in Finset.range (n - k), g (k + j)) := by
+    rw [hlen, Finset.sum_range_add]
+    congr 1
+    apply Finset.sum_congr rfl
+    intro j hj
+    have hidx : m + (k - m + j) = k + j := by omega
+    rw [hidx]
+  constructor
+  · simpa [Nat.add_assoc] using
+      hsplit (fun i =>
+        (|curvature (i + 1) ^ 2 - curvature i ^ 2| +
+          (curvature (i + 1) ^ 2 - curvature i ^ 2)) / 2)
+  · simpa [Nat.add_assoc] using
+      hsplit (fun i =>
+        (|curvature (i + 1) ^ 2 - curvature i ^ 2| -
+          (curvature (i + 1) ^ 2 - curvature i ^ 2)) / 2)
+
+
 end CRPCRD
