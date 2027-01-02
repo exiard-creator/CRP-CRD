@@ -1238,6 +1238,50 @@ mean field.
 real directed edge weights, arbitrary real coupling, arbitrary real
 ensemble coefficients, and nonzero total ensemble mass. No positivity,
 symmetry, connectivity, or normalization of the weights is required. -/
+/-- Equality in the finite complex Dirichlet affine-mixture
+convexity bound holds exactly when the profile difference is constant
+along every positively weighted directed edge. This is the equality
+counterpart of the strict convexity criterion and allows sparse,
+asymmetric directed support.
+
+**Assumptions:** a finite complex amplitude space, strictly positive
+real coupling, nonnegative directed edge weights, two complex profiles,
+and a mixing coefficient strictly between zero and one. No symmetry
+or connectivity assumption is imposed. -/
+theorem finiteComplexRelationalDirichlet_affine_mixture_eq_iff_positive_edge_difference_constant
+    {n : ℕ} (γ : ℝ) (W : Fin n → Fin n → ℝ)
+    (ψ φ : Fin n → ℂ) (t : ℝ)
+    (hγ : 0 < γ) (hW : ∀ i j, 0 ≤ W i j)
+    (ht₀ : 0 < t) (ht₁ : t < 1) :
+    finiteComplexRelationalDirichlet γ W
+        (fun i => (t : ℂ) * ψ i + ((1 - t : ℝ) : ℂ) * φ i) =
+      t * finiteComplexRelationalDirichlet γ W ψ +
+        (1 - t) * finiteComplexRelationalDirichlet γ W φ ↔
+      ∀ i j, 0 < W i j → ψ i - φ i = ψ j - φ j := by
+  have hidentity :=
+    finiteComplexRelationalDirichlet_affine_mixture_identity
+      γ W ψ φ t
+  have htpos : 0 < t * (1 - t) :=
+    mul_pos ht₀ (by linarith)
+  constructor
+  · intro heq
+    have hzero :
+        finiteComplexRelationalDirichlet γ W
+          (fun i => ψ i - φ i) = 0 := by
+      nlinarith [hidentity]
+    exact
+      (finiteComplexRelationalDirichlet_eq_zero_iff_positive_edge_agreement
+        γ W (fun i => ψ i - φ i) hγ hW).mp hzero
+  · intro hedge
+    have hzero :
+        finiteComplexRelationalDirichlet γ W
+          (fun i => ψ i - φ i) = 0 :=
+      (finiteComplexRelationalDirichlet_eq_zero_iff_positive_edge_agreement
+        γ W (fun i => ψ i - φ i) hγ hW).mpr hedge
+    rw [hidentity, hzero]
+    ring
+
+
 theorem finiteComplexRelationalDirichlet_weighted_ensemble_variance_decomposition
     {n k : ℕ} (γ : ℝ) (W : Fin n → Fin n → ℝ)
     (ψ : Fin k → Fin n → ℂ) (β : Fin k → ℝ)
