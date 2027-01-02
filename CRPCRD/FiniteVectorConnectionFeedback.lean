@@ -727,6 +727,89 @@ theorem finiteVectorConnectionTrajectory_coordinatewise_joint_perturbation_bound
 
 
 
+
+/--
+A positively weighted finite ensemble has zero centered connection
+energy exactly when every member trajectory at the chosen horizon
+equals the normalized weighted barycenter coordinatewise. This is
+the precise degeneracy criterion for the weighted ensemble variance.
+
+**Assumptions:** a finite real coordinate space and finite ensemble,
+an arbitrary real coupling matrix and feedback gain, strictly
+positive real ensemble weights with nonzero total weight, arbitrary
+initial vectors and time-dependent forcing histories, and a finite
+horizon. No symmetry, contraction, or boundedness assumption is
+required.
+-/
+theorem finiteCoupledConnectionForcedTrajectory_weighted_ensemble_centered_energy_zero_iff_each_member_equals_weighted_barycenter
+    {m ι : ℕ} (A : Fin m → Fin m → ℝ) (lam : ℝ)
+    (w : Fin ι → ℝ)
+    (a : Fin ι → Fin m → ℝ)
+    (f : Fin ι → ℕ → Fin m → ℝ) (n : ℕ)
+    (hW : (∑ p : Fin ι, w p) ≠ 0)
+    (hw : ∀ p : Fin ι, 0 < w p) :
+    (∑ p : Fin ι,
+      w p *
+        finiteConnectionEnergy
+          (fun i => finiteCoupledConnectionForcedTrajectory A lam
+            (a p) (fun t => f p t) n i -
+            (∑ q : Fin ι, w q *
+              finiteCoupledConnectionForcedTrajectory A lam
+                (a q) (fun t => f q t) n i) /
+              (∑ q : Fin ι, w q))) = 0 ↔
+    ∀ p : Fin ι, ∀ i : Fin m,
+      finiteCoupledConnectionForcedTrajectory A lam
+        (a p) (fun t => f p t) n i =
+        (∑ q : Fin ι, w q *
+          finiteCoupledConnectionForcedTrajectory A lam
+            (a q) (fun t => f q t) n i) /
+          (∑ q : Fin ι, w q) := by
+  let X : Fin ι → Fin m → ℝ := fun p i =>
+    finiteCoupledConnectionForcedTrajectory A lam
+      (a p) (fun t => f p t) n i
+  let W : ℝ := ∑ p : Fin ι, w p
+  let M : Fin m → ℝ := fun i =>
+    (∑ q : Fin ι, w q * X q i) / W
+  change (∑ p : Fin ι,
+      w p * finiteConnectionEnergy (fun i => X p i - M i)) = 0 ↔
+    ∀ p : Fin ι, ∀ i : Fin m, X p i = M i
+  constructor
+  · intro hzero p i
+    have hterms :
+        ∀ p : Fin ι,
+          w p * finiteConnectionEnergy (fun i => X p i - M i) = 0 := by
+      have h := (Finset.sum_eq_zero_iff_of_nonneg
+        (fun p hp =>
+          mul_nonneg (le_of_lt (hw p))
+            (finiteConnectionEnergy_nonneg (fun i => X p i - M i)))).mp
+          hzero
+      intro p
+      exact h p (Finset.mem_univ p)
+    have henergy :
+        finiteConnectionEnergy (fun i => X p i - M i) = 0 := by
+      rcases mul_eq_zero.mp (hterms p) with hweight | henergy
+      · exact (ne_of_gt (hw p)) hweight
+      · exact henergy
+    have hcoords :
+        ∀ i : Fin m, (X p i - M i) ^ 2 = 0 := by
+      unfold finiteConnectionEnergy at henergy
+      have h := (Finset.sum_eq_zero_iff_of_nonneg
+        (fun i hi => sq_nonneg (X p i - M i))).mp henergy
+      intro i
+      exact h i (Finset.mem_univ i)
+    have hi := hcoords i
+    nlinarith
+  · intro hmean
+    apply Finset.sum_eq_zero
+    intro p hp
+    rw [finiteConnectionEnergy]
+    apply mul_eq_zero.mpr
+    right
+    apply Finset.sum_eq_zero
+    intro i hi
+    rw [hmean p i]
+    simp
+
 end CRPCRD.Omnidirectional
 
 /-!
