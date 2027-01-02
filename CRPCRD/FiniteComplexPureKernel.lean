@@ -341,6 +341,9 @@ theorem finiteComplexPureKernelOperator_compose_matrix_frobenius_normSq_factoriz
       (∑ i, Complex.normSq (ψ i)) *
         Complex.normSq (∑ k, ψ k * star (φ k)) *
           (∑ j, Complex.normSq (φ j)) := by
+  have hstar (z : ℂ) :
+      Complex.normSq (star z) = Complex.normSq z := by
+    simp [Complex.normSq]
   have hentry (i j : Fin N) :
       (∑ k, finiteComplexPureKernel ψ i k *
         finiteComplexPureKernel φ k j) =
@@ -354,10 +357,7 @@ theorem finiteComplexPureKernelOperator_compose_matrix_frobenius_normSq_factoriz
           simp only [finiteComplexPureKernel]
           ring
       _ = (star (ψ i) * (∑ k, ψ k * star (φ k))) * φ j := by
-          rw [← Finset.sum_mul]
-          apply Finset.sum_congr rfl
-          intro k hk
-          ring
+          rw [← Finset.sum_mul, ← Finset.mul_sum]
   calc
     (∑ i, ∑ j, Complex.normSq
         (∑ k, finiteComplexPureKernel ψ i k *
@@ -371,12 +371,35 @@ theorem finiteComplexPureKernelOperator_compose_matrix_frobenius_normSq_factoriz
               apply Finset.sum_congr rfl
               intro j hj
               rw [hentry, Complex.normSq_mul, Complex.normSq_mul]
+    _ = ∑ i, ∑ j,
+          (Complex.normSq (ψ i) *
+            Complex.normSq (∑ k, ψ k * star (φ k))) *
+              Complex.normSq (φ j) := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          apply Finset.sum_congr rfl
+          intro j hj
+          rw [hstar]
+          ring
+    _ = ∑ i,
+          (Complex.normSq (ψ i) *
+            Complex.normSq (∑ k, ψ k * star (φ k))) *
+              (∑ j, Complex.normSq (φ j)) := by
+          apply Finset.sum_congr rfl
+          intro i hi
+          rw [← Finset.mul_sum]
+    _ = (∑ i,
+          Complex.normSq (ψ i) *
+            Complex.normSq (∑ k, ψ k * star (φ k))) *
+              (∑ j, Complex.normSq (φ j)) := by
+          rw [← Finset.sum_mul]
+    _ = ((∑ i, Complex.normSq (ψ i)) *
+          Complex.normSq (∑ k, ψ k * star (φ k))) *
+              (∑ j, Complex.normSq (φ j)) := by
+          rw [← Finset.sum_mul]
     _ = (∑ i, Complex.normSq (ψ i)) *
           Complex.normSq (∑ k, ψ k * star (φ k)) *
-            (∑ j, Complex.normSq (φ j)) := by
-          simp only [Complex.normSq]
-          rw [← Finset.mul_sum, ← Finset.sum_mul, ← Finset.sum_mul]
-          ring
+            (∑ j, Complex.normSq (φ j)) := by ring
 
 
 theorem finiteComplexPureKernelOperator_triple_compose_factorization
