@@ -1714,32 +1714,6 @@ theorem finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normal
       τ k *
         (-η k * discretePathIntegral (damping k) start vertices +
           coupling k * discretePathIntegral (returned k) start vertices)
-  have hthree :=
-    Finset.sum_union_inter (s₁ := left ∪ middle) (s₂ := right)
-      (f := phase)
-  have hthreeBase :=
-    Finset.sum_union_inter (s₁ := left) (s₂ := middle) (f := phase)
-  have hthreeD :=
-    Finset.sum_union_inter
-      (s₁ := left ∩ fourth) (s₂ := middle ∩ fourth) (f := phase)
-  have hthreeD' :=
-    Finset.sum_union_inter
-      (s₁ := (left ∩ fourth) ∪ (middle ∩ fourth))
-      (s₂ := right ∩ fourth) (f := phase)
-  have hunion :
-      (left ∪ middle) ∩ right =
-        (left ∩ right) ∪ (middle ∩ right) := by
-    ext b
-    simp only [Finset.mem_inter, Finset.mem_union]
-    tauto
-  have hfourthUnion :
-      ((left ∩ fourth) ∪ (middle ∩ fourth)) ∩
-          (right ∩ fourth) =
-        (left ∩ right ∩ fourth) ∪
-          (middle ∩ right ∩ fourth) := by
-    ext b
-    simp only [Finset.mem_inter, Finset.mem_union]
-    tauto
   have hleftUnion :
       (left ∪ middle ∪ right) ∩ fourth =
         (left ∩ fourth) ∪ (middle ∩ fourth) ∪
@@ -1754,13 +1728,6 @@ theorem finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normal
     ext b
     simp only [Finset.mem_inter]
     tauto
-  dsimp [phase] at hthree hthreeBase hthreeD hthreeD'
-  rw [hunion] at hthree
-  rw [hfourthUnion] at hthreeD'
-  rw [hquad] at hthreeD'
-  rw [hleftUnion] at hthreeD
-  -- The three-family identity is applied first to the original
-  -- families and then to their intersections with the fourth family.
   have hbase :
       (∑ b ∈ left ∪ middle ∪ right, phase b) +
         (∑ b ∈ left ∩ middle, phase b) +
