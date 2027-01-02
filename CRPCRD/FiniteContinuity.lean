@@ -3021,6 +3021,125 @@ theorem finiteComplexCoarseGrainedQuadraticSymmetryDefect_invisible_iff_each_lab
     intro b hb
     simp [D, hzero a ha b hb]
 
+/-- The quadratic form of a finite coarse-grained two-sided
+symmetric-current defect determines its mixed bilinear pairing by
+polarization. In particular, the cross term between two independent
+complex coarse-label observables is recovered exactly from the
+quadratic response of their sum after subtracting the two individual
+quadratic responses.
+
+**Assumptions:** finite vertex, block-index, and coarse-label types;
+an arbitrary complex directed edge current; an arbitrary finite
+family of vertex blocks; an arbitrary coarse-label map; and two
+arbitrary complex coarse-label observables. No disjointness, covering,
+containment, Hermiticity, antisymmetry, positivity, or nonvanishing
+assumption is imposed. -/
+theorem finiteComplexCoarseGrainedQuadraticSymmetryDefect_polarization_identity
+    {n m k : ℕ} (J : Fin n → Fin n → ℂ)
+    (A : Finset (Fin m)) (R : Fin m → Finset (Fin n))
+    (q : Fin m → Fin k) (φ ψ : Fin k → ℂ) :
+    (∑ a ∈ A.image q, ∑ b ∈ A.image q,
+      (φ a + ψ a) * (φ b + ψ b) *
+        (∑ x ∈ A.filter (fun x => q x = a),
+          ∑ y ∈ A.filter (fun y => q y = b),
+            ∑ i ∈ R x, ∑ j ∈ R y, (J i j + J j i))) =
+    (∑ a ∈ A.image q, ∑ b ∈ A.image q,
+      φ a * φ b *
+        (∑ x ∈ A.filter (fun x => q x = a),
+          ∑ y ∈ A.filter (fun y => q y = b),
+            ∑ i ∈ R x, ∑ j ∈ R y, (J i j + J j i))) +
+    2 * (∑ a ∈ A.image q, ∑ b ∈ A.image q,
+      φ a * ψ b *
+        (∑ x ∈ A.filter (fun x => q x = a),
+          ∑ y ∈ A.filter (fun y => q y = b),
+            ∑ i ∈ R x, ∑ j ∈ R y, (J i j + J j i))) +
+    (∑ a ∈ A.image q, ∑ b ∈ A.image q,
+      ψ a * ψ b *
+        (∑ x ∈ A.filter (fun x => q x = a),
+          ∑ y ∈ A.filter (fun y => q y = b),
+            ∑ i ∈ R x, ∑ j ∈ R y, (J i j + J j i))) := by
+  classical
+  let D : Fin k → Fin k → ℂ := fun a b =>
+    ∑ x ∈ A.filter (fun x => q x = a),
+      ∑ y ∈ A.filter (fun y => q y = b),
+        ∑ i ∈ R x, ∑ j ∈ R y, (J i j + J j i)
+  let B : (Fin k → ℂ) → (Fin k → ℂ) → ℂ := fun f g =>
+    ∑ a ∈ A.image q, ∑ b ∈ A.image q, f a * g b * D a b
+  have hsym (a b : Fin k) : D a b = D b a := by
+    dsimp [D]
+    calc
+      (∑ x ∈ A.filter (fun x => q x = a),
+        ∑ y ∈ A.filter (fun y => q y = b),
+          ∑ i ∈ R x, ∑ j ∈ R y, (J i j + J j i)) =
+      ∑ y ∈ A.filter (fun y => q y = b),
+        ∑ x ∈ A.filter (fun x => q x = a),
+          ∑ i ∈ R x, ∑ j ∈ R y, (J i j + J j i) := by
+            exact Finset.sum_comm
+      _ = ∑ y ∈ A.filter (fun y => q y = b),
+          ∑ x ∈ A.filter (fun x => q x = a),
+            ∑ j ∈ R y, ∑ i ∈ R x, (J i j + J j i) := by
+              apply Finset.sum_congr rfl
+              intro y hy
+              apply Finset.sum_congr rfl
+              intro x hx
+              exact Finset.sum_comm
+      _ = ∑ y ∈ A.filter (fun y => q y = b),
+          ∑ x ∈ A.filter (fun x => q x = a),
+            ∑ j ∈ R y, ∑ i ∈ R x, (J j i + J i j) := by
+              apply Finset.sum_congr rfl
+              intro y hy
+              apply Finset.sum_congr rfl
+              intro x hx
+              apply Finset.sum_congr rfl
+              intro j hj
+              apply Finset.sum_congr rfl
+              intro i hi
+              ring
+  have hcross :
+      (∑ a ∈ A.image q, ∑ b ∈ A.image q,
+        ψ a * φ b * D a b) = B φ ψ := by
+    calc
+      (∑ a ∈ A.image q, ∑ b ∈ A.image q,
+        ψ a * φ b * D a b) =
+      ∑ b ∈ A.image q, ∑ a ∈ A.image q,
+        ψ a * φ b * D a b := by
+          exact Finset.sum_comm
+      _ = ∑ b ∈ A.image q, ∑ a ∈ A.image q,
+        φ b * ψ a * D b a := by
+          apply Finset.sum_congr rfl
+          intro b hb
+          apply Finset.sum_congr rfl
+          intro a ha
+          rw [hsym a b]
+          ring
+  change B (fun x => φ x + ψ x) (fun x => φ x + ψ x) =
+    B φ φ + 2 * B φ ψ + B ψ ψ
+  have hpolar :
+      B (fun x => φ x + ψ x) (fun x => φ x + ψ x) =
+        B φ φ + B φ ψ + B φ ψ + B ψ ψ := by
+    dsimp [B]
+    calc
+      (∑ a ∈ A.image q, ∑ b ∈ A.image q,
+        (φ a + ψ a) * (φ b + ψ b) * D a b) =
+      (∑ a ∈ A.image q, ∑ b ∈ A.image q,
+        ((φ a * φ b * D a b + φ a * ψ b * D a b) +
+        (ψ a * φ b * D a b + ψ a * ψ b * D a b))) := by
+          apply Finset.sum_congr rfl
+          intro a ha
+          apply Finset.sum_congr rfl
+          intro b hb
+          ring
+      _ = B φ φ + B φ ψ +
+          (∑ a ∈ A.image q, ∑ b ∈ A.image q,
+            ψ a * φ b * D a b) + B ψ ψ := by
+          simp_rw [Finset.sum_add_distrib]
+          dsimp [B]
+          ring
+      _ = B φ φ + B φ ψ + B φ ψ + B ψ ψ := by
+          rw [hcross]
+  rw [hpolar]
+  ring
+
 /-- A complex regional density-rate pairing vanishes for every
 complex vertex test function exactly when the complex density rate
 vanishes at every vertex in the region. This is the finite local weak
