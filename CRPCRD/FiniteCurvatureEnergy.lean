@@ -6174,7 +6174,6 @@ theorem finiteCurvatureEnergy_finite_interval_directional_variation_product_thre
      P m n * N m n =
        (P m k + P k l + P l n) *
          (N m k + N k l + N l n)) := by
-  dsimp only
   let P : ℕ → ℕ → ℝ := fun a b =>
     ∑ j in Finset.range (b - a),
       (|curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2| +
@@ -6197,6 +6196,8 @@ theorem finiteCurvatureEnergy_finite_interval_directional_variation_product_thre
     simpa [P, N] using hkln.1
   have hn₂ : N k n = N k l + N l n := by
     simpa [P, N] using hkln.2
+  change P m n * N m n =
+    (P m k + P k l + P l n) * (N m k + N k l + N l n)
   rw [hp₁, hp₂, hn₁, hn₂]
   ring
 
