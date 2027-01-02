@@ -5080,4 +5080,101 @@ theorem finiteCurvatureEnergy_finite_interval_directional_variation_subinterval_
       rw [hdecompN]
       linarith
 
+
+
+/--
+Quadratic variation of squared-curvature energy on a subinterval
+equals that on its containing interval exactly when every omitted
+prefix and suffix energy increment vanishes. The criterion is
+pointwise: no cancellation between omitted steps is possible because
+each quadratic contribution is nonnegative.
+
+**Assumptions:** an arbitrary real-valued curvature trajectory and
+ordered natural-number endpoints s ≤ u ≤ v ≤ t. No update law or
+monotonicity assumption is required.
+-/
+theorem finiteCurvatureEnergy_finite_interval_quadratic_variation_subinterval_eq_iff_omitted_energy_steps_constant
+    (curvature : ℕ → ℝ) (s u v t : ℕ)
+    (hsu : s ≤ u) (huv : u ≤ v) (hvt : v ≤ t) :
+    (let Q : ℕ → ℕ → ℝ := fun a b =>
+      ∑ j in Finset.range (b - a),
+        |curvature (a + j + 1) ^ 2 -
+          curvature (a + j) ^ 2| ^ 2
+     (Q u v = Q s t ↔
+       (∀ j ∈ Finset.range (u - s),
+          curvature (s + j + 1) ^ 2 = curvature (s + j) ^ 2) ∧
+       (∀ j ∈ Finset.range (t - v),
+          curvature (v + j + 1) ^ 2 = curvature (v + j) ^ 2))) := by
+  let Q : ℕ → ℕ → ℝ := fun a b =>
+    ∑ j in Finset.range (b - a),
+      |curvature (a + j + 1) ^ 2 -
+        curvature (a + j) ^ 2| ^ 2
+  change Q u v = Q s t ↔
+    (∀ j ∈ Finset.range (u - s),
+      curvature (s + j + 1) ^ 2 = curvature (s + j) ^ 2) ∧
+    (∀ j ∈ Finset.range (t - v),
+      curvature (v + j + 1) ^ 2 = curvature (v + j) ^ 2)
+  have hst :=
+    finiteCurvatureEnergy_finite_interval_quadratic_variation_additive
+      curvature s u t hsu (le_trans huv hvt)
+  have hut :=
+    finiteCurvatureEnergy_finite_interval_quadratic_variation_additive
+      curvature u v t huv hvt
+  have hdecomp : Q s t = Q s u + Q u v + Q v t := by
+    dsimp [Q] at hst hut ⊢
+    rw [hst, hut]
+    ring
+  have hprefix : 0 ≤ Q s u := by
+    dsimp [Q]
+    apply Finset.sum_nonneg
+    intro j hj
+    exact sq_nonneg _
+  have hsuffix : 0 ≤ Q v t := by
+    dsimp [Q]
+    apply Finset.sum_nonneg
+    intro j hj
+    exact sq_nonneg _
+  constructor
+  · intro heq
+    have hpzero : Q s u = 0 := by linarith [hdecomp]
+    have hszero : Q v t = 0 := by linarith [hdecomp]
+    constructor
+    · intro j hj
+      have hterms :=
+        (Finset.sum_eq_zero_iff_of_nonneg
+          (fun i hi => sq_nonneg
+            (|curvature (s + i + 1) ^ 2 -
+              curvature (s + i) ^ 2|))).mp hpzero
+      have hterm := hterms j hj
+      have habs : |curvature (s + j + 1) ^ 2 -
+          curvature (s + j) ^ 2| = 0 := by
+        nlinarith [hterm]
+      exact sub_eq_zero.mp (abs_eq_zero.mp habs)
+    · intro j hj
+      have hterms :=
+        (Finset.sum_eq_zero_iff_of_nonneg
+          (fun i hi => sq_nonneg
+            (|curvature (v + i + 1) ^ 2 -
+              curvature (v + i) ^ 2|))).mp hszero
+      have hterm := hterms j hj
+      have habs : |curvature (v + j + 1) ^ 2 -
+          curvature (v + j) ^ 2| = 0 := by
+        nlinarith [hterm]
+      exact sub_eq_zero.mp (abs_eq_zero.mp habs)
+  · rintro ⟨hprefixZero, hsuffixZero⟩
+    have hpzero : Q s u = 0 := by
+      dsimp [Q]
+      apply Finset.sum_eq_zero
+      intro j hj
+      rw [hprefixZero j hj]
+      simp
+    have hszero : Q v t = 0 := by
+      dsimp [Q]
+      apply Finset.sum_eq_zero
+      intro j hj
+      rw [hsuffixZero j hj]
+      simp
+    linarith [hdecomp]
+
+
 end CRPCRD
