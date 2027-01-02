@@ -3899,4 +3899,95 @@ theorem finiteWeightedCrossCovariance_cauchy_schwarz_of_nonnegative_weights
   exact hBC
 
 
+
+/--
+For nonnegative ensemble weights, the weighted moment Gram determinant
+vanishes exactly when the profile is constant on the support of the
+weights. Coordinates carrying zero weight are unconstrained, while
+every positively weighted coordinate must equal the weighted mean.
+This is the sharp degeneracy criterion when the sampling measure is
+allowed to have inactive coordinates.
+
+**Assumptions:** a finite index type, an arbitrary real profile,
+nonnegative real weights, and nonzero total weight.
+-/
+theorem finiteWeightedCauchySchwarz_nonnegative_weights_equality_iff_constant_on_support
+    {k : ℕ} (c : Fin k → ℝ) (α : Fin k → ℝ)
+    (hnonnegative : ∀ a, 0 ≤ α a)
+    (hmass : (∑ a, α a) ≠ 0) :
+    (∑ a, α a) * (∑ a, α a * c a * c a) -
+        (∑ a, α a * c a) ^ 2 = 0 ↔
+      ∀ a, α a ≠ 0 →
+        c a = (∑ b, α b * c b) / (∑ b, α b) := by
+  classical
+  let mass : ℝ := ∑ a, α a
+  let mean : ℝ := (∑ a, α a * c a) / mass
+  let variance : ℝ := ∑ a, α a * (c a - mean) ^ 2
+  have hmass_pos : 0 < mass := by
+    dsimp [mass]
+    apply lt_of_le_of_ne
+    · apply Finset.sum_nonneg
+      intro a ha
+      exact hnonnegative a
+    · exact Ne.symm hmass
+  have hvariance :
+      variance =
+        (∑ a, α a * c a * c a) -
+          (∑ a, α a * c a) * (∑ a, α a * c a) / mass := by
+    dsimp [variance, mean, mass]
+    rw [show (∑ a, α a *
+          (c a - (∑ b, α b * c b) / (∑ b, α b)) ^ 2) =
+        ∑ a, α a *
+          (c a - (∑ b, α b * c b) / (∑ b, α b)) *
+          (c a - (∑ b, α b * c b) / (∑ b, α b)) from
+      Finset.sum_congr rfl (fun a _ => by ring),
+      finiteWeightedCrossCovariance_centered_eq_raw_moment
+        (c := c) (d := c) (α := α) hmass]
+  have hdet :
+      mass * variance =
+        mass * (∑ a, α a * c a * c a) -
+          (∑ a, α a * c a) ^ 2 := by
+    rw [hvariance]
+    dsimp [mass]
+    field_simp [hmass]
+    <;> ring
+  constructor
+  · intro hz
+    have hv : variance = 0 := by
+      have hm : mass * variance = 0 := by
+        rw [hdet]
+        exact hz
+      exact (mul_eq_zero.mp hm).resolve_left (ne_of_gt hmass_pos)
+    have hterms : ∀ a, α a * (c a - mean) ^ 2 = 0 := by
+      have hnonnegTerms :
+          ∀ a ∈ (Finset.univ : Finset (Fin k)),
+            0 ≤ α a * (c a - mean) ^ 2 := by
+        intro a ha
+        exact mul_nonneg (hnonnegative a) (sq_nonneg _)
+      have hzero :=
+        (Finset.sum_eq_zero_iff_of_nonneg hnonnegTerms).mp hv
+      intro a
+      exact hzero a (Finset.mem_univ a)
+    intro a ha
+    have hsq : (c a - mean) ^ 2 = 0 := by
+      rcases mul_eq_zero.mp (hterms a) with hα | hsq
+      · exact False.elim (ha hα)
+      · exact hsq
+    have heq : c a - mean = 0 := (sq_eq_zero_iff.mp hsq)
+    dsimp [mean, mass] at heq ⊢
+    linarith
+  · intro hall
+    have hv : variance = 0 := by
+      dsimp [variance]
+      apply Finset.sum_eq_zero
+      intro a ha
+      by_cases hα : α a = 0
+      · simp [hα]
+      · have hc := hall a hα
+        simp [mean, mass, hc]
+    have hz : mass * variance = 0 := by rw [hv, mul_zero]
+    rw [hdet] at hz
+    exact hz
+
+
 end CRPCRD.SpatialClosure
