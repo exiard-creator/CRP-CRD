@@ -5351,19 +5351,15 @@ theorem finiteCurvatureEnergy_finite_interval_directional_variation_subinterval_
     · norm_num
   constructor
   · constructor
-    · constructor
-      · intro heq
-        constructor
-        · intro h
-          linarith [hPdecomp]
-        · intro h
-          linarith [hPdecomp]
-      · intro heq
-        constructor
-        · intro h
-          linarith [hNdecomp]
-        · intro h
-          linarith [hNdecomp]
+    · intro heq
+      linarith [hPdecomp]
+    · intro h
+      linarith [hPdecomp]
+  · constructor
+    · intro heq
+      linarith [hNdecomp]
+    · intro h
+      linarith [hNdecomp]
 
 
 end CRPCRD
