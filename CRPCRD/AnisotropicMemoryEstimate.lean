@@ -468,5 +468,6 @@ theorem anisotropicMemoryResponse_finite_bilinear_superposition_expansion
       (∑ k ∈ Finset.range n, K₂ k * f₁ (n - 1 - k)) +
       (∑ k ∈ Finset.range n, K₂ k * f₂ (n - 1 - k)) := by
   simp only [add_mul, mul_add, Finset.sum_add_distrib]
+  abel
 
 end CRPCRD.Omnidirectional
