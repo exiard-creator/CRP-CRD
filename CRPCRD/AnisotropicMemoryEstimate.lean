@@ -551,4 +551,33 @@ theorem anisotropicMemoryResponse_finite_perturbation_exact_decomposition
   intro k hk
   noncomm_ring
 
+
+/--
+Symmetric finite perturbation identity for a causal memory response.
+Twice the response difference is expressed using the symmetric
+midpoint decomposition of kernel and input perturbations. Unlike a
+one-sided ledger, neither response pair is privileged as the reference.
+
+**Assumptions:** an arbitrary (not necessarily commutative) normed ring,
+two arbitrary kernel sequences, two arbitrary input sequences, and a
+finite horizon. No decay, positivity, or boundedness assumptions are
+required.
+-/
+theorem anisotropicMemoryResponse_finite_symmetric_perturbation_identity
+    (K₁ K₂ f₁ f₂ : ℕ → A) (n : ℕ) :
+    2 * ((∑ k ∈ Finset.range n,
+        K₁ k * f₁ (n - 1 - k)) -
+      (∑ k ∈ Finset.range n,
+        K₂ k * f₂ (n - 1 - k))) =
+      ∑ k ∈ Finset.range n,
+        ((K₁ k - K₂ k) *
+            (f₁ (n - 1 - k) + f₂ (n - 1 - k)) +
+          (K₁ k + K₂ k) *
+            (f₁ (n - 1 - k) - f₂ (n - 1 - k))) := by
+  rw [← Finset.sum_sub_distrib]
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro k hk
+  noncomm_ring
+
 end CRPCRD.Omnidirectional
