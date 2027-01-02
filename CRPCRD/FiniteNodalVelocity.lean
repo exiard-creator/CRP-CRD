@@ -4442,4 +4442,50 @@ theorem finiteWeightedVariance_nonnegative_for_all_profiles_iff_weights_nonnegat
     exact mul_nonneg (hnonnegative a) (sq_nonneg _)
 
 
+/--
+The centered weighted variance of a finite real profile vanishes
+exactly when the profile is constant at its weighted mean on the
+support of the weights. Coordinates with zero weight are unrestricted.
+
+**Assumptions:** a finite coordinate type, nonnegative real weights,
+and nonzero total weight.
+-/
+theorem finiteWeightedVariance_zero_iff_constant_on_support
+    {k : ℕ} (c : Fin k → ℝ) (α : Fin k → ℝ)
+    (hnonnegative : ∀ a, 0 ≤ α a)
+    (hmass : (∑ a, α a) ≠ 0) :
+    (∑ a, α a *
+      (c a - (∑ b, α b * c b) / (∑ b, α b)) ^ 2) = 0 ↔
+      ∀ a, α a ≠ 0 →
+        c a = (∑ b, α b * c b) / (∑ b, α b) := by
+  classical
+  let mean : ℝ := (∑ b, α b * c b) / (∑ b, α b)
+  have hterms_nonnegative :
+      ∀ a ∈ (Finset.univ : Finset (Fin k)),
+        0 ≤ α a * (c a - mean) ^ 2 := by
+    intro a ha
+    exact mul_nonneg (hnonnegative a) (sq_nonneg _)
+  constructor
+  · intro hzero a ha
+    have hterm : α a * (c a - mean) ^ 2 = 0 :=
+      (Finset.sum_eq_zero_iff_of_nonneg hterms_nonnegative).mp hzero
+        a (Finset.mem_univ a)
+    have hsq : (c a - mean) ^ 2 = 0 :=
+      (mul_eq_zero.mp hterm).resolve_left ha
+    have hcenter : c a - mean = 0 := (sq_eq_zero_iff.mp hsq)
+    dsimp [mean] at hcenter ⊢
+    linarith
+  · intro hconstant
+    apply Finset.sum_eq_zero
+    intro a ha
+    by_cases hα : α a = 0
+    · simp [hα]
+    · have hcenter : c a - mean = 0 := by
+        rw [hconstant a hα]
+        dsimp [mean]
+        ring
+      simp [hcenter]
+
+
+
 end CRPCRD.SpatialClosure
