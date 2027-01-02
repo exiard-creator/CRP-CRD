@@ -876,4 +876,83 @@ theorem finiteResolvedReturnWork_heterogeneous_weighted_family_pos_iff_positive_
   constructor <;> intro h <;> linarith
 
 
+/--
+For a heterogeneous weighted finite-channel return ledger with arbitrary
+signed channel balance deficits, zero resolved return work is equivalent
+to exact balance between the total positive deficit mass and the total
+magnitude of the negative deficit mass. Thus channelwise cancellation is
+not required: opposite-signed channel contributions may cancel exactly
+at the aggregate level.
+
+**Assumptions:** finite real resolved coordinates and finitely many
+finite-dimensional real unresolved channels; arbitrary real channel
+weights, channel viscosities and dissipations, resolved viscosity and
+dissipation; and the heterogeneous weighted full-energy balance. No
+sign restriction on channel deficits, weights, or viscosities is imposed.
+-/
+theorem finiteResolvedReturnWork_heterogeneous_weighted_family_zero_iff_balanced_positive_negative_deficit_mass
+    {n r : ℕ} (x₀ x₁ : Fin n → ℝ)
+    (w : Fin r → ℝ) (y₀ y₁ : Fin r → Fin n → ℝ)
+    (νᵧ Dᵧ : Fin r → ℝ) (ν Dₓ : ℝ)
+    (hfull :
+      (1 / 2 : ℝ) *
+        (finiteLedgerNormSq x₁ +
+          finiteLedgerWeightedFamilyNormSq w y₁ -
+          finiteLedgerNormSq x₀ -
+          finiteLedgerWeightedFamilyNormSq w y₀) =
+        -(ν * Dₓ + ∑ j, νᵧ j * Dᵧ j)) :
+    finiteResolvedReturnWork x₀ x₁ ν Dₓ = 0 ↔
+      (∑ j, max
+        (w j * (finiteLedgerNormSq (y₀ j) - finiteLedgerNormSq (y₁ j)) -
+          2 * νᵧ j * Dᵧ j) 0) =
+      ∑ j, max
+        (-(w j * (finiteLedgerNormSq (y₀ j) - finiteLedgerNormSq (y₁ j)) -
+          2 * νᵧ j * Dᵧ j)) 0 := by
+  let deficit : Fin r → ℝ := fun j =>
+    w j * (finiteLedgerNormSq (y₀ j) - finiteLedgerNormSq (y₁ j)) -
+      2 * νᵧ j * Dᵧ j
+  have hsplit : ∀ j, deficit j = max (deficit j) 0 - max (-(deficit j)) 0 := by
+    intro j
+    by_cases hj : 0 ≤ deficit j
+    · rw [max_eq_left hj, max_eq_right (by linarith : -(deficit j) ≤ 0)]
+      simp
+    · have hj' : deficit j < 0 := lt_of_not_ge hj
+      rw [max_eq_right (le_of_lt hj'), max_eq_left (by linarith : 0 ≤ -(deficit j))]
+      simp
+  have hsum :
+      (∑ j, deficit j) =
+        (∑ j, max (deficit j) 0) -
+          ∑ j, max (-(deficit j)) 0 := by
+    rw [← Finset.sum_sub_distrib]
+    apply Finset.sum_congr rfl
+    intro j hj
+    exact hsplit j
+  have hledger :
+      finiteResolvedReturnWork x₀ x₁ ν Dₓ = (1 / 2 : ℝ) * ∑ j, deficit j := by
+    rw [finiteResolvedReturnWork_heterogeneous_weighted_family_ledger_identity
+      x₀ x₁ w y₀ y₁ νᵧ Dᵧ ν Dₓ hfull]
+    dsimp [deficit]
+    unfold finiteLedgerWeightedFamilyNormSq
+    rw [Finset.sum_sub_distrib]
+    have hdist :
+        (∑ j, w j * (finiteLedgerNormSq (y₀ j) - finiteLedgerNormSq (y₁ j))) =
+          (∑ j, w j * finiteLedgerNormSq (y₀ j)) -
+            ∑ j, w j * finiteLedgerNormSq (y₁ j) := by
+      rw [← Finset.sum_sub_distrib]
+      apply Finset.sum_congr rfl
+      intro j hj
+      ring
+    have htwo :
+        (∑ j, 2 * νᵧ j * Dᵧ j) = 2 * ∑ j, νᵧ j * Dᵧ j := by
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro j hj
+      ring
+    rw [hdist, htwo]
+    ring
+  rw [hledger, hsum]
+  dsimp [deficit]
+  constructor <;> intro h <;> linarith
+
+
 end CRPCRD.Omnidirectional
