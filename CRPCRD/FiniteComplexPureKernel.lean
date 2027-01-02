@@ -1957,4 +1957,46 @@ theorem finiteComplexPureKernelOperator_triple_compose_trace_reverse_eq_star
   rw [hfirst, hsecond, hthird, star_mul, star_mul]
   ring
 
+
+/-- Swapping the first two finite pure-kernel operators conjugates
+their cyclic triple trace. This is the adjacent-transposition form of
+the orientation reversal law.
+
+**Assumptions:** three arbitrary finite complex feature vectors.
+No normalization, nonvanishing, or coordinatewise support
+assumption is imposed. -/
+theorem finiteComplexPureKernelOperator_triple_compose_trace_adjacent_swap_eq_star
+    {N : ℕ} (ψ φ χ : Fin N → ℂ) :
+    (∑ i, ∑ j, ∑ k,
+      finiteComplexPureKernel φ i j *
+        finiteComplexPureKernel ψ j k *
+        finiteComplexPureKernel χ k i) =
+      star (∑ i, ∑ j, ∑ k,
+        finiteComplexPureKernel ψ i j *
+          finiteComplexPureKernel φ j k *
+          finiteComplexPureKernel χ k i) := by
+  have hpair (u v : Fin N → ℂ) :
+      (∑ i, u i * star (v i)) =
+        star (∑ i, star (u i) * v i) := by
+    rw [star_sum]
+    apply Finset.sum_congr rfl
+    intro i hi
+    simp only [star_mul, star_star]
+  have hfirst :
+      (∑ i, star (φ i) * χ i) =
+        star (∑ i, φ i * star (χ i)) := by
+    simpa [mul_comm] using hpair χ φ
+  have hsecond :
+      (∑ i, φ i * star (ψ i)) =
+        star (∑ i, ψ i * star (φ i)) := by
+    simpa [mul_comm] using hpair φ ψ
+  have hthird :
+      (∑ i, ψ i * star (χ i)) =
+        star (∑ i, star (ψ i) * χ i) := by
+    exact hpair ψ χ
+  rw [finiteComplexPureKernelOperator_triple_compose_trace_cyclic_factorization,
+    finiteComplexPureKernelOperator_triple_compose_trace_cyclic_factorization]
+  rw [hfirst, hsecond, hthird, star_mul, star_mul]
+  ring
+
 end CRPCRD.Omnidirectional
