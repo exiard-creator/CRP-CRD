@@ -2174,7 +2174,7 @@ theorem pairExchangeFlow_finite_rate_time_schedule_weighted_centered_cross_inner
           (fun p x => pairExchangeFlow p.1 p.2 x)
           (rightState v -
             (vertices.toList.map
-              (fun w => weight w • rightState w)).sum)).2))).sum =
+              (fun w => weight w • rightState w)).sum)).2)))).sum =
     (vertices.toList.map (fun v =>
       weight v *
         ((leftState v -
@@ -2188,7 +2188,7 @@ theorem pairExchangeFlow_finite_rate_time_schedule_weighted_centered_cross_inner
             (fun w => weight w • leftState w)).sum).2 *
          (rightState v -
           (vertices.toList.map
-            (fun w => weight w • rightState w)).sum).2)).sum := by
+            (fun w => weight w • rightState w)).sum).2))).sum := by
   let leftCenter : RealPair :=
     (vertices.toList.map (fun w => weight w • leftState w)).sum
   let rightCenter : RealPair :=
@@ -2224,9 +2224,10 @@ theorem pairExchangeFlow_finite_rate_time_schedule_weighted_centered_cross_inner
         movedLeftCenter := by
     rw [sub_eq_add_neg,
       pairExchangeFlow_finite_rate_time_schedule_additive,
+      show (-leftCenter) = (-1 : ℝ) • leftCenter by simp,
       pairExchangeFlow_finite_rate_time_schedule_smul,
       hleftCenter]
-    simp
+    simp [sub_eq_add_neg]
   have hrightDiff (v : V) :
       schedule.foldr
         (fun p x => pairExchangeFlow p.1 p.2 x)
@@ -2236,9 +2237,10 @@ theorem pairExchangeFlow_finite_rate_time_schedule_weighted_centered_cross_inner
         movedRightCenter := by
     rw [sub_eq_add_neg,
       pairExchangeFlow_finite_rate_time_schedule_additive,
+      show (-rightCenter) = (-1 : ℝ) • rightCenter by simp,
       pairExchangeFlow_finite_rate_time_schedule_smul,
       hrightCenter]
-    simp
+    simp [sub_eq_add_neg]
   change
     (vertices.toList.map (fun v =>
       weight v *
@@ -2253,7 +2255,7 @@ theorem pairExchangeFlow_finite_rate_time_schedule_weighted_centered_cross_inner
           (leftState v - leftCenter)).2 *
          (schedule.foldr
           (fun p x => pairExchangeFlow p.1 p.2 x)
-          (rightState v - rightCenter)).2))).sum =
+          (rightState v - rightCenter)).2)))).sum =
     (vertices.toList.map (fun v =>
       weight v *
         ((leftState v - leftCenter).1 * (rightState v - rightCenter).1 +
@@ -2261,7 +2263,6 @@ theorem pairExchangeFlow_finite_rate_time_schedule_weighted_centered_cross_inner
   apply congrArg List.sum
   apply List.map_congr_left
   intro v hv
-  rw [← hleftDiff v, ← hrightDiff v]
   exact congrArg (fun z : ℝ => weight v * z)
     (pairExchangeFlow_finite_rate_time_schedule_innerProduct_invariant
       schedule (leftState v - leftCenter) (rightState v - rightCenter))
