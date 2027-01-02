@@ -691,6 +691,40 @@ theorem finiteModeHeatEvolution_weighted_quadratic_energy_strict_iff_exists_acti
 
 
 /--
+The weighted quadratic energy strictly decreases whenever the total
+exposure product is positive, even if the damping coefficient or
+elapsed time is individually negative. The dissipation criterion
+depends only on their product, not on their separate signs.
+
+**Assumptions:** a finite coordinate type, an arbitrary real damping
+coefficient and time whose product is strictly positive, pointwise
+nonnegative spectral values and coordinate weights, and an arbitrary
+real initial profile. Strict decrease is equivalent to the existence
+of a positively weighted, nonzero initial mode with positive
+eigenvalue.
+-/
+theorem finiteModeHeatEvolution_weighted_quadratic_energy_strict_iff_positive_exposure_or_zero_initial
+    {n : ℕ} (κ t : ℝ) (eigenvalue weight f : Fin n → ℝ)
+    (hexposure : 0 < κ * t)
+    (heigenvalue : ∀ i, 0 ≤ eigenvalue i)
+    (hweight : ∀ i, 0 ≤ weight i) :
+    (∑ i : Fin n, weight i *
+      (finiteModeHeatEvolution κ t eigenvalue f i) ^ 2) <
+      ∑ i : Fin n, weight i * f i ^ 2 ↔
+    ∃ i, 0 < weight i ∧ f i ≠ 0 ∧ 0 < eigenvalue i := by
+  have hprofile :
+      finiteModeHeatEvolution κ t eigenvalue f =
+        finiteModeHeatEvolution (κ * t) 1 eigenvalue f := by
+    funext i
+    simp [finiteModeHeatEvolution]
+    ring
+  rw [hprofile]
+  exact finiteModeHeatEvolution_weighted_quadratic_energy_strict_iff_exists_active_positive_mode
+    (κ * t) 1 eigenvalue weight f hexposure (by norm_num)
+    heigenvalue hweight
+
+
+/--
 The weighted quadratic energy is unchanged by a strictly positive
 finite diagonal heat exposure exactly when every mode with positive
 weight and nonzero initial amplitude has zero spectral value. This
