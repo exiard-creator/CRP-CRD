@@ -7013,16 +7013,24 @@ theorem finiteCurvatureEnergy_finite_interval_directional_product_pos_iff_strict
   · intro hpos
     have hsquares : net ^ 2 < total ^ 2 := by
       rw [hproduct'] at hpos
-      nlinarith
-    by_contra hnot
-    have hle : total ≤ |net| := le_of_not_gt hnot
-    have habs : |net| ^ 2 = net ^ 2 := sq_abs net
-    nlinarith
+      have hpos' : 0 < (total ^ 2 - net ^ 2) / 4 := hpos
+      have hdiff : 0 < total ^ 2 - net ^ 2 := by
+        exact (div_pos_iff_of_pos_right (by norm_num : (0 : ℝ) < 4)).mp hpos'
+      linarith [hdiff]
+    refine lt_of_le_of_ne hgap ?_
+    intro heq
+    have hsq : |net| ^ 2 = total ^ 2 := congrArg (fun x : ℝ => x ^ 2) heq
+    rw [sq_abs] at hsq
+    linarith [hsquares, hsq]
   · intro hstrict
     have hsquares : net ^ 2 < total ^ 2 := by
-      have habs : 0 ≤ |net| := abs_nonneg net
-      nlinarith
+      have habs : |net| ^ 2 = net ^ 2 := sq_abs net
+      have hsq : |net| * |net| < total * total :=
+        mul_self_lt_mul_self (abs_nonneg net) hstrict
+      nlinarith [habs, hsq]
     rw [hproduct']
-    nlinarith
+    show 0 < (total ^ 2 - net ^ 2) / 4
+    apply (div_pos_iff_of_pos_right (by norm_num : (0 : ℝ) < 4)).mpr
+    linarith [hsquares]
 
 end CRPCRD
