@@ -5452,4 +5452,109 @@ theorem finiteCurvatureEnergy_finite_interval_directional_variation_product_iden
   ring
 
 
+
+
+
+/-- Under componentwise nonpositivity of the damping, source-injection,
+and quadratic-correction contributions at every step, exact energy
+conservation on a finite interval is equivalent to the vanishing of
+each of the three cumulative ledgers separately. Thus no cancellation
+between distinct physical mechanisms can be hidden by the combined
+energy balance.
+
+**Assumptions:** real inner-product spaces with the specified
+curvature/codifferential adjunction; an explicit-Euler trajectory;
+arbitrary time-dependent real step sizes, damping parameters, and
+source couplings; endpoints m ≤ n; and each of the three local
+contributions is nonpositive on the interval. No spectral-gap or
+small-step assumption is imposed.
+-/
+theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_energy_eq_iff_separated_ledgers_zero_of_componentwise_nonpos
+    {A F : Type*}
+    [NormedAddCommGroup A] [InnerProductSpace ℝ A]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    (D : FiniteCurvatureAdjunction A F)
+    (m n : ℕ) (τ η coupling : ℕ → ℝ)
+    (curvature : ℕ → F) (source : ℕ → A)
+    (hupdate : ∀ k,
+      curvature (k + 1) =
+        curvature k + τ k •
+          D.d (finiteConnectionVelocity D (η k) (coupling k)
+            (curvature k) (source k)))
+    (hmn : m ≤ n)
+    (hdamp : ∀ j ∈ Finset.range (n - m),
+      (-2 * τ (m + j) * η (m + j)) *
+        ‖D.codifferential (curvature (m + j))‖ ^ 2 ≤ 0)
+    (hsource : ∀ j ∈ Finset.range (n - m),
+      (2 * τ (m + j) * coupling (m + j)) *
+        (inner (D.codifferential (curvature (m + j)))
+          (source (m + j)) : ℝ) ≤ 0)
+    (hquad : ∀ j ∈ Finset.range (n - m),
+      (τ (m + j)) ^ 2 *
+        ‖D.d (finiteConnectionVelocity D (η (m + j))
+          (coupling (m + j)) (curvature (m + j))
+          (source (m + j)))‖ ^ 2 ≤ 0) :
+    ‖curvature n‖ ^ 2 = ‖curvature m‖ ^ 2 ↔
+      (∑ j in Finset.range (n - m),
+        (-2 * τ (m + j) * η (m + j)) *
+          ‖D.codifferential (curvature (m + j))‖ ^ 2) = 0 ∧
+      (∑ j in Finset.range (n - m),
+        (2 * τ (m + j) * coupling (m + j)) *
+          (inner (D.codifferential (curvature (m + j)))
+            (source (m + j)) : ℝ)) = 0 ∧
+      (∑ j in Finset.range (n - m),
+        (τ (m + j)) ^ 2 *
+          ‖D.d (finiteConnectionVelocity D (η (m + j))
+            (coupling (m + j)) (curvature (m + j))
+            (source (m + j)))‖ ^ 2) = 0 := by
+  have hbudget :=
+    finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_separated_energy_budget
+      D m n τ η coupling curvature source hupdate hmn
+  have hdamp_sum :
+      (∑ j in Finset.range (n - m),
+        (-2 * τ (m + j) * η (m + j)) *
+          ‖D.codifferential (curvature (m + j))‖ ^ 2) ≤ 0 := by
+    apply Finset.sum_nonpos
+    intro j hj
+    exact hdamp j hj
+  have hsource_sum :
+      (∑ j in Finset.range (n - m),
+        (2 * τ (m + j) * coupling (m + j)) *
+          (inner (D.codifferential (curvature (m + j)))
+            (source (m + j)) : ℝ)) ≤ 0 := by
+    apply Finset.sum_nonpos
+    intro j hj
+    exact hsource j hj
+  have hquad_sum :
+      (∑ j in Finset.range (n - m),
+        (τ (m + j)) ^ 2 *
+          ‖D.d (finiteConnectionVelocity D (η (m + j))
+            (coupling (m + j)) (curvature (m + j))
+            (source (m + j)))‖ ^ 2) ≤ 0 := by
+    apply Finset.sum_nonpos
+    intro j hj
+    exact hquad j hj
+  constructor
+  · intro heq
+    have hsum :
+        (∑ j in Finset.range (n - m),
+          (-2 * τ (m + j) * η (m + j)) *
+            ‖D.codifferential (curvature (m + j))‖ ^ 2) +
+        (∑ j in Finset.range (n - m),
+          (2 * τ (m + j) * coupling (m + j)) *
+            (inner (D.codifferential (curvature (m + j)))
+              (source (m + j)) : ℝ)) +
+        (∑ j in Finset.range (n - m),
+          (τ (m + j)) ^ 2 *
+            ‖D.d (finiteConnectionVelocity D (η (m + j))
+              (coupling (m + j)) (curvature (m + j))
+              (source (m + j)))‖ ^ 2) = 0 := by
+      linarith
+    constructor
+    · linarith
+    · constructor <;> linarith
+  · rintro ⟨hd, hs, hq⟩
+    rw [hd, hs, hq] at hbudget
+    linarith
+
 end CRPCRD
