@@ -6428,6 +6428,119 @@ theorem finiteCurvatureEnergy_finite_interval_directional_variation_product_addi
 
 
 /--
+The positive-negative variation product on a finite interval is
+strictly larger than the sum of the two within-block products exactly
+when at least one cross-directional interaction is strictly positive.
+Equivalently, either positive variation before the split interacts
+with negative variation after it, or positive variation after the split
+interacts with negative variation before it.
+
+**Assumptions:** an arbitrary real-valued curvature trajectory and
+ordered natural endpoints m ≤ k ≤ n. No update law, monotonicity,
+or sign restriction is imposed.
+-/
+theorem finiteCurvatureEnergy_finite_interval_directional_variation_product_strictly_superadditive_iff_cross_interaction
+    (curvature : ℕ → ℝ) (m k n : ℕ)
+    (hmk : m ≤ k) (hkn : k ≤ n) :
+    (let positive : ℕ → ℕ → ℝ := fun a b =>
+      ∑ j in Finset.range (b - a),
+        (|curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2| +
+          (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)) / 2
+     let negative : ℕ → ℕ → ℝ := fun a b =>
+      ∑ j in Finset.range (b - a),
+        (|curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2| -
+          (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)) / 2
+     positive m n * negative m n >
+       positive m k * negative m k + positive k n * negative k n) ↔
+    (let positive : ℕ → ℕ → ℝ := fun a b =>
+      ∑ j in Finset.range (b - a),
+        (|curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2| +
+          (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)) / 2
+     let negative : ℕ → ℕ → ℝ := fun a b =>
+      ∑ j in Finset.range (b - a),
+        (|curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2| -
+          (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)) / 2
+     (0 < positive m k ∧ 0 < negative k n) ∨
+       (0 < positive k n ∧ 0 < negative m k)) := by
+  dsimp only
+  let positive : ℕ → ℕ → ℝ := fun a b =>
+    ∑ j in Finset.range (b - a),
+      (|curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2| +
+        (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)) / 2
+  let negative : ℕ → ℕ → ℝ := fun a b =>
+    ∑ j in Finset.range (b - a),
+      (|curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2| -
+        (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)) / 2
+  have hdecomp :=
+    finiteCurvatureEnergy_finite_interval_directional_variation_product_two_block_decomposition
+      curvature m k n hmk hkn
+  have hdecomp' :
+      positive m n * negative m n =
+        positive m k * negative m k + positive k n * negative k n +
+          positive m k * negative k n + positive k n * negative m k := by
+    simpa [positive, negative] using hdecomp
+  have hpos_nonneg (a b : ℕ) : 0 ≤ positive a b := by
+    dsimp [positive]
+    apply Finset.sum_nonneg
+    intro j hj
+    apply div_nonneg
+    · have h := neg_le_abs
+        (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)
+      linarith
+    · norm_num
+  have hneg_nonneg (a b : ℕ) : 0 ≤ negative a b := by
+    dsimp [negative]
+    apply Finset.sum_nonneg
+    intro j hj
+    apply div_nonneg
+    · have h := le_abs_self
+        (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)
+      linarith
+    · norm_num
+  have hcross₁ : 0 ≤ positive m k * negative k n :=
+    mul_nonneg (hpos_nonneg m k) (hneg_nonneg k n)
+  have hcross₂ : 0 ≤ positive k n * negative m k :=
+    mul_nonneg (hpos_nonneg k n) (hneg_nonneg m k)
+  constructor
+  · intro hstrict
+    have hsum : 0 < positive m k * negative k n +
+        positive k n * negative m k := by
+      rw [hdecomp'] at hstrict
+      linarith
+    have hcross : 0 < positive m k * negative k n ∨
+        0 < positive k n * negative m k := by
+      by_contra h
+      push_neg at h
+      have hle : positive m k * negative k n +
+          positive k n * negative m k ≤ 0 := add_nonpos h.1 h.2
+      linarith
+    rcases hcross with hcross | hcross
+    · left
+      constructor
+      · by_contra h
+        have hle : positive m k ≤ 0 := le_of_not_gt h
+        nlinarith [hcross, hpos_nonneg m k, hneg_nonneg k n]
+      · by_contra h
+        have hle : negative k n ≤ 0 := le_of_not_gt h
+        nlinarith [hcross, hpos_nonneg m k, hneg_nonneg k n]
+    · right
+      constructor
+      · by_contra h
+        have hle : positive k n ≤ 0 := le_of_not_gt h
+        nlinarith [hcross, hpos_nonneg k n, hneg_nonneg m k]
+      · by_contra h
+        have hle : negative m k ≤ 0 := le_of_not_gt h
+        nlinarith [hcross, hpos_nonneg k n, hneg_nonneg m k]
+  · rintro (⟨hpos, hneg⟩ | ⟨hpos, hneg⟩)
+    · have hcross : 0 < positive m k * negative k n := mul_pos hpos hneg
+      rw [hdecomp']
+      nlinarith [hcross, hcross₂]
+    · have hcross : 0 < positive k n * negative m k := mul_pos hpos hneg
+      rw [hdecomp']
+      nlinarith [hcross, hcross₁]
+
+
+/--
 The positive and negative directional-variation ledgers on a selected
 subinterval both equal their values on the containing interval exactly
 when every omitted prefix and suffix energy increment vanishes. The
