@@ -274,6 +274,46 @@ theorem finiteComplexPureKernelOperator_compose_cross_factorization
             rw [Finset.sum_mul]
   rw [hpair]
  
+
+/-- The squared output norm of two successively composed finite
+pure-kernel operators factors into the outer feature energy, the
+squared magnitude of the cross-feature overlap, and the squared
+magnitude of the inner input pairing. This gives an exact
+three-factor gain law for a heterogeneous rank-one composition.
+
+**Assumptions:** arbitrary finite complex feature vectors and an
+arbitrary finite complex input vector. Zero features and zero
+pairings are allowed; no normalization assumption is imposed. -/
+theorem finiteComplexPureKernelOperator_compose_output_normSq_cross_gain
+    {N : ℕ} (ψ φ f : Fin N → ℂ) :
+    (∑ i, Complex.normSq
+      (finiteComplexPureKernelOperator ψ
+        (finiteComplexPureKernelOperator φ f) i)) =
+      (∑ i, Complex.normSq (ψ i)) *
+        Complex.normSq (∑ j, ψ j * star (φ j)) *
+        Complex.normSq (∑ k, φ k * f k) := by
+  rw [finiteComplexPureKernelOperator_output_normSq_factorization]
+  have hpair :
+      (∑ j, ψ j *
+          finiteComplexPureKernelOperator φ f j) =
+        (∑ j, ψ j * star (φ j)) *
+          (∑ k, φ k * f k) := by
+    calc
+      (∑ j, ψ j *
+          finiteComplexPureKernelOperator φ f j) =
+        ∑ j, (ψ j * star (φ j)) *
+          (∑ k, φ k * f k) := by
+            apply Finset.sum_congr rfl
+            intro j hj
+            rw [finiteComplexPureKernelOperator_factorization]
+            simp only [Pi.smul_apply, smul_eq_mul]
+            ring
+      _ = (∑ j, ψ j * star (φ j)) *
+          (∑ k, φ k * f k) := by
+            rw [Finset.sum_mul]
+  rw [hpair, Complex.normSq_mul]
+  ring
+
 /-- The finite trace of the composition of two pure-kernel
 operators is the product of their opposite cross-feature pairings.
 
