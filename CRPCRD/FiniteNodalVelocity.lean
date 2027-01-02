@@ -3345,4 +3345,55 @@ theorem finiteWeightedCrossCovariance_additive_right
       rw [show cov d c = cov c d by simpa [cov] using hsymD,
         show cov e c = cov c e by simpa [cov] using hsymE]
 
+
+/--
+Finite weighted cross-covariance is homogeneous in both profile
+arguments: independently scaling the first and second profiles scales
+the covariance by the product of the two real factors. Signed weights
+are permitted, provided their total mass is nonzero.
+
+**Assumptions:** a finite index type, arbitrary real profiles and
+weights, arbitrary real scaling factors, and nonzero total weight.
+-/
+theorem finiteWeightedCrossCovariance_biscalar_homogeneous
+    {k : ℕ} (c d : Fin k → ℝ) (α : Fin k → ℝ)
+    (r s : ℝ) (hmass : (∑ a, α a) ≠ 0) :
+    (∑ a, α a *
+      (r * c a - (∑ b, α b * (r * c b)) / (∑ b, α b)) *
+      (s * d a - (∑ b, α b * (s * d b)) / (∑ b, α b))) =
+    r * s *
+      (∑ a, α a *
+        (c a - (∑ b, α b * c b) / (∑ b, α b)) *
+        (d a - (∑ b, α b * d b) / (∑ b, α b))) := by
+  classical
+  rw [finiteWeightedCrossCovariance_centered_eq_raw_moment
+      (c := fun a => r * c a) (d := fun a => s * d a)
+      (α := α) hmass,
+    finiteWeightedCrossCovariance_centered_eq_raw_moment
+      (c := c) (d := d) (α := α) hmass]
+  have hfirst :
+      (∑ a, α a * (r * c a)) =
+        r * (∑ a, α a * c a) := by
+    rw [← Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro a ha
+    ring
+  have hsecond :
+      (∑ a, α a * (s * d a)) =
+        s * (∑ a, α a * d a) := by
+    rw [← Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro a ha
+    ring
+  have hcross :
+      (∑ a, α a * (r * c a) * (s * d a)) =
+        (r * s) * (∑ a, α a * c a * d a) := by
+    rw [← Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro a ha
+    ring
+  rw [hfirst, hsecond, hcross]
+  field_simp [hmass]
+  <;> ring
+
 end CRPCRD.SpatialClosure
