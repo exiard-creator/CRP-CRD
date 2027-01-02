@@ -496,4 +496,64 @@ theorem finiteCoupledVectorKernelConnectionEvolution_phase_synchronized_density_
     hphase, hdensity]
 
 
+/--
+The squared discrepancy between the density components of two finite
+coupled kernel--connection trajectories with the same initial density
+is exactly the squared phase-chord factor times the initial coherence
+norm. Thus the density mismatch is quantified even when the accumulated
+connection phases do not synchronize.
+
+**Assumptions:** a finite coordinate type; arbitrary real phase
+profiles, coupling matrices, feedback gains, readout maps, and initial
+connection states; a common initial two-level density state; and an
+arbitrary finite horizon. No symmetry, positivity, contraction, or
+boundedness assumption is imposed on the coupling or feedback data.
+-/
+theorem finiteCoupledVectorKernelConnectionEvolution_density_disagreement_normSq
+    {m : ℕ}
+    (h₁ h₂ : Fin m → ℝ)
+    (A₁ A₂ : Fin m → Fin m → ℝ)
+    (lam₁ lam₂ : ℝ)
+    (readout₁ readout₂ : FiniteHermitianDensity2 → Fin m → ℝ)
+    (initial₁ initial₂ : FiniteHermitianDensity2 × (Fin m → ℝ))
+    (n : ℕ)
+    (hdensity : initial₁.1 = initial₂.1) :
+    ((finiteCoupledVectorKernelConnectionEvolution
+        h₁ A₁ lam₁ readout₁ initial₁ n).1.re -
+      (finiteCoupledVectorKernelConnectionEvolution
+        h₂ A₂ lam₂ readout₂ initial₂ n).1.re) ^ 2 +
+    ((finiteCoupledVectorKernelConnectionEvolution
+        h₁ A₁ lam₁ readout₁ initial₁ n).1.im -
+      (finiteCoupledVectorKernelConnectionEvolution
+        h₂ A₂ lam₂ readout₂ initial₂ n).1.im) ^ 2 =
+    ((Real.cos
+        (∑ k ∈ Finset.range n,
+          ∑ i : Fin m, h₁ i *
+            (finiteCoupledVectorKernelConnectionEvolution
+              h₁ A₁ lam₁ readout₁ initial₁ k).2 i) -
+      Real.cos
+        (∑ k ∈ Finset.range n,
+          ∑ i : Fin m, h₂ i *
+            (finiteCoupledVectorKernelConnectionEvolution
+              h₂ A₂ lam₂ readout₂ initial₂ k).2 i)) ^ 2 +
+     (Real.sin
+        (∑ k ∈ Finset.range n,
+          ∑ i : Fin m, h₁ i *
+            (finiteCoupledVectorKernelConnectionEvolution
+              h₁ A₁ lam₁ readout₁ initial₁ k).2 i) -
+      Real.sin
+        (∑ k ∈ Finset.range n,
+          ∑ i : Fin m, h₂ i *
+            (finiteCoupledVectorKernelConnectionEvolution
+              h₂ A₂ lam₂ readout₂ initial₂ k).2 i)) ^ 2) *
+    (initial₁.1.re ^ 2 + initial₁.1.im ^ 2) := by
+  rw [finiteCoupledVectorKernelConnectionEvolution_density_phase_sum
+      h₁ A₁ lam₁ readout₁ initial₁ n,
+    finiteCoupledVectorKernelConnectionEvolution_density_phase_sum
+      h₂ A₂ lam₂ readout₂ initial₂ n,
+    hdensity]
+  simp only [finiteUnitaryPhaseConjugation]
+  ring
+
+
 end CRPCRD.Omnidirectional
