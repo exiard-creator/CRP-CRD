@@ -756,4 +756,41 @@ theorem realScalarLinearMap_visibleProjection_linear
     congr 1
     ring
 
+
+/--
+Any finite sequence of invisible-kernel projections followed by any
+finite sequence of visible-direction projections with the same scalar
+readout annihilates the state. The first sequence places the state in
+the readout kernel, and every subsequent visible projection therefore
+returns zero.
+
+**Assumptions:** a real vector space, one real-linear scalar readout,
+and two nonempty finite lists of directions, each with nonzero
+readout. No finite-dimensionality or inner product is required.
+-/
+theorem realScalarLinearMap_visibleProjection_finite_fold_after_kernelProjection_finite_fold_eq_zero
+    {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (B : V →ₗ[ℝ] ℝ)
+    (d : {x : V // B x ≠ 0})
+    (ds : List {x : V // B x ≠ 0})
+    (es : List {x : V // B x ≠ 0})
+    (e : {x : V // B x ≠ 0}) (v : V) :
+    List.foldl
+        (fun w q =>
+          realScalarLinearMap_visibleProjection B q.1 q.2 w)
+        (List.foldl
+          (fun w q =>
+            realScalarLinearMap_kernelProjection B q.1 q.2 w)
+          v (d :: ds))
+        (es ++ [e]) = 0 := by
+  rw [realScalarLinearMap_kernelProjection_finite_fold_absorption]
+  rw [realScalarLinearMap_visibleProjection_finite_fold_absorption]
+  have hkernel :
+      B (realScalarLinearMap_kernelProjection B d.1 d.2 v) = 0 :=
+    (realScalarLinearMap_kernelProjection_properties
+      B d.1 d.2 v).1
+  simp [realScalarLinearMap_visibleProjection, hkernel]
+
+
+
 end CRPCRD.Omnidirectional
