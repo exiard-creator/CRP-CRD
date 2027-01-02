@@ -760,6 +760,10 @@ theorem finiteResolvedReturnWork_heterogeneous_weighted_family_neg_iff_negative_
           finiteLedgerNormSq x₁ -
           finiteLedgerWeightedFamilyNormSq w y₁) =
         -(ν * (-Dₓ) + ∑ j, νᵧ j * (-Dᵧ j)) := by
+    have hsumneg :
+        (∑ j, νᵧ j * (-Dᵧ j)) = -(∑ j, νᵧ j * Dᵧ j) := by
+      simp [mul_neg, Finset.sum_neg_distrib]
+    rw [hsumneg]
     linear_combination -hfull
   have hdeficit' : ∀ j,
       0 ≤ w j * (finiteLedgerNormSq (y₁ j) -
@@ -777,6 +781,7 @@ theorem finiteResolvedReturnWork_heterogeneous_weighted_family_neg_iff_negative_
       unfold finiteResolvedReturnWork at *
       linarith
     obtain ⟨j, hj⟩ := hpositive.mp hwork
+    simp only [] at hj
     refine ⟨j, ?_⟩
     linarith
   · rintro ⟨j, hj⟩
