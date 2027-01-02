@@ -2646,7 +2646,7 @@ theorem finiteComplexCutFlux_finite_partition_additive_iff_symmetric_interface_d
       dsimp [C, I]
       linear_combination hsym
     rw [hci] at hbase
-    exact hbase.symm
+    linear_combination hbase
 
 
 /-- For a finite disjoint partition, the total symmetric-current
