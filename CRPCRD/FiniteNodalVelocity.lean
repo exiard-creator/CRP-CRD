@@ -3661,7 +3661,7 @@ theorem finiteWeightedCrossCovariance_finite_sum_left_expansion
       ∑ j ∈ s, r j *
         (∑ a, α a *
           (f j a - (∑ b, α b * f j b) / (∑ b, α b)) *
-          (d a - (∑ b, α b * d b) / (∑ b, α b)) := by
+          (d a - (∑ b, α b * d b) / (∑ b, α b))) := by
   classical
   let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun x y =>
     ∑ a, α a *
