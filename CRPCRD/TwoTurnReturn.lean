@@ -438,6 +438,40 @@ theorem spinorReferenceIntensityAt_integer_turn_parity_formula
   nlinarith [hs]
 
 
+
+/-- Two finite physical-turn readouts agree exactly when the two
+turn counts have the same parity or the retained reference-signal
+real pairing vanishes. Thus any distinction between two turn counts
+is entirely an interference effect, and occurs precisely when their
+parities differ and the reference pairing is nonzero.
+
+**Assumptions:** a real-linear complex structure on the finite
+two-component spinor space whose square is minus the identity,
+arbitrary natural turn counts, and arbitrary reference and signal
+spinors. No normalization or nonzero-pairing assumption is imposed. -/
+theorem spinorReferenceIntensityAt_turn_pair_eq_iff_same_parity_or_zero_pairing
+    (J : SpinorComplexStructure) (n m : ℕ) (r ψ : Spinor2) :
+    spinorReferenceIntensityAt J ((n : ℝ) * (2 * Real.pi)) r ψ =
+        spinorReferenceIntensityAt J ((m : ℝ) * (2 * Real.pi)) r ψ ↔
+      ((-1 : ℝ) ^ n = (-1 : ℝ) ^ m ∨
+        spinorRealPairing r ψ = 0) := by
+  rw [spinorReferenceIntensityAt_integer_turn_parity_formula,
+    spinorReferenceIntensityAt_integer_turn_parity_formula]
+  constructor
+  · intro h
+    have hprod :
+        (((-1 : ℝ) ^ n) - ((-1 : ℝ) ^ m)) *
+          spinorRealPairing r ψ = 0 := by
+      nlinarith
+    rcases mul_eq_zero.mp hprod with hparity | hpair
+    · exact Or.inl (sub_eq_zero.mp hparity)
+    · exact Or.inr hpair
+  · rintro (hparity | hpair)
+    · rw [hparity]
+    · rw [hpair]
+      ring
+
+
 end
 
 end CRPCRD.Omnidirectional
