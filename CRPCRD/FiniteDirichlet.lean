@@ -1383,4 +1383,80 @@ theorem finiteDirectionalDirichletForm_weighted_ensemble_barycenter_lower_bound
   rw [hdecomp]
   linarith
 
+
+/-- Equality in the finite real ensemble barycenter lower bound holds
+exactly when every ensemble member differs from the barycentric profile
+by a constant on each weakly connected component of the undirected
+positive-weight support. Distinct components may carry distinct
+offsets, and no global connectivity or edge symmetry is required.
+
+**Assumptions:** finite vertex and ensemble types, nonnegative directed
+edge weights, strictly positive ensemble coefficients with total one,
+and arbitrary real profiles.
+-/
+theorem finiteDirectionalDirichletForm_weighted_ensemble_barycenter_equality_iff_componentwise_centered_profiles_constant
+    {n k : ℕ} (w : Fin n → Fin n → ℝ)
+    (α : Fin k → ℝ) (f : Fin k → Fin n → ℝ)
+    (hw : ∀ i j, 0 ≤ w i j)
+    (hα : ∑ a, α a = 1)
+    (hα_pos : ∀ a, 0 < α a) :
+    finiteDirectionalDirichletForm w
+        (fun i => ∑ a, α a * f a i) =
+      ∑ a, α a * finiteDirectionalDirichletForm w (f a) ↔
+      ∀ a i j,
+        Relation.ReflTransGen
+          (fun u v : Fin n => 0 < w u v ∨ 0 < w v u) i j →
+        f a i - (∑ b, α b * f b i) =
+          f a j - (∑ b, α b * f b j) := by
+  have hα_nonneg : ∀ a, 0 ≤ α a := fun a => le_of_lt (hα_pos a)
+  have hdecomp :=
+    finiteDirectionalDirichletForm_weighted_ensemble_variance_decomposition
+      w α f hα hα_nonneg
+  constructor
+  · intro heq
+    have hvariance :
+        (∑ a, α a *
+          finiteDirectionalDirichletForm w
+            (fun i => f a i - (∑ b, α b * f b i))) = 0 := by
+      linarith [hdecomp]
+    have hterm_nonneg : ∀ a ∈ Finset.univ,
+        0 ≤ α a *
+          finiteDirectionalDirichletForm w
+            (fun i => f a i - (∑ b, α b * f b i)) := by
+      intro a _
+      exact mul_nonneg (le_of_lt (hα_pos a))
+        (finiteDirectionalDirichletForm_nonneg w
+          (fun i => f a i - (∑ b, α b * f b i)) hw)
+    have hterms :=
+      (Finset.sum_eq_zero_iff_of_nonneg hterm_nonneg).mp hvariance
+    intro a i j hpath
+    have henergy :
+        finiteDirectionalDirichletForm w
+          (fun v => f a v - (∑ b, α b * f b v)) = 0 := by
+      exact (mul_eq_zero.mp (hterms a (Finset.mem_univ a))).resolve_left
+        (ne_of_gt (hα_pos a))
+    exact
+      (finiteDirectionalDirichletForm_eq_zero_iff_weakComponentwise_constant
+        w (fun v => f a v - (∑ b, α b * f b v) ) hw).mp henergy i j hpath
+  · intro hconstant
+    have hdevzero : ∀ a,
+        finiteDirectionalDirichletForm w
+          (fun i => f a i - (∑ b, α b * f b i)) = 0 := by
+      intro a
+      apply
+        (finiteDirectionalDirichletForm_eq_zero_iff_weakComponentwise_constant
+          w (fun i => f a i - (∑ b, α b * f b i)) hw).2
+      intro i j hpath
+      exact hconstant a i j hpath
+    have hvariance :
+        (∑ a, α a *
+          finiteDirectionalDirichletForm w
+            (fun i => f a i - (∑ b, α b * f b i))) = 0 := by
+      apply Finset.sum_eq_zero
+      intro a ha
+      rw [hdevzero a]
+      ring
+    rw [hdecomp, hvariance]
+    ring
+
 end CRPCRD.Omnidirectional
