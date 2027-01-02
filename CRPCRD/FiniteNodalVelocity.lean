@@ -3237,4 +3237,51 @@ theorem finiteWeightedCrossCovariance_finite_independent_affine_interval_covaria
     simp [Y, Nat.add_sub_of_le hab]
   simpa [X, Y, hXend, hYend] using htransport
 
+
+/--
+Finite weighted cross-covariance is additive in its second profile.
+Together with first-variable additivity and symmetry, this establishes
+the two-variable additive structure of the centered ensemble pairing.
+Arbitrary signed weights are allowed; only nonzero total mass is
+required.
+
+**Assumptions:** a finite index type, three arbitrary real profiles,
+arbitrary real weights, and nonzero total weight.
+-/
+theorem finiteWeightedCrossCovariance_additive_right
+    {k : ℕ} (c d e : Fin k → ℝ) (α : Fin k → ℝ)
+    (hmass : (∑ a, α a) ≠ 0) :
+    (∑ a, α a *
+      (c a - (∑ b, α b * c b) / (∑ b, α b)) *
+      ((d a + e a) -
+        (∑ b, α b * (d b + e b)) / (∑ b, α b))) =
+      (∑ a, α a *
+        (c a - (∑ b, α b * c b) / (∑ b, α b)) *
+        (d a - (∑ b, α b * d b) / (∑ b, α b))) +
+      (∑ a, α a *
+        (c a - (∑ b, α b * c b) / (∑ b, α b)) *
+        (e a - (∑ b, α b * e b) / (∑ b, α b)) ) := by
+  classical
+  let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun f g =>
+    ∑ a, α a *
+      (f a - (∑ b, α b * f b) / (∑ b, α b)) *
+      (g a - (∑ b, α b * g b) / (∑ b, α b))
+  change cov c (d + e) = cov c d + cov c e
+  have hsymLeft := finiteWeightedCrossCovariance_symmetric
+    (c := c) (d := d + e) (α := α) hmass
+  have hadd := finiteWeightedCrossCovariance_additive_left
+    (c := d) (e := e) (d := c) (α := α) hmass
+  have hsymD := finiteWeightedCrossCovariance_symmetric
+    (c := d) (d := c) (α := α) hmass
+  have hsymE := finiteWeightedCrossCovariance_symmetric
+    (c := e) (d := c) (α := α) hmass
+  calc
+    cov c (d + e) = cov (d + e) c := by
+      simpa [cov] using hsymLeft
+    _ = cov d c + cov e c := by
+      simpa [cov] using hadd
+    _ = cov c d + cov c e := by
+      rw [show cov d c = cov c d by simpa [cov] using hsymD,
+        show cov e c = cov c e by simpa [cov] using hsymE]
+
 end CRPCRD.SpatialClosure
