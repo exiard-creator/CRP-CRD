@@ -794,4 +794,67 @@ theorem indexedHodgeDegree_bounded_double_sum_simultaneous_complement_invariant
           intro k hk
           rfl
 
+
+/--
+Any finite observable that is invariant under degree complementation,
+when paired with an observable that changes sign under the same
+involution, has zero total pairing. This cancellation principle
+covers all antisymmetric degree statistics, not only the centered
+first moment, and allows arbitrary complex-valued observables.
+
+**Assumptions:** a natural physical dimension, an angular label,
+a complex-valued complement-invariant observable, and a complex-valued
+complement-antisymmetric observable on the bounded finite degree
+subtype. No positivity, normalization, or geometric Hodge-operator
+assumption is required.
+-/
+theorem indexedHodgeDegree_bounded_antisymmetric_observable_weighted_sum_eq_zero
+    (n : ℕ) (q : AngularDomain)
+    (F g : {d : ℕ // d ≤ n} → ℂ)
+    (hF : ∀ k,
+      F ⟨indexedHodgeDegree n k.1 q, by
+        simp [indexedHodgeDegree, physicalHodgeDegree]⟩ = F k)
+    (hg : ∀ k,
+      g ⟨indexedHodgeDegree n k.1 q, by
+        simp [indexedHodgeDegree, physicalHodgeDegree]⟩ = -g k) :
+    (∑ k : {d : ℕ // d ≤ n}, g k * F k) = 0 := by
+  classical
+  let comp : {d : ℕ // d ≤ n} → {d : ℕ // d ≤ n} :=
+    fun k =>
+      ⟨indexedHodgeDegree n k.1 q, by
+        simp [indexedHodgeDegree, physicalHodgeDegree]⟩
+  have hcomp (k : {d : ℕ // d ≤ n}) : comp (comp k) = k := by
+    apply Subtype.ext
+    change indexedHodgeDegree n
+      (indexedHodgeDegree n k.1 q) q = k.1
+    exact indexedHodgeDegree_double_complement n k.1 k.2 q
+  let H : {d : ℕ // d ≤ n} → ℂ := fun k => g k * F k
+  have hsum := indexedHodgeDegree_bounded_finite_sum_invariant n q H
+  have hneg :
+      (∑ k : {d : ℕ // d ≤ n}, H k) =
+        -(∑ k : {d : ℕ // d ≤ n}, H k) := by
+    calc
+      (∑ k : {d : ℕ // d ≤ n}, H k) =
+          ∑ k : {d : ℕ // d ≤ n}, H (comp k) := hsum.symm
+      _ = ∑ k : {d : ℕ // d ≤ n}, -H k := by
+        apply Finset.sum_congr rfl
+        intro k hk
+        have hga : g (comp k) = -g k := by
+          simpa [comp] using hg k
+        have hfa : F (comp k) = F k := by
+          simpa [comp] using hF k
+        simp only [H, hga, hfa]
+        ring
+      _ = -(∑ k : {d : ℕ // d ≤ n}, H k) := by simp
+  have hdouble :
+      (2 : ℂ) * (∑ k : {d : ℕ // d ≤ n}, H k) = 0 := by
+    calc
+      (2 : ℂ) * (∑ k : {d : ℕ // d ≤ n}, H k) =
+          (∑ k : {d : ℕ // d ≤ n}, H k) +
+            (∑ k : {d : ℕ // d ≤ n}, H k) := by ring
+      _ = 0 := by linear_combination hneg
+  have hzero : (∑ k : {d : ℕ // d ≤ n}, H k) = 0 :=
+    (mul_eq_zero.mp hdouble).resolve_left (by norm_num)
+  simpa [H] using hzero
+
 end CRPCRD.Omnidirectional
