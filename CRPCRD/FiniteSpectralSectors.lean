@@ -9101,7 +9101,7 @@ theorem finiteModeHeatEvolution_two_distinct_spectra_weighted_quadratic_energy_u
                 Real.exp (-2 *
                   (κ₁ * t₁ * eigenvalue₁ i +
                     κ₂ * t₂ * eigenvalue₂ i)) := by
-            rw [← Real.exp_add]
+            rw [pow_two, ← Real.exp_add]
             congr 1
             ring
           have hexp_le :
@@ -9123,7 +9123,7 @@ theorem finiteModeHeatEvolution_two_distinct_spectra_weighted_quadratic_energy_u
           simpa [mul_pow] using hterm
     _ = Real.exp (-2 * δ) *
         (∑ i : Fin n, weight i * f i ^ 2) := by
-          rw [← Finset.mul_sum]
+          rw [Finset.mul_sum]
           apply Finset.sum_congr rfl
           intro i hi
           ring
