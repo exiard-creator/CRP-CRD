@@ -788,7 +788,7 @@ theorem finiteCoupledConnectionForcedTrajectory_weighted_ensemble_centered_energ
     have henergy :
         finiteConnectionEnergy (fun i => X p i - M i) = 0 := by
       rcases mul_eq_zero.mp (hterms p) with hweight | henergy
-      · exact (ne_of_gt (hw p)) hweight
+      · exact False.elim ((ne_of_gt (hw p)) hweight)
       · exact henergy
     have hcoords :
         ∀ i : Fin m, (X p i - M i) ^ 2 = 0 := by
