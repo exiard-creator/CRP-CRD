@@ -2331,18 +2331,18 @@ theorem finiteComplexCutFlux_union_intersection_modular_iff_exclusive_boundary_d
     finiteComplexCutFlux J (S ∪ T) +
         finiteComplexCutFlux J (S ∩ T) =
       finiteComplexCutFlux J S + finiteComplexCutFlux J T ↔
-      (∑ i ∈ S \\ T, ∑ j ∈ T \\ S, (J i j + J j i)) = 0 := by
+      (∑ i ∈ S \ T, ∑ j ∈ T \ S, (J i j + J j i)) = 0 := by
   have h := finiteComplexCutFlux_union_intersection_defect J S T
   constructor
   · intro hmod
     have hsum :
         finiteComplexCutFlux J (S ∪ T) +
             finiteComplexCutFlux J (S ∩ T) +
-            (∑ i ∈ S \\ T, ∑ j ∈ T \\ S, (J i j + J j i)) =
+            (∑ i ∈ S \ T, ∑ j ∈ T \ S, (J i j + J j i)) =
           finiteComplexCutFlux J S + finiteComplexCutFlux J T := h
     rw [hmod] at hsum
     calc
-      (∑ i ∈ S \\ T, ∑ j ∈ T \\ S, (J i j + J j i)) =
+      (∑ i ∈ S \ T, ∑ j ∈ T \ S, (J i j + J j i)) =
           (finiteComplexCutFlux J S + finiteComplexCutFlux J T) -
             (finiteComplexCutFlux J (S ∪ T) +
               finiteComplexCutFlux J (S ∩ T)) := by
@@ -2354,7 +2354,7 @@ theorem finiteComplexCutFlux_union_intersection_modular_iff_exclusive_boundary_d
           finiteComplexCutFlux J (S ∩ T) =
         finiteComplexCutFlux J (S ∪ T) +
           finiteComplexCutFlux J (S ∩ T) +
-            (∑ i ∈ S \\ T, ∑ j ∈ T \\ S, (J i j + J j i)) := by
+            (∑ i ∈ S \ T, ∑ j ∈ T \ S, (J i j + J j i)) := by
               rw [hdefect]
               simp
       _ = finiteComplexCutFlux J S + finiteComplexCutFlux J T := h
