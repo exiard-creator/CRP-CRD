@@ -718,7 +718,7 @@ theorem finiteResolvedReturnWork_heterogeneous_weighted_family_pos_iff_positive_
           finiteLedgerNormSq (y₁ j)) - 2 * νᵧ j * Dᵧ j)
       (fun j hj => hdeficit j) (Finset.mem_univ j)
     simp only [] at hle
-    linarith)
+    linarith
 
 
 end CRPCRD.Omnidirectional
