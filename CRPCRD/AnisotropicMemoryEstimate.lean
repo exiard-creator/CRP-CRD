@@ -524,4 +524,31 @@ theorem anisotropicMemoryResponse_finite_joint_perturbation_stability_bound
               ‖K₂ k‖ * ‖f₁ (n - 1 - k) - f₂ (n - 1 - k)‖ :=
           add_le_add (norm_mul_le _ _) (norm_mul_le _ _)
 
+
+/--
+Exact finite perturbation ledger for a causal memory response.
+The difference between two responses is the sum of a kernel-change
+term evaluated on the first input history and an input-change term
+evaluated with the second kernel. This identity separates the two
+sources of response variation before taking norms or estimates.
+
+**Assumptions:** an arbitrary normed ring, two arbitrary kernel
+sequences, two arbitrary input sequences, and a finite horizon. No
+commutativity, decay, positivity, or boundedness assumptions are
+required.
+-/
+theorem anisotropicMemoryResponse_finite_perturbation_exact_decomposition
+    (K₁ K₂ f₁ f₂ : ℕ → A) (n : ℕ) :
+    (∑ k ∈ Finset.range n,
+        K₁ k * f₁ (n - 1 - k)) -
+      (∑ k ∈ Finset.range n,
+        K₂ k * f₂ (n - 1 - k)) =
+      ∑ k ∈ Finset.range n,
+        ((K₁ k - K₂ k) * f₁ (n - 1 - k) +
+          K₂ k * (f₁ (n - 1 - k) - f₂ (n - 1 - k))) := by
+  rw [← Finset.sum_sub_distrib]
+  apply Finset.sum_congr rfl
+  intro k hk
+  noncomm_ring
+
 end CRPCRD.Omnidirectional
