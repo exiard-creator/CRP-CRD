@@ -4585,17 +4585,17 @@ theorem finiteWeightedVariance_positive_iff_two_positive_weight_coordinates_diff
   constructor
   · intro hpositive
     by_contra hnone
-    push_neg at hnone
     have hvanishes :
         (∑ a, α a *
           (c a - (∑ b, α b * c b) / (∑ b, α b)) ^ 2) = 0 :=
       hzero.mpr (by
         intro a b ha hb
         by_contra hneq
-        exact hnone a b
-          (lt_of_le_of_ne (hnonnegative a) (Ne.symm ha))
-          (lt_of_le_of_ne (hnonnegative b) (Ne.symm hb))
-          hneq)
+        apply hnone
+        exact ⟨a, b,
+          lt_of_le_of_ne (hnonnegative a) (Ne.symm ha),
+          lt_of_le_of_ne (hnonnegative b) (Ne.symm hb),
+          hneq⟩)
     linarith
   · rintro ⟨a, b, ha, hb, hneq⟩
     by_contra hnot
