@@ -162,6 +162,58 @@ theorem finiteMultiviewObjective_radial_quadratic_scaling
   simp only [dot3, Pi.smul_apply, smul_eq_mul]
   ring
 
+/-- Exact two-direction expansion of the finite multiview objective
+gap. A displacement formed from two independently scaled directions
+contains both diagonal information energies and their self-adjoint
+cross interaction. This identifies the mixed term that cannot be
+recovered from the two radial scaling laws separately.
+
+**Assumptions:** a real-linear self-adjoint information operator and
+a normal-equation solution H x₀ = b. The two directions and both
+real scale factors are arbitrary; positivity and nonzero assumptions
+are not required. -/
+theorem finiteMultiviewObjective_two_direction_quadratic_expansion
+    (H : Vec3 →ₗ[ℝ] Vec3) (b x₀ u v : Vec3) (s t : ℝ)
+    (hself : ∀ a c, dot3 (H a) c = dot3 a (H c))
+    (hnormal : H x₀ = b) :
+    finiteMultiviewObjective H b (x₀ + s • u + t • v) -
+        finiteMultiviewObjective H b x₀ =
+      s ^ 2 *
+          (finiteMultiviewObjective H b (x₀ + u) -
+            finiteMultiviewObjective H b x₀) +
+        2 * s * t * dot3 (H u) v +
+        t ^ 2 *
+          (finiteMultiviewObjective H b (x₀ + v) -
+            finiteMultiviewObjective H b x₀) := by
+  have hcross : dot3 (H u) v = dot3 (H v) u := by
+    calc
+      dot3 (H u) v = dot3 u (H v) := hself u v
+      _ = dot3 (H v) u := multiview_dot3_comm u (H v)
+  have hquad :
+      dot3 (H (s • u + t • v)) (s • u + t • v) =
+        s ^ 2 * dot3 (H u) u +
+          2 * s * t * dot3 (H u) v +
+          t ^ 2 * dot3 (H v) v := by
+    simp only [map_add, map_smul,
+      multiview_dot3_add_left, multiview_dot3_add_right,
+      dot3, Pi.smul_apply, smul_eq_mul]
+    rw [hcross]
+    ring
+  have hdisp :
+      (x₀ + s • u + t • v) - x₀ = s • u + t • v := by
+    module
+  have hu : (x₀ + u) - x₀ = u := by
+    module
+  have hv : (x₀ + v) - x₀ = v := by
+    module
+  rw [finiteMultiviewObjective_difference
+      H b x₀ (x₀ + s • u + t • v) hself hnormal,
+    finiteMultiviewObjective_difference
+      H b x₀ (x₀ + u) hself hnormal,
+    finiteMultiviewObjective_difference
+      H b x₀ (x₀ + v) hself hnormal,
+    hdisp, hu, hv, hquad]
+
 /-- The objective gaps at two candidate reconstructions satisfy an exact
 midpoint parallelogram identity around any solution of the normal
 equation. The correction term is one half of the information energy
