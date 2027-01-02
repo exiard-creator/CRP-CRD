@@ -2018,12 +2018,12 @@ theorem finiteComplexCutFlux_union_intersection_defect
     (S T : Finset (Fin n)) :
     finiteComplexCutFlux J (S ∪ T) +
         finiteComplexCutFlux J (S ∩ T) +
-        (∑ i ∈ S \\ T, ∑ j ∈ T \\ S, (J i j + J j i)) =
+        (∑ i ∈ S \ T, ∑ j ∈ T \ S, (J i j + J j i)) =
       finiteComplexCutFlux J S + finiteComplexCutFlux J T := by
   classical
   let C : Finset (Fin n) := S ∩ T
-  let A : Finset (Fin n) := S \\ T
-  let B : Finset (Fin n) := T \\ S
+  let A : Finset (Fin n) := S \ T
+  let B : Finset (Fin n) := T \ S
   have hSC : C ∪ A = S := by
     ext i
     simp [C, A]
