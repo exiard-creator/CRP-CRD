@@ -2075,4 +2075,67 @@ theorem pairExchangeFlow_finite_rate_time_schedule_weighted_sum_zero_iff_initial
 
 
 
+
+/--
+A finite directed weighted graph preserves its complex edge pairing
+when the source and target endpoint of each edge are transported by
+independent finite rate-time schedules, provided those two schedules
+have the same accumulated phase on that edge. Thus endpointwise
+schedule equality is not required: only equality of the total phase
+for each directed edge is needed.
+
+**Assumptions:** arbitrary edge and vertex types, a finite edge set,
+arbitrary source and target maps, arbitrary real edge weights and
+vertex states, and two edge-indexed families of finite real
+rate-time schedules. The accumulated phases of the two schedules
+must agree separately on every edge. No positivity, normalization,
+or nonzero assumptions are imposed.
+-/
+theorem pairExchangeFlow_finite_rate_time_schedule_edgewise_equal_phase_complex_pairing_invariant
+    {ι V : Type*}
+    (sourceSchedules targetSchedules : ι → List (ℝ × ℝ))
+    (hphase : ∀ e,
+      (sourceSchedules e).map (fun p : ℝ × ℝ => p.1 * p.2) |>.sum =
+        ((targetSchedules e).map (fun p : ℝ × ℝ => p.1 * p.2)).sum)
+    (edges : Finset ι) (weight : ι → ℝ)
+    (source target : ι → V) (state : V → RealPair) :
+    (∑ e ∈ edges, (weight e : ℂ) *
+      (star (pairToComplex
+        ((sourceSchedules e).foldr
+          (fun p x => pairExchangeFlow p.1 p.2 x) (state (source e)))) *
+       pairToComplex
+        ((targetSchedules e).foldr
+          (fun p x => pairExchangeFlow p.1 p.2 x) (state (target e))))) =
+    ∑ e ∈ edges, (weight e : ℂ) *
+      (star (pairToComplex (state (source e))) *
+       pairToComplex (state (target e))) := by
+  classical
+  apply Finset.sum_congr rfl
+  intro e he
+  let phase := ((sourceSchedules e).map
+    (fun p : ℝ × ℝ => p.1 * p.2)).sum
+  have hpair :=
+    pairExchangeFlow_finite_rate_time_schedule_complex_pairing_invariant
+      [(1, phase)] (state (source e)) (state (target e))
+  have htarget :
+      ((targetSchedules e).map
+        (fun p : ℝ × ℝ => p.1 * p.2)).sum = phase :=
+    (hphase e).symm
+  have hsourceAction :
+      (sourceSchedules e).foldr
+        (fun p x => pairExchangeFlow p.1 p.2 x) (state (source e)) =
+      pairExchangeFlow 1 phase (state (source e)) := by
+    rw [pairExchangeFlow_finite_rate_time_schedule]
+    simp [phase]
+  have htargetAction :
+      (targetSchedules e).foldr
+        (fun p x => pairExchangeFlow p.1 p.2 x) (state (target e)) =
+      pairExchangeFlow 1 phase (state (target e)) := by
+    rw [pairExchangeFlow_finite_rate_time_schedule]
+    simp [phase, htarget]
+  rw [hsourceAction, htargetAction]
+  simpa [pairExchangeFlow_finite_rate_time_schedule] using
+    congrArg (fun z : ℂ => (weight e : ℂ) * z) hpair
+
+
 end CRPCRD
