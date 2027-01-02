@@ -4639,4 +4639,36 @@ theorem finiteCurvatureEnergy_finite_interval_directional_variation_zero_iff_opp
       ring
 
 
+/--
+The positive and negative directional variations of squared-curvature
+energy form an exact signed-and-unsigned balance: their difference is
+the endpoint energy change, while their sum is the total variation.
+
+**Assumptions:** an arbitrary real-valued curvature trajectory and
+ordered natural-number endpoints s ≤ t. No update law, monotonicity,
+or sign restriction on curvature is required.
+-/
+theorem finiteCurvatureEnergy_finite_interval_directional_variation_balance
+    (curvature : ℕ → ℝ) (s t : ℕ) (hst : s ≤ t) :
+    let positiveVariation : ℝ :=
+      ∑ j in Finset.range (t - s),
+        (|curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| +
+          (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)) / 2
+    let negativeVariation : ℝ :=
+      ∑ j in Finset.range (t - s),
+        (|curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| -
+          (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)) / 2
+    let totalVariation : ℝ :=
+      ∑ j in Finset.range (t - s),
+        |curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2|
+    positiveVariation - negativeVariation =
+        curvature t ^ 2 - curvature s ^ 2 ∧
+      positiveVariation + negativeVariation = totalVariation := by
+  dsimp
+  have h :=
+    finiteCurvatureEnergy_finite_interval_positive_negative_variation_decomposition
+      curvature s t hst
+  constructor <;> linarith [h.1, h.2]
+
+
 end CRPCRD
