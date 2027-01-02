@@ -193,8 +193,8 @@ theorem finiteMultiviewObjective_affine_interpolation_identity
     simp only [map_add, map_smul, map_sub,
       multiview_dot3_add_left, multiview_dot3_add_right,
       multiview_dot3_sub_left, multiview_dot3_sub_right]
-    simp only [dot3, Pi.smul_apply, smul_eq_mul]
     rw [hcross]
+    simp only [dot3, Pi.smul_apply, smul_eq_mul]
     ring
   have hx := finiteMultiviewObjective_difference H b x₀ x hself hnormal
   have hy := finiteMultiviewObjective_difference H b x₀ y hself hnormal
