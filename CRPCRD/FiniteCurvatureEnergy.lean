@@ -6953,4 +6953,76 @@ theorem finiteCurvatureEnergy_finite_interval_directional_variation_product_pos_
 
 
 
+
+
+/--
+The product of positive and negative squared-curvature variation is
+strictly positive exactly when total variation strictly exceeds the
+absolute net endpoint energy change. This identifies mixed-direction
+variation with strictness in the finite path-length inequality.
+
+**Assumptions:** an arbitrary real-valued curvature trajectory and
+natural endpoints s ≤ t. No update law, monotonicity, or sign
+restriction is imposed.
+-/
+theorem finiteCurvatureEnergy_finite_interval_directional_product_pos_iff_strict_total_variation_gap
+    (curvature : ℕ → ℝ) (s t : ℕ) (hst : s ≤ t) :
+    (∑ j in Finset.range (t - s),
+      (|curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| +
+        (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)) / 2) *
+    (∑ j in Finset.range (t - s),
+      (|curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| -
+        (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)) / 2) > 0 ↔
+    |curvature t ^ 2 - curvature s ^ 2| <
+      ∑ j in Finset.range (t - s),
+        |curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| := by
+  let total : ℝ := ∑ j in Finset.range (t - s),
+    |curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2|
+  let net : ℝ := curvature t ^ 2 - curvature s ^ 2
+  change
+    (∑ j in Finset.range (t - s),
+      (|curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| +
+        (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)) / 2) *
+    (∑ j in Finset.range (t - s),
+      (|curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| -
+        (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)) / 2) > 0 ↔
+      |net| < total
+  have hproduct :=
+    finiteCurvatureEnergy_finite_interval_directional_variation_product_identity
+      curvature s t hst
+  have hproduct' :
+      (∑ j in Finset.range (t - s),
+        (|curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| +
+          (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)) / 2) *
+      (∑ j in Finset.range (t - s),
+        (|curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| -
+          (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)) / 2) =
+      (total ^ 2 - net ^ 2) / 4 := by
+    simpa [total, net] using hproduct
+  have htotal : 0 ≤ total := by
+    dsimp [total]
+    apply Finset.sum_nonneg
+    intro j hj
+    exact abs_nonneg _
+  have hgap :
+      |net| ≤ total := by
+    simpa [total, net] using
+      (finiteCurvatureEnergy_finite_interval_endpoint_gap_le_total_variation
+        curvature s t hst)
+  constructor
+  · intro hpos
+    have hsquares : net ^ 2 < total ^ 2 := by
+      rw [hproduct'] at hpos
+      nlinarith
+    by_contra hnot
+    have hle : total ≤ |net| := le_of_not_gt hnot
+    have habs : |net| ^ 2 = net ^ 2 := sq_abs net
+    nlinarith
+  · intro hstrict
+    have hsquares : net ^ 2 < total ^ 2 := by
+      have habs : 0 ≤ |net| := abs_nonneg net
+      nlinarith
+    rw [hproduct']
+    nlinarith
+
 end CRPCRD
