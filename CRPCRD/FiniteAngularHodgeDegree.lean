@@ -671,4 +671,69 @@ theorem indexedHodgeDegree_bounded_complement_second_moment_transport
           intro k hk
           rfl
 
+
+
+/--
+A complement-invariant observable has zero first moment about the
+middle degree of the finite Hodge spectrum. The degree-complement
+involution reverses the centered degree coordinate while leaving
+such an observable unchanged, so its signed centered aggregate
+cancels exactly.
+
+**Assumptions:** a natural physical dimension, an angular label, and
+an arbitrary complex-valued observable on the bounded degree subtype
+that is invariant under degree complementation. No positivity,
+normalization, or geometric Hodge-operator assumption is required.
+-/
+theorem indexedHodgeDegree_bounded_complement_even_observable_centered_first_moment_eq_zero
+    (n : ℕ) (q : AngularDomain)
+    (F : {d : ℕ // d ≤ n} → ℂ)
+    (hinvariant : ∀ k,
+      F ⟨indexedHodgeDegree n k.1 q, by
+        simp [indexedHodgeDegree, physicalHodgeDegree]⟩ = F k) :
+    (∑ k : {d : ℕ // d ≤ n},
+      ((2 : ℂ) * (↑k.1 : ℂ) - ↑n) * F k) = 0 := by
+  classical
+  let comp : {d : ℕ // d ≤ n} → {d : ℕ // d ≤ n} :=
+    fun k =>
+      ⟨indexedHodgeDegree n k.1 q, by
+        simp [indexedHodgeDegree, physicalHodgeDegree]⟩
+  have hcomp (k : {d : ℕ // d ≤ n}) : comp (comp k) = k := by
+    apply Subtype.ext
+    change indexedHodgeDegree n
+      (indexedHodgeDegree n k.1 q) q = k.1
+    exact indexedHodgeDegree_double_complement n k.1 k.2 q
+  let H : {d : ℕ // d ≤ n} → ℂ :=
+    fun k => ((2 : ℂ) * (↑k.1 : ℂ) - ↑n) * F k
+  have hsum := indexedHodgeDegree_bounded_finite_sum_invariant n q H
+  have hneg :
+      (∑ k : {d : ℕ // d ≤ n}, H k) =
+        -(∑ k : {d : ℕ // d ≤ n}, H k) := by
+    calc
+      (∑ k : {d : ℕ // d ≤ n}, H k) =
+          ∑ k : {d : ℕ // d ≤ n}, H (comp k) := hsum.symm
+      _ = ∑ k : {d : ℕ // d ≤ n}, -H k := by
+        apply Finset.sum_congr rfl
+        intro k hk
+        have hinv := hinvariant k
+        change F (comp k) = F k at hinv
+        simp only [H]
+        rw [hcomp k] at hinv
+        simp only [comp] at *
+        simp [indexedHodgeDegree, physicalHodgeDegree, Nat.sub_sub_self k.2]
+        rw [hinv]
+        push_cast
+        ring
+      _ = -(∑ k : {d : ℕ // d ≤ n}, H k) := by simp
+  have hdouble :
+      (2 : ℂ) * (∑ k : {d : ℕ // d ≤ n}, H k) = 0 := by
+    calc
+      (2 : ℂ) * (∑ k : {d : ℕ // d ≤ n}, H k) =
+          (∑ k : {d : ℕ // d ≤ n}, H k) +
+            (∑ k : {d : ℕ // d ≤ n}, H k) := by ring
+      _ = 0 := by linear_combination hneg
+  have hzero : (∑ k : {d : ℕ // d ≤ n}, H k) = 0 :=
+    (mul_eq_zero.mp hdouble).resolve_left (by norm_num)
+  simpa [H] using hzero
+
 end CRPCRD.Omnidirectional
