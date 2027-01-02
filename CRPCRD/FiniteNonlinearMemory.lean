@@ -1442,4 +1442,39 @@ theorem finiteNonlinearUnresolvedErrorEnvelope_equal_at_horizon_iff_initial_sour
   rw [hdiff]
 
 
+/-- Finite-horizon stability estimate for the difference of two
+nonlinear-memory error envelopes with a common initial bound and
+common feedback and gain sequences. The absolute output discrepancy
+is bounded by the sum of the absolute, propagator-weighted input
+discrepancies. This remains valid for signed and time-varying
+coefficients, without contraction assumptions.
+
+**Assumptions:** arbitrary real feedback coefficients, input gains,
+two input-error profiles, a common real initial bound, and a natural
+finite horizon.
+-/
+theorem finiteNonlinearUnresolvedErrorEnvelope_difference_abs_bound
+    (r c δ₁ δ₂ : ℕ → ℝ) (D₀ : ℝ) (n : ℕ) :
+    |finiteNonlinearUnresolvedErrorEnvelope r c δ₁ D₀ n -
+      finiteNonlinearUnresolvedErrorEnvelope r c δ₂ D₀ n| ≤
+    ∑ k ∈ Finset.range n,
+      (|c k| * |δ₁ k - δ₂ k| *
+        |finiteNonlinearUnresolvedPropagator r (k + 1) (n - 1 - k)|) := by
+  rw [finiteNonlinearUnresolvedErrorEnvelope_difference_eq_finite_source_response]
+  calc
+    |∑ k ∈ Finset.range n,
+        (c k * (δ₁ k - δ₂ k) *
+          finiteNonlinearUnresolvedPropagator r (k + 1) (n - 1 - k))| ≤
+      ∑ k ∈ Finset.range n,
+        |c k * (δ₁ k - δ₂ k) *
+          finiteNonlinearUnresolvedPropagator r (k + 1) (n - 1 - k)| :=
+      Finset.abs_sum_le_sum_abs _ _
+    _ = ∑ k ∈ Finset.range n,
+        (|c k| * |δ₁ k - δ₂ k| *
+          |finiteNonlinearUnresolvedPropagator r (k + 1) (n - 1 - k)|) := by
+      apply Finset.sum_congr rfl
+      intro k hk
+      simp only [abs_mul]
+
+
 end CRPCRD.Omnidirectional
