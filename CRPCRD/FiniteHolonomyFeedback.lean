@@ -1626,6 +1626,180 @@ arbitrary finite families of finite channel blocks, a common finite
 path and background connection, and arbitrary real channel
 parameters and edge cochains. No disjointness, positivity, or
 nonvanishing assumption is required. -/
+/--
+Additive four-family inclusion-exclusion for the accumulated feedback
+phase over arbitrary overlapping finite channel-block families. The
+phase of the four-way union, corrected by all six pairwise intersections
+and the four-way intersection, equals the sum of the four individual
+phases and all four triple intersections.
+
+**Assumptions:** a finite channel type with decidable equality, four
+arbitrary finite families of finite channel blocks, a finite path,
+and arbitrary real channel parameters and edge cochains. No
+disjointness, positivity, or nonvanishing assumption is required.
+-/
+theorem finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normalized_phase_inclusion_exclusion_four_families
+    {V ι : Type*} [DecidableEq ι]
+    (damping returned : ι → DiscreteConnection V)
+    (start : V) (vertices : List V)
+    (τ η coupling : ι → ℝ)
+    (left middle right fourth : Finset (Finset ι)) :
+    (∑ b ∈ left ∪ middle ∪ right ∪ fourth, ∑ k ∈ b,
+      τ k *
+        (-η k * discretePathIntegral (damping k) start vertices +
+          coupling k * discretePathIntegral (returned k) start vertices)) +
+    (∑ b ∈ left ∩ middle, ∑ k ∈ b,
+      τ k *
+        (-η k * discretePathIntegral (damping k) start vertices +
+          coupling k * discretePathIntegral (returned k) start vertices)) +
+    (∑ b ∈ left ∩ right, ∑ k ∈ b,
+      τ k *
+        (-η k * discretePathIntegral (damping k) start vertices +
+          coupling k * discretePathIntegral (returned k) start vertices)) +
+    (∑ b ∈ left ∩ fourth, ∑ k ∈ b,
+      τ k *
+        (-η k * discretePathIntegral (damping k) start vertices +
+          coupling k * discretePathIntegral (returned k) start vertices)) +
+    (∑ b ∈ middle ∩ right, ∑ k ∈ b,
+      τ k *
+        (-η k * discretePathIntegral (damping k) start vertices +
+          coupling k * discretePathIntegral (returned k) start vertices)) +
+    (∑ b ∈ middle ∩ fourth, ∑ k ∈ b,
+      τ k *
+        (-η k * discretePathIntegral (damping k) start vertices +
+          coupling k * discretePathIntegral (returned k) start vertices)) +
+    (∑ b ∈ right ∩ fourth, ∑ k ∈ b,
+      τ k *
+        (-η k * discretePathIntegral (damping k) start vertices +
+          coupling k * discretePathIntegral (returned k) start vertices)) +
+    (∑ b ∈ left ∩ middle ∩ right ∩ fourth, ∑ k ∈ b,
+      τ k *
+        (-η k * discretePathIntegral (damping k) start vertices +
+          coupling k * discretePathIntegral (returned k) start vertices)) =
+    (∑ b ∈ left, ∑ k ∈ b,
+      τ k *
+        (-η k * discretePathIntegral (damping k) start vertices +
+          coupling k * discretePathIntegral (returned k) start vertices)) +
+    (∑ b ∈ middle, ∑ k ∈ b,
+      τ k *
+        (-η k * discretePathIntegral (damping k) start vertices +
+          coupling k * discretePathIntegral (returned k) start vertices)) +
+    (∑ b ∈ right, ∑ k ∈ b,
+      τ k *
+        (-η k * discretePathIntegral (damping k) start vertices +
+          coupling k * discretePathIntegral (returned k) start vertices)) +
+    (∑ b ∈ fourth, ∑ k ∈ b,
+      τ k *
+        (-η k * discretePathIntegral (damping k) start vertices +
+          coupling k * discretePathIntegral (returned k) start vertices)) +
+    (∑ b ∈ left ∩ middle ∩ right, ∑ k ∈ b,
+      τ k *
+        (-η k * discretePathIntegral (damping k) start vertices +
+          coupling k * discretePathIntegral (returned k) start vertices)) +
+    (∑ b ∈ left ∩ middle ∩ fourth, ∑ k ∈ b,
+      τ k *
+        (-η k * discretePathIntegral (damping k) start vertices +
+          coupling k * discretePathIntegral (returned k) start vertices)) +
+    (∑ b ∈ left ∩ right ∩ fourth, ∑ k ∈ b,
+      τ k *
+        (-η k * discretePathIntegral (damping k) start vertices +
+          coupling k * discretePathIntegral (returned k) start vertices)) +
+    (∑ b ∈ middle ∩ right ∩ fourth, ∑ k ∈ b,
+      τ k *
+        (-η k * discretePathIntegral (damping k) start vertices +
+          coupling k * discretePathIntegral (returned k) start vertices)) := by
+  classical
+  let phase : Finset ι → ℝ := fun b =>
+    ∑ k ∈ b,
+      τ k *
+        (-η k * discretePathIntegral (damping k) start vertices +
+          coupling k * discretePathIntegral (returned k) start vertices)
+  have hthree :=
+    Finset.sum_union_inter (s₁ := left ∪ middle) (s₂ := right)
+      (f := phase)
+  have hthreeBase :=
+    Finset.sum_union_inter (s₁ := left) (s₂ := middle) (f := phase)
+  have hthreeD :=
+    Finset.sum_union_inter
+      (s₁ := left ∩ fourth) (s₂ := middle ∩ fourth) (f := phase)
+  have hthreeD' :=
+    Finset.sum_union_inter
+      (s₁ := (left ∩ fourth) ∪ (middle ∩ fourth))
+      (s₂ := right ∩ fourth) (f := phase)
+  have hunion :
+      (left ∪ middle) ∩ right =
+        (left ∩ right) ∪ (middle ∩ right) := by
+    ext b
+    simp only [Finset.mem_inter, Finset.mem_union]
+    tauto
+  have hfourthUnion :
+      ((left ∩ fourth) ∪ (middle ∩ fourth)) ∩
+          (right ∩ fourth) =
+        (left ∩ right ∩ fourth) ∪
+          (middle ∩ right ∩ fourth) := by
+    ext b
+    simp only [Finset.mem_inter, Finset.mem_union]
+    tauto
+  have hleftUnion :
+      (left ∪ middle ∪ right) ∩ fourth =
+        (left ∩ fourth) ∪ (middle ∩ fourth) ∪
+          (right ∩ fourth) := by
+    ext b
+    simp only [Finset.mem_inter, Finset.mem_union]
+    tauto
+  have hquad :
+      (left ∩ fourth) ∩ (middle ∩ fourth) ∩
+          (right ∩ fourth) =
+        left ∩ middle ∩ right ∩ fourth := by
+    ext b
+    simp only [Finset.mem_inter]
+    tauto
+  dsimp [phase] at hthree hthreeBase hthreeD hthreeD'
+  rw [hunion] at hthree
+  rw [hfourthUnion] at hthreeD'
+  rw [hquad] at hthreeD'
+  rw [hleftUnion] at hthreeD
+  -- The three-family identity is applied first to the original
+  -- families and then to their intersections with the fourth family.
+  have hbase :
+      (∑ b ∈ left ∪ middle ∪ right, phase b) +
+        (∑ b ∈ left ∩ middle, phase b) +
+        (∑ b ∈ left ∩ right, phase b) +
+        (∑ b ∈ middle ∩ right, phase b) =
+      (∑ b ∈ left, phase b) + (∑ b ∈ middle, phase b) +
+        (∑ b ∈ right, phase b) +
+        (∑ b ∈ left ∩ middle ∩ right, phase b) := by
+    simpa [phase] using
+      (finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normalized_phase_inclusion_exclusion_three_families
+        damping returned start vertices τ η coupling left middle right)
+  have hinter :
+      (∑ b ∈ (left ∪ middle ∪ right) ∩ fourth, phase b) +
+        (∑ b ∈ left ∩ middle ∩ fourth, phase b) +
+        (∑ b ∈ left ∩ right ∩ fourth, phase b) +
+        (∑ b ∈ middle ∩ right ∩ fourth, phase b) =
+      (∑ b ∈ left ∩ fourth, phase b) +
+        (∑ b ∈ middle ∩ fourth, phase b) +
+        (∑ b ∈ right ∩ fourth, phase b) +
+        (∑ b ∈ left ∩ middle ∩ right ∩ fourth, phase b) := by
+    simpa [phase, hleftUnion, hquad] using
+      (finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normalized_phase_inclusion_exclusion_three_families
+        damping returned start vertices τ η coupling
+        (left ∩ fourth) (middle ∩ fourth) (right ∩ fourth))
+  have hunionFourth :=
+    Finset.sum_union_inter
+      (s₁ := left ∪ middle ∪ right) (s₂ := fourth) (f := phase)
+  rw [hleftUnion] at hunionFourth
+  dsimp [phase] at hunionFourth
+  change
+    (∑ b ∈ left ∪ middle ∪ right ∪ fourth, phase b) +
+      (∑ b ∈ (left ∪ middle ∪ right) ∩ fourth, phase b) =
+      (∑ b ∈ left ∪ middle ∪ right, phase b) +
+        (∑ b ∈ fourth, phase b) at hunionFourth
+  dsimp [phase] at hbase hinter
+  dsimp [phase]
+  linear_combination hunionFourth + hbase - hinter
+
+
 theorem finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normalized_multiplicative_inclusion_exclusion_three_families
     {V ι : Type*} [DecidableEq ι]
     (A₀ : DiscreteConnection V)
