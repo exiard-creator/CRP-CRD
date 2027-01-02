@@ -2163,4 +2163,108 @@ theorem finiteHolonomyFeedback_fullyVarying_channel_product_background_normalize
   simpa [dampingPhase] using congrArg (fun x : ℝ => (x : ℂ)) hphase
 
 
+/--
+Source-reversal cancellation for an arbitrary finite family of
+possibly overlapping channel blocks. Pairing each block's
+background-normalized holonomy with the same block's holonomy under
+reversal of every source coupling cancels the returned-source
+circulation, leaving the damping circulation counted once for every
+block-channel incidence. Overlapping blocks therefore retain their
+multiplicity exactly.
+
+**Assumptions:** a finite channel type with decidable equality, a
+finite family of finite channel blocks, a common closed finite path,
+a common initial connection and temporal-gauge potential, and
+arbitrary real channelwise times, damping coefficients, source
+couplings, and edge cochains. No disjointness, positivity, or
+nonvanishing assumption is required.
+-/
+theorem finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normalized_source_pair_cancellation
+    {V ι : Type*} [DecidableEq ι]
+    (A₀ : DiscreteConnection V)
+    (damping returned : ι → DiscreteConnection V)
+    (Φ : DiscreteGaugeParameter V)
+    (start : V) (vertices : List V)
+    (τ η coupling : ι → ℝ)
+    (blocks : Finset (Finset ι))
+    (hclosed : discretePathEndpoint start vertices = start) :
+    (∏ b ∈ blocks, ∏ k ∈ b,
+      (discretePathHolonomy
+        (finiteAffineConnection A₀
+          (finiteHolonomyFeedbackVelocity (η k) (coupling k)
+            (damping k) (returned k) Φ) (τ k))
+        start vertices /
+        discretePathHolonomy A₀ start vertices) *
+      (discretePathHolonomy
+        (finiteAffineConnection A₀
+          (finiteHolonomyFeedbackVelocity (η k) (-coupling k)
+            (damping k) (returned k) Φ) (τ k))
+        start vertices /
+        discretePathHolonomy A₀ start vertices)) =
+      Complex.exp
+        (Complex.I *
+          (((∑ b ∈ blocks, ∑ k ∈ b,
+              τ k * (-2 * η k *
+                discretePathIntegral (damping k) start vertices)) : ℝ) : ℂ)) := by
+  classical
+  let plusPhase : ℝ :=
+    ∑ b ∈ blocks, ∑ k ∈ b,
+      τ k *
+        (-η k * discretePathIntegral (damping k) start vertices +
+          coupling k * discretePathIntegral (returned k) start vertices)
+  let minusPhase : ℝ :=
+    ∑ b ∈ blocks, ∑ k ∈ b,
+      τ k *
+        (-η k * discretePathIntegral (damping k) start vertices +
+          -coupling k * discretePathIntegral (returned k) start vertices)
+  let dampingPhase : ℝ :=
+    ∑ b ∈ blocks, ∑ k ∈ b,
+      τ k * (-2 * η k *
+        discretePathIntegral (damping k) start vertices)
+  have hplus :=
+    finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normalized
+      A₀ damping returned Φ start vertices τ η coupling blocks hclosed
+  have hminus :=
+    finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normalized
+      A₀ damping returned Φ start vertices τ η
+      (fun k => -coupling k) blocks hclosed
+  have hphase : plusPhase + minusPhase = dampingPhase := by
+    dsimp [plusPhase, minusPhase, dampingPhase]
+    rw [← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro b hb
+    rw [← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro k hk
+    ring
+  have hplus' :
+      (∏ b ∈ blocks, ∏ k ∈ b,
+        (discretePathHolonomy
+          (finiteAffineConnection A₀
+            (finiteHolonomyFeedbackVelocity (η k) (coupling k)
+              (damping k) (returned k) Φ) (τ k))
+          start vertices /
+          discretePathHolonomy A₀ start vertices)) =
+        Complex.exp (Complex.I * (plusPhase : ℂ)) := by
+    simpa [plusPhase] using hplus
+  have hminus' :
+      (∏ b ∈ blocks, ∏ k ∈ b,
+        (discretePathHolonomy
+          (finiteAffineConnection A₀
+            (finiteHolonomyFeedbackVelocity (η k) (-coupling k)
+              (damping k) (returned k) Φ) (τ k))
+          start vertices /
+          discretePathHolonomy A₀ start vertices)) =
+        Complex.exp (Complex.I * (minusPhase : ℂ)) := by
+    simpa [minusPhase] using hminus
+  rw [Finset.prod_mul_distrib, Finset.prod_mul_distrib,
+    hplus', hminus', ← Complex.exp_add]
+  congr 1
+  rw [← mul_add]
+  congr 1
+  rw [← Complex.ofReal_add]
+  simpa [dampingPhase] using
+    congrArg (fun x : ℝ => (x : ℂ)) hphase
+
+
 end CRPCRD.Omnidirectional
