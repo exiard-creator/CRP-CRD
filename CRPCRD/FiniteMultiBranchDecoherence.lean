@@ -290,4 +290,46 @@ theorem finiteMultiBranchReducedKernel_trace_defect_eq_weighted_apparatus_norm_d
           ring
 
 
+/-- Universal trace preservation characterizes branchwise normalization
+of the apparatus records. Unlike a trace identity for one fixed
+amplitude profile, requiring preservation for every complex branch
+amplitude forces each individual record to have unit squared norm.
+
+**Assumptions:** finite branch and apparatus coordinate types and
+arbitrary complex apparatus records. The equivalence quantifies over
+all complex branch-amplitude profiles; no prior normalization is
+assumed. -/
+theorem finiteMultiBranchReducedKernel_trace_preserved_for_all_amplitudes_iff_normalized_records
+    {K E : Type*} [Fintype K] [Fintype E]
+    (A : K → E → ℂ) :
+    (∀ c : K → ℂ,
+      Matrix.trace (fun k l => finiteMultiBranchReducedEntry c A k l) =
+        ∑ k, (Complex.normSq (c k) : ℂ)) ↔
+      ∀ k, ∑ x, (Complex.normSq (A k x) : ℂ) = 1 := by
+  constructor
+  · intro hTrace k
+    let e : K → ℂ := fun j => if j = k then 1 else 0
+    have hDefect :=
+      finiteMultiBranchReducedKernel_trace_defect_eq_weighted_apparatus_norm_defect
+        e A
+    have hZero :
+        Matrix.trace (fun i j =>
+          finiteMultiBranchReducedEntry e A i j) -
+          ∑ i, (Complex.normSq (e i) : ℂ) = 0 := by
+      rw [hTrace e]
+      simp
+    rw [hZero] at hDefect
+    have hsum :
+        (∑ j, (Complex.normSq (e j) : ℂ) *
+          ((∑ x, (Complex.normSq (A j x) : ℂ)) - 1)) =
+          (∑ x, (Complex.normSq (A k x) : ℂ)) - 1 := by
+      classical
+      simp [e]
+    rw [hsum] at hDefect
+    exact sub_eq_zero.mp hDefect.symm
+  · intro hA c
+    exact finiteMultiBranchReducedKernel_trace_eq_branchAmplitudeNormSq_sum_of_normalized_records
+      c A hA
+
+
 end CRPCRD
