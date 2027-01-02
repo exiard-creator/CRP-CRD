@@ -571,4 +571,52 @@ theorem indexedHodgeDegree_bounded_complement_first_moment_transport
           intro k hk
           rfl
 
+
+/--
+The finite Hodge-degree complement preserves the bilinear pairing
+obtained by evaluating two arbitrary complex observables at opposite
+complementary degrees and summing over the full bounded spectrum.
+Equivalently, exchanging which observable is evaluated at the
+complementary degree leaves this finite cross-pairing unchanged.
+
+**Assumptions:** a natural physical dimension, an angular label, and
+two arbitrary complex-valued observables on the bounded degree
+subtype. No positivity, normalization, symmetry of the observables,
+or geometric Hodge-operator assumption is required.
+-/
+theorem indexedHodgeDegree_bounded_bilinear_pairing_complement_symmetry
+    (n : ℕ) (q : AngularDomain)
+    (F G : {d : ℕ // d ≤ n} → ℂ) :
+    (∑ k : {d : ℕ // d ≤ n},
+      G ⟨indexedHodgeDegree n k.1 q, by
+        simp [indexedHodgeDegree, physicalHodgeDegree]⟩ * F k) =
+    ∑ k : {d : ℕ // d ≤ n},
+      G k *
+        F ⟨indexedHodgeDegree n k.1 q, by
+          simp [indexedHodgeDegree, physicalHodgeDegree]⟩ := by
+  classical
+  let comp : {d : ℕ // d ≤ n} → {d : ℕ // d ≤ n} :=
+    fun k =>
+      ⟨indexedHodgeDegree n k.1 q, by
+        simp [indexedHodgeDegree, physicalHodgeDegree]⟩
+  have hcomp (k : {d : ℕ // d ≤ n}) : comp (comp k) = k := by
+    apply Subtype.ext
+    change indexedHodgeDegree n
+      (indexedHodgeDegree n k.1 q) q = k.1
+    exact indexedHodgeDegree_double_complement n k.1 k.2 q
+  let H : {d : ℕ // d ≤ n} → ℂ :=
+    fun k => G k * F (comp k)
+  have hsum := indexedHodgeDegree_bounded_finite_sum_invariant n q H
+  calc
+    (∑ k : {d : ℕ // d ≤ n}, G (comp k) * F k) =
+        ∑ k : {d : ℕ // d ≤ n}, H (comp k) := by
+          apply Finset.sum_congr rfl
+          intro k hk
+          simp [H, hcomp]
+    _ = ∑ k : {d : ℕ // d ≤ n}, H k := hsum
+    _ = ∑ k : {d : ℕ // d ≤ n}, G k * F (comp k) := by
+          apply Finset.sum_congr rfl
+          intro k hk
+          rfl
+
 end CRPCRD.Omnidirectional
