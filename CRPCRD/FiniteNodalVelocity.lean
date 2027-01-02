@@ -4754,4 +4754,50 @@ theorem finiteWeightedVariance_affine_strict_sign_preserved
       (b := ∑ a, α a * (c a - (∑ b, α b * c b) / (∑ b, α b)) ^ 2)
       (c := (0 : ℝ)))
 
+
+/--
+The cross-covariance of two finite profiles transported by independent
+time-varying affine updates vanishes at the end of an interval exactly
+when at least one cumulative scale product is zero or the initial
+cross-covariance was already zero. Thus covariance can be annihilated
+by either profile's degenerate affine evolution, and otherwise its
+zero/nonzero status is preserved.
+
+**Assumptions:** a finite profile index type, arbitrary signed real
+weights with nonzero total mass, two real profile histories satisfying
+independent affine recurrences on an ordered finite interval. No
+positivity or nonzero condition is imposed on individual stage scales.
+-/
+theorem finiteWeightedCrossCovariance_finite_independent_affine_interval_zero_iff_scale_product_or_initial_zero
+    {k : ℕ} (α : Fin k → ℝ)
+    (p q u v : ℕ → ℝ)
+    (x y : ℕ → Fin k → ℝ) (a b : ℕ)
+    (hmass : (∑ i, α i) ≠ 0) (hab : a ≤ b)
+    (hxstep : ∀ t i, x (t + 1) i = p t * x t i + u t)
+    (hystep : ∀ t i, y (t + 1) i = q t * y t i + v t) :
+    (∑ i, α i *
+      (x b i - (∑ j, α j * x b j) / (∑ j, α j)) *
+      (y b i - (∑ j, α j * y b j) / (∑ j, α j))) = 0 ↔
+      (∏ t ∈ Finset.range (b - a), p (a + t)) = 0 ∨
+      (∏ t ∈ Finset.range (b - a), q (a + t)) = 0 ∨
+      (∑ i, α i *
+        (x a i - (∑ j, α j * x a j) / (∑ j, α j)) *
+        (y a i - (∑ j, α j * y j) / (∑ j, α j))) = 0 := by
+  have htransport :=
+    finiteWeightedCrossCovariance_finite_independent_affine_interval_covariant
+      (α := α) (p := p) (q := q) (u := u) (v := v)
+      (x := x) (y := y) (a := a) (b := b) hmass hab hxstep hystep
+  rw [htransport]
+  constructor
+  · intro hz
+    rcases mul_eq_zero.mp hz with hscale | hinitial
+    · rcases mul_eq_zero.mp hscale with hp | hq
+      · exact Or.inl hp
+      · exact Or.inr (Or.inl hq)
+    · exact Or.inr (Or.inr hinitial)
+  · rintro (hp | hq | hinitial)
+    · simp [hp]
+    · simp [hq]
+    · simp [hinitial]
+
 end CRPCRD.SpatialClosure
