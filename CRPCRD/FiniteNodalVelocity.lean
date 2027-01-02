@@ -3499,4 +3499,58 @@ theorem finiteWeightedCrossCovariance_four_profile_bilinear_expansion
   rw [hfirst, hsecond₁, hsecond₂, hru, hrv, hsu, hsv]
   ring
 
+
+/--
+The self cross-covariance of the sum of two finite profiles obeys
+the exact quadratic polarization identity: it is the sum of the two
+self-covariances plus twice their mixed cross-covariance. This
+recovers the mixed term from the change in ensemble variance and
+connects the bilinear pairing to its associated quadratic form.
+
+**Assumptions:** a finite index type, two arbitrary real profiles,
+arbitrary signed real weights, and nonzero total weight. No positivity
+assumption on the weights is required.
+-/
+theorem finiteWeightedCrossCovariance_quadratic_polarization
+    {k : ℕ} (c e : Fin k → ℝ) (α : Fin k → ℝ)
+    (hmass : (∑ a, α a) ≠ 0) :
+    (let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun f g =>
+      ∑ a, α a *
+        (f a - (∑ b, α b * f b) / (∑ b, α b)) *
+        (g a - (∑ b, α b * g b) / (∑ b, α b))
+     cov (c + e) (c + e) =
+       cov c c + 2 * cov c e + cov e e) := by
+  classical
+  let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun f g =>
+    ∑ a, α a *
+      (f a - (∑ b, α b * f b) / (∑ b, α b)) *
+      (g a - (∑ b, α b * g b) / (∑ b, α b))
+  change cov (c + e) (c + e) =
+    cov c c + 2 * cov c e + cov e e
+  have hleft :=
+    finiteWeightedCrossCovariance_additive_left
+      (c := c) (e := e) (d := c + e) (α := α) hmass
+  have hrightC :=
+    finiteWeightedCrossCovariance_additive_right
+      (c := c) (d := c) (e := e) (α := α) hmass
+  have hrightE :=
+    finiteWeightedCrossCovariance_additive_right
+      (c := e) (d := c) (e := e) (α := α) hmass
+  have hsym :=
+    finiteWeightedCrossCovariance_symmetric
+      (c := e) (d := c) (α := α) hmass
+  calc
+    cov (c + e) (c + e) =
+        cov c (c + e) + cov e (c + e) := by
+          simpa [cov] using hleft
+    _ = (cov c c + cov c e) + (cov e c + cov e e) := by
+          rw [show cov c (c + e) = cov c c + cov c e by
+                simpa [cov] using hrightC,
+              show cov e (c + e) = cov e c + cov e e by
+                simpa [cov] using hrightE]
+    _ = cov c c + 2 * cov c e + cov e e := by
+          rw [show cov e c = cov c e by simpa [cov] using hsym]
+          ring
+
+
 end CRPCRD.SpatialClosure
