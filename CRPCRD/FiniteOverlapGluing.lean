@@ -409,4 +409,34 @@ theorem finiteTransitionCocycle_reference_anchor_change_unique_scalar
     rw [hss] at hvalue
     simpa using hvalue.symm
 
+/-- Successive changes of reference patch compose by multiplication
+of their nonzero transition factors. The resulting direct reference
+rescaling is still the unique global scalar relating the two endpoint
+reference columns. This is the finite transitivity law for changes of
+cocycle trivialization.
+
+**Assumptions:** a finite nonempty patch index, a complex transition
+system satisfying triple composition, and nonzero transitions along
+the two successive anchor changes. No unitary normalization or
+nonvanishing of unrelated transitions is required. -/
+theorem finiteTransitionCocycle_reference_anchor_change_composition
+    {N : ℕ} [NeZero N] (g : FiniteTransitionSystem N)
+    (hcompose : ∀ i j k, g i j * g j k = g i k)
+    (p q r : Fin N) (hqp : g q p ≠ 0) (hrq : g r q ≠ 0) :
+    (g r q * g q p ≠ 0) ∧
+      (∀ i, g i p = g i r * (g r q * g q p)) ∧
+      (∃! c : ℂ, c ≠ 0 ∧ ∀ i, g i p = g i r * c) := by
+  have hrp : g r p = g r q * g q p := hcompose r q p
+  have hrp0 : g r p ≠ 0 := by
+    rw [hrp]
+    exact mul_ne_zero hrq hqp
+  refine ⟨mul_ne_zero hrq hqp, ?_, ?_⟩
+  · intro i
+    calc
+      g i p = g i q * g q p := hcompose i q p
+      _ = (g i r * g r q) * g q p := by rw [← hcompose i r q]
+      _ = g i r * (g r q * g q p) := by ring
+  · exact finiteTransitionCocycle_reference_anchor_change_unique_scalar
+      g hcompose p r hrp0
+
 end CRPCRD.Omnidirectional
