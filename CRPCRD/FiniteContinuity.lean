@@ -2747,9 +2747,9 @@ theorem finiteComplexCutFlux_weighted_coarsening_additive_iff_interface_correcti
     J S A R q d hcontained hcover hdisj]
   constructor
   · intro h
-    linear_combination h
+    linear_combination -h
   · intro h
-    linear_combination h
+    linear_combination -h
 
 
 
