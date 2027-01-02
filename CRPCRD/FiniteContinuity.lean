@@ -3641,4 +3641,72 @@ theorem finiteComplexCutFlux_weighted_coarsening_additive_iff_symmetric_interfac
       exact (mul_eq_zero.mp h).resolve_left (by norm_num)
     exact hzero
 
+
+
+/-- Coarse-grained weighted cut-flux additivity holds for every
+complex coarse-label weight exactly when each coarse-label class has
+zero symmetric interface correction. Universal weights isolate each
+label separately, so cancellation between distinct labels cannot hide
+a nonzero symmetric class defect.
+
+**Assumptions:** finite vertex, fine-block, and coarse-label types;
+an arbitrary complex directed edge current; a finite region exactly
+covered by pairwise disjoint fine blocks; and universal quantification
+over all complex coarse-label weights. No antisymmetry, Hermiticity,
+positivity, surjectivity, or nonvanishing assumption is imposed. -/
+theorem finiteComplexCutFlux_coarsening_additive_for_all_weights_iff_each_symmetric_interface_correction_zero
+    {n m k : ℕ} (J : Fin n → Fin n → ℂ)
+    (S : Finset (Fin n)) (A : Finset (Fin m))
+    (R : Fin m → Finset (Fin n)) (q : Fin m → Fin k)
+    (hcontained : ∀ a ∈ A, R a ⊆ S)
+    (hcover : ∀ i ∈ S, ∃ a ∈ A, i ∈ R a)
+    (hdisj : ∀ a ∈ A, ∀ b ∈ A, a ≠ b →
+      Disjoint (R a) (R b)) :
+    (∀ d : Fin k → ℂ,
+      (∑ b ∈ A.image q,
+        d b * finiteComplexCutFlux J
+          ((A.filter (fun a => q a = b)).biUnion R)) =
+      (∑ b ∈ A.image q,
+        d b * (∑ a ∈ A.filter (fun a => q a = b),
+          finiteComplexCutFlux J (R a)))) ↔
+    ∀ b ∈ A.image q,
+      ((∑ a ∈ A.filter (fun a => q a = b),
+          ∑ c ∈ A.filter (fun c => q c = b),
+            ∑ i ∈ R a, ∑ j ∈ R c, (J i j + J j i)) -
+       (∑ a ∈ A.filter (fun a => q a = b),
+          ∑ i ∈ R a, ∑ j ∈ R a, (J i j + J j i))) = 0 := by
+  classical
+  constructor
+  · intro hall b hb
+    let pick : Fin k → ℂ := fun c => if c = b then 1 else 0
+    have h := (finiteComplexCutFlux_weighted_coarsening_additive_iff_symmetric_interface_correction_zero
+      J S A R q pick hcontained hcover hdisj).mp (hall pick)
+    have hpick :
+        (∑ c ∈ A.image q,
+          pick c *
+            ((∑ a ∈ A.filter (fun a => q a = c),
+                ∑ e ∈ A.filter (fun e => q e = c),
+                  ∑ i ∈ R a, ∑ j ∈ R e, (J i j + J j i)) -
+             (∑ a ∈ A.filter (fun a => q a = c),
+                ∑ i ∈ R a, ∑ j ∈ R a, (J i j + J j i)))) =
+          ((∑ a ∈ A.filter (fun a => q a = b),
+              ∑ c ∈ A.filter (fun c => q c = b),
+                ∑ i ∈ R a, ∑ j ∈ R c, (J i j + J j i)) -
+           (∑ a ∈ A.filter (fun a => q a = b),
+              ∑ i ∈ R a, ∑ j ∈ R a, (J i j + J j i))) := by
+      rw [Finset.sum_eq_single b]
+      · simp [pick]
+      · intro c hc hcb
+        simp [pick, hcb]
+      · intro hnot
+        exact (hnot hb).elim
+    rw [hpick] at h
+    exact h
+  · intro hzero d
+    apply (finiteComplexCutFlux_weighted_coarsening_additive_iff_symmetric_interface_correction_zero
+      J S A R q d hcontained hcover hdisj).mpr
+    apply Finset.sum_eq_zero
+    intro b hb
+    simp [hzero b hb]
+
 end CRPCRD
