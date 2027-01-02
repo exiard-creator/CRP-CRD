@@ -308,6 +308,7 @@ theorem finiteMultiBranchReducedKernel_trace_preserved_for_all_amplitudes_iff_no
       ∀ k, ∑ x, (Complex.normSq (A k x) : ℂ) = 1 := by
   constructor
   · intro hTrace k
+    classical
     let e : K → ℂ := fun j => if j = k then 1 else 0
     have hDefect :=
       finiteMultiBranchReducedKernel_trace_defect_eq_weighted_apparatus_norm_defect
@@ -323,8 +324,13 @@ theorem finiteMultiBranchReducedKernel_trace_preserved_for_all_amplitudes_iff_no
         (∑ j, (Complex.normSq (e j) : ℂ) *
           ((∑ x, (Complex.normSq (A j x) : ℂ)) - 1)) =
           (∑ x, (Complex.normSq (A k x) : ℂ)) - 1 := by
-      classical
-      simp [e]
+      refine Eq.trans (Finset.sum_eq_single (s := Finset.univ)
+        (f := fun j => (Complex.normSq (e j) : ℂ) *
+          ((∑ x, (Complex.normSq (A j x) : ℂ)) - 1)) k ?_ ?_) ?_
+      · intro j _ hjk
+        simp [e, hjk]
+      · simp
+      · simp [e]
     rw [hsum] at hDefect
     exact sub_eq_zero.mp hDefect.symm
   · intro hA c
