@@ -378,4 +378,50 @@ theorem indexedHodgeDegree_bounded_fixed_point_card_eq_one_iff_even
       Fintype.card_eq_zero_iff.mpr hno
     simp [hn, hcard]
 
+
+/--
+Any complex observable that changes sign under finite Hodge-degree
+complementation has zero aggregate over the complete bounded degree
+spectrum. Complementary degrees cancel in pairs, while a possible
+middle-degree fixed point is forced to contribute zero by the same
+antisymmetry.
+
+**Assumptions:** a natural physical dimension, an angular label, and
+an arbitrary complex-valued observable on degrees bounded by that
+dimension, satisfying pointwise sign reversal under degree
+complementation. No geometric Hodge operator or positivity condition
+is assumed.
+-/
+theorem indexedHodgeDegree_bounded_antisymmetric_observable_sum_eq_zero
+    (n : ℕ) (q : AngularDomain)
+    (F : {d : ℕ // d ≤ n} → ℂ)
+    (hanti : ∀ k,
+      F ⟨indexedHodgeDegree n k.1 q, by
+        simp [indexedHodgeDegree, physicalHodgeDegree]⟩ = -F k) :
+    (∑ k : {d : ℕ // d ≤ n}, F k) = 0 := by
+  classical
+  have hsum :=
+    indexedHodgeDegree_bounded_finite_sum_invariant n q F
+  have hneg :
+      (∑ k : {d : ℕ // d ≤ n}, F k) =
+        -(∑ k : {d : ℕ // d ≤ n}, F k) := by
+    calc
+      (∑ k : {d : ℕ // d ≤ n}, F k) =
+          ∑ k : {d : ℕ // d ≤ n},
+            F ⟨indexedHodgeDegree n k.1 q, by
+              simp [indexedHodgeDegree, physicalHodgeDegree]⟩ := hsum.symm
+      _ = ∑ k : {d : ℕ // d ≤ n}, -F k := by
+        apply Finset.sum_congr rfl
+        intro k hk
+        exact hanti k
+      _ = -(∑ k : {d : ℕ // d ≤ n}, F k) := by simp
+  have hdouble :
+      (2 : ℂ) * (∑ k : {d : ℕ // d ≤ n}, F k) = 0 := by
+    calc
+      (2 : ℂ) * (∑ k : {d : ℕ // d ≤ n}, F k) =
+          (∑ k : {d : ℕ // d ≤ n}, F k) +
+            (∑ k : {d : ℕ // d ≤ n}, F k) := by ring
+      _ = 0 := by rw [hneg]; abel
+  exact (mul_eq_zero.mp hdouble).resolve_left (by norm_num)
+
 end CRPCRD.Omnidirectional
