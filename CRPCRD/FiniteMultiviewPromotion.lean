@@ -89,6 +89,52 @@ theorem finiteMultiviewObjective_difference
   simp [e, multiview_dot3_sub_left, multiview_dot3_sub_right]
   ring
 
+/-- The difference between the objectives of any two finite
+multiview candidates factors into the information pairing of their
+displacement and their sum relative to a normal-equation solution.
+This is the exact polarization form of pairwise objective comparison,
+so it identifies which component of the midpoint geometry controls
+the ordering of two reconstructions.
+
+**Assumptions:** a real-linear self-adjoint information operator on
+the finite coordinate space and a normal-equation solution H x₀ = b.
+No positivity, coercivity, or nonzero-displacement assumption is
+required. -/
+theorem finiteMultiviewObjective_pairwise_gap_polarization
+    (H : Vec3 →ₗ[ℝ] Vec3) (b x₀ x y : Vec3)
+    (hself : ∀ u v, dot3 (H u) v = dot3 u (H v))
+    (hnormal : H x₀ = b) :
+    finiteMultiviewObjective H b x -
+        finiteMultiviewObjective H b y =
+      dot3 (H (x - y)) (x + y - (2 : ℝ) • x₀) := by
+  let e := x - x₀
+  let f := y - x₀
+  have hdiff : e - f = x - y := by
+    dsimp [e, f]
+    abel
+  have hsum : e + f = x + y - (2 : ℝ) • x₀ := by
+    dsimp [e, f]
+    simp only [sub_add_sub_comm]
+    module
+  have hquad :
+      dot3 (H (e - f)) (e + f) =
+        dot3 (H e) e - dot3 (H f) f := by
+    rw [map_sub, multiview_dot3_sub_left,
+      multiview_dot3_add_right, multiview_dot3_add_right]
+    rw [hself e f]
+    ring
+  have hx := finiteMultiviewObjective_difference H b x₀ x hself hnormal
+  have hy := finiteMultiviewObjective_difference H b x₀ y hself hnormal
+  calc
+    finiteMultiviewObjective H b x -
+        finiteMultiviewObjective H b y =
+        dot3 (H e) e - dot3 (H f) f := by
+          rw [hx, hy]
+    _ = dot3 (H (e - f)) (e + f) := hquad.symm
+    _ = dot3 (H (x - y)) (x + y - (2 : ℝ) • x₀) := by
+          rw [hdiff, hsum]
+
+
 /-- The objective gaps at two candidate reconstructions satisfy an exact
 midpoint parallelogram identity around any solution of the normal
 equation. The correction term is one half of the information energy
