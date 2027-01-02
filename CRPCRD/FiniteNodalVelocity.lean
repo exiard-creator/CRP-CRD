@@ -5185,7 +5185,7 @@ theorem finiteWeightedCrossCovariance_finite_independent_affine_interval_gram_de
           (g i - (∑ j, α j * g j) / (∑ j, α j))
        let gramDet : (Fin k → ℝ) → (Fin k → ℝ) → ℝ :=
          fun f g => cov f f * cov g g - cov f g * cov g f
-       gramDet (x a) (y a) ≠ 0) :
+       gramDet (x a) (y a) ≠ 0)) :
     (let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun f g =>
       ∑ i, α i *
         (f i - (∑ j, α j * f j) / (∑ j, α j)) *
