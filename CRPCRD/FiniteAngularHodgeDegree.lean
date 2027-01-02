@@ -720,8 +720,10 @@ theorem indexedHodgeDegree_bounded_complement_even_observable_centered_first_mom
         calc
           H (comp k) =
               ((2 : ℂ) * (↑(n - k.1) : ℂ) - ↑n) * F k := by
-                simp [H, comp, indexedHodgeDegree, physicalHodgeDegree,
-                  hinv, Nat.cast_sub k.2]
+                have hdeg : (comp k).1 = n - k.1 := by
+                  simp [comp, indexedHodgeDegree, physicalHodgeDegree]
+                simp only [H]
+                rw [hdeg, hinv]
           _ = -H k := by
                 simp only [H]
                 rw [Nat.cast_sub k.2]
