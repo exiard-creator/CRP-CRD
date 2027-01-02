@@ -5177,4 +5177,56 @@ theorem finiteCurvatureEnergy_finite_interval_quadratic_variation_subinterval_eq
     linarith [hdecomp]
 
 
+/--
+Quadratic variation of squared-curvature energy on a subinterval is
+strictly smaller than on its containing interval exactly when the
+omitted prefix and suffix have a positive combined quadratic
+variation. This gives a strictness criterion without requiring
+monotonicity or a sign condition.
+
+**Assumptions:** an arbitrary real-valued curvature trajectory and
+ordered natural-number endpoints s ≤ u ≤ v ≤ t. No update law,
+monotonicity, or sign restriction is required.
+-/
+theorem finiteCurvatureEnergy_finite_interval_quadratic_variation_subinterval_strict_iff_omitted_variation_positive
+    (curvature : ℕ → ℝ) (s u v t : ℕ)
+    (hsu : s ≤ u) (huv : u ≤ v) (hvt : v ≤ t) :
+    (let Q : ℕ → ℕ → ℝ := fun a b =>
+      ∑ j in Finset.range (b - a),
+        |curvature (a + j + 1) ^ 2 -
+          curvature (a + j) ^ 2| ^ 2
+     Q u v < Q s t ↔ Q s u + Q v t > 0) := by
+  let Q : ℕ → ℕ → ℝ := fun a b =>
+    ∑ j in Finset.range (b - a),
+      |curvature (a + j + 1) ^ 2 -
+        curvature (a + j) ^ 2| ^ 2
+  change Q u v < Q s t ↔ Q s u + Q v t > 0
+  have hst :=
+    finiteCurvatureEnergy_finite_interval_quadratic_variation_additive
+      curvature s u t hsu (le_trans huv hvt)
+  have hut :=
+    finiteCurvatureEnergy_finite_interval_quadratic_variation_additive
+      curvature u v t huv hvt
+  have hdecomp : Q s t = Q s u + Q u v + Q v t := by
+    dsimp [Q] at hst hut ⊢
+    rw [hst, hut]
+    ring
+  have hprefix : 0 ≤ Q s u := by
+    dsimp [Q]
+    apply Finset.sum_nonneg
+    intro j hj
+    exact sq_nonneg _
+  have hsuffix : 0 ≤ Q v t := by
+    dsimp [Q]
+    apply Finset.sum_nonneg
+    intro j hj
+    exact sq_nonneg _
+  constructor
+  · intro h
+    linarith [hdecomp]
+  · intro h
+    linarith [hdecomp]
+
+
+
 end CRPCRD
