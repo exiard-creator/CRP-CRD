@@ -4543,13 +4543,12 @@ theorem finiteCurvatureEnergy_finite_interval_min_opposing_variation_eq_half_tot
   by_cases hnet : 0 ≤ net
   · have horder : negative ≤ positive := by
       rw [hpositive, hnegative]
-      linarith
+      exact (div_le_div_right (by norm_num : (0 : ℝ) < 2)).mpr (by linarith [hnet])
     rw [min_eq_right horder, hnegative, abs_of_nonneg hnet]
-    ring
   · have hnet' : net ≤ 0 := le_of_not_ge hnet
     have horder : positive ≤ negative := by
       rw [hpositive, hnegative]
-      linarith
+      exact (div_le_div_right (by norm_num : (0 : ℝ) < 2)).mpr (by linarith [hnet'])
     rw [min_eq_left horder, hpositive, abs_of_nonpos hnet']
     ring
 
