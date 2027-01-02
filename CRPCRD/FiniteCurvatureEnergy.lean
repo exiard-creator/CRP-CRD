@@ -4532,7 +4532,7 @@ theorem finiteCurvatureEnergy_finite_interval_positive_negative_variation_additi
           (curvature (m + j + 1) ^ 2 - curvature (m + j) ^ 2)) / 2) +
       (∑ j in Finset.range (n - k),
         (|curvature (k + j + 1) ^ 2 - curvature (k + j) ^ 2| -
-          (curvature (k + j + 1) ^ 2 - curvature (k + j) ^ 2)) / 2 := by
+          (curvature (k + j + 1) ^ 2 - curvature (k + j) ^ 2)) / 2) := by
   have hlen : n - m = (k - m) + (n - k) := by omega
   have hsplit (g : ℕ → ℝ) :
       (∑ j in Finset.range (n - m), g (m + j)) =
