@@ -5557,4 +5557,123 @@ theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_energy_eq_iff_
     rw [hd, hs, hq] at hbudget
     linarith
 
+
+
+
+/-- Under componentwise nonpositivity of the damping, source-injection,
+and quadratic-correction contributions at every step, strict energy
+decrease over a finite interval occurs exactly when at least one of
+the three cumulative mechanism-specific ledgers is strictly negative.
+This identifies which separated contribution forces the net decrease,
+without allowing compensation by a positive contribution.
+
+**Assumptions:** real inner-product spaces with the specified
+curvature/codifferential adjunction; an explicit-Euler trajectory;
+arbitrary time-dependent real step sizes, damping parameters, and
+source couplings; endpoints m ≤ n; and each local contribution is
+nonpositive throughout the interval. No spectral-gap or small-step
+assumption is imposed.
+-/
+theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_energy_decrease_iff_one_separated_ledger_negative_of_componentwise_nonpos
+    {A F : Type*}
+    [NormedAddCommGroup A] [InnerProductSpace ℝ A]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    (D : FiniteCurvatureAdjunction A F)
+    (m n : ℕ) (τ η coupling : ℕ → ℝ)
+    (curvature : ℕ → F) (source : ℕ → A)
+    (hupdate : ∀ k,
+      curvature (k + 1) =
+        curvature k + τ k •
+          D.d (finiteConnectionVelocity D (η k) (coupling k)
+            (curvature k) (source k)))
+    (hmn : m ≤ n)
+    (hdamp : ∀ j ∈ Finset.range (n - m),
+      (-2 * τ (m + j) * η (m + j)) *
+        ‖D.codifferential (curvature (m + j))‖ ^ 2 ≤ 0)
+    (hsource : ∀ j ∈ Finset.range (n - m),
+      (2 * τ (m + j) * coupling (m + j)) *
+        (inner (D.codifferential (curvature (m + j)))
+          (source (m + j)) : ℝ) ≤ 0)
+    (hquad : ∀ j ∈ Finset.range (n - m),
+      (τ (m + j)) ^ 2 *
+        ‖D.d (finiteConnectionVelocity D (η (m + j))
+          (coupling (m + j)) (curvature (m + j))
+          (source (m + j)))‖ ^ 2 ≤ 0) :
+    ‖curvature n‖ ^ 2 < ‖curvature m‖ ^ 2 ↔
+      (∑ j in Finset.range (n - m),
+        (-2 * τ (m + j) * η (m + j)) *
+          ‖D.codifferential (curvature (m + j))‖ ^ 2) < 0 ∨
+      (∑ j in Finset.range (n - m),
+        (2 * τ (m + j) * coupling (m + j)) *
+          (inner (D.codifferential (curvature (m + j)))
+            (source (m + j)) : ℝ)) < 0 ∨
+      (∑ j in Finset.range (n - m),
+        (τ (m + j)) ^ 2 *
+          ‖D.d (finiteConnectionVelocity D (η (m + j))
+            (coupling (m + j)) (curvature (m + j))
+            (source (m + j)))‖ ^ 2) < 0 := by
+  have hbudget :=
+    finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_separated_energy_budget
+      D m n τ η coupling curvature source hupdate hmn
+  have hdamp_sum :
+      (∑ j in Finset.range (n - m),
+        (-2 * τ (m + j) * η (m + j)) *
+          ‖D.codifferential (curvature (m + j))‖ ^ 2) ≤ 0 := by
+    apply Finset.sum_nonpos
+    intro j hj
+    exact hdamp j hj
+  have hsource_sum :
+      (∑ j in Finset.range (n - m),
+        (2 * τ (m + j) * coupling (m + j)) *
+          (inner (D.codifferential (curvature (m + j)))
+            (source (m + j)) : ℝ)) ≤ 0 := by
+    apply Finset.sum_nonpos
+    intro j hj
+    exact hsource j hj
+  have hquad_sum :
+      (∑ j in Finset.range (n - m),
+        (τ (m + j)) ^ 2 *
+          ‖D.d (finiteConnectionVelocity D (η (m + j))
+            (coupling (m + j)) (curvature (m + j))
+            (source (m + j)))‖ ^ 2) ≤ 0 := by
+    apply Finset.sum_nonpos
+    intro j hj
+    exact hquad j hj
+  constructor
+  · intro hdec
+    have hsum :
+        (∑ j in Finset.range (n - m),
+          (-2 * τ (m + j) * η (m + j)) *
+            ‖D.codifferential (curvature (m + j))‖ ^ 2) +
+        (∑ j in Finset.range (n - m),
+          (2 * τ (m + j) * coupling (m + j)) *
+            (inner (D.codifferential (curvature (m + j)))
+              (source (m + j)) : ℝ)) +
+        (∑ j in Finset.range (n - m),
+          (τ (m + j)) ^ 2 *
+            ‖D.d (finiteConnectionVelocity D (η (m + j))
+              (coupling (m + j)) (curvature (m + j))
+              (source (m + j)))‖ ^ 2) < 0 := by
+      linarith
+    rcases lt_or_gt_of_ne (by
+      intro hzero
+      linarith) with hD | hD
+    · exact Or.inl hD
+    · by_cases hS : (∑ j in Finset.range (n - m),
+          (2 * τ (m + j) * coupling (m + j)) *
+            (inner (D.codifferential (curvature (m + j)))
+              (source (m + j)) : ℝ)) < 0
+      · exact Or.inr (Or.inl hS)
+      · right
+        right
+        have hS' : 0 ≤ (∑ j in Finset.range (n - m),
+            (2 * τ (m + j) * coupling (m + j)) *
+              (inner (D.codifferential (curvature (m + j)))
+                (source (m + j)) : ℝ)) := le_of_not_gt hS
+        linarith
+  · rintro (hD | hS | hQ)
+    · linarith
+    · linarith
+    · linarith
+
 end CRPCRD
