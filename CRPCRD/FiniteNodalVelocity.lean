@@ -4991,7 +4991,10 @@ theorem finiteWeightedCrossCovariance_finite_independent_affine_interval_gram_de
       (α := α) (p := p) (q := q) (u := u) (v := v)
       (x := x) (y := y) (a := a) (b := b) hmass hab hxstep hystep
   change 0 ≤ gramDet (x a) (y a) * gramDet (x b) (y b)
-  rw [hscale]
+  have hscale' :
+      gramDet (x b) (y b) =
+        P ^ 2 * Q ^ 2 * gramDet (x a) (y a) := hscale
+  rw [hscale']
   have hfactor : 0 ≤ P ^ 2 * Q ^ 2 :=
     mul_nonneg (sq_nonneg P) (sq_nonneg Q)
   calc
