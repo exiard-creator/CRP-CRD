@@ -259,4 +259,35 @@ theorem finiteMultiBranchReducedKernel_trace_eq_branchAmplitudeNormSq_sum_of_nor
     _ = ∑ k, (Complex.normSq (c k) : ℂ) := by simp
 
 
+/-- The deviation of the finite reduced-kernel trace from the total
+branch population is exactly the branch-amplitude-weighted sum of
+apparatus-record norm defects. This separates trace loss and trace
+gain branch by branch, without assuming normalized records.
+
+**Assumptions:** finite branch and apparatus coordinate types,
+arbitrary complex branch amplitudes, and arbitrary apparatus records.
+No normalization or positivity assumption is required. -/
+theorem finiteMultiBranchReducedKernel_trace_defect_eq_weighted_apparatus_norm_defect
+    {K E : Type*} [Fintype K] [Fintype E]
+    (c : K → ℂ) (A : K → E → ℂ) :
+    Matrix.trace (fun k l => finiteMultiBranchReducedEntry c A k l) -
+        ∑ k, (Complex.normSq (c k) : ℂ) =
+      ∑ k, (Complex.normSq (c k) : ℂ) *
+        ((∑ x, (Complex.normSq (A k x) : ℂ)) - 1) := by
+  rw [finiteMultiBranchReducedKernel_trace_eq_totalAmplitudeWeightedApparatusNormSq]
+  calc
+    (∑ k, (Complex.normSq (c k) : ℂ) *
+        ∑ x, (Complex.normSq (A k x) : ℂ)) -
+        ∑ k, (Complex.normSq (c k) : ℂ) =
+      ∑ k, ((Complex.normSq (c k) : ℂ) *
+        (∑ x, (Complex.normSq (A k x) : ℂ)) -
+        (Complex.normSq (c k) : ℂ)) := by
+          rw [Finset.sum_sub_distrib]
+    _ = ∑ k, (Complex.normSq (c k) : ℂ) *
+        ((∑ x, (Complex.normSq (A k x) : ℂ)) - 1) := by
+          apply Finset.sum_congr rfl
+          intro k hk
+          ring
+
+
 end CRPCRD
