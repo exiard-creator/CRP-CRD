@@ -727,4 +727,75 @@ theorem finiteCross3_opposite_increment_response_gram_determinant_factorization
     finiteCross3FirstVariation, cross3]
   <;> ring
 
+
+/--
+The Gram determinant of the two transverse-shear states at opposite
+finite increments is strictly positive exactly when the increment is
+nonzero and the even response and first variation are linearly
+independent. Thus the finite response pair spans a genuine plane
+precisely when neither the step nor the geometric area degenerates.
+
+**Assumptions:** arbitrary real three-dimensional background and
+perturbation vectors and an arbitrary real increment. No regularity,
+nonzero-background, or nondegeneracy assumptions are imposed; the
+necessary and sufficient nondegeneracy conditions are stated in the
+conclusion.
+-/
+theorem finiteCross3_opposite_increment_response_gram_determinant_pos_iff_nonzero_step_and_independent_even_odd_responses
+    (gradρ dGradρ phase dPhase : Vec3) (t : ℝ) :
+    let evenResponse :=
+      cross3 gradρ phase + t ^ 2 • cross3 dGradρ dPhase
+    let oddResponse :=
+      finiteCross3FirstVariation gradρ dGradρ phase dPhase
+    let responsePlus :=
+      cross3 (gradρ + t • dGradρ) (phase + t • dPhase)
+    let responseMinus :=
+      cross3 (gradρ + (-t) • dGradρ) (phase + (-t) • dPhase)
+    normSq3 responsePlus * normSq3 responseMinus -
+        (dot3 responsePlus responseMinus) ^ 2 > 0 ↔
+      t ≠ 0 ∧ evenResponse ≠ 0 ∧
+        ¬ ∃ c : ℝ, oddResponse = c • evenResponse := by
+  dsimp
+  rw [finiteCross3_opposite_increment_response_gram_determinant_factorization]
+  constructor
+  · intro hdet
+    have ht : t ≠ 0 := by
+      intro ht
+      subst t
+      simp at hdet
+    have hscale : 0 < 4 * t ^ 2 := by
+      positivity
+    have hnorm : 0 < normSq3
+        (cross3
+          (cross3 gradρ phase +
+            t ^ 2 • cross3 dGradρ dPhase)
+          (finiteCross3FirstVariation gradρ dGradρ phase dPhase)) :=
+      (mul_pos_iff_of_pos_left hscale).mp hdet
+    have hcross :
+        cross3
+          (cross3 gradρ phase +
+            t ^ 2 • cross3 dGradρ dPhase)
+          (finiteCross3FirstVariation gradρ dGradρ phase dPhase) ≠ 0 := by
+      intro hz
+      have hz' := (normSq3_eq_zero_iff _).2 hz
+      exact (ne_of_gt hnorm) hz'
+    have hindependent :=
+      (cross3_eq_zero_iff_parallel
+        (cross3 gradρ phase + t ^ 2 • cross3 dGradρ dPhase)
+        (finiteCross3FirstVariation gradρ dGradρ phase dPhase)).not.mpr hcross
+    exact ⟨ht, hindependent.1, hindependent.2⟩
+  · rintro ⟨ht, heven, hnotparallel⟩
+    have hnorm : 0 < normSq3
+        (cross3
+          (cross3 gradρ phase +
+            t ^ 2 • cross3 dGradρ dPhase)
+          (finiteCross3FirstVariation gradρ dGradρ phase dPhase)) :=
+      cross3_normSq_pos_of_independent_pair
+        (cross3 gradρ phase + t ^ 2 • cross3 dGradρ dPhase)
+        (finiteCross3FirstVariation gradρ dGradρ phase dPhase)
+        heven hnotparallel
+    have hscale : 0 < 4 * t ^ 2 := by
+      positivity
+    exact mul_pos hscale hnorm
+
 end CRPCRD.SpatialClosure
