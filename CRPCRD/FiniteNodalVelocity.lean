@@ -4673,4 +4673,47 @@ theorem finiteWeightedVariance_affine_covariant
           (c a - (∑ b, α b * c b) / (∑ b, α b)) ^ 2) := by
           rfl
 
+
+/--
+An affine change of a finite profile preserves its centered weighted
+variance exactly when its scale has unit square or the original
+centered variance is zero. This separates genuine variance-preserving
+affine maps from the degenerate zero-variance case.
+
+**Assumptions:** a finite coordinate type, arbitrary real profile and
+signed real weights with nonzero total mass, and arbitrary real
+affine scale and translation parameters.
+-/
+theorem finiteWeightedVariance_affine_invariant_iff_unit_scale_or_zero
+    {k : ℕ} (c : Fin k → ℝ) (α : Fin k → ℝ)
+    (r s : ℝ) (hmass : (∑ a, α a) ≠ 0) :
+    (∑ a, α a *
+      ((r * c a + s) -
+        (∑ b, α b * (r * c b + s)) / (∑ b, α b)) ^ 2) =
+      (∑ a, α a *
+        (c a - (∑ b, α b * c b) / (∑ b, α b)) ^ 2) ↔
+      r ^ 2 = 1 ∨
+        (∑ a, α a *
+          (c a - (∑ b, α b * c b) / (∑ b, α b)) ^ 2) = 0 := by
+  have hcov := finiteWeightedVariance_affine_covariant
+    (c := c) (α := α) (r := r) (s := s) hmass
+  constructor
+  · intro hinvariant
+    rw [hcov] at hinvariant
+    have hproduct :
+        (r ^ 2 - 1) *
+          (∑ a, α a *
+            (c a - (∑ b, α b * c b) / (∑ b, α b)) ^ 2) = 0 := by
+      nlinarith
+    rcases mul_eq_zero.mp hproduct with hscale | hvariance
+    · left
+      linarith
+    · right
+      exact hvariance
+  · rintro (hscale | hvariance)
+    · rw [hcov, hscale]
+      ring
+    · rw [hcov, hvariance]
+      ring
+
 end CRPCRD.SpatialClosure
