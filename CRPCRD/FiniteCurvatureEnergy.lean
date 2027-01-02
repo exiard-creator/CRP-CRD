@@ -6217,4 +6217,62 @@ theorem finiteCurvatureEnergy_finite_interval_directional_variation_product_zero
       simp [hn]
 
 
+
+
+/--
+The total variation of squared-curvature energy equals the absolute
+net endpoint change exactly when the trajectory is monotone on the
+finite interval, either nonincreasing or nondecreasing. This is the
+sharp equality case of the finite variation triangle inequality.
+
+**Assumptions:** an arbitrary real-valued curvature trajectory and
+natural endpoints s ≤ t. No update law or sign restriction is assumed.
+-/
+theorem finiteCurvatureEnergy_finite_interval_total_variation_eq_abs_net_iff_monotone
+    (curvature : ℕ → ℝ) (s t : ℕ) (hst : s ≤ t) :
+    (∑ j in Finset.range (t - s),
+      |curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2|) =
+      |curvature t ^ 2 - curvature s ^ 2| ↔
+    (∀ j ∈ Finset.range (t - s),
+      curvature (s + j + 1) ^ 2 ≤ curvature (s + j) ^ 2) ∨
+    (∀ j ∈ Finset.range (t - s),
+      curvature (s + j) ^ 2 ≤ curvature (s + j + 1) ^ 2) := by
+  let positive : ℝ := ∑ j in Finset.range (t - s),
+    (|curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| +
+      (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)) / 2
+  let negative : ℝ := ∑ j in Finset.range (t - s),
+    (|curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| -
+      (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)) / 2
+  let total : ℝ := ∑ j in Finset.range (t - s),
+    |curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2|
+  let net : ℝ := curvature t ^ 2 - curvature s ^ 2
+  change total = |net| ↔ _
+  have hproduct :=
+    finiteCurvatureEnergy_finite_interval_directional_variation_product_identity
+      curvature s t hst
+  have hidentity : positive * negative = (total ^ 2 - net ^ 2) / 4 := by
+    simpa [positive, negative, total, net] using hproduct
+  have htotal : 0 ≤ total := by
+    dsimp [total]
+    apply Finset.sum_nonneg
+    intro j hj
+    exact abs_nonneg _
+  have hzero : total = |net| ↔ positive * negative = 0 := by
+    constructor
+    · intro heq
+      rw [heq, sq_abs] at hidentity
+      nlinarith
+    · intro hz
+      rw [hz] at hidentity
+      have hsquares : total ^ 2 = |net| ^ 2 := by
+        rw [sq_abs]
+        nlinarith
+      have habs : 0 ≤ |net| := abs_nonneg _
+      nlinarith
+  have hmono :=
+    finiteCurvatureEnergy_finite_interval_directional_variation_product_zero_iff_monotone
+      curvature s t hst
+  exact hzero.trans hmono
+
+
 end CRPCRD
