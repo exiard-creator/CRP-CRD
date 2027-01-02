@@ -1477,4 +1477,85 @@ theorem finiteNonlinearUnresolvedErrorEnvelope_difference_abs_bound
       simp only [abs_mul]
 
 
+/-- Finite-horizon stability estimate allowing both the initial
+discrepancy bound and the time-varying input-error profile to differ.
+The final discrepancy is controlled by the propagated initial
+difference plus the sum of absolute propagated input differences.
+Feedback and gain coefficients may be signed and time-varying; no
+contraction assumption is required.
+
+**Assumptions:** arbitrary real feedback coefficients, input gains,
+two input-error profiles, two real initial bounds, and a natural
+finite horizon.
+-/
+theorem finiteNonlinearUnresolvedErrorEnvelope_difference_abs_bound_of_initial_discrepancy
+    (r c δ₁ δ₂ : ℕ → ℝ) (D₁ D₂ : ℝ) (n : ℕ) :
+    |finiteNonlinearUnresolvedErrorEnvelope r c δ₁ D₁ n -
+      finiteNonlinearUnresolvedErrorEnvelope r c δ₂ D₂ n| ≤
+    |finiteNonlinearUnresolvedPropagator r 0 n| * |D₁ - D₂| +
+      ∑ k ∈ Finset.range n,
+        (|c k| * |δ₁ k - δ₂ k| *
+          |finiteNonlinearUnresolvedPropagator r (k + 1) (n - 1 - k)|) := by
+  have hdiff :
+      finiteNonlinearUnresolvedErrorEnvelope r c δ₁ D₁ n -
+        finiteNonlinearUnresolvedErrorEnvelope r c δ₂ D₂ n =
+      finiteNonlinearUnresolvedPropagator r 0 n * (D₁ - D₂) +
+        ∑ k ∈ Finset.range n,
+          (c k * (δ₁ k - δ₂ k) *
+            finiteNonlinearUnresolvedPropagator r (k + 1) (n - 1 - k)) := by
+    rw [finiteNonlinearUnresolvedErrorEnvelope_eq_propagator_sum,
+      finiteNonlinearUnresolvedErrorEnvelope_eq_propagator_sum]
+    calc
+      (finiteNonlinearUnresolvedPropagator r 0 n * D₁ +
+          ∑ k ∈ Finset.range n,
+            c k * δ₁ k *
+              finiteNonlinearUnresolvedPropagator r (k + 1) (n - 1 - k)) -
+        (finiteNonlinearUnresolvedPropagator r 0 n * D₂ +
+          ∑ k ∈ Finset.range n,
+            c k * δ₂ k *
+              finiteNonlinearUnresolvedPropagator r (k + 1) (n - 1 - k)) =
+        finiteNonlinearUnresolvedPropagator r 0 n * (D₁ - D₂) +
+          ((∑ k ∈ Finset.range n,
+              c k * δ₁ k *
+                finiteNonlinearUnresolvedPropagator r (k + 1) (n - 1 - k)) -
+            ∑ k ∈ Finset.range n,
+              c k * δ₂ k *
+                finiteNonlinearUnresolvedPropagator r (k + 1) (n - 1 - k)) := by
+                  ring
+      _ = finiteNonlinearUnresolvedPropagator r 0 n * (D₁ - D₂) +
+          ∑ k ∈ Finset.range n,
+            (c k * (δ₁ k - δ₂ k) *
+              finiteNonlinearUnresolvedPropagator r (k + 1) (n - 1 - k)) := by
+            rw [← Finset.sum_sub_distrib]
+            apply congrArg (fun z : ℝ =>
+              finiteNonlinearUnresolvedPropagator r 0 n * (D₁ - D₂) + z)
+            apply Finset.sum_congr rfl
+            intro k hk
+            ring
+  rw [hdiff]
+  calc
+    |finiteNonlinearUnresolvedPropagator r 0 n * (D₁ - D₂) +
+        ∑ k ∈ Finset.range n,
+          (c k * (δ₁ k - δ₂ k) *
+            finiteNonlinearUnresolvedPropagator r (k + 1) (n - 1 - k))| ≤
+      |finiteNonlinearUnresolvedPropagator r 0 n * (D₁ - D₂)| +
+        |∑ k ∈ Finset.range n,
+          (c k * (δ₁ k - δ₂ k) *
+            finiteNonlinearUnresolvedPropagator r (k + 1) (n - 1 - k))| :=
+      abs_add _ _
+    _ ≤ |finiteNonlinearUnresolvedPropagator r 0 n| * |D₁ - D₂| +
+        ∑ k ∈ Finset.range n,
+          |c k * (δ₁ k - δ₂ k) *
+            finiteNonlinearUnresolvedPropagator r (k + 1) (n - 1 - k)| := by
+          exact add_le_add (by rw [abs_mul]) (Finset.abs_sum_le_sum_abs _ _)
+    _ = |finiteNonlinearUnresolvedPropagator r 0 n| * |D₁ - D₂| +
+        ∑ k ∈ Finset.range n,
+          (|c k| * |δ₁ k - δ₂ k| *
+            |finiteNonlinearUnresolvedPropagator r (k + 1) (n - 1 - k)|) := by
+          congr 1
+          apply Finset.sum_congr rfl
+          intro k hk
+          simp only [abs_mul]
+
+
 end CRPCRD.Omnidirectional
