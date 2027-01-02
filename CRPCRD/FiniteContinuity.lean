@@ -2643,7 +2643,7 @@ theorem finiteComplexCutFlux_finite_partition_additive_iff_symmetric_interface_d
   · intro hsym
     have hci : C = I := by
       rw [hpair, hdiag] at hsym
-      dsimp [C, I]
+      dsimp [C, I] at hsym ⊢
       linear_combination hsym
     rw [hci] at hbase
     linear_combination hbase
