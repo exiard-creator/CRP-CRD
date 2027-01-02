@@ -2574,6 +2574,81 @@ theorem finiteComplexCutFlux_finite_partition_additive_iff_aggregate_cross_curre
       _ = finiteComplexCutFlux J S := by rw [hcross]; ring
 
 
+/-- For an arbitrary complex directed current on a finite disjoint
+partition, additivity of the block cut fluxes is equivalent to the
+vanishing of the aggregate symmetric-current defect across distinct
+blocks. This criterion permits nonzero interface currents that cancel
+only after summing over all ordered block pairs.
+
+**Assumptions:** finite vertex and block-index types, an arbitrary
+complex directed edge current, a finite region exactly covered by
+pairwise disjoint blocks. No antisymmetry, Hermiticity, positivity,
+connectedness, or nonvanishing assumption is imposed. -/
+theorem finiteComplexCutFlux_finite_partition_additive_iff_symmetric_interface_defect_zero
+    {n m : ℕ} (J : Fin n → Fin n → ℂ)
+    (S : Finset (Fin n)) (A : Finset (Fin m))
+    (R : Fin m → Finset (Fin n))
+    (hcontained : ∀ a ∈ A, R a ⊆ S)
+    (hcover : ∀ i ∈ S, ∃ a ∈ A, i ∈ R a)
+    (hdisj : ∀ a ∈ A, ∀ b ∈ A, a ≠ b →
+      Disjoint (R a) (R b)) :
+    (∑ a ∈ A, finiteComplexCutFlux J (R a)) =
+      finiteComplexCutFlux J S ↔
+    (∑ a ∈ A, ∑ b ∈ A, ∑ i ∈ R a, ∑ j ∈ R b,
+      (J i j + J j i)) =
+      (∑ a ∈ A, ∑ i ∈ R a, ∑ j ∈ R a,
+        (J i j + J j i)) := by
+  classical
+  let C : ℂ :=
+    ∑ a ∈ A, ∑ b ∈ A, ∑ i ∈ R a, ∑ j ∈ R b, J i j
+  let I : ℂ :=
+    ∑ a ∈ A, ∑ i ∈ R a, ∑ j ∈ R a, J i j
+  have hbase := finiteComplexCutFlux_finite_partition_cross_current
+    J S A R hcontained hcover hdisj
+  have hreverse :
+      (∑ a ∈ A, ∑ b ∈ A, ∑ i ∈ R a, ∑ j ∈ R b,
+        J j i) = C := by
+    dsimp [C]
+    rw [Finset.sum_comm]
+    apply Finset.sum_congr rfl
+    intro b hb
+    rw [Finset.sum_comm]
+  have hwithinReverse :
+      (∑ a ∈ A, ∑ i ∈ R a, ∑ j ∈ R a, J j i) = I := by
+    dsimp [I]
+    apply Finset.sum_congr rfl
+    intro a ha
+    rw [Finset.sum_comm]
+  have hpair :
+      (∑ a ∈ A, ∑ b ∈ A, ∑ i ∈ R a, ∑ j ∈ R b,
+        (J i j + J j i)) = 2 * C := by
+    simp_rw [Finset.sum_add_distrib]
+    dsimp [C]
+    rw [hreverse]
+    ring
+  have hdiag :
+      (∑ a ∈ A, ∑ i ∈ R a, ∑ j ∈ R a,
+        (J i j + J j i)) = 2 * I := by
+    simp_rw [Finset.sum_add_distrib]
+    dsimp [I]
+    rw [hwithinReverse]
+    ring
+  constructor
+  · intro hadd
+    rw [hadd] at hbase
+    have hci : C = I := by
+      dsimp [C, I] at hbase ⊢
+      linear_combination -hbase
+    rw [hpair, hdiag, hci]
+  · intro hsym
+    have hci : C = I := by
+      rw [hpair, hdiag] at hsym
+      dsimp [C, I]
+      linear_combination hsym
+    rw [hci] at hbase
+    exact hbase.symm
+
+
 /-- For a finite disjoint partition, the total symmetric-current
 defect on the region is exactly the sum of all ordered block-pair
 defects. Thus the region-level defect is reconstructed without loss
