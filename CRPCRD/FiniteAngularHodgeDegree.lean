@@ -421,7 +421,7 @@ theorem indexedHodgeDegree_bounded_antisymmetric_observable_sum_eq_zero
       (2 : ℂ) * (∑ k : {d : ℕ // d ≤ n}, F k) =
           (∑ k : {d : ℕ // d ≤ n}, F k) +
             (∑ k : {d : ℕ // d ≤ n}, F k) := by ring
-      _ = 0 := by rw [hneg]; abel
+      _ = 0 := by linear_combination hneg
   exact (mul_eq_zero.mp hdouble).resolve_left (by norm_num)
 
 end CRPCRD.Omnidirectional
