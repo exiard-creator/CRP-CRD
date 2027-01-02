@@ -5362,4 +5362,64 @@ theorem finiteCurvatureEnergy_finite_interval_directional_variation_subinterval_
       linarith [hNdecomp]
 
 
+
+/--
+The positive and negative directional variation budgets on a containing
+finite interval split exactly into the corresponding prefix, selected
+subinterval, and suffix budgets. The identity keeps upward and downward
+variation separate, so it records the full omitted budget rather than
+only its vanishing criterion.
+
+**Assumptions:** an arbitrary real-valued curvature trajectory and
+ordered natural-number endpoints s ≤ u ≤ v ≤ t. No update law,
+monotonicity, or sign restriction is required.
+-/
+theorem finiteCurvatureEnergy_finite_interval_directional_variation_subinterval_omitted_budget_decomposition
+    (curvature : ℕ → ℝ) (s u v t : ℕ)
+    (hsu : s ≤ u) (huv : u ≤ v) (hvt : v ≤ t) :
+    (let P : ℕ → ℕ → ℝ := fun a b =>
+      ∑ j in Finset.range (b - a),
+        (|curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2| +
+          (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)) / 2
+     let N : ℕ → ℕ → ℝ := fun a b =>
+      ∑ j in Finset.range (b - a),
+        (|curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2| -
+          (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)) / 2
+     P s t = P s u + P u v + P v t) ∧
+    (let N : ℕ → ℕ → ℝ := fun a b =>
+      ∑ j in Finset.range (b - a),
+        (|curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2| -
+          (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)) / 2
+     N s t = N s u + N u v + N v t) := by
+  let P : ℕ → ℕ → ℝ := fun a b =>
+    ∑ j in Finset.range (b - a),
+      (|curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2| +
+        (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)) / 2
+  let N : ℕ → ℕ → ℝ := fun a b =>
+    ∑ j in Finset.range (b - a),
+      (|curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2| -
+        (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)) / 2
+  change (P s t = P s u + P u v + P v t) ∧
+    (N s t = N s u + N u v + N v t)
+  have hleft :=
+    finiteCurvatureEnergy_finite_interval_positive_negative_variation_additive
+      curvature s u t hsu (le_trans huv hvt)
+  have hright :=
+    finiteCurvatureEnergy_finite_interval_positive_negative_variation_additive
+      curvature u v t huv hvt
+  have hleftP : P s t = P s u + P u t := by
+    simpa [P] using hleft.1
+  have hrightP : P u t = P u v + P v t := by
+    simpa [P] using hright.1
+  have hleftN : N s t = N s u + N u t := by
+    simpa [N] using hleft.2
+  have hrightN : N u t = N u v + N v t := by
+    simpa [N] using hright.2
+  constructor
+  · rw [hleftP, hrightP]
+    ring
+  · rw [hleftN, hrightN]
+    ring
+
+
 end CRPCRD
