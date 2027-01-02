@@ -2823,6 +2823,70 @@ theorem finiteComplexTwoSidedWeightedSymmetryDefect_invisible_iff_each_block_pai
     intro b hb
     simp [hzero a ha b hb]
 
+
+ 
+/-- For a finite family of vertex blocks grouped by a finite coarse
+label map, the two-sided symmetric-current defect is invisible to every
+independent pair of complex coarse-label weights exactly when each
+ordered pair of coarse-label classes has zero aggregate defect. Thus
+coarse observables detect precisely the block-pair defect matrix after
+aggregation within label fibers.
+
+**Assumptions:** finite vertex, block, and coarse-label types; an
+arbitrary complex directed edge current; an arbitrary finite family
+of vertex blocks; and an arbitrary coarse-label map. No disjointness,
+covering, containment, Hermiticity, antisymmetry, positivity, or
+nonvanishing assumption is required. -/
+theorem finiteComplexCoarseGrainedTwoSidedSymmetryDefect_invisible_iff_each_label_pair_zero
+    {n m k : ℕ} (J : Fin n → Fin n → ℂ)
+    (A : Finset (Fin m)) (R : Fin m → Finset (Fin n))
+    (q : Fin m → Fin k) :
+    (∀ (φ ψ : Fin k → ℂ),
+      (∑ a ∈ A.image q, ∑ b ∈ A.image q,
+        φ a * ψ b *
+          (∑ x ∈ A.filter (fun x => q x = a),
+            ∑ y ∈ A.filter (fun y => q y = b),
+              ∑ i ∈ R x, ∑ j ∈ R y, (J i j + J j i))) = 0) ↔
+    ∀ a ∈ A.image q, ∀ b ∈ A.image q,
+      (∑ x ∈ A.filter (fun x => q x = a),
+        ∑ y ∈ A.filter (fun y => q y = b),
+          ∑ i ∈ R x, ∑ j ∈ R y, (J i j + J j i)) = 0 := by
+  classical
+  constructor
+  · intro hall a ha b hb
+    have htest := hall
+      (fun x => if x = a then (1 : ℂ) else 0)
+      (fun x => if x = b then (1 : ℂ) else 0)
+    have hsum :
+        (∑ x ∈ A.image q, ∑ y ∈ A.image q,
+          (if x = a then (1 : ℂ) else 0) *
+            (if y = b then (1 : ℂ) else 0) *
+            (∑ u ∈ A.filter (fun u => q u = x),
+              ∑ v ∈ A.filter (fun v => q v = y),
+                ∑ i ∈ R u, ∑ j ∈ R v, (J i j + J j i))) =
+          (∑ x ∈ A.filter (fun x => q x = a),
+            ∑ y ∈ A.filter (fun y => q y = b),
+              ∑ i ∈ R x, ∑ j ∈ R y, (J i j + J j i)) := by
+      rw [Finset.sum_eq_single a]
+      · rw [Finset.sum_eq_single b]
+        · simp
+        · intro y hy hyb
+          simp [hyb]
+        · intro hnot
+          exact (hnot hb).elim
+      · intro x hx hxa
+        simp [hxa]
+      · intro hnot
+        exact (hnot ha).elim
+    rw [hsum] at htest
+    exact htest
+  · intro hzero φ ψ
+    apply Finset.sum_eq_zero
+    intro a ha
+    apply Finset.sum_eq_zero
+    intro b hb
+    simp [hzero a ha b hb]
+
 /-- A complex regional density-rate pairing vanishes for every
 complex vertex test function exactly when the complex density rate
 vanishes at every vertex in the region. This is the finite local weak
