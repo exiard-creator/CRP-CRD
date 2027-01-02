@@ -4870,8 +4870,8 @@ theorem finiteWeightedCrossCovariance_finite_independent_affine_interval_gram_de
         (x := y) (y := x) (a := a) (b := b) hmass hab hystep hxstep)
   change gramDet (x b) (y b) =
     (P ^ 2 * Q ^ 2) * gramDet (x a) (y a)
+  dsimp [gramDet]
   rw [hxx, hyy, hxy, hyx]
-  <;> dsimp [gramDet]
-  <;> ring
+  ring
 
 end CRPCRD.SpatialClosure
