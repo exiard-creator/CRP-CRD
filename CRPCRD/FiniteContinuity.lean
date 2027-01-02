@@ -2751,18 +2751,16 @@ non-antisymmetric complex currents.
 
 **Assumptions:** finite vertex, fine-block, and coarse-label types;
 an arbitrary complex directed edge current; two arbitrary complex
-vertex weights; a finite region exactly covered by pairwise disjoint
-blocks; and an arbitrary coarse-label weight. No antisymmetry,
-Hermiticity, positivity, surjectivity, or nonvanishing assumption is
-required. -/
+vertex weights; an arbitrary finite family of pairwise disjoint blocks;
+and an arbitrary coarse-label weight. No covering, containment,
+antisymmetry, Hermiticity, positivity, surjectivity, or nonvanishing
+assumption is required. -/
 theorem finiteComplexPartitionTwoSidedWeightedSymmetryDefect_coarsening_exact
     {n m k : ℕ} (J : Fin n → Fin n → ℂ)
     (φ ψ : Fin n → ℂ)
-    (S : Finset (Fin n)) (A : Finset (Fin m))
+    (A : Finset (Fin m))
     (R : Fin m → Finset (Fin n)) (q : Fin m → Fin k)
     (d : Fin k → ℂ)
-    (hcontained : ∀ a ∈ A, R a ⊆ S)
-    (hcover : ∀ i ∈ S, ∃ a ∈ A, i ∈ R a)
     (hdisj : ∀ a ∈ A, ∀ b ∈ A, a ≠ b →
       Disjoint (R a) (R b)) :
     (∑ b ∈ A.image q,
@@ -2787,12 +2785,6 @@ theorem finiteComplexPartitionTwoSidedWeightedSymmetryDefect_coarsening_exact
       J φ ψ
       ((A.filter (fun a => q a = b)).biUnion R)
       (A.filter (fun a => q a = b)) R
-      (by
-        intro a ha i hi
-        exact Finset.mem_biUnion.mpr ⟨a, ha, hi⟩)
-      (by
-        intro i hi
-        exact Finset.mem_biUnion.mp hi)
       (by
         intro a ha c hc hac
         exact hdisj a (Finset.mem_filter.mp ha).1
