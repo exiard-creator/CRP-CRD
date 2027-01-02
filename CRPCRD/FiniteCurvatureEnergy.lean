@@ -6150,6 +6150,58 @@ theorem finiteCurvatureEnergy_finite_interval_directional_variation_product_two_
 
 
 /--
+The positive-negative directional-variation product over a finite
+interval splits into all nine ordered block interactions when the
+interval is divided into three consecutive subintervals. The identity
+retains both within-block contributions and every cross-block
+interaction, making the two-block composition law associative.
+
+**Assumptions:** an arbitrary real-valued curvature trajectory and
+ordered natural endpoints m ≤ k ≤ l ≤ n. No update law,
+monotonicity, or sign restriction is assumed.
+-/
+theorem finiteCurvatureEnergy_finite_interval_directional_variation_product_three_block_decomposition
+    (curvature : ℕ → ℝ) (m k l n : ℕ)
+    (hmk : m ≤ k) (hkl : k ≤ l) (hln : l ≤ n) :
+    (let P : ℕ → ℕ → ℝ := fun a b =>
+      ∑ j in Finset.range (b - a),
+        (|curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2| +
+          (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)) / 2
+     let N : ℕ → ℕ → ℝ := fun a b =>
+      ∑ j in Finset.range (b - a),
+        (|curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2| -
+          (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)) / 2
+     P m n * N m n =
+       (P m k + P k l + P l n) *
+         (N m k + N k l + N l n)) := by
+  dsimp only
+  let P : ℕ → ℕ → ℝ := fun a b =>
+    ∑ j in Finset.range (b - a),
+      (|curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2| +
+        (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)) / 2
+  let N : ℕ → ℕ → ℝ := fun a b =>
+    ∑ j in Finset.range (b - a),
+      (|curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2| -
+        (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)) / 2
+  have hmkln :=
+    finiteCurvatureEnergy_finite_interval_positive_negative_variation_additive
+      curvature m k n hmk (le_trans hkl hln)
+  have hkln :=
+    finiteCurvatureEnergy_finite_interval_positive_negative_variation_additive
+      curvature k l n hkl hln
+  have hp₁ : P m n = P m k + P k n := by
+    simpa [P, N] using hmkln.1
+  have hn₁ : N m n = N m k + N k n := by
+    simpa [P, N] using hmkln.2
+  have hp₂ : P k n = P k l + P l n := by
+    simpa [P, N] using hkln.1
+  have hn₂ : N k n = N k l + N l n := by
+    simpa [P, N] using hkln.2
+  rw [hp₁, hp₂, hn₁, hn₂]
+  ring
+
+
+/--
 The product of the positive and negative directional variation budgets
 vanishes exactly when squared-curvature energy is monotone on the finite
 interval, in either the nonincreasing or nondecreasing direction. Thus
