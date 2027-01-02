@@ -6694,7 +6694,7 @@ theorem finiteCurvatureEnergy_finite_interval_directional_product_strict_iff_opp
       exact ⟨hleft.2.mp hp, hright.1.mp hn⟩
   · intro h
     apply hcut.mpr
-    rcases h with ⟨⟨hp, hn⟩⟩ | ⟨⟨hp, hn⟩⟩
+    rcases h with ⟨hp, hn⟩ | ⟨hp, hn⟩
     · left
       exact ⟨hleft.1.mpr hp, hright.2.mpr hn⟩
     · right
