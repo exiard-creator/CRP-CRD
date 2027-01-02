@@ -1238,6 +1238,7 @@ theorem finiteDirectionalTemporalKernelResponse_sparse_rectangle_restriction
           ∑ d ∈ directions ∩ selectedDirections, K d k * u d k := by
       apply Finset.sum_congr rfl
       intro k hk
+      symm
       apply Finset.sum_subset Finset.inter_subset_left
       intro d hd hdnot
       have hdnotSelected : d ∉ selectedDirections := by
