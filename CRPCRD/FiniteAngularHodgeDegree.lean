@@ -424,4 +424,49 @@ theorem indexedHodgeDegree_bounded_antisymmetric_observable_sum_eq_zero
       _ = 0 := by linear_combination hneg
   exact (mul_eq_zero.mp hdouble).resolve_left (by norm_num)
 
+
+/--
+A finite Hodge-degree observable transforming by a nontrivial scalar
+under degree complementation has zero aggregate over the complete
+bounded degree spectrum. This is a character-selection rule: the
+complementation-invariant finite sum can support only the trivial
+scalar character.
+
+**Assumptions:** a natural physical dimension, an angular label, a
+complex-valued observable on the bounded degree subtype, and a fixed
+complex scalar distinct from one such that complementation multiplies
+the observable by that scalar at every degree. No nonvanishing,
+positivity, or geometric Hodge-operator assumption is required.
+-/
+theorem indexedHodgeDegree_bounded_eigen_observable_sum_eq_zero
+    (n : ℕ) (q : AngularDomain)
+    (F : {d : ℕ // d ≤ n} → ℂ) (c : ℂ) (hc : c ≠ 1)
+    (hcharacter : ∀ k,
+      F ⟨indexedHodgeDegree n k.1 q, by
+        simp [indexedHodgeDegree, physicalHodgeDegree]⟩ = c * F k) :
+    (∑ k : {d : ℕ // d ≤ n}, F k) = 0 := by
+  classical
+  have hsum :=
+    indexedHodgeDegree_bounded_finite_sum_invariant n q F
+  have hscale :
+      (∑ k : {d : ℕ // d ≤ n}, F k) =
+        c * (∑ k : {d : ℕ // d ≤ n}, F k) := by
+    calc
+      (∑ k : {d : ℕ // d ≤ n}, F k) =
+          ∑ k : {d : ℕ // d ≤ n},
+            F ⟨indexedHodgeDegree n k.1 q, by
+              simp [indexedHodgeDegree, physicalHodgeDegree]⟩ := hsum.symm
+      _ = ∑ k : {d : ℕ // d ≤ n}, c * F k := by
+        apply Finset.sum_congr rfl
+        intro k hk
+        exact hcharacter k
+      _ = c * (∑ k : {d : ℕ // d ≤ n}, F k) := by
+        rw [← Finset.mul_sum]
+  have hzero :
+      (1 - c) * (∑ k : {d : ℕ // d ≤ n}, F k) = 0 := by
+    linear_combination hscale
+  have hnonzero : 1 - c ≠ 0 :=
+    sub_ne_zero.mpr (Ne.symm hc)
+  exact (mul_eq_zero.mp hzero).resolve_left hnonzero
+
 end CRPCRD.Omnidirectional
