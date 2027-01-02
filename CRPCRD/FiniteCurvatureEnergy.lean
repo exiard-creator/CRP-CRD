@@ -4501,6 +4501,59 @@ theorem finiteCurvatureEnergy_finite_interval_positive_negative_variation_decomp
       _ = _ := by rw [hnet]
 
 
+/--
+The smaller of the positive and negative squared-curvature variation
+budgets is exactly half the excess of total variation over the
+absolute endpoint energy displacement. This isolates the amount of
+variation that must be paired with an opposite-direction increment.
+
+**Assumptions:** an arbitrary real-valued curvature trajectory and
+ordered natural-number endpoints s ≤ t. No update law, monotonicity,
+or sign restriction is required.
+-/
+theorem finiteCurvatureEnergy_finite_interval_min_opposing_variation_eq_half_total_variation_gap
+    (curvature : ℕ → ℝ) (s t : ℕ) (hst : s ≤ t) :
+    min
+      (∑ j in Finset.range (t - s),
+        (|curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| +
+          (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)) / 2)
+      (∑ j in Finset.range (t - s),
+        (|curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| -
+          (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)) / 2) =
+      ((∑ j in Finset.range (t - s),
+        |curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2|) -
+        |curvature t ^ 2 - curvature s ^ 2|) / 2 := by
+  let positive : ℝ := ∑ j in Finset.range (t - s),
+    (|curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| +
+      (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)) / 2
+  let negative : ℝ := ∑ j in Finset.range (t - s),
+    (|curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| -
+      (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)) / 2
+  let total : ℝ := ∑ j in Finset.range (t - s),
+    |curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2|
+  let net : ℝ := curvature t ^ 2 - curvature s ^ 2
+  have hparts :
+      positive = (total + net) / 2 ∧
+        negative = (total - net) / 2 := by
+    simpa [positive, negative, total, net] using
+      finiteCurvatureEnergy_finite_interval_positive_negative_variation_decomposition
+        curvature s t hst
+  change min positive negative = (total - |net|) / 2
+  rcases hparts with ⟨hpositive, hnegative⟩
+  by_cases hnet : 0 ≤ net
+  · have horder : negative ≤ positive := by
+      rw [hpositive, hnegative]
+      linarith
+    rw [min_eq_right horder, hnegative, abs_of_nonneg hnet]
+    ring
+  · have hnet' : net ≤ 0 := le_of_not_ge hnet
+    have horder : positive ≤ negative := by
+      rw [hpositive, hnegative]
+      linarith
+    rw [min_eq_left horder, hpositive, abs_of_nonpos hnet']
+    ring
+
+
 
 /--
 The positive and negative parts of squared-curvature energy variation
