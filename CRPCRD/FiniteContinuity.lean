@@ -2319,7 +2319,7 @@ theorem finiteComplexCutFlux_finite_partition_additive_iff_aggregate_cross_curre
   constructor
   · intro hsum
     rw [hsum] at h
-    linear_combination h
+    linear_combination -h
   · intro hcross
     calc
       (∑ a ∈ A, finiteComplexCutFlux J (R a)) =
