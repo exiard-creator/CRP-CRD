@@ -4602,7 +4602,7 @@ theorem finiteWeightedVariance_positive_iff_two_positive_weight_coordinates_diff
     have hvanishes :
         (∑ j, α j *
           (c j - (∑ x, α x * c x) / (∑ x, α x)) ^ 2) = 0 :=
-      le_antisymm hvariance_nonnegative (le_of_not_gt hnot)
+      le_antisymm (le_of_not_gt hnot) hvariance_nonnegative
     have hequal := hzero.mp hvanishes a b (ne_of_gt ha) (ne_of_gt hb)
     exact hneq hequal
 
