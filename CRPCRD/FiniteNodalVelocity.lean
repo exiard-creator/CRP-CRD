@@ -4411,6 +4411,8 @@ theorem finiteWeightedVariance_nonnegative_for_all_profiles_iff_weights_nonnegat
       simp [e]
     have hsecond : (∑ b, α b * e b * e b) = α a := by
       simp [e]
+    have hsecond' : (∑ b, α b * (e b * e b)) = α a := by
+      simpa [mul_assoc] using hsecond
     have hraw :=
       finiteWeightedCrossCovariance_centered_eq_raw_moment
         (c := e) (d := e) (α := α) (ne_of_gt hmass)
@@ -4418,7 +4420,7 @@ theorem finiteWeightedVariance_nonnegative_for_all_profiles_iff_weights_nonnegat
         (∑ b, α b *
           (e b - (∑ x, α x * e x) / (∑ x, α x)) ^ 2) =
           α a - α a * α a / (∑ x, α x) := by
-      simpa [pow_two, hfirst, hsecond] using hraw
+      simpa [pow_two, hfirst, hsecond', mul_assoc] using hraw
     have hvariance_nonneg := hall e
     have hfactor :
         α a * ((∑ b, α b) - α a) < 0 :=
