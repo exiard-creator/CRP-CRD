@@ -2887,6 +2887,139 @@ theorem finiteComplexCoarseGrainedTwoSidedSymmetryDefect_invisible_iff_each_labe
     intro b hb
     simp [hzero a ha b hb]
 
+/-- A single common complex coarse-label observable detects the
+quadratic symmetric part of the coarse block-defect matrix. Since the
+two-sided current defect makes that matrix symmetric, vanishing of
+every diagonal quadratic probe is equivalent to vanishing of every
+ordered coarse-label pair defect. This is the finite polarization
+principle for coarse-grained two-sided defects.
+
+**Assumptions:** finite vertex, block-index, and coarse-label types;
+an arbitrary complex directed edge current; an arbitrary finite
+family of vertex blocks; and an arbitrary coarse-label map. No
+disjointness, covering, containment, Hermiticity, antisymmetry,
+positivity, or nonvanishing assumption is imposed. -/
+theorem theorem finiteComplexCoarseGrainedTwoSidedSymmetryDefect_invisible_iff_each_label_pair_zero
+    {n m k : ℕ} (J : Fin n → Fin n → ℂ)
+    (A : Finset (Fin m)) (R : Fin m → Finset (Fin n))
+    (q : Fin m → Fin k) :
+    (∀ φ : Fin k → ℂ,
+      (∑ a ∈ A.image q, ∑ b ∈ A.image q,
+        φ a * φ b *
+          (∑ x ∈ A.filter (fun x => q x = a),
+            ∑ y ∈ A.filter (fun y => q y = b),
+              ∑ i ∈ R x, ∑ j ∈ R y, (J i j + J j i))) = 0) ↔
+    ∀ a ∈ A.image q, ∀ b ∈ A.image q,
+      (∑ x ∈ A.filter (fun x => q x = a),
+        ∑ y ∈ A.filter (fun y => q y = b),
+          ∑ i ∈ R x, ∑ j ∈ R y, (J i j + J j i)) = 0 := by
+  classical
+  let D : Fin k → Fin k → ℂ := fun a b =>
+    ∑ x ∈ A.filter (fun x => q x = a),
+      ∑ y ∈ A.filter (fun y => q y = b),
+        ∑ i ∈ R x, ∑ j ∈ R y, (J i j + J j i)
+  let B : (Fin k → ℂ) → (Fin k → ℂ) → ℂ := fun φ ψ =>
+    ∑ a ∈ A.image q, ∑ b ∈ A.image q, φ a * ψ b * D a b
+  have hsym (a b : Fin k) : D a b = D b a := by
+    dsimp [D]
+    calc
+      (∑ x ∈ A.filter (fun x => q x = a),
+        ∑ y ∈ A.filter (fun y => q y = b),
+          ∑ i ∈ R x, ∑ j ∈ R y, (J i j + J j i)) =
+      ∑ y ∈ A.filter (fun y => q y = b),
+        ∑ x ∈ A.filter (fun x => q x = a),
+          ∑ i ∈ R x, ∑ j ∈ R y, (J i j + J j i) := by
+            exact Finset.sum_comm
+      _ = ∑ y ∈ A.filter (fun y => q y = b),
+          ∑ x ∈ A.filter (fun x => q x = a),
+            ∑ j ∈ R y, ∑ i ∈ R x, (J i j + J j i) := by
+              apply Finset.sum_congr rfl
+              intro y hy
+              apply Finset.sum_congr rfl
+              intro x hx
+              exact Finset.sum_comm
+      _ = ∑ y ∈ A.filter (fun y => q y = b),
+          ∑ x ∈ A.filter (fun x => q x = a),
+            ∑ j ∈ R y, ∑ i ∈ R x, (J j i + J i j) := by
+              apply Finset.sum_congr rfl
+              intro y hy
+              apply Finset.sum_congr rfl
+              intro x hx
+              apply Finset.sum_congr rfl
+              intro j hj
+              apply Finset.sum_congr rfl
+              intro i hi
+              ring
+  have hcross (φ ψ : Fin k → ℂ) :
+      (∑ a ∈ A.image q, ∑ b ∈ A.image q,
+        ψ a * φ b * D a b) = B φ ψ := by
+    calc
+      (∑ a ∈ A.image q, ∑ b ∈ A.image q,
+        ψ a * φ b * D a b) =
+      ∑ b ∈ A.image q, ∑ a ∈ A.image q,
+        ψ a * φ b * D a b := by
+          exact Finset.sum_comm
+      _ = ∑ b ∈ A.image q, ∑ a ∈ A.image q,
+          φ b * ψ a * D b a := by
+            apply Finset.sum_congr rfl
+            intro b hb
+            apply Finset.sum_congr rfl
+            intro a ha
+            rw [hsym a b]
+            ring
+  have hpolar (φ ψ : Fin k → ℂ) :
+      B (fun x => φ x + ψ x) (fun x => φ x + ψ x) =
+        B φ φ + B φ ψ + B φ ψ + B ψ ψ := by
+    dsimp [B]
+    calc
+      (∑ a ∈ A.image q, ∑ b ∈ A.image q,
+        (φ a + ψ a) * (φ b + ψ b) * D a b) =
+      (∑ a ∈ A.image q, ∑ b ∈ A.image q,
+        (φ a * φ b * D a b + φ a * ψ b * D a b) +
+        (ψ a * φ b * D a b + ψ a * ψ b * D a b)) := by
+          apply Finset.sum_congr rfl
+          intro a ha
+          apply Finset.sum_congr rfl
+          intro b hb
+          ring
+      _ = B φ φ + B φ ψ +
+          (∑ a ∈ A.image q, ∑ b ∈ A.image q,
+            ψ a * φ b * D a b) + B ψ ψ := by
+          simp_rw [Finset.sum_add_distrib]
+          rfl
+      _ = B φ φ + B φ ψ + B φ ψ + B ψ ψ := by
+          rw [hcross]
+  constructor
+  · intro hall
+    have hbilin : ∀ φ ψ : Fin k → ℂ, B φ ψ = 0 := by
+      intro φ ψ
+      have h := hall (fun x => φ x + ψ x)
+      have hφ := hall φ
+      have hψ := hall ψ
+      have hp := hpolar φ ψ
+      change B (fun x => φ x + ψ x) (fun x => φ x + ψ x) = 0 at h
+      rw [hp] at h
+      have hdouble : 2 * B φ ψ = 0 := by
+        linear_combination h - hφ - hψ
+      exact (mul_eq_zero.mp hdouble).resolve_left (by norm_num)
+    have hseparate :
+        ∀ φ ψ : Fin k → ℂ,
+          (∑ a ∈ A.image q, ∑ b ∈ A.image q,
+            φ a * ψ b *
+              (∑ x ∈ A.filter (fun x => q x = a),
+                ∑ y ∈ A.filter (fun y => q y = b),
+                  ∑ i ∈ R x, ∑ j ∈ R y, (J i j + J j i))) = 0 := by
+      intro φ ψ
+      exact hbilin φ ψ
+    exact (finiteComplexCoarseGrainedTwoSidedSymmetryDefect_invisible_iff_each_label_pair_zero
+      J A R q).mp hseparate
+  · intro hzero φ
+    apply Finset.sum_eq_zero
+    intro a ha
+    apply Finset.sum_eq_zero
+    intro b hb
+    simp [D, hzero a ha b hb]
+
 /-- A complex regional density-rate pairing vanishes for every
 complex vertex test function exactly when the complex density rate
 vanishes at every vertex in the region. This is the finite local weak
