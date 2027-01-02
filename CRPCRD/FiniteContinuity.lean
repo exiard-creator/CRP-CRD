@@ -607,8 +607,8 @@ theorem finiteCutFlux_finite_partition_interface_defect
     (hcover : ∀ i ∈ S, ∃ a ∈ A, i ∈ R a)
     (hdisj : ∀ a ∈ A, ∀ b ∈ A, a ≠ b → Disjoint (R a) (R b)) :
     (∑ a ∈ A, finiteCutFlux J (R a)) - finiteCutFlux J S =
-      ∑ a ∈ A, ∑ b ∈ A, ∑ i ∈ R a, ∑ j ∈ R b,
-        (if a = b then 0 else J i j) := by
+      (∑ i ∈ S, ∑ j ∈ S, J i j) -
+        ∑ a ∈ A, ∑ i ∈ R a, ∑ j ∈ R a, J i j := by
   classical
   have hunion : A.biUnion R = S := by
     ext i
@@ -623,7 +623,7 @@ theorem finiteCutFlux_finite_partition_interface_defect
       (∑ i ∈ T, finiteDivergence J i) =
         finiteCutFlux J T +
           ∑ i ∈ T, ∑ j ∈ T, J i j := by
-    unfold finiteDivergence finiteDivergence finiteCutFlux
+    unfold finiteDivergence finiteCutFlux
     have hsplit (i : Fin n) :
         (∑ j, J i j) =
           (∑ j ∈ T, J i j) + (∑ j ∈ Tᶜ, J i j) := by
@@ -671,10 +671,7 @@ theorem finiteCutFlux_finite_partition_interface_defect
     rw [Finset.sum_sub_distrib, hdiv_partition]
   have hwhole := hdiv S
   rw [hpieces, hwhole]
-  simp_rw [Finset.sum_ite_irrel]
-  simp_rw [Finset.sum_ite]
-  simp_rw [Finset.sum_ite_eq']
-  simp [Finset.sum_sub_distrib]
+  ring
 
 
 theorem finiteDensityDerivative_weighted_partition_additive
