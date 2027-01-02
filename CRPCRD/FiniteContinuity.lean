@@ -2769,7 +2769,7 @@ theorem finiteComplexPartitionTwoSidedWeightedSymmetryDefect_coarsening_exact
           φ i * ψ j * (J i j + J j i))) =
     (∑ b ∈ A.image q,
       d b * (∑ a ∈ A.filter (fun a => q a = b),
-        ∑ c ∈ A.filter (fun a => q c = b),
+        ∑ c ∈ A.filter (fun c => q c = b),
           ∑ i ∈ R a, ∑ j ∈ R c,
             φ i * ψ j * (J i j + J j i))) := by
   classical
@@ -2781,14 +2781,20 @@ theorem finiteComplexPartitionTwoSidedWeightedSymmetryDefect_coarsening_exact
         ∑ c ∈ A.filter (fun a => q a = b),
           ∑ i ∈ R a, ∑ j ∈ R c,
             φ i * ψ j * (J i j + J j i)) := by
-    exact finiteComplexPartitionTwoSidedWeightedSymmetryDefect_total_eq_block_pair_sum
+    exact (finiteComplexPartitionTwoSidedWeightedSymmetryDefect_total_eq_block_pair_sum
       J φ ψ
       ((A.filter (fun a => q a = b)).biUnion R)
       (A.filter (fun a => q a = b)) R
       (by
+        intro a ha i hi
+        exact Finset.mem_biUnion.mpr ⟨a, ha, hi⟩)
+      (by
+        intro i hi
+        exact Finset.mem_biUnion.mp hi)
+      (by
         intro a ha c hc hac
         exact hdisj a (Finset.mem_filter.mp ha).1
-          c (Finset.mem_filter.mp hc).1 hac)
+          c (Finset.mem_filter.mp hc).1 hac)).symm
   apply Finset.sum_congr rfl
   intro b hb
   rw [hfiber b]
