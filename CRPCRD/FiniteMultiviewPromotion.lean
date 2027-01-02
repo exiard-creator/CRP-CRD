@@ -184,6 +184,13 @@ theorem finiteMultiviewObjective_affine_interpolation_identity
     calc
       dot3 (H e) f = dot3 e (H f) := hself e f
       _ = dot3 (H f) e := multiview_dot3_comm e (H f)
+  have hsmul (r s : ℝ) (u v : Vec3) :
+      dot3 (r • u) (s • v) = r * s * dot3 u v := by
+    simp only [dot3, Pi.smul_apply, smul_eq_mul]
+    ring
+  have hdiff : e - f = x - y := by
+    dsimp [e, f]
+    abel
   have hquad :
       dot3 (H ((1 - t) • e + t • f))
           ((1 - t) • e + t • f) =
@@ -192,14 +199,14 @@ theorem finiteMultiviewObjective_affine_interpolation_identity
           t * (1 - t) * dot3 (H (e - f)) (e - f) := by
     simp only [map_add, map_smul, map_sub,
       multiview_dot3_add_left, multiview_dot3_add_right,
-      multiview_dot3_sub_left, multiview_dot3_sub_right]
+      multiview_dot3_sub_left, multiview_dot3_sub_right, hsmul]
     rw [hcross]
-    simp only [dot3, Pi.smul_apply, smul_eq_mul]
     ring
   have hx := finiteMultiviewObjective_difference H b x₀ x hself hnormal
   have hy := finiteMultiviewObjective_difference H b x₀ y hself hnormal
   have hzobj := finiteMultiviewObjective_difference H b x₀ z hself hnormal
   rw [hz] at hzobj
+  rw [hdiff] at hquad
   dsimp only [e, f, z] at hx hy hzobj hquad
   linear_combination hzobj - (1 - t) * hx - t * hy + hquad
 
