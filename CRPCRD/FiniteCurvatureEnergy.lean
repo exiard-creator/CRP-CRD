@@ -4671,4 +4671,68 @@ theorem finiteCurvatureEnergy_finite_interval_directional_variation_balance
   constructor <;> linarith [h.1, h.2]
 
 
+/--
+Both one-sided variation ledgers of squared-curvature energy are
+monotone under restriction to a subinterval. In particular, neither
+positive nor negative variation on a subwindow can exceed its value
+on the containing window, even when the trajectory oscillates.
+
+**Assumptions:** an arbitrary real-valued curvature trajectory and
+ordered natural-number endpoints s ≤ u ≤ v ≤ t. No update law,
+monotonicity, or sign restriction is required.
+-/
+theorem finiteCurvatureEnergy_finite_interval_directional_variation_subinterval_le
+    (curvature : ℕ → ℝ) (s u v t : ℕ)
+    (hsu : s ≤ u) (huv : u ≤ v) (hvt : v ≤ t) :
+    (∑ j in Finset.range (v - u),
+      (|curvature (u + j + 1) ^ 2 - curvature (u + j) ^ 2| +
+        (curvature (u + j + 1) ^ 2 - curvature (u + j) ^ 2)) / 2) ≤
+      ∑ j in Finset.range (t - s),
+        (|curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| +
+          (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)) / 2 ∧
+    (∑ j in Finset.range (v - u),
+      (|curvature (u + j + 1) ^ 2 - curvature (u + j) ^ 2| -
+        (curvature (u + j + 1) ^ 2 - curvature (u + j) ^ 2)) / 2) ≤
+      ∑ j in Finset.range (t - s),
+        (|curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| -
+          (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)) / 2 := by
+  have hst :=
+    finiteCurvatureEnergy_finite_interval_positive_negative_variation_additive
+      curvature s u t hsu (le_trans huv hvt)
+  have hut :=
+    finiteCurvatureEnergy_finite_interval_positive_negative_variation_additive
+      curvature u v t huv hvt
+  have hpos (a b : ℕ) :
+      0 ≤ ∑ j in Finset.range (b - a),
+        (|curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2| +
+          (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)) / 2 := by
+    apply Finset.sum_nonneg
+    intro j hj
+    apply div_nonneg
+    · have h := neg_le_abs
+        (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)
+      linarith
+    · norm_num
+  have hneg (a b : ℕ) :
+      0 ≤ ∑ j in Finset.range (b - a),
+        (|curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2| -
+          (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)) / 2 := by
+    apply Finset.sum_nonneg
+    intro j hj
+    apply div_nonneg
+    · have h := le_abs_self
+        (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)
+      linarith
+    · norm_num
+  constructor
+  · rw [hst.1, hut.1]
+    have hp := hpos s u
+    have hsuf := hpos v t
+    linarith
+  · rw [hst.2, hut.2]
+    have hp := hneg s u
+    have hsuf := hneg v t
+    linarith
+
+
 end CRPCRD
