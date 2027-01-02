@@ -715,15 +715,18 @@ theorem indexedHodgeDegree_bounded_complement_even_observable_centered_first_mom
       _ = ∑ k : {d : ℕ // d ≤ n}, -H k := by
         apply Finset.sum_congr rfl
         intro k hk
-        have hinv := hinvariant k
-        change F (comp k) = F k at hinv
-        simp only [H]
-        rw [hcomp k] at hinv
-        simp only [comp] at *
-        simp [indexedHodgeDegree, physicalHodgeDegree, Nat.sub_sub_self k.2]
-        rw [hinv]
-        push_cast
-        ring
+        have hinv : F (comp k) = F k := by
+          simpa [comp] using hinvariant k
+        calc
+          H (comp k) =
+              ((2 : ℂ) * (↑(n - k.1) : ℂ) - ↑n) * F k := by
+                simp [H, comp, indexedHodgeDegree, physicalHodgeDegree,
+                  hinv, Nat.cast_sub k.2]
+          _ = -H k := by
+                simp only [H]
+                rw [Nat.cast_sub k.2]
+                push_cast
+                ring
       _ = -(∑ k : {d : ℕ // d ≤ n}, H k) := by simp
   have hdouble :
       (2 : ℂ) * (∑ k : {d : ℕ // d ≤ n}, H k) = 0 := by
