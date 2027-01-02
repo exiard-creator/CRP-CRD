@@ -6147,4 +6147,74 @@ theorem finiteCurvatureEnergy_finite_interval_directional_variation_product_two_
   ring
 
 
+
+
+/--
+The product of the positive and negative directional variation budgets
+vanishes exactly when squared-curvature energy is monotone on the finite
+interval, in either the nonincreasing or nondecreasing direction. Thus
+the product detects whether both directions of variation occur.
+
+**Assumptions:** an arbitrary real-valued curvature trajectory and
+natural endpoints s ≤ t. No update law, strict monotonicity, or sign
+restriction is imposed.
+-/
+theorem finiteCurvatureEnergy_finite_interval_directional_variation_product_zero_iff_monotone
+    (curvature : ℕ → ℝ) (s t : ℕ) (hst : s ≤ t) :
+    (∑ j in Finset.range (t - s),
+      (|curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| +
+        (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)) / 2) *
+    (∑ j in Finset.range (t - s),
+      (|curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| -
+        (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)) / 2) = 0 ↔
+    (∀ j ∈ Finset.range (t - s),
+      curvature (s + j + 1) ^ 2 ≤ curvature (s + j) ^ 2) ∨
+    (∀ j ∈ Finset.range (t - s),
+      curvature (s + j) ^ 2 ≤ curvature (s + j + 1) ^ 2) := by
+  let positive : ℝ := ∑ j in Finset.range (t - s),
+    (|curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| +
+      (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)) / 2
+  let negative : ℝ := ∑ j in Finset.range (t - s),
+    (|curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| -
+      (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)) / 2
+  change positive * negative = 0 ↔ _
+  have hmono :=
+    finiteCurvatureEnergy_finite_interval_directional_variation_zero_iff_opposite_monotonicity
+      curvature s t hst
+  have hpos_nonneg : 0 ≤ positive := by
+    dsimp [positive]
+    apply Finset.sum_nonneg
+    intro j hj
+    apply div_nonneg
+    · have hx := neg_le_abs
+        (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)
+      linarith
+    · norm_num
+  have hneg_nonneg : 0 ≤ negative := by
+    dsimp [negative]
+    apply Finset.sum_nonneg
+    intro j hj
+    apply div_nonneg
+    · have hx := le_abs_self
+        (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)
+      linarith
+    · norm_num
+  constructor
+  · intro hprod
+    by_cases hp : positive = 0
+    · exact Or.inl ((hmono.1).mp (by simpa [positive] using hp))
+    · have hp_pos : 0 < positive :=
+        lt_of_le_of_ne hpos_nonneg (Ne.symm hp)
+      have hn : negative = 0 := by
+        nlinarith
+      exact Or.inr ((hmono.2).mp (by simpa [negative] using hn))
+  · rintro (hdec | hinc)
+    · have hp : positive = 0 :=
+        (hmono.1).mpr hdec
+      simp [hp]
+    · have hn : negative = 0 :=
+        (hmono.2).mpr hinc
+      simp [hn]
+
+
 end CRPCRD
