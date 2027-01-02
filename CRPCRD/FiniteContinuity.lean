@@ -2893,7 +2893,7 @@ internal interfaces need not cancel.
 
 **Assumptions:** finite vertex, fine-block, and coarse-label types;
 an arbitrary real directed edge current; a finite region exactly
-covered by pairwise disjoint fine blocks; and arbitrary complex
+covered by pairwise disjoint fine blocks; and arbitrary real
 coarse-label weights. No antisymmetry, Hermiticity, positivity,
 surjectivity, or nonvanishing assumption is imposed. -/
 theorem finiteCutFlux_coarsening_interface_correction
