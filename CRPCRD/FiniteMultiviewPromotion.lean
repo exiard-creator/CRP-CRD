@@ -1141,4 +1141,42 @@ theorem finiteMultiviewObjective_gap_positive_iff_distinct_from_solution
 
 
 
+/-- The two-direction objective gap separates additively into its
+individual directional gaps exactly when the two directions are
+orthogonal with respect to the information pairing. This identifies
+the mixed interaction term as the precise obstruction to additive
+decoupling.
+
+**Assumptions:** a real-linear self-adjoint information operator on
+the finite three-dimensional coordinate space, a normal-equation
+solution H x₀ = b, and two nonzero real displacement scales. No
+positivity, coercivity, or nondegeneracy assumption on H is required. -/
+theorem finiteMultiviewObjective_two_direction_additivity_iff_orthogonal_information_directions
+    (H : Vec3 →ₗ[ℝ] Vec3) (b x₀ u v : Vec3) (s t : ℝ)
+    (hs : s ≠ 0) (ht : t ≠ 0)
+    (hself : ∀ a c, dot3 (H a) c = dot3 a (H c))
+    (hnormal : H x₀ = b) :
+    finiteMultiviewObjective H b (x₀ + s • u + t • v) -
+        finiteMultiviewObjective H b x₀ =
+      s ^ 2 *
+          (finiteMultiviewObjective H b (x₀ + u) -
+            finiteMultiviewObjective H b x₀) +
+        t ^ 2 *
+          (finiteMultiviewObjective H b (x₀ + v) -
+            finiteMultiviewObjective H b x₀) ↔
+      dot3 (H u) v = 0 := by
+  rw [finiteMultiviewObjective_two_direction_quadratic_expansion
+    H b x₀ u v s t hself hnormal]
+  constructor
+  · intro hadd
+    have hcross : 2 * s * t * dot3 (H u) v = 0 := by
+      linarith
+    have hscale : 2 * s * t ≠ 0 := by
+      exact mul_ne_zero (mul_ne_zero (by norm_num) hs) ht
+    exact (mul_eq_zero.mp hcross).resolve_left hscale
+  · intro horth
+    simp [horth]
+
+
+
 end CRPCRD.Omnidirectional
