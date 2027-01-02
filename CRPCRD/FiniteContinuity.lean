@@ -2612,6 +2612,8 @@ theorem finiteComplexCutFlux_finite_partition_additive_iff_symmetric_interface_d
     rw [Finset.sum_comm]
     apply Finset.sum_congr rfl
     intro b hb
+    apply Finset.sum_congr rfl
+    intro a ha
     rw [Finset.sum_comm]
   have hwithinReverse :
       (∑ a ∈ A, ∑ i ∈ R a, ∑ j ∈ R a, J j i) = I := by
@@ -2644,9 +2646,9 @@ theorem finiteComplexCutFlux_finite_partition_additive_iff_symmetric_interface_d
     have hci : C = I := by
       rw [hpair, hdiag] at hsym
       dsimp [C, I] at hsym ⊢
-      linear_combination hsym
-    rw [hci] at hbase
-    linear_combination hbase
+      linear_combination hsym / 2
+    dsimp [C, I] at hci
+    linear_combination hbase + hci
 
 
 /-- For a finite disjoint partition, the total symmetric-current
