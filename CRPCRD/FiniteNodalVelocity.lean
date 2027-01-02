@@ -3553,4 +3553,62 @@ theorem finiteWeightedCrossCovariance_quadratic_polarization
           ring
 
 
+
+/--
+The finite weighted covariance quadratic form satisfies the
+parallelogram identity: the sum of its values on the profile sum and
+difference is twice the sum of the two individual self-covariances.
+This is an exact finite polarization law and remains valid for signed
+weights whenever their total mass is nonzero.
+
+**Assumptions:** a finite index type, two arbitrary real profiles,
+arbitrary signed real weights, and nonzero total weight.
+-/
+theorem finiteWeightedCrossCovariance_parallelogram_identity
+    {k : ℕ} (c e : Fin k → ℝ) (α : Fin k → ℝ)
+    (hmass : (∑ a, α a) ≠ 0) :
+    (let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun f g =>
+      ∑ a, α a *
+        (f a - (∑ b, α b * f b) / (∑ b, α b)) *
+        (g a - (∑ b, α b * g b) / (∑ b, α b))
+     cov (c + e) (c + e) +
+       cov (c + fun a => -e a) (c + fun a => -e a) =
+       2 * cov c c + 2 * cov e e) := by
+  classical
+  let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun f g =>
+    ∑ a, α a *
+      (f a - (∑ b, α b * f b) / (∑ b, α b)) *
+      (g a - (∑ b, α b * g b) / (∑ b, α b))
+  change cov (c + e) (c + e) +
+      cov (c + fun a => -e a) (c + fun a => -e a) =
+    2 * cov c c + 2 * cov e e
+  have hplus :=
+    finiteWeightedCrossCovariance_quadratic_polarization
+      (c := c) (e := e) (α := α) hmass
+  have hminus :=
+    finiteWeightedCrossCovariance_quadratic_polarization
+      (c := c) (e := fun a => -e a) (α := α) hmass
+  have hself :
+      cov (fun a => -e a) (fun a => -e a) = cov e e := by
+    simpa [cov] using
+      finiteWeightedCrossCovariance_biscalar_homogeneous
+        (c := e) (d := e) (α := α) (-1) (-1) hmass
+  have hmixed :
+      cov c (fun a => -e a) = - cov c e := by
+    simpa [cov] using
+      finiteWeightedCrossCovariance_biscalar_homogeneous
+        (c := c) (d := e) (α := α) 1 (-1) hmass
+  have hplus' :
+      cov (c + e) (c + e) =
+        cov c c + 2 * cov c e + cov e e := by
+    simpa [cov] using hplus
+  have hminus' :
+      cov (c + fun a => -e a) (c + fun a => -e a) =
+        cov c c + 2 * cov c (fun a => -e a) +
+          cov (fun a => -e a) (fun a => -e a) := by
+    simpa [cov] using hminus
+  rw [hplus', hminus', hmixed, hself]
+  ring
+
+
 end CRPCRD.SpatialClosure
