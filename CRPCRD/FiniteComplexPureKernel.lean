@@ -324,6 +324,61 @@ feature overlaps and the innermost input pairing as scalar factors.
 an arbitrary finite complex input vector. Zero features and zero
 pairings are allowed; no normalization or nonvanishing assumptions
 are imposed. -/
+/-- The squared Frobenius norm of the matrix product of two
+finite pure-kernel operators factors into the outer feature energy,
+the squared magnitude of the oriented cross-feature overlap, and
+the inner feature energy. This is a matrix-level energy identity,
+not merely an output estimate for one chosen input.
+
+**Assumptions:** arbitrary finite complex feature vectors. Zero
+features and zero overlaps are allowed; no normalization,
+nonvanishing, or support assumptions are imposed. -/
+theorem finiteComplexPureKernelOperator_compose_matrix_frobenius_normSq_factorization
+    {N : ℕ} (ψ φ : Fin N → ℂ) :
+    (∑ i, ∑ j, Complex.normSq
+      (∑ k, finiteComplexPureKernel ψ i k *
+        finiteComplexPureKernel φ k j)) =
+      (∑ i, Complex.normSq (ψ i)) *
+        Complex.normSq (∑ k, ψ k * star (φ k)) *
+          (∑ j, Complex.normSq (φ j)) := by
+  have hentry (i j : Fin N) :
+      (∑ k, finiteComplexPureKernel ψ i k *
+        finiteComplexPureKernel φ k j) =
+        star (ψ i) * (∑ k, ψ k * star (φ k)) * φ j := by
+    calc
+      (∑ k, finiteComplexPureKernel ψ i k *
+          finiteComplexPureKernel φ k j) =
+        ∑ k, (star (ψ i) * (ψ k * star (φ k))) * φ j := by
+          apply Finset.sum_congr rfl
+          intro k hk
+          simp only [finiteComplexPureKernel]
+          ring
+      _ = (star (ψ i) * (∑ k, ψ k * star (φ k))) * φ j := by
+          rw [← Finset.sum_mul]
+          apply Finset.sum_congr rfl
+          intro k hk
+          ring
+  calc
+    (∑ i, ∑ j, Complex.normSq
+        (∑ k, finiteComplexPureKernel ψ i k *
+          finiteComplexPureKernel φ k j)) =
+      ∑ i, ∑ j,
+        Complex.normSq (star (ψ i)) *
+          Complex.normSq (∑ k, ψ k * star (φ k)) *
+            Complex.normSq (φ j) := by
+              apply Finset.sum_congr rfl
+              intro i hi
+              apply Finset.sum_congr rfl
+              intro j hj
+              rw [hentry, Complex.normSq_mul, Complex.normSq_mul]
+    _ = (∑ i, Complex.normSq (ψ i)) *
+          Complex.normSq (∑ k, ψ k * star (φ k)) *
+            (∑ j, Complex.normSq (φ j)) := by
+          simp only [Complex.normSq]
+          rw [← Finset.mul_sum, ← Finset.sum_mul, ← Finset.sum_mul]
+          ring
+
+
 theorem finiteComplexPureKernelOperator_triple_compose_factorization
     {N : ℕ} (ψ φ χ f : Fin N → ℂ) :
     finiteComplexPureKernelOperator ψ
