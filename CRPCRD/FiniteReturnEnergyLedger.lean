@@ -721,4 +721,74 @@ theorem finiteResolvedReturnWork_heterogeneous_weighted_family_pos_iff_positive_
     linarith
 
 
+/-- Strict negativity criterion for a heterogeneous weighted finite-channel
+return ledger under channelwise nonpositive balance deficits. The aggregate
+resolved return work is strictly negative exactly when at least one channel
+has a strictly negative weighted energy-decrease deficit. This is the
+sign-reversed finite witness counterpart of the nonnegative-deficit
+positivity criterion.
+
+**Assumptions:** finite real resolved coordinates and finitely many
+finite-dimensional real unresolved channels; arbitrary real channel
+weights, channel viscosities and dissipations, resolved viscosity and
+dissipation; the heterogeneous weighted full-energy balance; and
+nonpositivity of every channel balance deficit. No positivity of the
+individual weights or viscosities is assumed.
+-/
+theorem finiteResolvedReturnWork_heterogeneous_weighted_family_neg_iff_negative_channel_deficit
+    {n r : ℕ} (x₀ x₁ : Fin n → ℝ)
+    (w : Fin r → ℝ) (y₀ y₁ : Fin r → Fin n → ℝ)
+    (νᵧ Dᵧ : Fin r → ℝ) (ν Dₓ : ℝ)
+    (hfull :
+      (1 / 2 : ℝ) *
+        (finiteLedgerNormSq x₁ +
+          finiteLedgerWeightedFamilyNormSq w y₁ -
+          finiteLedgerNormSq x₀ -
+          finiteLedgerWeightedFamilyNormSq w y₀) =
+        -(ν * Dₓ + ∑ j, νᵧ j * Dᵧ j))
+    (hdeficit : ∀ j,
+      w j * (finiteLedgerNormSq (y₀ j) -
+        finiteLedgerNormSq (y₁ j)) - 2 * νᵧ j * Dᵧ j ≤ 0) :
+    finiteResolvedReturnWork x₀ x₁ ν Dₓ < 0 ↔
+      ∃ j,
+        w j * (finiteLedgerNormSq (y₀ j) -
+          finiteLedgerNormSq (y₁ j)) - 2 * νᵧ j * Dᵧ j < 0 := by
+  have hfull' :
+      (1 / 2 : ℝ) *
+        (finiteLedgerNormSq x₀ +
+          finiteLedgerWeightedFamilyNormSq w y₀ -
+          finiteLedgerNormSq x₁ -
+          finiteLedgerWeightedFamilyNormSq w y₁) =
+        -(ν * (-Dₓ) + ∑ j, νᵧ j * (-Dᵧ j)) := by
+    linear_combination -hfull
+  have hdeficit' : ∀ j,
+      0 ≤ w j * (finiteLedgerNormSq (y₁ j) -
+        finiteLedgerNormSq (y₀ j)) - 2 * νᵧ j * (-Dᵧ j) := by
+    intro j
+    have h := hdeficit j
+    linarith
+  have hpositive :=
+    finiteResolvedReturnWork_heterogeneous_weighted_family_pos_iff_positive_channel_deficit
+      x₁ x₀ w y₁ y₀ νᵧ (fun j => -Dᵧ j) ν (-Dₓ) hfull' hdeficit'
+  constructor
+  · intro hnegative
+    have hwork :
+        0 < finiteResolvedReturnWork x₁ x₀ ν (-Dₓ) := by
+      unfold finiteResolvedReturnWork at *
+      linarith
+    obtain ⟨j, hj⟩ := hpositive.mp hwork
+    refine ⟨j, ?_⟩
+    linarith
+  · rintro ⟨j, hj⟩
+    have hchannel :
+        0 < w j * (finiteLedgerNormSq (y₁ j) -
+          finiteLedgerNormSq (y₀ j)) - 2 * νᵧ j * (-Dᵧ j) := by
+      linarith
+    have hwork :
+        0 < finiteResolvedReturnWork x₁ x₀ ν (-Dₓ) :=
+      hpositive.mpr ⟨j, hchannel⟩
+    unfold finiteResolvedReturnWork at *
+    linarith
+
+
 end CRPCRD.Omnidirectional
