@@ -4660,13 +4660,13 @@ theorem finiteWeightedVariance_affine_covariant
           rw [hmean]
           dsimp [mean]
           ring
-    _ = r ^ 2 *
-        (∑ a, α a * (c a - mean) ^ 2) := by
-          simp_rw [mul_pow]
-          rw [Finset.mul_sum]
+    _ = ∑ a, r ^ 2 * (α a * (c a - mean) ^ 2) := by
           apply Finset.sum_congr rfl
           intro a _
           ring
+    _ = r ^ 2 *
+        (∑ a, α a * (c a - mean) ^ 2) := by
+          rw [Finset.mul_sum]
     _ = r ^ 2 *
         (∑ a, α a *
           (c a - (∑ b, α b * c b) / (∑ b, α b)) ^ 2) := by
