@@ -6261,14 +6261,14 @@ theorem finiteCurvatureEnergy_finite_interval_total_variation_eq_abs_net_iff_mon
     constructor
     · intro heq
       rw [heq, sq_abs] at hidentity
-      nlinarith
+      linear_combination hidentity
     · intro hz
       rw [hz] at hidentity
       have hsquares : total ^ 2 = |net| ^ 2 := by
         rw [sq_abs]
-        nlinarith
-      have habs : 0 ≤ |net| := abs_nonneg _
-      nlinarith
+        linear_combination -4 * hidentity
+      have habs := (sq_eq_sq_iff_abs_eq_abs total |net|).mp hsquares
+      simpa [abs_of_nonneg htotal] using habs
   have hmono :=
     finiteCurvatureEnergy_finite_interval_directional_variation_product_zero_iff_monotone
       curvature s t hst
