@@ -4585,8 +4585,9 @@ theorem finiteCurvatureEnergy_finite_interval_directional_variation_zero_iff_opp
         (Finset.sum_eq_zero_iff_of_nonneg
           (fun i hi => by
             apply div_nonneg
-            · have hd := curvature (s + i + 1) ^ 2 - curvature (s + i) ^ 2
-              linarith [neg_le_abs hd]
+            · have hd := neg_le_abs
+                (curvature (s + i + 1) ^ 2 - curvature (s + i) ^ 2)
+              linarith
             · norm_num)).mp hzero
       have hterm := hterms j hj
       have habs :
@@ -4613,8 +4614,9 @@ theorem finiteCurvatureEnergy_finite_interval_directional_variation_zero_iff_opp
         (Finset.sum_eq_zero_iff_of_nonneg
           (fun i hi => by
             apply div_nonneg
-            · have hd := curvature (s + i + 1) ^ 2 - curvature (s + i) ^ 2
-              linarith [neg_le_abs hd]
+            · have hd := le_abs_self
+                (curvature (s + i + 1) ^ 2 - curvature (s + i) ^ 2)
+              linarith
             · norm_num)).mp hzero
       have hterm := hterms j hj
       have habs :
