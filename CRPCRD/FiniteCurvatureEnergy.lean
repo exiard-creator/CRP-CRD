@@ -7142,20 +7142,20 @@ theorem finiteCurvatureEnergy_finite_interval_min_opposing_variation_positive_if
   constructor
   · intro hmin
     have hp : 0 < positive :=
-      lt_of_le_of_lt (min_le_left _ _) hmin
+      lt_of_lt_of_le hmin (min_le_left _ _)
     have hn : 0 < negative :=
-      lt_of_le_of_lt (min_le_right _ _) hmin
+      lt_of_lt_of_le hmin (min_le_right _ _)
     exact hproduct.mp (mul_pos hp hn)
   · intro hwitness
     have hprod : 0 < positive * negative := hproduct.mpr hwitness
-    have hp : 0 < positive := by
-      by_contra h
-      have hle : positive ≤ 0 := le_of_not_gt h
-      nlinarith [hpositive, hnegative, hprod]
-    have hn : 0 < negative := by
-      by_contra h
-      have hle : negative ≤ 0 := le_of_not_gt h
-      nlinarith [hpositive, hnegative, hprod]
+    have hp : 0 < positive :=
+      lt_of_le_of_ne hpositive (Ne.symm (fun hz => by
+        rw [hz, zero_mul] at hprod
+        exact lt_irrefl 0 hprod))
+    have hn : 0 < negative :=
+      lt_of_le_of_ne hnegative (Ne.symm (fun hz => by
+        rw [hz, mul_zero] at hprod
+        exact lt_irrefl 0 hprod))
     by_cases horder : positive ≤ negative
     · rw [min_eq_left horder]
       exact hp
