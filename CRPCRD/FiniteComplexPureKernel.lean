@@ -2014,7 +2014,13 @@ theorem finiteComplexPureKernelOperator_triple_compose_trace_cyclic_permutation_
     apply Finset.sum_congr rfl
     intro i hi
     ring
-  rw [hfirst]
+  have hsecond :
+      (∑ i, ψ i * star (φ i)) =
+        ∑ i, star (φ i) * ψ i := by
+    apply Finset.sum_congr rfl
+    intro i hi
+    ring
+  rw [hfirst, hsecond]
   ring
 
 
