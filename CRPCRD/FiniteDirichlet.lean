@@ -1347,4 +1347,40 @@ theorem finiteDirectionalDirichletForm_translation_invariant_forall_iff_positive
     exact finiteDirectionalDirichletForm_supportTranslation_invariant
       w f z hw hsupport
 
+
+/--
+A finite ensemble's mean directional Dirichlet energy is bounded below
+by the Dirichlet energy of its barycentric profile. The gap is exactly
+the nonnegative weighted energy of the centered deviations, so the
+estimate applies to sparse and asymmetric directed graphs without
+requiring connectivity or symmetry.
+
+**Assumptions:** finite vertex and ensemble types, pointwise
+nonnegative directed edge weights, nonnegative ensemble coefficients
+whose total is one, and arbitrary real profiles.
+-/
+theorem finiteDirectionalDirichletForm_weighted_ensemble_barycenter_lower_bound
+    {n k : ℕ} (w : Fin n → Fin n → ℝ)
+    (α : Fin k → ℝ) (f : Fin k → Fin n → ℝ)
+    (hw : ∀ i j, 0 ≤ w i j)
+    (hα : ∑ a, α a = 1)
+    (hα_nonneg : ∀ a, 0 ≤ α a) :
+    finiteDirectionalDirichletForm w
+        (fun i => ∑ a, α a * f a i) ≤
+      ∑ a, α a * finiteDirectionalDirichletForm w (f a) := by
+  have hdecomp :=
+    finiteDirectionalDirichletForm_weighted_ensemble_variance_decomposition
+      w α f hα hα_nonneg
+  have hvariance :
+      0 ≤ ∑ a, α a *
+        finiteDirectionalDirichletForm w
+          (fun i => f a i - (∑ b, α b * f b i)) := by
+    apply Finset.sum_nonneg
+    intro a ha
+    exact mul_nonneg (hα_nonneg a)
+      (finiteDirectionalDirichletForm_nonneg w
+        (fun i => f a i - (∑ b, α b * f b i)) hw)
+  rw [hdecomp]
+  linarith
+
 end CRPCRD.Omnidirectional
