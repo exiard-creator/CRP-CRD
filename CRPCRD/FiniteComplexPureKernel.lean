@@ -316,14 +316,7 @@ theorem finiteComplexPureKernelOperator_compose_output_normSq_cross_gain
 
 
 
-/-- Three successive finite rank-one pure-kernel operators collapse
-to one outer feature vector, with the two intermediate oriented
-feature overlaps and the innermost input pairing as scalar factors.
 
-**Assumptions:** three arbitrary finite complex feature vectors and
-an arbitrary finite complex input vector. Zero features and zero
-pairings are allowed; no normalization or nonvanishing assumptions
-are imposed. -/
 /-- The squared Frobenius norm of the matrix product of two
 finite pure-kernel operators factors into the outer feature energy,
 the squared magnitude of the oriented cross-feature overlap, and
@@ -380,7 +373,6 @@ theorem finiteComplexPureKernelOperator_compose_matrix_frobenius_normSq_factoriz
           apply Finset.sum_congr rfl
           intro j hj
           rw [hstar]
-          ring
     _ = ∑ i,
           (Complex.normSq (ψ i) *
             Complex.normSq (∑ k, ψ k * star (φ k))) *
@@ -402,6 +394,14 @@ theorem finiteComplexPureKernelOperator_compose_matrix_frobenius_normSq_factoriz
             (∑ j, Complex.normSq (φ j)) := by ring
 
 
+/-- Three successive finite rank-one pure-kernel operators collapse
+to one outer feature vector, with the two intermediate oriented
+feature overlaps and the innermost input pairing as scalar factors.
+
+**Assumptions:** three arbitrary finite complex feature vectors and
+an arbitrary finite complex input vector. Zero features and zero
+pairings are allowed; no normalization or nonvanishing assumptions
+are imposed. -/
 theorem finiteComplexPureKernelOperator_triple_compose_factorization
     {N : ℕ} (ψ φ χ f : Fin N → ℂ) :
     finiteComplexPureKernelOperator ψ
