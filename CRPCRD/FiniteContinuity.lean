@@ -3625,7 +3625,7 @@ theorem finiteComplexCutFlux_weighted_coarsening_additive_iff_symmetric_interfac
     J S A R q d hcontained hcover hdisj]
   constructor
   · intro h
-    rw [← htwice]
+    rw [htwice]
     simp [h]
   · intro h
     have hzero :
