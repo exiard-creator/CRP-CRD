@@ -3633,4 +3633,75 @@ theorem finiteWeightedCrossCovariance_gram_quadratic_form_nonnegative
   exact mul_nonneg (le_of_lt (hpositive a)) (sq_nonneg _)
 
 
+
+
+/--
+A finite linear superposition in the first profile of the weighted
+cross-covariance expands into the corresponding finite sum of
+individual cross-covariances. This extends two-profile bilinearity to
+an arbitrary finite family and makes finite ensemble composition
+independent of how many source profiles are combined.
+
+**Assumptions:** a finite coordinate ensemble, an arbitrary finite
+index set of source profiles, arbitrary real source coefficients,
+arbitrary real weights with nonzero total mass, and one arbitrary
+second profile. The weights and source coefficients may have either
+sign.
+-/
+theorem finiteWeightedCrossCovariance_finite_sum_left_expansion
+    {k : ℕ} {ι : Type*} (s : Finset ι)
+    (f : ι → Fin k → ℝ) (r : ι → ℝ)
+    (d : Fin k → ℝ) (α : Fin k → ℝ)
+    (hmass : (∑ a, α a) ≠ 0) :
+    (∑ a, α a *
+      ((∑ j ∈ s, r j * f j a) -
+        (∑ b, α b * (∑ j ∈ s, r j * f j b)) /
+          (∑ b, α b)) *
+      (d a - (∑ b, α b * d b) / (∑ b, α b))) =
+      ∑ j ∈ s, r j *
+        (∑ a, α a *
+          (f j a - (∑ b, α b * f j b) / (∑ b, α b)) *
+          (d a - (∑ b, α b * d b) / (∑ b, α b)) := by
+  classical
+  let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun x y =>
+    ∑ a, α a *
+      (x a - (∑ b, α b * x b) / (∑ b, α b)) *
+      (y a - (∑ b, α b * y b) / (∑ b, α b))
+  change cov (fun a => ∑ j ∈ s, r j * f j a) d =
+    ∑ j ∈ s, r j * cov (f j) d
+  have hscale (j : ι) :
+      cov (fun a => r j * f j a) d =
+        r j * cov (f j) d := by
+    simpa [cov] using
+      (finiteWeightedCrossCovariance_biscalar_homogeneous
+        (c := f j) (d := d) (α := α) (r := r j) (s := 1) hmass)
+  induction s using Finset.induction_on with
+  | empty =>
+      simp [cov]
+  | @insert j s hj ih =>
+      have hadd :
+          cov (fun a => r j * f j a +
+            (∑ b ∈ s, r b * f b a)) d =
+          cov (fun a => r j * f j a) d +
+            cov (fun a => ∑ b ∈ s, r b * f b a) d := by
+        simpa [cov] using
+          (finiteWeightedCrossCovariance_additive_left
+            (c := fun a => r j * f j a)
+            (e := fun a => ∑ b ∈ s, r b * f b a)
+            (d := d) (α := α) hmass)
+      calc
+        cov (fun a => ∑ b ∈ insert j s, r b * f b a) d =
+            cov (fun a => r j * f j a +
+              (∑ b ∈ s, r b * f b a)) d := by
+                congr 1
+                funext a
+                simp [Finset.sum_insert, hj]
+        _ = cov (fun a => r j * f j a) d +
+              cov (fun a => ∑ b ∈ s, r b * f b a) d := hadd
+        _ = r j * cov (f j) d +
+              ∑ b ∈ s, r b * cov (f b) d := by
+                rw [hscale j, ih]
+        _ = ∑ b ∈ insert j s, r b * cov (f b) d := by
+              simp [Finset.sum_insert, hj]
+
 end CRPCRD.SpatialClosure
