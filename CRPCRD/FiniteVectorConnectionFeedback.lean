@@ -3514,7 +3514,6 @@ theorem finiteCoupledConnectionForcedTrajectory_weighted_ensemble_centered_energ
     rw [hmean p i]
     simp
 
-end CRPCRD.Omnidirectional
 
 /--
 Restart-interval centered-energy decomposition for a finite weighted
