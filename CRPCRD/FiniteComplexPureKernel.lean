@@ -1913,4 +1913,52 @@ theorem finiteComplexPureKernelOperator_triple_compose_trace_independent_scalar_
               finiteComplexPureKernel χ k i) := by
           rw [← finiteComplexPureKernelOperator_triple_compose_trace_cyclic_factorization]
 
+
+/-- Reversing the orientation of a finite three-feature pure-kernel
+cycle conjugates its cyclic trace. Thus the real part is unchanged
+and the imaginary part changes sign under reversal.
+
+**Assumptions:** three arbitrary finite complex feature vectors.
+No normalization, nonvanishing, or linear-independence assumption
+is imposed. -/
+theorem finiteComplexPureKernelOperator_triple_compose_trace_reverse_eq_star
+    {N : ℕ} (ψ φ χ : Fin N → ℂ) :
+    (∑ i, ∑ j, ∑ k,
+      finiteComplexPureKernel χ i j *
+        finiteComplexPureKernel φ j k *
+        finiteComplexPureKernel ψ k i) =
+      star (∑ i, ∑ j, ∑ k,
+        finiteComplexPureKernel ψ i j *
+          finiteComplexPureKernel φ j k *
+          finiteComplexPureKernel χ k i) := by
+  rw [finiteComplexPureKernelOperator_triple_compose_trace_cyclic_factorization,
+    finiteComplexPureKernelOperator_triple_compose_trace_cyclic_factorization]
+  have hfirst :
+      (∑ i, star (χ i) * ψ i) =
+        star (∑ i, star (ψ i) * χ i) := by
+    rw [star_sum]
+    apply Finset.sum_congr rfl
+    intro i hi
+    simp only [star_mul, star_star]
+    ring
+  have hsecond :
+      (∑ i, χ i * star (φ i)) =
+        star (∑ i, φ i * star (χ i)) := by
+    rw [star_sum]
+    apply Finset.sum_congr rfl
+    intro i hi
+    simp only [star_mul, star_star]
+    ring
+  have hthird :
+      (∑ i, φ i * star (ψ i)) =
+        star (∑ i, ψ i * star (φ i)) := by
+    rw [star_sum]
+    apply Finset.sum_congr rfl
+    intro i hi
+    simp only [star_mul, star_star]
+    ring
+  rw [hfirst, hsecond, hthird]
+  simp only [map_mul]
+  ring
+
 end CRPCRD.Omnidirectional
