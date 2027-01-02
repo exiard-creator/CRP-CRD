@@ -3580,7 +3580,6 @@ theorem finiteComplexCutFlux_weighted_coarsening_additive_iff_symmetric_interfac
       dsimp [I]
       rw [hwithinReverse]
       ring
-    dsimp [B]
     rw [hpair, hdiag]
     ring
   have htwice :
@@ -3619,8 +3618,10 @@ theorem finiteComplexCutFlux_weighted_coarsening_additive_iff_symmetric_interfac
                   ∑ i ∈ R a, ∑ j ∈ R c, J i j) -
                (∑ a ∈ A.filter (fun a => q a = b),
                   ∑ i ∈ R a, ∑ j ∈ R a, J i j))) := by
-            simp_rw [mul_assoc]
-            rw [← Finset.mul_sum]
+            rw [Finset.mul_sum]
+            apply Finset.sum_congr rfl
+            intro b hb
+            ring
   rw [finiteComplexCutFlux_weighted_coarsening_additive_iff_interface_correction_zero
     J S A R q d hcontained hcover hdisj]
   constructor
@@ -3636,7 +3637,8 @@ theorem finiteComplexCutFlux_weighted_coarsening_additive_iff_symmetric_interfac
                 ∑ i ∈ R a, ∑ j ∈ R c, J i j) -
              (∑ a ∈ A.filter (fun a => q a = b),
                 ∑ i ∈ R a, ∑ j ∈ R a, J i j))) = 0 := by
-      exact (mul_eq_zero.mp (by simpa [htwice] using h)).resolve_left (by norm_num)
+      rw [htwice] at h
+      exact (mul_eq_zero.mp h).resolve_left (by norm_num)
     exact hzero
 
 end CRPCRD
