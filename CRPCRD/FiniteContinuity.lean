@@ -2973,7 +2973,7 @@ theorem finiteComplexCutFlux_weighted_block_flux_equals_weighted_divergence_iff_
       · intro hnot
         exact (hnot ha).elim
     rw [hdiv, hint] at h
-    linear_combination h
+    linear_combination -h
   · intro hzero w
     rw [finiteComplexCutFlux_weighted_block_internal_defect]
     have hsum :
@@ -2982,6 +2982,6 @@ theorem finiteComplexCutFlux_weighted_block_flux_equals_weighted_divergence_iff_
       apply Finset.sum_eq_zero
       intro a ha
       simp [hzero a ha]
-    linear_combination hsum
+    linear_combination -hsum
 
 end CRPCRD
