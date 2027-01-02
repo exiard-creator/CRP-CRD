@@ -5664,4 +5664,76 @@ theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_energy_decreas
     · linarith
     · linarith
 
+
+/-- Bounds the absolute finite-interval energy change by the sum of
+the absolute values of the three mechanism-specific cumulative
+ledgers. This is an aggregate stability estimate: cancellation within
+each mechanism is retained in its cumulative ledger, while cancellation
+between damping, source injection, and discretization correction is
+removed by the outer absolute-value budget.
+
+**Assumptions:** real inner-product spaces with the specified
+curvature/codifferential adjunction; an explicit-Euler trajectory;
+arbitrary time-varying real step sizes, damping parameters, and source
+couplings; and endpoints m ≤ n. No sign, positivity, spectral-gap,
+or small-step assumption is imposed.
+-/
+theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_energy_change_le_sum_abs_separated_ledgers
+    {A F : Type*}
+    [NormedAddCommGroup A] [InnerProductSpace ℝ A]
+    [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+    (D : FiniteCurvatureAdjunction A F)
+    (m n : ℕ) (τ η coupling : ℕ → ℝ)
+    (curvature : ℕ → F) (source : ℕ → A)
+    (hupdate : ∀ k,
+      curvature (k + 1) =
+        curvature k + τ k •
+          D.d (finiteConnectionVelocity D (η k) (coupling k)
+            (curvature k) (source k)))
+    (hmn : m ≤ n) :
+    |‖curvature n‖ ^ 2 - ‖curvature m‖ ^ 2| ≤
+      |∑ j in Finset.range (n - m),
+        (-2 * τ (m + j) * η (m + j)) *
+          ‖D.codifferential (curvature (m + j))‖ ^ 2| +
+      |∑ j in Finset.range (n - m),
+        (2 * τ (m + j) * coupling (m + j)) *
+          (inner (D.codifferential (curvature (m + j)))
+            (source (m + j)) : ℝ)| +
+      |∑ j in Finset.range (n - m),
+        (τ (m + j)) ^ 2 *
+          ‖D.d (finiteConnectionVelocity D (η (m + j))
+            (coupling (m + j)) (curvature (m + j))
+            (source (m + j)))‖ ^ 2| := by
+  have hbudget :=
+    finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_separated_energy_budget
+      D m n τ η coupling curvature source hupdate hmn
+  set damping : ℝ :=
+    ∑ j in Finset.range (n - m),
+      (-2 * τ (m + j) * η (m + j)) *
+        ‖D.codifferential (curvature (m + j))‖ ^ 2
+  set injection : ℝ :=
+    ∑ j in Finset.range (n - m),
+      (2 * τ (m + j) * coupling (m + j)) *
+        (inner (D.codifferential (curvature (m + j)))
+          (source (m + j)) : ℝ)
+  set correction : ℝ :=
+    ∑ j in Finset.range (n - m),
+      (τ (m + j)) ^ 2 *
+        ‖D.d (finiteConnectionVelocity D (η (m + j))
+          (coupling (m + j)) (curvature (m + j))
+          (source (m + j)))‖ ^ 2
+  have hdiff :
+      ‖curvature n‖ ^ 2 - ‖curvature m‖ ^ 2 =
+        damping + injection + correction := by
+    dsimp [damping, injection, correction]
+    linarith [hbudget]
+  rw [hdiff]
+  calc
+    |damping + injection + correction| =
+        |(damping + injection) + correction| := by ring_nf
+    _ ≤ |damping + injection| + |correction| :=
+      abs_add_le _ _
+    _ ≤ |damping| + |injection| + |correction| := by
+      linarith [abs_add_le damping injection]
+
 end CRPCRD
