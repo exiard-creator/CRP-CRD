@@ -346,4 +346,105 @@ theorem anisotropicMemoryResponse_split_weighted_envelope_bound
           c * q ^ (m + j) * b (n - 1 - j)) :=
       add_le_add hprefix hsuffix
 
+
+/--
+Piecewise finite-horizon stability estimate for an anisotropic memory
+response. The prefix and suffix may have different geometric kernel
+majorants and different input envelopes. The prefix input indices are
+restricted to the older part of the history, while the suffix uses the
+local recent-history indices.
+
+**Assumptions:** a normed ring, finite prefix and suffix lengths,
+nonnegative geometric majorants on the corresponding kernel segments,
+and nonnegative pointwise input envelopes on the corresponding disjoint
+input-index ranges. No common decay rate, uniform input bound, or
+infinite-horizon convergence assumption is required.
+-/
+theorem anisotropicMemoryResponse_split_piecewise_kernel_envelope_bound
+    (K f : ℕ → A) (bPrefix bSuffix : ℕ → ℝ)
+    (cPrefix qPrefix cSuffix qSuffix : ℝ) (m n : ℕ)
+    (hcPrefix : 0 ≤ cPrefix) (hqPrefix : 0 ≤ qPrefix)
+    (hcSuffix : 0 ≤ cSuffix) (hqSuffix : 0 ≤ qSuffix)
+    (hKPrefix : ∀ k, k < m →
+      ‖K k‖ ≤ cPrefix * qPrefix ^ k)
+    (hKSuffix : ∀ j, j < n →
+      ‖K (m + j)‖ ≤ cSuffix * qSuffix ^ (m + j))
+    (hbPrefix : ∀ i, n ≤ i → i < m + n → 0 ≤ bPrefix i)
+    (hfPrefix : ∀ i, n ≤ i → i < m + n →
+      ‖f i‖ ≤ bPrefix i)
+    (hbSuffix : ∀ i, i < n → 0 ≤ bSuffix i)
+    (hfSuffix : ∀ i, i < n → ‖f i‖ ≤ bSuffix i) :
+    ‖∑ k ∈ Finset.range (m + n),
+        K k * f (m + n - 1 - k)‖ ≤
+      (∑ k ∈ Finset.range m,
+        cPrefix * qPrefix ^ k * bPrefix (m + n - 1 - k)) +
+      (∑ j ∈ Finset.range n,
+        cSuffix * qSuffix ^ (m + j) * bSuffix (n - 1 - j)) := by
+  rw [anisotropicMemoryResponse_split_at_horizon]
+  have hprefix :
+      ‖∑ k ∈ Finset.range m,
+          K k * f (m + n - 1 - k)‖ ≤
+        ∑ k ∈ Finset.range m,
+          cPrefix * qPrefix ^ k * bPrefix (m + n - 1 - k) := by
+    calc
+      ‖∑ k ∈ Finset.range m,
+          K k * f (m + n - 1 - k)‖ ≤
+        ∑ k ∈ Finset.range m,
+          ‖K k * f (m + n - 1 - k)‖ := norm_sum_le _ _
+      _ ≤ ∑ k ∈ Finset.range m,
+          cPrefix * qPrefix ^ k * bPrefix (m + n - 1 - k) := by
+        apply Finset.sum_le_sum
+        intro k hk
+        have hklt : k < m := Finset.mem_range.mp hk
+        have hindexLower : n ≤ m + n - 1 - k := by omega
+        have hindexUpper : m + n - 1 - k < m + n := by omega
+        calc
+          ‖K k * f (m + n - 1 - k)‖ ≤
+              ‖K k‖ * ‖f (m + n - 1 - k)‖ := norm_mul_le _ _
+          _ ≤ (cPrefix * qPrefix ^ k) *
+                bPrefix (m + n - 1 - k) :=
+            mul_le_mul (hKPrefix k hklt)
+              (hfPrefix _ hindexLower hindexUpper)
+              (norm_nonneg _) (mul_nonneg hcPrefix (pow_nonneg hqPrefix _))
+  have hsuffix :
+      ‖∑ j ∈ Finset.range n,
+          K (m + j) * f (n - 1 - j)‖ ≤
+        ∑ j ∈ Finset.range n,
+          cSuffix * qSuffix ^ (m + j) * bSuffix (n - 1 - j) := by
+    calc
+      ‖∑ j ∈ Finset.range n,
+          K (m + j) * f (n - 1 - j)‖ ≤
+        ∑ j ∈ Finset.range n,
+          ‖K (m + j) * f (n - 1 - j)‖ := norm_sum_le _ _
+      _ ≤ ∑ j ∈ Finset.range n,
+          cSuffix * qSuffix ^ (m + j) * bSuffix (n - 1 - j) := by
+        apply Finset.sum_le_sum
+        intro j hj
+        have hjlt : j < n := Finset.mem_range.mp hj
+        have hindex : n - 1 - j < n := by omega
+        calc
+          ‖K (m + j) * f (n - 1 - j)‖ ≤
+              ‖K (m + j)‖ * ‖f (n - 1 - j)‖ := norm_mul_le _ _
+          _ ≤ (cSuffix * qSuffix ^ (m + j)) *
+                bSuffix (n - 1 - j) :=
+            mul_le_mul (hKSuffix j hjlt)
+              (hfSuffix _ hindex)
+              (norm_nonneg _)
+              (mul_nonneg hcSuffix (pow_nonneg hqSuffix _))
+  calc
+    ‖(∑ k ∈ Finset.range m,
+        K k * f (m + n - 1 - k)) +
+      (∑ j ∈ Finset.range n,
+        K (m + j) * f (n - 1 - j))‖ ≤
+        ‖∑ k ∈ Finset.range m,
+          K k * f (m + n - 1 - k)‖ +
+        ‖∑ j ∈ Finset.range n,
+          K (m + j) * f (n - 1 - j)‖ := norm_add_le _ _
+    _ ≤
+        (∑ k ∈ Finset.range m,
+          cPrefix * qPrefix ^ k * bPrefix (m + n - 1 - k)) +
+        (∑ j ∈ Finset.range n,
+          cSuffix * qSuffix ^ (m + j) * bSuffix (n - 1 - j)) :=
+      add_le_add hprefix hsuffix
+
 end CRPCRD.Omnidirectional
