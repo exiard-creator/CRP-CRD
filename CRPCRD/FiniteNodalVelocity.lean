@@ -4949,4 +4949,56 @@ theorem finiteWeightedCrossCovariance_finite_independent_affine_interval_gram_de
   · rintro ⟨hP, hQ, hG⟩
     exact mul_ne_zero (mul_ne_zero (pow_ne_zero 2 hP) (pow_ne_zero 2 hQ)) hG
 
+
+/--
+The initial and final weighted covariance Gram determinants of two
+profiles evolving under independent finite affine recurrences have
+the same sign in the weak sense: their product is nonnegative.
+The cumulative scale factors may vanish, in which case the final
+Gram determinant is zero.
+
+**Assumptions:** a finite profile index type, arbitrary signed real
+weights with nonzero total mass, two profile histories satisfying
+independent affine recurrences on an ordered finite time interval.
+No positivity or nonzero condition is imposed on individual stage
+scales.
+-/
+theorem finiteWeightedCrossCovariance_finite_independent_affine_interval_gram_determinant_sign_coherence
+    {k : ℕ} (α : Fin k → ℝ)
+    (p q u v : ℕ → ℝ)
+    (x y : ℕ → Fin k → ℝ) (a b : ℕ)
+    (hmass : (∑ i, α i) ≠ 0) (hab : a ≤ b)
+    (hxstep : ∀ t i, x (t + 1) i = p t * x t i + u t)
+    (hystep : ∀ t i, y (t + 1) i = q t * y t i + v t) :
+    (let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun f g =>
+      ∑ i, α i *
+        (f i - (∑ j, α j * f j) / (∑ j, α j)) *
+        (g i - (∑ j, α j * g j) / (∑ j, α j))
+     let gramDet : (Fin k → ℝ) → (Fin k → ℝ) → ℝ :=
+       fun f g => cov f f * cov g g - cov f g * cov g f
+     gramDet (x a) (y a) * gramDet (x b) (y b)) ≥ 0 := by
+  classical
+  let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun f g =>
+    ∑ i, α i *
+      (f i - (∑ j, α j * f j) / (∑ j, α j)) *
+      (g i - (∑ j, α j * g j) / (∑ j, α j))
+  let gramDet : (Fin k → ℝ) → (Fin k → ℝ) → ℝ :=
+    fun f g => cov f f * cov g g - cov f g * cov g f
+  let P : ℝ := ∏ t ∈ Finset.range (b - a), p (a + t)
+  let Q : ℝ := ∏ t ∈ Finset.range (b - a), q (a + t)
+  have hscale :=
+    finiteWeightedCrossCovariance_finite_independent_affine_interval_gram_determinant_scaling
+      (α := α) (p := p) (q := q) (u := u) (v := v)
+      (x := x) (y := y) (a := a) (b := b) hmass hab hxstep hystep
+  change 0 ≤ gramDet (x a) (y a) * gramDet (x b) (y b)
+  rw [hscale]
+  have hfactor : 0 ≤ P ^ 2 * Q ^ 2 :=
+    mul_nonneg (sq_nonneg P) (sq_nonneg Q)
+  calc
+    0 ≤ (P ^ 2 * Q ^ 2) *
+        (gramDet (x a) (y a) ^ 2) :=
+      mul_nonneg hfactor (sq_nonneg _)
+    _ = gramDet (x a) (y a) *
+        ((P ^ 2 * Q ^ 2) * gramDet (x a) (y a)) := by ring
+
 end CRPCRD.SpatialClosure
