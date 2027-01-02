@@ -1289,4 +1289,40 @@ theorem finiteNonlinearUnresolvedErrorEnvelope_difference_split_at_horizon
           ring
 
 
+/-- Observational equivalence of two input-error profiles for every
+finite horizon. Their propagated error envelopes agree at all times
+if and only if their gain-weighted input errors agree at each update.
+Thus the envelope cannot distinguish changes in an input profile that
+are annihilated by the corresponding input gain.
+
+**Assumptions:** arbitrary real time-dependent feedback coefficients,
+input gains, two input-error profiles, and a common real initial bound.
+No sign, contraction, or stationarity assumptions are imposed.
+-/
+theorem finiteNonlinearUnresolvedErrorEnvelope_equal_all_horizons_iff_weighted_sources_equal
+    (r c δ₁ δ₂ : ℕ → ℝ) (D₀ : ℝ) :
+    (∀ n,
+      finiteNonlinearUnresolvedErrorEnvelope r c δ₁ D₀ n =
+        finiteNonlinearUnresolvedErrorEnvelope r c δ₂ D₀ n) ↔
+      ∀ n, c n * δ₁ n = c n * δ₂ n := by
+  constructor
+  · intro h n
+    have hprev := h n
+    have hnext := h (n + 1)
+    have hstep :
+        r n * finiteNonlinearUnresolvedErrorEnvelope r c δ₁ D₀ n +
+            c n * δ₁ n =
+          r n * finiteNonlinearUnresolvedErrorEnvelope r c δ₂ D₀ n +
+            c n * δ₂ n := by
+      simpa only [finiteNonlinearUnresolvedErrorEnvelope] using hnext
+    rw [hprev] at hstep
+    linarith
+  · intro h n
+    induction n with
+    | zero =>
+        simp [finiteNonlinearUnresolvedErrorEnvelope]
+    | succ n ih =>
+        simp only [finiteNonlinearUnresolvedErrorEnvelope, ih, h n]
+
+
 end CRPCRD.Omnidirectional
