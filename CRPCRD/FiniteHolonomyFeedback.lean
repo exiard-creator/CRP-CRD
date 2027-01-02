@@ -2257,8 +2257,8 @@ theorem finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normal
           discretePathHolonomy A₀ start vertices)) =
         Complex.exp (Complex.I * (minusPhase : ℂ)) := by
     simpa [minusPhase] using hminus
-  rw [Finset.prod_mul_distrib, Finset.prod_mul_distrib,
-    hplus', hminus', ← Complex.exp_add]
+  simp only [Finset.prod_mul_distrib]
+  rw [hplus', hminus', ← Complex.exp_add]
   congr 1
   rw [← mul_add]
   congr 1
