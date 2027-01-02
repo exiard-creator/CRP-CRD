@@ -1459,4 +1459,55 @@ theorem finiteDirectionalDirichletForm_weighted_ensemble_barycenter_equality_iff
     rw [hdecomp, hvariance]
     ring
 
+
+/-- The finite ensemble barycenter inequality is strict exactly when
+at least one ensemble member has a centered deviation that is
+nonconstant on a weakly connected component of the undirected
+positive-weight support. Equivalently, some two vertices joined by a
+positive-support path carry different centered deviations.
+
+**Assumptions:** finite vertex and ensemble types, nonnegative directed
+edge weights, strictly positive ensemble coefficients with total one,
+and arbitrary real profiles. No symmetry or global connectivity
+assumption is required.
+-/
+theorem finiteDirectionalDirichletForm_weighted_ensemble_barycenter_strict_iff_componentwise_centered_profiles_nonconstant
+    {n k : ℕ} (w : Fin n → Fin n → ℝ)
+    (α : Fin k → ℝ) (f : Fin k → Fin n → ℝ)
+    (hw : ∀ i j, 0 ≤ w i j)
+    (hα : ∑ a, α a = 1)
+    (hα_pos : ∀ a, 0 < α a) :
+    finiteDirectionalDirichletForm w
+        (fun i => ∑ a, α a * f a i) <
+      ∑ a, α a * finiteDirectionalDirichletForm w (f a) ↔
+      ∃ a i j,
+        Relation.ReflTransGen
+          (fun u v : Fin n => 0 < w u v ∨ 0 < w v u) i j ∧
+        f a i - (∑ b, α b * f b i) ≠
+          f a j - (∑ b, α b * f b j) := by
+  classical
+  have hle :=
+    finiteDirectionalDirichletForm_weighted_ensemble_barycenter_lower_bound
+      w α f hw hα (fun a => le_of_lt (hα_pos a))
+  have heq_iff :=
+    finiteDirectionalDirichletForm_weighted_ensemble_barycenter_equality_iff_componentwise_centered_profiles_constant
+      w α f hw hα hα_pos
+  constructor
+  · intro hstrict
+    by_contra hnone
+    push_neg at hnone
+    have heq : finiteDirectionalDirichletForm w
+        (fun i => ∑ a, α a * f a i) =
+      ∑ a, α a * finiteDirectionalDirichletForm w (f a) :=
+      heq_iff.mpr hnone
+    linarith
+  · rintro ⟨a, i, j, hpath, hneq⟩
+    have hne :
+        finiteDirectionalDirichletForm w
+            (fun i => ∑ b, α b * f b i) ≠
+          ∑ a, α a * finiteDirectionalDirichletForm w (f a) := by
+      intro heq
+      exact hneq (heq_iff.mp heq a i j hpath)
+    exact lt_of_le_of_ne hle (Ne.symm hne)
+
 end CRPCRD.Omnidirectional
