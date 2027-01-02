@@ -497,36 +497,34 @@ theorem finiteComplexPureKernelOperator_triple_compose_independent_scalar_covari
           finiteComplexPureKernelOperator ψ
             (finiteComplexPureKernelOperator φ
               (finiteComplexPureKernelOperator χ f)) := by
+  have h1 :
+      (∑ j, a * ψ j * (star (φ j) * star b)) =
+        star b * a * (∑ j, ψ j * star (φ j)) := by
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro j hj
+    ring
+  have h2 :
+      (∑ k, b * φ k * (star (χ k) * star c)) =
+        star c * b * (∑ k, φ k * star (χ k)) := by
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro k hk
+    ring
+  have h3 :
+      (∑ l, c * χ l * f l) =
+        c * (∑ l, χ l * f l) := by
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro l hl
+    ring
   rw [finiteComplexPureKernelOperator_triple_compose_factorization,
     finiteComplexPureKernelOperator_triple_compose_factorization]
   ext i
-  simp only [Pi.smul_apply, smul_eq_mul]
-  rw [star_mul]
-  calc
-    (star a * star (ψ i)) *
-        ((star a * b * (∑ j, ψ j * star (φ j))) *
-          (star b * c * (∑ k, φ k * star (χ k))) *
-          (star c * c * (∑ l, χ l * f l))) =
-      ((star a * a) * (star b * b) * (star c * c)) *
-        (star (ψ i) *
-          ((∑ j, ψ j * star (φ j)) *
-            ((∑ k, φ k * star (χ k)) *
-              (∑ l, χ l * f l)))) := by ring
-    _ = ((Complex.normSq a : ℂ) * Complex.normSq b *
-          Complex.normSq c) *
-        (star (ψ i) *
-          ((∑ j, ψ j * star (φ j)) *
-            ((∑ k, φ k * star (χ k)) *
-              (∑ l, χ l * f l)))) := by
-          rw [complexStarMul_eq_normSq a,
-            complexStarMul_eq_normSq b,
-            complexStarMul_eq_normSq c]
-    _ = ((Complex.normSq a : ℂ) * Complex.normSq b *
-          Complex.normSq c) *
-        ((∑ j, ψ j * star (φ j)) *
-          ((∑ k, φ k * star (χ k)) *
-            (∑ l, χ l * f l)) * star (ψ i)) := by ring
-
+  simp only [Pi.smul_apply, smul_eq_mul, star_mul]
+  rw [h1, h2, h3, ← complexStarMul_eq_normSq a,
+    ← complexStarMul_eq_normSq b, ← complexStarMul_eq_normSq c]
+  ring
 
 /-- The composition of two finite pure-kernel operators is the zero
 operator exactly when the outer feature vanishes, the oriented
