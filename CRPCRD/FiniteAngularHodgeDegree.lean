@@ -519,4 +519,56 @@ theorem indexedHodgeDegree_bounded_eigen_observable_character_forces_zero_or_inv
       sub_ne_zero.mpr (Ne.symm hc)
     exact (mul_eq_zero.mp hmul).resolve_left hcoef
 
+
+/--
+The degree-complement involution transports the first degree moment
+of any complex observable to the complementary degree moment. In
+particular, this is the exact finite reflection identity relating
+the observable sampled at complementary degrees to the original
+observable weighted by the complementary degree.
+
+**Assumptions:** a natural physical dimension, an angular label, and
+an arbitrary complex-valued observable on the bounded degree subtype.
+No positivity, normalization, or geometric Hodge-operator assumption
+is required.
+-/
+theorem indexedHodgeDegree_bounded_complement_first_moment_transport
+    (n : ℕ) (q : AngularDomain)
+    (F : {d : ℕ // d ≤ n} → ℂ) :
+    (∑ k : {d : ℕ // d ≤ n},
+      (↑(n - k.1) : ℂ) * F k) =
+    ∑ k : {d : ℕ // d ≤ n},
+      (↑k.1 : ℂ) *
+        F ⟨indexedHodgeDegree n k.1 q, by
+          simp [indexedHodgeDegree, physicalHodgeDegree]⟩ := by
+  classical
+  let comp : {d : ℕ // d ≤ n} → {d : ℕ // d ≤ n} :=
+    fun k =>
+      ⟨indexedHodgeDegree n k.1 q, by
+        simp [indexedHodgeDegree, physicalHodgeDegree]⟩
+  have hcomp (k : {d : ℕ // d ≤ n}) : comp (comp k) = k := by
+    apply Subtype.ext
+    change indexedHodgeDegree n
+      (indexedHodgeDegree n k.1 q) q = k.1
+    exact indexedHodgeDegree_double_complement n k.1 k.2 q
+  let G : {d : ℕ // d ≤ n} → ℂ :=
+    fun k => (↑k.1 : ℂ) * F (comp k)
+  have hsum := indexedHodgeDegree_bounded_finite_sum_invariant n q G
+  calc
+    (∑ k : {d : ℕ // d ≤ n},
+      (↑(n - k.1) : ℂ) * F k) =
+        ∑ k : {d : ℕ // d ≤ n}, G (comp k) := by
+          apply Finset.sum_congr rfl
+          intro k hk
+          simp [G, comp, indexedHodgeDegree, physicalHodgeDegree,
+            hcomp, Nat.sub_sub_self k.2]
+    _ = ∑ k : {d : ℕ // d ≤ n}, G k := hsum
+    _ = ∑ k : {d : ℕ // d ≤ n},
+          (↑k.1 : ℂ) *
+            F ⟨indexedHodgeDegree n k.1 q, by
+              simp [indexedHodgeDegree, physicalHodgeDegree]⟩ := by
+          apply Finset.sum_congr rfl
+          intro k hk
+          rfl
+
 end CRPCRD.Omnidirectional
