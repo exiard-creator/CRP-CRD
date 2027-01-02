@@ -3827,10 +3827,7 @@ theorem finiteCoupledConnectionForcedTrajectory_weighted_ensemble_centered_cross
         (fun t i => ∑ p : Fin ι, w p * g p (n₂ + t) i) k i := by
     have h := congrFun haggregateB i
     exact h.symm
-  rw [Finset.sum_div]
-  have hcenter' := hcenter
-  apply (by
-    simpa only [← finiteCoupledConnectionForcedTrajectory_restart_shifted_forcing,
-      haggregateA_coord, haggregateB_coord] using hcenter')
+  simpa only [← finiteCoupledConnectionForcedTrajectory_restart_shifted_forcing,
+    haggregateA_coord, haggregateB_coord] using hcenter
 
 end CRPCRD.Omnidirectional
