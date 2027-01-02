@@ -1904,4 +1904,83 @@ theorem finiteNonlinearUnresolvedErrorEnvelope_difference_split_iff_suffix_cance
   rw [finiteNonlinearUnresolvedErrorEnvelope_difference_split_at_horizon]
 
 
+
+
+/-- Exact extinction criterion for a finite nonlinear-memory error
+envelope. Under nonnegative feedback, gains, input-error bounds, and
+initial error, the final envelope is zero exactly when the propagated
+initial contribution and every individually propagated input
+contribution vanish. Thus a source that is injected positively but
+later annihilated by a zero feedback factor does not prevent extinction.
+
+**Assumptions:** pointwise nonnegative feedback coefficients, input
+gains and input-error bounds, a nonnegative initial error bound, and
+a natural finite horizon. No strict positivity or contraction
+assumption is imposed.
+-/
+theorem finiteNonlinearUnresolvedErrorEnvelope_zero_iff_no_surviving_source
+    (r c δ : ℕ → ℝ) (D₀ : ℝ) (n : ℕ)
+    (hr : ∀ k, 0 ≤ r k)
+    (hc : ∀ k, 0 ≤ c k)
+    (hδ : ∀ k, 0 ≤ δ k)
+    (hD₀ : 0 ≤ D₀) :
+    finiteNonlinearUnresolvedErrorEnvelope r c δ D₀ n = 0 ↔
+      finiteNonlinearUnresolvedPropagator r 0 n * D₀ = 0 ∧
+        ∀ k, k < n →
+          c k * δ k *
+            finiteNonlinearUnresolvedPropagator r (k + 1) (n - 1 - k) = 0 := by
+  have hprop : ∀ k m,
+      0 ≤ finiteNonlinearUnresolvedPropagator r k m := by
+    intro k m
+    induction m with
+    | zero => simp [finiteNonlinearUnresolvedPropagator]
+    | succ m ih =>
+        rw [finiteNonlinearUnresolvedPropagator_succ]
+        exact mul_nonneg (hr (k + m)) ih
+  have hbase :
+      0 ≤ finiteNonlinearUnresolvedPropagator r 0 n * D₀ :=
+    mul_nonneg (hprop 0 n) hD₀
+  have hterms : ∀ k ∈ Finset.range n,
+      0 ≤ c k * δ k *
+        finiteNonlinearUnresolvedPropagator r (k + 1) (n - 1 - k) := by
+    intro k hk
+    exact mul_nonneg
+      (mul_nonneg (hc k) (hδ k))
+      (hprop (k + 1) (n - 1 - k))
+  have hpositive :=
+    finiteNonlinearUnresolvedErrorEnvelope_positive_iff_surviving_source
+      r c δ D₀ n hr hc hδ hD₀
+  constructor
+  · intro hz
+    have hnot : ¬ 0 <
+        finiteNonlinearUnresolvedErrorEnvelope r c δ D₀ n := by
+      rw [hz]
+      exact lt_irrefl 0
+    have hnot_sources :
+        ¬ (0 < finiteNonlinearUnresolvedPropagator r 0 n * D₀ ∨
+          ∃ k, k < n ∧
+            0 < c k * δ k *
+              finiteNonlinearUnresolvedPropagator r (k + 1) (n - 1 - k)) := by
+      intro hs
+      exact hnot (hpositive.mpr hs)
+    constructor
+    · apply le_antisymm
+      · exact le_of_not_gt (fun hp => hnot_sources (Or.inl hp))
+      · exact hbase
+    · intro k hk
+      apply le_antisymm
+      · exact le_of_not_gt (fun hp =>
+          hnot_sources (Or.inr ⟨k, hk, hp⟩))
+      · exact hterms k (Finset.mem_range.mpr hk)
+  · rintro ⟨hbasezero, hsourceszero⟩
+    rw [finiteNonlinearUnresolvedErrorEnvelope_eq_propagator_sum]
+    have hsum :
+        (∑ k ∈ Finset.range n,
+          c k * δ k *
+            finiteNonlinearUnresolvedPropagator r (k + 1) (n - 1 - k)) = 0 :=
+      Finset.sum_eq_zero (fun k hk =>
+        hsourceszero k (Finset.mem_range.mp hk))
+    simp [hbasezero, hsum]
+
+
 end CRPCRD.Omnidirectional
