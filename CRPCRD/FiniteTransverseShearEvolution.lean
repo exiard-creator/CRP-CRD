@@ -600,4 +600,30 @@ theorem finiteCross3_two_increment_response_cross_inner_polarization
   simp [dot3, normSq3, Pi.add_apply, Pi.smul_apply]
   <;> ring
 
+
+/-- The inner product of the transverse-shear states produced by
+opposite finite increments has an exact even quartic balance. This
+measures their mutual alignment: the odd background/linear and
+linear/quadratic interference terms cancel, while the background,
+background/quadratic, linear, and quadratic contributions remain.
+
+**Assumptions:** arbitrary real three-dimensional background and
+perturbation vectors and an arbitrary real increment parameter. No
+zero-shear, nonzero-increment, regularity, or nondegeneracy
+assumption is required. -/
+theorem finiteCross3_opposite_increment_response_inner_product_balance
+    (gradρ dGradρ phase dPhase : Vec3) (t : ℝ) :
+    dot3
+        (cross3 (gradρ + t • dGradρ) (phase + t • dPhase))
+        (cross3 (gradρ + (-t) • dGradρ) (phase + (-t) • dPhase)) =
+      normSq3 (cross3 gradρ phase)
+        + 2 * t ^ 2 *
+            dot3 (cross3 gradρ phase) (cross3 dGradρ dPhase)
+        - t ^ 2 *
+            normSq3 (finiteCross3FirstVariation gradρ dGradρ phase dPhase)
+        - t ^ 4 * normSq3 (cross3 dGradρ dPhase) := by
+  rw [finiteCross3_two_increment_response_cross_inner_polarization
+    gradρ dGradρ phase dPhase t (-t)]
+  ring
+
 end CRPCRD.SpatialClosure
