@@ -5156,4 +5156,86 @@ theorem finiteWeightedCrossCovariance_finite_independent_affine_interval_gram_de
       ring
     · simp [hinitial]
 
+
+
+/--
+For a nondegenerate initial weighted covariance Gram matrix, preservation
+of the Gram determinant under independent finite affine evolutions is
+equivalent to the signed product of the two cumulative profile scales
+being either +1 or -1. The two alternatives distinguish orientation-
+preserving and orientation-reversing unit-area transport.
+
+**Assumptions:** a finite profile index type, arbitrary signed real
+weights with nonzero total mass, two profile histories satisfying
+independent time-varying affine recurrences on an ordered finite
+interval, and a nonzero initial covariance Gram determinant. Individual
+stage scales may vanish; no positivity assumption is imposed.
+-/
+theorem finiteWeightedCrossCovariance_finite_independent_affine_interval_gram_determinant_invariant_iff_signed_unit_scale_product_of_initial_nondegenerate
+    {k : ℕ} (α : Fin k → ℝ)
+    (p q u v : ℕ → ℝ)
+    (x y : ℕ → Fin k → ℝ) (a b : ℕ)
+    (hmass : (∑ i, α i) ≠ 0) (hab : a ≤ b)
+    (hxstep : ∀ t i, x (t + 1) i = p t * x t i + u t)
+    (hystep : ∀ t i, y (t + 1) i = q t * y t i + v t)
+    (hinitial :
+      (let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun f g =>
+        ∑ i, α i *
+          (f i - (∑ j, α j * f j) / (∑ j, α j)) *
+          (g i - (∑ j, α j * g j) / (∑ j, α j))
+       let gramDet : (Fin k → ℝ) → (Fin k → ℝ) → ℝ :=
+         fun f g => cov f f * cov g g - cov f g * cov g f
+       gramDet (x a) (y a) ≠ 0) :
+    (let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun f g =>
+      ∑ i, α i *
+        (f i - (∑ j, α j * f j) / (∑ j, α j)) *
+        (g i - (∑ j, α j * g j) / (∑ j, α j))
+     let gramDet : (Fin k → ℝ) → (Fin k → ℝ) → ℝ :=
+       fun f g => cov f f * cov g g - cov f g * cov g f
+     gramDet (x b) (y b) = gramDet (x a) (y a)) ↔
+      (∏ t ∈ Finset.range (b - a), p (a + t)) *
+        (∏ t ∈ Finset.range (b - a), q (a + t)) = 1 ∨
+      (∏ t ∈ Finset.range (b - a), p (a + t)) *
+        (∏ t ∈ Finset.range (b - a), q (a + t)) = -1 := by
+  classical
+  let cov : (Fin k → ℝ) → (Fin k → ℝ) → ℝ := fun f g =>
+    ∑ i, α i *
+      (f i - (∑ j, α j * f j) / (∑ j, α j)) *
+      (g i - (∑ j, α j * g j) / (∑ j, α j))
+  let gramDet : (Fin k → ℝ) → (Fin k → ℝ) → ℝ :=
+    fun f g => cov f f * cov g g - cov f g * cov g f
+  let P : ℝ := ∏ t ∈ Finset.range (b - a), p (a + t)
+  let Q : ℝ := ∏ t ∈ Finset.range (b - a), q (a + t)
+  have hiff :=
+    finiteWeightedCrossCovariance_finite_independent_affine_interval_gram_determinant_invariant_iff_unit_scale_product_or_initial_zero
+      (α := α) (p := p) (q := q) (u := u) (v := v)
+      (x := x) (y := y) (a := a) (b := b) hmass hab hxstep hystep
+  change (gramDet (x b) (y b) = gramDet (x a) (y a)) ↔
+    (P * Q = 1 ∨ P * Q = -1)
+  have hiff' :
+      (gramDet (x b) (y b) = gramDet (x a) (y a)) ↔
+        (P ^ 2 * Q ^ 2 = 1 ∨ gramDet (x a) (y a) = 0) := by
+    simpa [P, Q, cov, gramDet] using hiff
+  have hnonzero : gramDet (x a) (y a) ≠ 0 := by
+    simpa [cov, gramDet] using hinitial
+  constructor
+  · intro h
+    have hcases := hiff'.mp h
+    rcases hcases with hunit | hzero
+    · have hfactor : (P * Q - 1) * (P * Q + 1) = 0 := by
+        nlinarith [hunit]
+      rcases mul_eq_zero.mp hfactor with hpos | hneg
+      · left
+        linarith
+      · right
+        linarith
+    · exact False.elim (hnonzero hzero)
+  · rintro (hpos | hneg)
+    · apply hiff'.mpr
+      left
+      nlinarith [hpos]
+    · apply hiff'.mpr
+      left
+      nlinarith [hneg]
+
 end CRPCRD.SpatialClosure
