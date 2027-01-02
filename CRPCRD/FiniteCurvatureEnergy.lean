@@ -5764,7 +5764,7 @@ theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_energy_change_
     (hmn : m ≤ n) :
     |‖curvature n‖ ^ 2 - ‖curvature m‖ ^ 2| ≤
       ∑ j in Finset.range (n - m),
-        |(-2 * τ (m + j) * η (m + j)) *
+        (|(-2 * τ (m + j) * η (m + j)) *
           ‖D.codifferential (curvature (m + j))‖ ^ 2| +
         |(2 * τ (m + j) * coupling (m + j)) *
           (inner (D.codifferential (curvature (m + j)))
@@ -5772,7 +5772,7 @@ theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_energy_change_
         |(τ (m + j)) ^ 2 *
           ‖D.d (finiteConnectionVelocity D (η (m + j))
             (coupling (m + j)) (curvature (m + j))
-            (source (m + j)))‖ ^ 2| := by
+            (source (m + j)))‖ ^ 2|) := by
   have hbudget :=
     finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_separated_energy_budget
       D m n τ η coupling curvature source hupdate hmn
@@ -5813,5 +5813,18 @@ theorem finiteCurvatureEnergy_explicitEuler_fullyVarying_interval_energy_change_
           abs_add_le _ _
         _ ≤ |damping j| + |injection j| + |correction j| := by
           linarith [abs_add_le (damping j) (injection j)]
+    _ = ∑ j in Finset.range (n - m),
+        (|-2 * τ (m + j) * η (m + j) *
+            ‖D.codifferential (curvature (m + j))‖ ^ 2| +
+          |2 * τ (m + j) * coupling (m + j) *
+            (inner (D.codifferential (curvature (m + j)))
+              (source (m + j)) : ℝ)| +
+          |(τ (m + j)) ^ 2 *
+            ‖D.d (finiteConnectionVelocity D (η (m + j))
+              (coupling (m + j)) (curvature (m + j))
+              (source (m + j)))‖ ^ 2|) := by
+      apply Finset.sum_congr rfl
+      intro j hj
+      simp [damping, injection, correction, mul_assoc]
 
 end CRPCRD
