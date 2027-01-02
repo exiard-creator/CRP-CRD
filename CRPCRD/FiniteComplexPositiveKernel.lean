@@ -2702,4 +2702,76 @@ theorem finiteWeightedSamplePositiveKernelChain_normalized_minor_determinant_his
   rw [hcoh]
 
 
+
+/--
+A finite coordinatewise nonnegative sampling history preserves and
+reflects exact saturation of the normalized two-coordinate coherence:
+the sampled normalized Gram defect vanishes exactly when the original
+two-by-two principal minor is zero. Thus the equality case of the
+Cauchy--Schwarz bound is invariant under every admissible sampling
+history, not merely the numerical value of the normalized defect.
+
+**Assumptions:** a finite Hermitian positive-semidefinite kernel, a
+finite list of coordinatewise nonnegative sampling profiles, strictly
+positive original diagonal populations at the two selected
+coordinates, and strictly positive cumulative sampling products at
+both coordinates. No normalization or contraction bound on the
+sampling weights is assumed.
+-/
+theorem finiteWeightedSamplePositiveKernelChain_normalized_minor_zero_iff_original_saturation
+    {N : ℕ} (K : FiniteComplexPositiveKernel N)
+    (weights : List (FiniteNonnegativeWeights N))
+    (i j : Fin N)
+    (hdiag_i : 0 < (K.kernel i i).re)
+    (hdiag_j : 0 < (K.kernel j j).re)
+    (hweights_i : 0 < (weights.map (fun w => w.value i)).prod)
+    (hweights_j : 0 < (weights.map (fun w => w.value j)).prod) :
+    (1 - ‖(finiteWeightedSamplePositiveKernelChain K weights).kernel i j /
+      ((Real.sqrt ((finiteWeightedSamplePositiveKernelChain K weights).kernel i i).re : ℂ) *
+       (Real.sqrt ((finiteWeightedSamplePositiveKernelChain K weights).kernel j j).re : ℂ))‖ ^ 2 = 0) ↔
+      (K.kernel i i).re * (K.kernel j j).re - ‖K.kernel i j‖ ^ 2 = 0 := by
+  have hhistory :=
+    finiteWeightedSamplePositiveKernelChain_normalized_minor_determinant_history_independent
+      K weights [] i j hdiag_i hdiag_j
+      hweights_i hweights_j (by simp) (by simp)
+  have hreduce :
+      (1 - ‖(finiteWeightedSamplePositiveKernelChain K weights).kernel i j /
+        ((Real.sqrt ((finiteWeightedSamplePositiveKernelChain K weights).kernel i i).re : ℂ) *
+         (Real.sqrt ((finiteWeightedSamplePositiveKernelChain K weights).kernel j j).re : ℂ))‖ ^ 2) =
+      (1 - ‖K.kernel i j /
+        ((Real.sqrt (K.kernel i i).re : ℂ) *
+         (Real.sqrt (K.kernel j j).re : ℂ))‖ ^ 2) := by
+    simpa using hhistory
+  have hden :
+      ‖(Real.sqrt (K.kernel i i).re : ℂ) *
+        (Real.sqrt (K.kernel j j).re : ℂ)‖ ^ 2 =
+        (K.kernel i i).re * (K.kernel j j).re := by
+    simp [Complex.norm_mul, Complex.norm_real,
+      Real.sq_sqrt (le_of_lt hdiag_i),
+      Real.sq_sqrt (le_of_lt hdiag_j)]
+  have hnorm :
+      ‖K.kernel i j /
+        ((Real.sqrt (K.kernel i i).re : ℂ) *
+         (Real.sqrt (K.kernel j j).re : ℂ))‖ ^ 2 =
+        ‖K.kernel i j‖ ^ 2 /
+          ((K.kernel i i).re * (K.kernel j j).re) := by
+    rw [norm_div, div_pow, hden]
+  have hpositive :
+      0 < (K.kernel i i).re * (K.kernel j j).re :=
+    mul_pos hdiag_i hdiag_j
+  have hnonzero :
+      (K.kernel i i).re * (K.kernel j j).re ≠ 0 :=
+    ne_of_gt hpositive
+  rw [hreduce, hnorm]
+  constructor
+  · intro h
+    have hmul := congrArg
+      (fun x : ℝ => x * ((K.kernel i i).re * (K.kernel j j).re)) h
+    field_simp at hmul
+    nlinarith
+  · intro h
+    rw [h]
+    field_simp
+
+
 end CRPCRD.Omnidirectional
