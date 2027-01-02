@@ -633,4 +633,82 @@ theorem finiteResolvedReturnWork_heterogeneous_weighted_family_zero_iff_channelw
 
 end
 
+
+/-- Strict positivity criterion for a heterogeneous weighted finite-channel
+return ledger when every channel balance deficit is nonnegative. In this
+regime, positive aggregate resolved return work occurs exactly when at
+least one unresolved channel has a strictly positive weighted energy
+decrease in excess of its own viscosity-weighted dissipation. Thus the
+aggregate sign has a channelwise finite witness, not merely a summed
+inequality.
+
+**Assumptions:** finite real resolved coordinates and finitely many
+finite-dimensional real unresolved channels; arbitrary real channel
+weights, channel viscosities and dissipations, resolved viscosity and
+dissipation; the heterogeneous weighted full-energy balance; and
+nonnegativity of every channel balance deficit. No positivity of the
+individual weights or viscosities is assumed.
+-/
+theorem finiteResolvedReturnWork_heterogeneous_weighted_family_pos_iff_positive_channel_deficit
+    {n r : ℕ} (x₀ x₁ : Fin n → ℝ)
+    (w : Fin r → ℝ) (y₀ y₁ : Fin r → Fin n → ℝ)
+    (νᵧ Dᵧ : Fin r → ℝ) (ν Dₓ : ℝ)
+    (hfull :
+      (1 / 2 : ℝ) *
+        (finiteLedgerNormSq x₁ +
+          finiteLedgerWeightedFamilyNormSq w y₁ -
+          finiteLedgerNormSq x₀ -
+          finiteLedgerWeightedFamilyNormSq w y₀) =
+        -(ν * Dₓ + ∑ j, νᵧ j * Dᵧ j))
+    (hdeficit : ∀ j,
+      0 ≤ w j * (finiteLedgerNormSq (y₀ j) -
+        finiteLedgerNormSq (y₁ j)) - 2 * νᵧ j * Dᵧ j) :
+    0 < finiteResolvedReturnWork x₀ x₁ ν Dₓ ↔
+      ∃ j, 0 <
+        w j * (finiteLedgerNormSq (y₀ j) -
+          finiteLedgerNormSq (y₁ j)) - 2 * νᵧ j * Dᵧ j := by
+  rw [finiteResolvedReturnWork_heterogeneous_weighted_family_ledger_identity
+    x₀ x₁ w y₀ y₁ νᵧ Dᵧ ν Dₓ hfull]
+  have hsum :
+      (∑ j, (w j * (finiteLedgerNormSq (y₀ j) -
+          finiteLedgerNormSq (y₁ j)) - 2 * νᵧ j * Dᵧ j)) =
+        finiteLedgerWeightedFamilyNormSq w y₀ -
+          finiteLedgerWeightedFamilyNormSq w y₁ -
+          2 * ∑ j, νᵧ j * Dᵧ j := by
+    unfold finiteLedgerWeightedFamilyNormSq
+    rw [Finset.sum_sub_distrib, Finset.mul_sum]
+    have hdist :
+        (∑ j, w j * (finiteLedgerNormSq (y₀ j) -
+            finiteLedgerNormSq (y₁ j))) =
+          (∑ j, w j * finiteLedgerNormSq (y₀ j)) -
+            ∑ j, w j * finiteLedgerNormSq (y₁ j) := by
+      rw [← Finset.sum_sub_distrib]
+      apply Finset.sum_congr rfl
+      intro j hj
+      ring
+    have htwo :
+        (∑ j, 2 * νᵧ j * Dᵧ j) =
+          2 * ∑ j, νᵧ j * Dᵧ j := by
+      rw [← Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro j hj
+      ring
+    linarith
+  have hpositive :
+      0 < finiteResolvedReturnWork x₀ x₁ ν Dₓ ↔
+        0 < ∑ j,
+          (w j * (finiteLedgerNormSq (y₀ j) -
+            finiteLedgerNormSq (y₁ j)) - 2 * νᵧ j * Dᵧ j) := by
+    rw [finiteResolvedReturnWork_heterogeneous_weighted_family_ledger_identity
+      x₀ x₁ w y₀ y₁ νᵧ Dᵧ ν Dₓ hfull, hsum]
+    constructor <;> intro h <;> linarith
+  rw [hpositive]
+  exact (Finset.sum_pos_iff_of_nonneg
+    (s := Finset.univ)
+    (f := fun j =>
+      w j * (finiteLedgerNormSq (y₀ j) -
+        finiteLedgerNormSq (y₁ j)) - 2 * νᵧ j * Dᵧ j)
+    (fun j hj => hdeficit j))
+
+
 end CRPCRD.Omnidirectional
