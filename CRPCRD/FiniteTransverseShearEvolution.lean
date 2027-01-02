@@ -477,6 +477,73 @@ theorem finiteCross3_mixed_response_gram_determinant_pos_iff_interactions_indepe
     exact mul_pos hscale_pos hnorm
 
 
+/--
+The mixed-response Gram determinant vanishes exactly when either
+the product of the four perturbation increments vanishes, or the two
+cross-coupled interaction vectors are linearly dependent. Unlike the
+nonzero-step criterion, this classification includes degenerate
+finite-difference schedules and separates loss of excitation from
+geometric dependence of the interactions.
+
+**Assumptions:** arbitrary real three-dimensional background and
+perturbation vectors and arbitrary real increments. No nonzero-step,
+regularity, positivity, or nondegeneracy assumptions are imposed.
+-/
+theorem finiteCross3_mixed_response_gram_determinant_zero_iff_vanishing_step_or_parallel_interactions
+    (gradρ dGradρ₁ dGradρ₂ phase dPhase₁ dPhase₂ : Vec3)
+    (gradσ dGradσ₁ dGradσ₂ potential dPotential₁ dPotential₂ : Vec3)
+    (s t u v : ℝ) :
+    let response₁ :=
+      cross3 (gradρ + s • dGradρ₁ + t • dGradρ₂)
+          (phase + s • dPhase₁ + t • dPhase₂)
+        - cross3 (gradρ + s • dGradρ₁) (phase + s • dPhase₁)
+        - cross3 (gradρ + t • dGradρ₂) (phase + t • dPhase₂)
+        + cross3 gradρ phase
+    let response₂ :=
+      cross3 (gradσ + u • dGradσ₁ + v • dGradσ₂)
+          (potential + u • dPotential₁ + v • dPotential₂)
+        - cross3 (gradσ + u • dGradσ₁) (potential + u • dPotential₁)
+        - cross3 (gradσ + v • dGradσ₂) (potential + v • dPotential₂)
+        + cross3 gradσ potential
+    let interaction₁ :=
+      cross3 dGradρ₁ dPhase₂ + cross3 dGradρ₂ dPhase₁
+    let interaction₂ :=
+      cross3 dGradσ₁ dPotential₂ + cross3 dGradσ₂ dPotential₁
+    normSq3 response₁ * normSq3 response₂ -
+        (dot3 response₁ response₂) ^ 2 = 0 ↔
+      ((s * t) * (u * v) = 0) ∨
+        interaction₁ = 0 ∨
+          ∃ c : ℝ, interaction₂ = c • interaction₁ := by
+  dsimp
+  rw [finiteCross3_mixed_response_gram_determinant_eq_scaled_interaction_area]
+  constructor
+  · intro hdet
+    have hprod :
+        ((s * t) * (u * v)) ^ 2 *
+          normSq3 (cross3
+            (cross3 dGradρ₁ dPhase₂ + cross3 dGradρ₂ dPhase₁)
+            (cross3 dGradσ₁ dPotential₂ + cross3 dGradσ₂ dPotential₁)) = 0 := by
+      linarith
+    rcases mul_eq_zero.mp hprod with hscale | hnorm
+    · exact Or.inl (sq_eq_zero_iff.mp hscale)
+    · exact Or.inr
+        ((cross3_eq_zero_iff_parallel _ _).mp
+          ((normSq3_eq_zero_iff _).mp hnorm))
+  · rintro (hscale | hparallel)
+    · simp [hscale]
+    · have hcross :
+        cross3
+          (cross3 dGradρ₁ dPhase₂ + cross3 dGradρ₂ dPhase₁)
+          (cross3 dGradσ₁ dPotential₂ + cross3 dGradσ₂ dPotential₁) = 0 :=
+        (cross3_eq_zero_iff_parallel _ _).mpr hparallel
+      have hnorm : normSq3
+          (cross3
+            (cross3 dGradρ₁ dPhase₂ + cross3 dGradρ₂ dPhase₁)
+            (cross3 dGradσ₁ dPotential₂ + cross3 dGradσ₂ dPotential₁)) = 0 :=
+        (normSq3_eq_zero_iff _).2 hcross
+      simp [hnorm]
+
+
 /-- The squared magnitude of a finite transverse-shear increment is
 an exact quartic polynomial in the perturbation parameter. Its
 coefficients separate the linear response, the quadratic mixed
