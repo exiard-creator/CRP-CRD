@@ -2346,7 +2346,7 @@ theorem finiteComplexCutFlux_union_intersection_modular_iff_exclusive_boundary_d
           (finiteComplexCutFlux J S + finiteComplexCutFlux J T) -
             (finiteComplexCutFlux J (S ∪ T) +
               finiteComplexCutFlux J (S ∩ T)) := by
-                linear_combination hsum
+                linear_combination hsum + hmod
       _ = 0 := by rw [hmod]; ring
   · intro hdefect
     calc
