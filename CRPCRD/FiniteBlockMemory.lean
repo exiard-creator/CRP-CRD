@@ -1196,6 +1196,51 @@ def finiteDirectionalTemporalKernelResponse
     (directions : Finset D) (K u : D → ℕ → ℝ) (N : ℕ) : ℝ :=
   ∑ k ∈ Finset.range N, ∑ d ∈ directions, K d k * u d k
 
+/--
+Exact restriction of a finite direction-time response to a sparse
+rectangle in direction-time space. Contributions vanish whenever
+either the direction or the time lies outside its selected finite
+support, so both sums may be restricted simultaneously.
+
+**Assumptions:** a finite direction type, arbitrary finite direction
+and time selections, arbitrary real direction-time kernel and input,
+a finite horizon, and pointwise vanishing of the kernel-input product
+whenever either coordinate is excluded. No positivity, separability,
+symmetry, stationarity, or contraction assumption is imposed.
+-/
+theorem finiteDirectionalTemporalKernelResponse_sparse_rectangle_restriction
+    {D : Type*} [DecidableEq D]
+    (directions selectedDirections : Finset D)
+    (selectedTimes : Finset ℕ)
+    (K u : D → ℕ → ℝ) (N : ℕ)
+    (hsupport : ∀ k, k < N → ∀ d ∈ directions,
+      d ∉ selectedDirections ∨ k ∉ selectedTimes →
+        K d k * u d k = 0) :
+    finiteDirectionalTemporalKernelResponse directions K u N =
+      ∑ k ∈ Finset.range N ∩ selectedTimes,
+        ∑ d ∈ directions ∩ selectedDirections, K d k * u d k := by
+  unfold finiteDirectionalTemporalKernelResponse
+  rw [Finset.sum_subset (Finset.inter_subset_left)]
+  · apply Finset.sum_congr rfl
+    intro k hk
+    rw [Finset.sum_subset Finset.inter_subset_left]
+    · apply Finset.sum_congr rfl
+      intro d hd
+      rfl
+    · intro d hd hnot
+      have hdnot : d ∉ selectedDirections := by
+        intro hmem
+        exact hnot (Finset.mem_inter.mpr ⟨hd, hmem⟩)
+      exact hsupport k (Finset.mem_range.mp hk) d hd (Or.inl hdnot)
+  · intro k hk hnot
+    have hknot : k ∉ selectedTimes := by
+      intro hmem
+      exact hnot (Finset.mem_inter.mpr ⟨hk, hmem⟩)
+    have hzero : ∀ d ∈ directions, K d k * u d k = 0 := by
+      intro d hd
+      exact hsupport k (Finset.mem_range.mp hk) d hd (Or.inr hknot)
+    simp [hzero]
+
 /-- Sparse-direction reduction for a finite direction-time response.
 If the kernel-input product vanishes at every direction outside a
 prescribed finite subset, the complete response is unchanged when
