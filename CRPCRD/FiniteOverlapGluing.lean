@@ -458,16 +458,20 @@ theorem finiteTransitionCocycle_composition_iff_every_reference_factorization
       (finiteTransitionCocycle_composition_iff_arbitrary_reference_factorization
         g r (fun j => hnonzero j r)).mp hcompose i j
   · intro hfactor i j k
-    rw [hfactor j i j, hfactor j j k]
     calc
-      (g i j * (g j j)⁻¹) *
-          (g j j * (g k j)⁻¹) =
-        g i j * ((g j j)⁻¹ * g j j) *
-          (g k j)⁻¹ := by ring
+      g i j * g j k =
+          (g i j * (g j j)⁻¹) *
+            (g j j * (g k j)⁻¹) := by
+              rw [hfactor j i j, hfactor j j k]
       _ = g i j * (g k j)⁻¹ := by
-        rw [inv_mul_cancel₀ (hnonzero j j)]
-      _ = g i k := by
-        rw [hfactor k i k]
-        field_simp [hnonzero k j]
+        calc
+          (g i j * (g j j)⁻¹) *
+              (g j j * (g k j)⁻¹) =
+            g i j * ((g j j)⁻¹ * g j j) *
+              (g k j)⁻¹ := by ring
+          _ = g i j * (g k j)⁻¹ := by
+            rw [inv_mul_cancel₀ (hnonzero j j)]
+            ring
+      _ = g i k := (hfactor j i k).symm
 
 end CRPCRD.Omnidirectional
