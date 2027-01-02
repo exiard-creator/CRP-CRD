@@ -4920,4 +4920,95 @@ theorem finiteCurvatureEnergy_finite_interval_total_variation_subinterval_eq_iff
       simp
     linarith [hdecomp]
 
+
+/--
+The positive and negative variation budgets are both nonzero precisely
+when the finite energy trajectory contains, respectively, an increasing
+step and a decreasing step. This detects genuine two-directional
+oscillation from the two Jordan variation ledgers.
+
+**Assumptions:** an arbitrary real-valued curvature trajectory and
+ordered natural-number endpoints s ≤ t. No update law, monotonicity,
+or sign restriction is assumed.
+-/
+theorem finiteCurvatureEnergy_finite_interval_directional_variation_positive_iff_opposite_step_exists
+    (curvature : ℕ → ℝ) (s t : ℕ) (hst : s ≤ t) :
+    ((∑ j in Finset.range (t - s),
+        (|curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| +
+          (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)) / 2) > 0 ↔
+      ∃ j ∈ Finset.range (t - s),
+        curvature (s + j) ^ 2 < curvature (s + j + 1) ^ 2) ∧
+    ((∑ j in Finset.range (t - s),
+        (|curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| -
+          (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)) / 2) > 0 ↔
+      ∃ j ∈ Finset.range (t - s),
+        curvature (s + j + 1) ^ 2 < curvature (s + j) ^ 2) := by
+  have hzero :=
+    finiteCurvatureEnergy_finite_interval_directional_variation_zero_iff_opposite_monotonicity
+      curvature s t hst
+  have hpos_nonneg :
+      0 ≤ ∑ j in Finset.range (t - s),
+        (|curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| +
+          (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)) / 2 := by
+    apply Finset.sum_nonneg
+    intro j hj
+    apply div_nonneg
+    · have hd := neg_le_abs
+        (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)
+      linarith
+    · norm_num
+  have hneg_nonneg :
+      0 ≤ ∑ j in Finset.range (t - s),
+        (|curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| -
+          (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)) / 2 := by
+    apply Finset.sum_nonneg
+    intro j hj
+    apply div_nonneg
+    · have hd := le_abs_self
+        (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)
+      linarith
+    · norm_num
+  constructor
+  · constructor
+    · intro hpositive
+      by_contra hno
+      push_neg at hno
+      have hmono : ∀ j ∈ Finset.range (t - s),
+          curvature (s + j + 1) ^ 2 ≤ curvature (s + j) ^ 2 := by
+        intro j hj
+        exact le_of_not_gt (hno j hj)
+      have hz := (hzero.1).2 hmono
+      linarith
+    · rintro ⟨j, hj, hstep⟩
+      have hnonzero :
+          (∑ i in Finset.range (t - s),
+            (|curvature (s + i + 1) ^ 2 - curvature (s + i) ^ 2| +
+              (curvature (s + i + 1) ^ 2 - curvature (s + i) ^ 2)) / 2) ≠ 0 := by
+        intro hz
+        have hmono := (hzero.1).1 hz
+        have := hmono j hj
+        nlinarith
+      exact lt_of_le_of_ne hpos_nonneg (Ne.symm hnonzero)
+  · constructor
+    · intro hpositive
+      by_contra hno
+      push_neg at hno
+      have hmono : ∀ j ∈ Finset.range (t - s),
+          curvature (s + j) ^ 2 ≤ curvature (s + j + 1) ^ 2 := by
+        intro j hj
+        exact le_of_not_gt (hno j hj)
+      have hz := (hzero.2).2 hmono
+      linarith
+    · rintro ⟨j, hj, hstep⟩
+      have hnonzero :
+          (∑ i in Finset.range (t - s),
+            (|curvature (s + i + 1) ^ 2 - curvature (s + i) ^ 2| -
+              (curvature (s + i + 1) ^ 2 - curvature (s + i) ^ 2)) / 2) ≠ 0 := by
+        intro hz
+        have hmono := (hzero.2).1 hz
+        have := hmono j hj
+        nlinarith
+      exact lt_of_le_of_ne hneg_nonneg (Ne.symm hnonzero)
+
+
 end CRPCRD
