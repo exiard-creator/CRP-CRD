@@ -1218,28 +1218,33 @@ theorem finiteDirectionalTemporalKernelResponse_sparse_rectangle_restriction
         K d k * u d k = 0) :
     finiteDirectionalTemporalKernelResponse directions K u N =
       ∑ k ∈ Finset.range N ∩ selectedTimes,
-        ∑ d ∈ directions ∩ selectedDirections, K d k * u d k := by
+        ∑ d ∈ directions ∩ selectedDirections, K d k * u d k := by by
   unfold finiteDirectionalTemporalKernelResponse
-  rw [Finset.sum_subset (Finset.inter_subset_left)]
-  · apply Finset.sum_congr rfl
-    intro k hk
-    rw [Finset.sum_subset Finset.inter_subset_left]
-    · apply Finset.sum_congr rfl
-      intro d hd
-      rfl
-    · intro d hd hnot
-      have hdnot : d ∉ selectedDirections := by
+  calc
+    (∑ k ∈ Finset.range N, ∑ d ∈ directions, K d k * u d k) =
+        ∑ k ∈ Finset.range N ∩ selectedTimes,
+          ∑ d ∈ directions, K d k * u d k := by
+      apply Finset.sum_subset Finset.inter_subset_left
+      intro k hk hknot
+      have hknotSelected : k ∉ selectedTimes := by
         intro hmem
-        exact hnot (Finset.mem_inter.mpr ⟨hd, hmem⟩)
-      exact hsupport k (Finset.mem_range.mp hk) d hd (Or.inl hdnot)
-  · intro k hk hnot
-    have hknot : k ∉ selectedTimes := by
-      intro hmem
-      exact hnot (Finset.mem_inter.mpr ⟨hk, hmem⟩)
-    have hzero : ∀ d ∈ directions, K d k * u d k = 0 := by
-      intro d hd
-      exact hsupport k (Finset.mem_range.mp hk) d hd (Or.inr hknot)
-    simp [hzero]
+        exact hknot (Finset.mem_inter.mpr ⟨hk, hmem⟩)
+      have hzero : ∀ d ∈ directions, K d k * u d k = 0 := by
+        intro d hd
+        exact hsupport k (Finset.mem_range.mp hk) d hd (Or.inr hknotSelected)
+      simp [hzero]
+    _ = ∑ k ∈ Finset.range N ∩ selectedTimes,
+          ∑ d ∈ directions ∩ selectedDirections, K d k * u d k := by
+      apply Finset.sum_congr rfl
+      intro k hk
+      apply Finset.sum_subset Finset.inter_subset_left
+      intro d hd hdnot
+      have hdnotSelected : d ∉ selectedDirections := by
+        intro hmem
+        exact hdnot (Finset.mem_inter.mpr ⟨hd, hmem⟩)
+      exact hsupport k (Finset.mem_range.mp (Finset.mem_inter.mp hk).1)
+        d hd (Or.inl hdnotSelected)
+
 
 /-- Sparse-direction reduction for a finite direction-time response.
 If the kernel-input product vanishes at every direction outside a
