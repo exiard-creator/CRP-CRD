@@ -4555,4 +4555,86 @@ theorem finiteCurvatureEnergy_finite_interval_positive_negative_variation_additi
           (curvature (i + 1) ^ 2 - curvature i ^ 2)) / 2)
 
 
+/--
+The positive directional variation vanishes exactly when squared
+curvature energy is nonincreasing at every step; the negative
+directional variation vanishes exactly when it is nondecreasing.
+This identifies the two one-sided variation ledgers separately,
+rather than inferring monotonicity only from total variation.
+
+**Assumptions:** an arbitrary real-valued curvature trajectory and
+ordered natural-number endpoints s ≤ t. No update law, strict
+monotonicity, or sign restriction on curvature is required.
+-/
+theorem finiteCurvatureEnergy_finite_interval_directional_variation_zero_iff_opposite_monotonicity
+    (curvature : ℕ → ℝ) (s t : ℕ) (hst : s ≤ t) :
+    ((∑ j in Finset.range (t - s),
+        (|curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| +
+          (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)) / 2) = 0 ↔
+      ∀ j ∈ Finset.range (t - s),
+        curvature (s + j + 1) ^ 2 ≤ curvature (s + j) ^ 2) ∧
+    ((∑ j in Finset.range (t - s),
+        (|curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| -
+          (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)) / 2) = 0 ↔
+      ∀ j ∈ Finset.range (t - s),
+        curvature (s + j) ^ 2 ≤ curvature (s + j + 1) ^ 2) := by
+  constructor
+  · constructor
+    · intro hzero j hj
+      have hterms :=
+        (Finset.sum_eq_zero_iff_of_nonneg
+          (fun i hi => by
+            apply div_nonneg
+            · have hd := curvature (s + i + 1) ^ 2 - curvature (s + i) ^ 2
+              linarith [neg_le_abs hd]
+            · norm_num)).mp hzero
+      have hterm := hterms j hj
+      have habs :
+          |curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| +
+            (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2) = 0 := by
+        linarith
+      have hstep :
+          curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2 ≤ 0 := by
+        have hle := le_abs_self
+          (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)
+        linarith
+      linarith
+    · intro hdecreasing
+      apply Finset.sum_eq_zero
+      intro j hj
+      have hstep :
+          curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2 ≤ 0 := by
+        exact sub_nonpos.mpr (hdecreasing j hj)
+      rw [abs_of_nonpos hstep]
+      ring
+  · constructor
+    · intro hzero j hj
+      have hterms :=
+        (Finset.sum_eq_zero_iff_of_nonneg
+          (fun i hi => by
+            apply div_nonneg
+            · have hd := curvature (s + i + 1) ^ 2 - curvature (s + i) ^ 2
+              linarith [neg_le_abs hd]
+            · norm_num)).mp hzero
+      have hterm := hterms j hj
+      have habs :
+          |curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| -
+            (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2) = 0 := by
+        linarith
+      have hstep :
+          0 ≤ curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2 := by
+        have hle := neg_le_abs
+          (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)
+        linarith
+      linarith
+    · intro hincreasing
+      apply Finset.sum_eq_zero
+      intro j hj
+      have hstep :
+          0 ≤ curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2 := by
+        exact sub_nonneg.mpr (hincreasing j hj)
+      rw [abs_of_nonneg hstep]
+      ring
+
+
 end CRPCRD
