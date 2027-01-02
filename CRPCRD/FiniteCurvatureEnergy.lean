@@ -6141,7 +6141,9 @@ theorem finiteCurvatureEnergy_finite_interval_directional_variation_product_two_
   change positive m n * negative m n =
     positive m k * negative m k + positive k n * negative k n +
       positive m k * negative k n + positive k n * negative m k
-  rw [hadd.1, hadd.2]
+  have hpos : positive m n = positive m k + positive k n := hadd.1
+  have hneg : negative m n = negative m k + negative k n := hadd.2
+  rw [hpos, hneg]
   ring
 
 
