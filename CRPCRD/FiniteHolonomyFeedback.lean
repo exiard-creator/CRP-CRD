@@ -2066,4 +2066,100 @@ theorem finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normal
         P (middle ∩ right ∩ fourth) := by
           ring
 
+
+/--
+For an arbitrary finite heterogeneous channel family, multiplying the
+background-normalized holonomy at each channel by its partner with the
+source coupling reversed cancels every returned-source contribution.
+The aggregate phase is exactly the sum of the damping circulations,
+with each channel retaining its own time and damping coefficient.
+
+**Assumptions:** a finite channel type with decidable equality, a
+common closed finite path, a common initial connection and temporal-gauge
+potential, and arbitrary real channelwise times, damping coefficients,
+source couplings, and edge cochains. No positivity, channelwise
+nonvanishing, or homogeneity assumption is required.
+-/
+theorem finiteHolonomyFeedback_fullyVarying_channel_product_background_normalized_source_pair_cancellation
+    {V ι : Type*} [DecidableEq ι]
+    (A₀ : DiscreteConnection V)
+    (damping returned : ι → DiscreteConnection V)
+    (Φ : DiscreteGaugeParameter V)
+    (start : V) (vertices : List V)
+    (τ η coupling : ι → ℝ)
+    (s : Finset ι)
+    (hclosed : discretePathEndpoint start vertices = start) :
+    (∏ k ∈ s,
+      (discretePathHolonomy
+        (finiteAffineConnection A₀
+          (finiteHolonomyFeedbackVelocity (η k) (coupling k)
+            (damping k) (returned k) Φ) (τ k))
+        start vertices /
+        discretePathHolonomy A₀ start vertices) *
+      (discretePathHolonomy
+        (finiteAffineConnection A₀
+          (finiteHolonomyFeedbackVelocity (η k) (-coupling k)
+            (damping k) (returned k) Φ) (τ k))
+        start vertices /
+        discretePathHolonomy A₀ start vertices)) =
+      Complex.exp
+        (Complex.I *
+          (((∑ k ∈ s,
+              τ k * (-2 * η k *
+                discretePathIntegral (damping k) start vertices)) : ℝ) : ℂ)) := by
+  classical
+  let plusPhase : ℝ :=
+    ∑ k ∈ s,
+      τ k *
+        (-η k * discretePathIntegral (damping k) start vertices +
+          coupling k * discretePathIntegral (returned k) start vertices)
+  let minusPhase : ℝ :=
+    ∑ k ∈ s,
+      τ k *
+        (-η k * discretePathIntegral (damping k) start vertices +
+          -coupling k * discretePathIntegral (returned k) start vertices)
+  let dampingPhase : ℝ :=
+    ∑ k ∈ s,
+      τ k * (-2 * η k *
+        discretePathIntegral (damping k) start vertices)
+  have hplus :=
+    finiteHolonomyFeedback_fullyVarying_channel_product_background_normalized
+      A₀ damping returned Φ start vertices τ η coupling s hclosed
+  have hminus :=
+    finiteHolonomyFeedback_fullyVarying_channel_product_background_normalized
+      A₀ damping returned Φ start vertices τ η
+      (fun k => -coupling k) s hclosed
+  have hphase : plusPhase + minusPhase = dampingPhase := by
+    dsimp [plusPhase, minusPhase, dampingPhase]
+    rw [← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro k hk
+    ring
+  have hplus' :
+      (∏ k ∈ s,
+        discretePathHolonomy
+          (finiteAffineConnection A₀
+            (finiteHolonomyFeedbackVelocity (η k) (coupling k)
+              (damping k) (returned k) Φ) (τ k))
+          start vertices /
+          discretePathHolonomy A₀ start vertices) =
+        Complex.exp (Complex.I * (plusPhase : ℂ)) := by
+    simpa [plusPhase] using hplus
+  have hminus' :
+      (∏ k ∈ s,
+        discretePathHolonomy
+          (finiteAffineConnection A₀
+            (finiteHolonomyFeedbackVelocity (η k) (-coupling k)
+              (damping k) (returned k) Φ) (τ k))
+          start vertices /
+          discretePathHolonomy A₀ start vertices) =
+        Complex.exp (Complex.I * (minusPhase : ℂ)) := by
+    simpa [minusPhase] using hminus
+  rw [Finset.prod_mul_distrib, hplus', hminus', ← Complex.exp_add]
+  congr 1
+  rw [← mul_add]
+  congr 1
+  exact_mod_cast hphase
+
+
 end CRPCRD.Omnidirectional
