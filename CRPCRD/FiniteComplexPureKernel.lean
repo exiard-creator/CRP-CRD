@@ -403,7 +403,7 @@ theorem finiteComplexPureKernelOperator_triple_compose_output_normSq_gain
       _ = (∑ j, ψ j * star (φ j)) *
           ((∑ k, φ k * star (χ k)) *
             (∑ l, χ l * f l)) := by
-              rw [Finset.sum_mul]
+              rw [← Finset.sum_mul]
   rw [hpair, Complex.normSq_mul, Complex.normSq_mul]
   ring
 
