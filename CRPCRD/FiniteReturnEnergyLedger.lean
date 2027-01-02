@@ -1190,7 +1190,6 @@ theorem finiteResolvedReturnWork_heterogeneous_weighted_family_eq_half_signed_de
     ring
   rw [hledger, hsum]
   dsimp [deficit]
-  ring
 
 
 end CRPCRD.Omnidirectional
