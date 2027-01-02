@@ -210,6 +210,67 @@ theorem finiteMultiviewObjective_affine_interpolation_identity
   dsimp only [e, f, z] at hx hy hzobj hquad
   linear_combination hzobj - (1 - t) * hx - t * hy + hquad
 
+/-- Exact three-point barycentric identity for the finite multiview
+quadratic objective. The objective at an affine combination of three
+candidates equals the same affine combination of their objective
+values minus the three pairwise information-energy corrections.
+The weights may be negative; only their sum must be one.
+
+**Assumptions:** a real-linear self-adjoint information operator on
+the finite coordinate space and three real affine weights summing to
+one. No positivity, coercivity, normal-equation solution, or
+nonzero-displacement assumption is required. -/
+theorem finiteMultiviewObjective_three_point_barycentric_identity
+    (H : Vec3 →ₗ[ℝ] Vec3) (b x y z : Vec3)
+    (p q r : ℝ)
+    (hweights : p + q + r = 1)
+    (hself : ∀ u v, dot3 (H u) v = dot3 u (H v)) :
+    finiteMultiviewObjective H b (p • x + q • y + r • z) =
+      p * finiteMultiviewObjective H b x +
+        q * finiteMultiviewObjective H b y +
+        r * finiteMultiviewObjective H b z -
+        (p * q * dot3 (H (x - y)) (x - y) +
+          p * r * dot3 (H (x - z)) (x - z) +
+          q * r * dot3 (H (y - z)) (y - z)) := by
+  have hcrossxy : dot3 (H x) y = dot3 (H y) x := by
+    calc
+      dot3 (H x) y = dot3 x (H y) := hself x y
+      _ = dot3 (H y) x := multiview_dot3_comm x (H y)
+  have hcrossxz : dot3 (H x) z = dot3 (H z) x := by
+    calc
+      dot3 (H x) z = dot3 x (H z) := hself x z
+      _ = dot3 (H z) x := multiview_dot3_comm x (H z)
+  have hcrossyz : dot3 (H y) z = dot3 (H z) y := by
+    calc
+      dot3 (H y) z = dot3 y (H z) := hself y z
+      _ = dot3 (H z) y := multiview_dot3_comm y (H z)
+  have hsmul (s t : ℝ) (u v : Vec3) :
+      dot3 (s • u) (t • v) = s * t * dot3 u v := by
+    simp only [dot3, Pi.smul_apply, smul_eq_mul]
+    ring
+  have hquad :
+      dot3 (H (p • x + q • y + r • z))
+          (p • x + q • y + r • z) =
+        p * dot3 (H x) x + q * dot3 (H y) y +
+          r * dot3 (H z) z -
+          (p * q * dot3 (H (x - y)) (x - y) +
+            p * r * dot3 (H (x - z)) (x - z) +
+            q * r * dot3 (H (y - z)) (y - z)) := by
+    simp only [map_add, map_smul, map_sub,
+      multiview_dot3_add_left, multiview_dot3_add_right,
+      multiview_dot3_sub_left, multiview_dot3_sub_right, hsmul]
+    rw [hcrossxy, hcrossxz, hcrossyz]
+    ring
+  have hlinear :
+      dot3 b (p • x + q • y + r • z) =
+        p * dot3 b x + q * dot3 b y + r * dot3 b z := by
+    simp only [dot3, Pi.smul_apply, smul_eq_mul]
+    ring
+  unfold finiteMultiviewObjective
+  rw [hquad, hlinear]
+  ring
+
+
 /-- The objective gap is invariant under simultaneous translation
 of the candidate and normal-equation solution, provided the right-hand
 side is translated by the corresponding information-operator image.
