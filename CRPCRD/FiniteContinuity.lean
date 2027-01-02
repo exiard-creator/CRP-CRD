@@ -2899,7 +2899,7 @@ an arbitrary complex directed edge current; an arbitrary finite
 family of vertex blocks; and an arbitrary coarse-label map. No
 disjointness, covering, containment, Hermiticity, antisymmetry,
 positivity, or nonvanishing assumption is imposed. -/
-theorem theorem finiteComplexCoarseGrainedTwoSidedSymmetryDefect_invisible_iff_each_label_pair_zero
+theorem finiteComplexCoarseGrainedQuadraticSymmetryDefect_invisible_iff_each_label_pair_zero
     {n m k : ℕ} (J : Fin n → Fin n → ℂ)
     (A : Finset (Fin m)) (R : Fin m → Finset (Fin n))
     (q : Fin m → Fin k) :
