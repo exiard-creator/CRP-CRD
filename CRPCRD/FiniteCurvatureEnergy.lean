@@ -6291,22 +6291,12 @@ theorem finiteCurvatureEnergy_finite_interval_directional_variation_product_thre
           P k l * N m k + P k l * N l n +
           P l n * N m k + P l n * N k l = 0 := by
       rw [hdecomp] at heq
-      nlinarith
-    constructor
-    · nlinarith
-    constructor
-    · nlinarith
-    constructor
-    · nlinarith
-    constructor
-    · nlinarith
-    constructor
-    · nlinarith
-    · nlinarith
+      linear_combination heq
+    refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
+      linarith [hcross, hc₁, hc₂, hc₃, hc₄, hc₅, hc₆]
   · rintro ⟨h₁, h₂, h₃, h₄, h₅, h₆⟩
     rw [hdecomp]
-    simp [h₁, h₂, h₃, h₄, h₅, h₆]
-    ring
+    linear_combination h₁ + h₂ + h₃ + h₄ + h₅ + h₆
 
 
 
