@@ -98,6 +98,69 @@ not on the chosen affine origin.
 **Assumptions:** a self-adjoint finite-dimensional information operator,
 a normal-equation solution H x₀ = b, and an arbitrary translation c.
 No positivity or coercivity is needed. -/
+/-- The objective gaps at two candidate reconstructions satisfy an exact
+midpoint parallelogram identity around any solution of the normal
+equation. The correction term is one half of the information energy
+of the difference between the candidates.
+
+**Assumptions:** a self-adjoint real-linear information operator on
+the finite coordinate space and a normal-equation solution
+H x₀ = b. No positivity, coercivity, or nonzero-displacement
+assumption is required. -/
+theorem finiteMultiviewObjective_midpoint_parallelogram_identity
+    (H : Vec3 →ₗ[ℝ] Vec3) (b x₀ x y : Vec3)
+    (hself : ∀ u v, dot3 (H u) v = dot3 u (H v))
+    (hnormal : H x₀ = b) :
+    finiteMultiviewObjective H b x +
+        finiteMultiviewObjective H b y =
+      2 * finiteMultiviewObjective H b
+        (x₀ + (1 / 2 : ℝ) • ((x - x₀) + (y - x₀))) +
+      (1 / 2 : ℝ) * dot3 (H (x - y)) (x - y) := by
+  let e := x - x₀
+  let f := y - x₀
+  let m := x₀ + (1 / 2 : ℝ) • (e + f)
+  have hm : m - x₀ = (1 / 2 : ℝ) • (e + f) := by
+    dsimp [m]
+    abel
+  have hdiff : e - f = x - y := by
+    dsimp [e, f]
+    abel
+  have hcross : dot3 (H e) f = dot3 (H f) e := by
+    calc
+      dot3 (H e) f = dot3 e (H f) := hself e f
+      _ = dot3 (H f) e := multiview_dot3_comm e (H f)
+  have hscale (r : ℝ) (u v : Vec3) :
+      dot3 (r • u) (r • v) = r ^ 2 * dot3 u v := by
+    simp [dot3, pow_two]
+  have hsum :
+      dot3 (H (e + f)) (e + f) =
+        dot3 (H e) e + dot3 (H e) f +
+          dot3 (H f) e + dot3 (H f) f := by
+    simp only [map_add, multiview_dot3_add_left,
+      multiview_dot3_add_right]
+  have hsub :
+      dot3 (H (e - f)) (e - f) =
+        dot3 (H e) e - dot3 (H e) f -
+          dot3 (H f) e + dot3 (H f) f := by
+    simp only [map_sub, multiview_dot3_sub_left,
+      multiview_dot3_sub_right]
+  have hquad :
+      dot3 (H e) e + dot3 (H f) f =
+        2 * dot3 (H ((1 / 2 : ℝ) • (e + f)))
+            ((1 / 2 : ℝ) • (e + f)) +
+          (1 / 2 : ℝ) * dot3 (H (e - f)) (e - f) := by
+    rw [map_smul, hscale, hsum, hsub, hcross]
+    ring
+  rw [finiteMultiviewObjective_difference H b x₀ x hself hnormal,
+    finiteMultiviewObjective_difference H b x₀ y hself hnormal,
+    finiteMultiviewObjective_difference H b x₀
+      (x₀ + (1 / 2 : ℝ) • ((x - x₀) + (y - x₀))) hself hnormal]
+  change dot3 (H e) e + dot3 (H f) f =
+    2 * dot3 (H (m - x₀)) (m - x₀) +
+      (1 / 2 : ℝ) * dot3 (H (x - y)) (x - y)
+  rw [hm, hdiff]
+  exact hquad
+
 theorem finiteMultiviewObjective_simultaneous_translation_invariant_gap
     (H : Vec3 →ₗ[ℝ] Vec3) (b x₀ x c : Vec3)
     (hself : ∀ u v, dot3 (H u) v = dot3 u (H v))
