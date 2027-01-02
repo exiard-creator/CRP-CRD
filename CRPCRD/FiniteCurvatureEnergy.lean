@@ -5061,31 +5061,12 @@ theorem finiteCurvatureEnergy_finite_interval_directional_variation_subinterval_
     dsimp [N] at hst hut ⊢
     rw [hst.2, hut.2]
     ring
-  have hPnonneg (a b : ℕ) : 0 ≤ P a b := by
-    dsimp [P]
-    apply Finset.sum_nonneg
-    intro j hj
-    apply div_nonneg
-    · have hd := neg_le_abs
-        (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)
-      linarith
-    · norm_num
-  have hNnonneg (a b : ℕ) : 0 ≤ N a b := by
-    dsimp [N]
-    apply Finset.sum_nonneg
-    intro j hj
-    apply div_nonneg
-    · have hd := le_abs_self
-        (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)
-      linarith
-    · norm_num
   constructor
   · constructor
     · constructor
       · intro heq
         have hzero : P s u + P v t = 0 := by
-          rw [← hdecompP]
-          linarith
+          linarith [hdecompP, heq]
         exact hzero
       · intro hzero
         rw [hdecompP]
@@ -5093,8 +5074,7 @@ theorem finiteCurvatureEnergy_finite_interval_directional_variation_subinterval_
     · constructor
       · intro heq
         have hzero : N s u + N v t = 0 := by
-          rw [← hdecompN]
-          linarith
+          linarith [hdecompN, heq]
         exact hzero
       · intro hzero
         rw [hdecompN]
