@@ -4171,4 +4171,113 @@ theorem finiteWeightedCrossCovariance_cauchy_schwarz_eq_iff_dependent_on_support
       ring
 
 
+/--
+The weighted centered variance of a finite real profile is exactly
+one half of the normalized pairwise squared-difference sum. This
+expresses ensemble dispersion without choosing a reference
+coordinate and remains algebraically valid for signed weights.
+
+**Assumptions:** a finite coordinate type, an arbitrary real profile,
+arbitrary signed real weights, and nonzero total weight. No
+positivity assumption on individual weights is required.
+-/
+theorem finiteWeightedVariance_pairwise_difference_identity
+    {k : ℕ} (c : Fin k → ℝ) (α : Fin k → ℝ)
+    (hmass : (∑ a, α a) ≠ 0) :
+    (∑ a, α a) *
+      (∑ a, α a *
+        (c a - (∑ b, α b * c b) / (∑ b, α b)) ^ 2) =
+      (1 / 2 : ℝ) *
+        (∑ a, ∑ b, α a * α b * (c a - c b) ^ 2) := by
+  classical
+  let mass : ℝ := ∑ a, α a
+  let first : ℝ := ∑ a, α a * c a
+  let moment : ℝ := ∑ a, α a * c a ^ 2
+  have hfirst :
+      (∑ a, ∑ b, α a * α b * c a ^ 2) =
+        mass * moment := by
+    calc
+      (∑ a, ∑ b, α a * α b * c a ^ 2) =
+          ∑ a, ∑ b, α b * (α a * c a ^ 2) := by
+            apply Finset.sum_congr rfl
+            intro a _
+            apply Finset.sum_congr rfl
+            intro b _
+            ring
+      _ = ∑ a, (∑ b, α b) * (α a * c a ^ 2) := by
+            apply Finset.sum_congr rfl
+            intro a _
+            rw [← Finset.sum_mul]
+      _ = mass * moment := by
+            simp [mass, moment, Finset.mul_sum]
+  have hsecond :
+      (∑ a, ∑ b, α a * α b * c b ^ 2) =
+        mass * moment := by
+    calc
+      (∑ a, ∑ b, α a * α b * c b ^ 2) =
+          ∑ a, α a * (∑ b, α b * c b ^ 2) := by
+            apply Finset.sum_congr rfl
+            intro a _
+            rw [Finset.mul_sum]
+            apply Finset.sum_congr rfl
+            intro b _
+            ring
+      _ = mass * moment := by
+            simp [mass, moment, ← Finset.sum_mul]
+  have hcross :
+      (∑ a, ∑ b, (α a * c a) * (α b * c b)) =
+        first ^ 2 := by
+    calc
+      (∑ a, ∑ b, (α a * c a) * (α b * c b)) =
+          (∑ a, α a * c a) * (∑ b, α b * c b) := by
+            rw [Finset.sum_mul_sum, Finset.mul_sum]
+            apply Finset.sum_congr rfl
+            intro a _
+            rw [Finset.mul_sum]
+            apply Finset.sum_congr rfl
+            intro b _
+            ring
+      _ = first ^ 2 := by
+            simp [first]
+  have hpair :
+      (∑ a, ∑ b, α a * α b * (c a - c b) ^ 2) =
+        2 * mass * moment - 2 * first ^ 2 := by
+    calc
+      (∑ a, ∑ b, α a * α b * (c a - c b) ^ 2) =
+          (∑ a, ∑ b, α a * α b * c a ^ 2) +
+            (∑ a, ∑ b, α a * α b * c b ^ 2) -
+            2 * (∑ a, ∑ b, (α a * c a) * (α b * c b)) := by
+              simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib]
+              apply Finset.sum_congr rfl
+              intro a _
+              apply Finset.sum_congr rfl
+              intro b _
+              ring
+      _ = 2 * mass * moment - 2 * first ^ 2 := by
+            rw [hfirst, hsecond, hcross]
+            ring
+  have hvariance :
+      (∑ a, α a *
+        (c a - first / mass) ^ 2) =
+        moment - first * first / mass := by
+    calc
+      (∑ a, α a * (c a - first / mass) ^ 2) =
+          ∑ a, α a * (c a - first / mass) *
+            (c a - first / mass) := by
+              apply Finset.sum_congr rfl
+              intro a _
+              ring
+      _ = moment - first * first / mass := by
+            simpa [mass, first, moment] using
+              (finiteWeightedCrossCovariance_centered_eq_raw_moment
+                (c := c) (d := c) (α := α) hmass)
+  change mass *
+      (∑ a, α a * (c a - first / mass) ^ 2) =
+      (1 / 2 : ℝ) *
+        (∑ a, ∑ b, α a * α b * (c a - c b) ^ 2)
+  rw [hvariance, hpair]
+  field_simp [show mass ≠ 0 by simpa [mass] using hmass]
+  <;> ring
+
+
 end CRPCRD.SpatialClosure
