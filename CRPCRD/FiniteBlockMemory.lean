@@ -1218,7 +1218,7 @@ theorem finiteDirectionalTemporalKernelResponse_sparse_rectangle_restriction
         K d k * u d k = 0) :
     finiteDirectionalTemporalKernelResponse directions K u N =
       ∑ k ∈ Finset.range N ∩ selectedTimes,
-        ∑ d ∈ directions ∩ selectedDirections, K d k * u d k := by by
+        ∑ d ∈ directions ∩ selectedDirections, K d k * u d k := by
   unfold finiteDirectionalTemporalKernelResponse
   calc
     (∑ k ∈ Finset.range N, ∑ d ∈ directions, K d k * u d k) =
