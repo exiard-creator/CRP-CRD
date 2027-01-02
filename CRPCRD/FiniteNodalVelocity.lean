@@ -4925,7 +4925,10 @@ theorem finiteWeightedCrossCovariance_finite_independent_affine_interval_gram_de
       (x := x) (y := y) (a := a) (b := b) hmass hab hxstep hystep
   change gramDet (x b) (y b) ≠ 0 ↔
     P ≠ 0 ∧ Q ≠ 0 ∧ gramDet (x a) (y a) ≠ 0
-  rw [hscale]
+  have hscale' :
+      gramDet (x b) (y b) =
+        P ^ 2 * Q ^ 2 * gramDet (x a) (y a) := hscale
+  rw [hscale']
   constructor
   · intro h
     have hprod : P ^ 2 * Q ^ 2 * gramDet (x a) (y a) ≠ 0 := h
@@ -4941,13 +4944,8 @@ theorem finiteWeightedCrossCovariance_finite_independent_affine_interval_gram_de
       intro hz
       apply hprod
       simp [hz]
-    exact ⟨(pow_ne_zero 2 (by
-      intro hz
-      apply hP
-      simp [hz])), (pow_ne_zero 2 (by
-      intro hz
-      apply hQ
-      simp [hz])), hG⟩
+    exact ⟨fun hz => hP (by simp [hz]),
+      fun hz => hQ (by simp [hz]), hG⟩
   · rintro ⟨hP, hQ, hG⟩
     exact mul_ne_zero (mul_ne_zero (pow_ne_zero 2 hP) (pow_ne_zero 2 hQ)) hG
 
