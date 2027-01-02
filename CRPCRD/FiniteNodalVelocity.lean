@@ -3789,4 +3789,114 @@ theorem finiteWeightedCrossCovariance_finite_sum_both_expansion
         intro j hj
         ring
 
+
+/--
+Cauchy--Schwarz inequality for the centered finite weighted
+cross-covariance when ensemble weights are merely nonnegative. Unlike
+the strictly positive-weight version, coordinates with zero weight
+are allowed and impose no constraint on either profile. The total
+weight must remain nonzero so that the weighted centers are defined.
+
+**Assumptions:** a finite index type, two arbitrary real profiles,
+nonnegative real weights, and nonzero total weight.
+-/
+theorem finiteWeightedCrossCovariance_cauchy_schwarz_of_nonnegative_weights
+    {k : ℕ} (c d : Fin k → ℝ) (α : Fin k → ℝ)
+    (hnonnegative : ∀ a, 0 ≤ α a)
+    (hmass : (∑ a, α a) ≠ 0) :
+    (∑ a, α a *
+      (c a - (∑ b, α b * c b) / (∑ b, α b)) *
+      (d a - (∑ b, α b * d b) / (∑ b, α b))) ^ 2 ≤
+    (∑ a, α a *
+      (c a - (∑ b, α b * c b) / (∑ b, α b)) ^ 2) *
+    (∑ a, α a *
+      (d a - (∑ b, α b * d b) / (∑ b, α b)) ^ 2) := by
+  classical
+  let x : Fin k → ℝ :=
+    fun a => c a - (∑ b, α b * c b) / (∑ b, α b)
+  let y : Fin k → ℝ :=
+    fun a => d a - (∑ b, α b * d b) / (∑ b, α b)
+  let A : ℝ := ∑ a, α a * (x a) ^ 2
+  let B : ℝ := ∑ a, α a * x a * y a
+  let C : ℝ := ∑ a, α a * (y a) ^ 2
+  have hA : 0 ≤ A := by
+    dsimp [A]
+    apply Finset.sum_nonneg
+    intro a ha
+    exact mul_nonneg (hnonnegative a) (sq_nonneg (x a))
+  have hC : 0 ≤ C := by
+    dsimp [C]
+    apply Finset.sum_nonneg
+    intro a ha
+    exact mul_nonneg (hnonnegative a) (sq_nonneg (y a))
+  have hquad : ∀ t : ℝ, 0 ≤ A + 2 * t * B + t ^ 2 * C := by
+    intro t
+    have hsum : 0 ≤ ∑ a, α a * (x a + t * y a) ^ 2 := by
+      apply Finset.sum_nonneg
+      intro a ha
+      exact mul_nonneg (hnonnegative a) (sq_nonneg _)
+    have hexpand :
+        (∑ a, α a * (x a + t * y a) ^ 2) =
+          A + 2 * t * B + t ^ 2 * C := by
+      dsimp [A, B, C]
+      calc
+        (∑ a, α a * (x a + t * y a) ^ 2) =
+            ∑ a, (α a * x a ^ 2 +
+              2 * t * (α a * x a * y a) +
+              t ^ 2 * (α a * y a ^ 2)) := by
+                apply Finset.sum_congr rfl
+                intro a ha
+                ring
+        _ = (∑ a, α a * x a ^ 2) +
+              2 * t * (∑ a, α a * x a * y a) +
+              t ^ 2 * (∑ a, α a * y a ^ 2) := by
+                simp only [Finset.sum_add_distrib]
+                rw [← Finset.mul_sum, ← Finset.mul_sum]
+    rw [hexpand] at hsum
+    exact hsum
+  have hBC : B ^ 2 ≤ A * C := by
+    by_cases hCpos : 0 < C
+    · have htest := hquad (-B / C)
+      have hCne : C ≠ 0 := ne_of_gt hCpos
+      have hscaled :
+          0 ≤ (A + 2 * (-B / C) * B + (-B / C) ^ 2 * C) * C :=
+        mul_nonneg htest (le_of_lt hCpos)
+      have heq :
+          (A + 2 * (-B / C) * B + (-B / C) ^ 2 * C) * C =
+            A * C - B ^ 2 := by
+        field_simp
+        ring
+      rw [heq] at hscaled
+      linarith
+    · have hCzero : C = 0 :=
+        le_antisymm (le_of_not_gt hCpos) hC
+      have hterms : ∀ a, α a * (y a) ^ 2 = 0 := by
+        have hnonnegTerms :
+            ∀ a ∈ (Finset.univ : Finset (Fin k)),
+              0 ≤ α a * (y a) ^ 2 := by
+          intro a ha
+          exact mul_nonneg (hnonnegative a) (sq_nonneg (y a))
+        have hzero :=
+          (Finset.sum_eq_zero_iff_of_nonneg hnonnegTerms).mp hCzero
+        intro a
+        exact hzero a (Finset.mem_univ a)
+      have hweightedY : ∀ a, α a * y a = 0 := by
+        intro a
+        rcases mul_eq_zero.mp (hterms a) with ha | hy
+        · simp [ha]
+        · have hyzero : y a = 0 := (sq_eq_zero_iff.mp hy)
+          simp [hyzero]
+      have hBzero : B = 0 := by
+        dsimp [B]
+        apply Finset.sum_eq_zero
+        intro a ha
+        calc
+          α a * x a * y a = x a * (α a * y a) := by ring
+          _ = 0 := by rw [hweightedY a]; ring
+      rw [hBzero, hCzero]
+      simp
+  change B ^ 2 ≤ A * C
+  exact hBC
+
+
 end CRPCRD.SpatialClosure
