@@ -6275,4 +6275,77 @@ theorem finiteCurvatureEnergy_finite_interval_total_variation_eq_abs_net_iff_mon
   exact hzero.trans hmono
 
 
+/--
+The total variation of squared-curvature energy strictly exceeds the
+absolute endpoint energy gap exactly when the finite path contains
+at least one strictly increasing step and at least one strictly
+decreasing step. Thus strictness in the finite path-length inequality
+is characterized by an explicit pair of oppositely directed steps.
+
+**Assumptions:** an arbitrary real-valued curvature trajectory and
+natural endpoints s ≤ t. No update law, monotonicity, or sign
+restriction is assumed.
+-/
+theorem finiteCurvatureEnergy_finite_interval_total_variation_strictly_exceeds_endpoint_gap_iff_bidirectional_energy_steps
+    (curvature : ℕ → ℝ) (s t : ℕ) (hst : s ≤ t) :
+    |curvature t ^ 2 - curvature s ^ 2| <
+      ∑ j in Finset.range (t - s),
+        |curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| ↔
+    (∃ j ∈ Finset.range (t - s),
+      curvature (s + j) ^ 2 < curvature (s + j + 1) ^ 2) ∧
+    (∃ j ∈ Finset.range (t - s),
+      curvature (s + j + 1) ^ 2 < curvature (s + j) ^ 2) := by
+  have hgap :=
+    finiteCurvatureEnergy_finite_interval_endpoint_gap_le_total_variation
+      curvature s t hst
+  have heqiff :=
+    finiteCurvatureEnergy_finite_interval_total_variation_eq_abs_net_iff_monotone
+      curvature s t hst
+  constructor
+  · intro hstrict
+    have hnot :
+        ¬ ((∀ j ∈ Finset.range (t - s),
+              curvature (s + j + 1) ^ 2 ≤ curvature (s + j) ^ 2) ∨
+            (∀ j ∈ Finset.range (t - s),
+              curvature (s + j) ^ 2 ≤ curvature (s + j + 1) ^ 2)) := by
+      intro hmono
+      have heq := heqiff.mpr hmono
+      linarith
+    have hdecreasing :
+        ¬ ∀ j ∈ Finset.range (t - s),
+          curvature (s + j + 1) ^ 2 ≤ curvature (s + j) ^ 2 := by
+      intro hdec
+      exact hnot (Or.inl hdec)
+    have hincreasing :
+        ¬ ∀ j ∈ Finset.range (t - s),
+          curvature (s + j) ^ 2 ≤ curvature (s + j + 1) ^ 2 := by
+      intro hinc
+      exact hnot (Or.inr hinc)
+    push_neg at hdecreasing hincreasing
+    rcases hincreasing with ⟨j, hj, hjnot⟩
+    rcases hdecreasing with ⟨k, hk, hknot⟩
+    exact ⟨⟨j, hj, lt_of_not_ge hjnot⟩,
+      ⟨k, hk, lt_of_not_ge hknot⟩⟩
+  · rintro ⟨⟨j, hj, hup⟩, ⟨k, hk, hdown⟩⟩
+    have hnot :
+        ¬ ((∀ i ∈ Finset.range (t - s),
+              curvature (s + i + 1) ^ 2 ≤ curvature (s + i) ^ 2) ∨
+            (∀ i ∈ Finset.range (t - s),
+              curvature (s + i) ^ 2 ≤ curvature (s + i + 1) ^ 2)) := by
+      rintro (hdec | hinc)
+      · have h := hdec k hk
+        linarith
+      · have h := hinc j hj
+        linarith
+    have hne :
+        (∑ i in Finset.range (t - s),
+          |curvature (s + i + 1) ^ 2 - curvature (s + i) ^ 2|) ≠
+          |curvature t ^ 2 - curvature s ^ 2| := by
+      intro heq
+      apply hnot
+      exact heqiff.mp heq
+    exact lt_of_le_of_ne hgap (Ne.symm hne)
+
+
+
 end CRPCRD
