@@ -2126,7 +2126,6 @@ theorem pairExchangeFlow_finite_rate_time_schedule_edgewise_equal_phase_complex_
         (fun p x => pairExchangeFlow p.1 p.2 x) (state (source e)) =
       pairExchangeFlow 1 phase (state (source e)) := by
     rw [pairExchangeFlow_finite_rate_time_schedule]
-    simp [phase]
   have htargetAction :
       (targetSchedules e).foldr
         (fun p x => pairExchangeFlow p.1 p.2 x) (state (target e)) =
