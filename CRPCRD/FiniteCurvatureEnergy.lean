@@ -5422,4 +5422,34 @@ theorem finiteCurvatureEnergy_finite_interval_directional_variation_subinterval_
     ring
 
 
+/--
+The product of the positive and negative directional variation
+budgets of squared-curvature energy is exactly one quarter of the
+difference between the squared total-variation budget and the squared
+net energy change. Thus the two opposing variation channels are
+jointly determined by the total variation and endpoint drift.
+
+**Assumptions:** an arbitrary real-valued curvature trajectory and
+natural endpoints s ≤ t. No update law, monotonicity, or sign
+restriction is assumed.
+-/
+theorem finiteCurvatureEnergy_finite_interval_directional_variation_product_identity
+    (curvature : ℕ → ℝ) (s t : ℕ) (hst : s ≤ t) :
+    (∑ j in Finset.range (t - s),
+      (|curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| +
+        (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)) / 2) *
+    (∑ j in Finset.range (t - s),
+      (|curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| -
+        (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)) / 2) =
+    ((∑ j in Finset.range (t - s),
+        |curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2|) ^ 2 -
+      (curvature t ^ 2 - curvature s ^ 2) ^ 2) / 4 := by
+  have h :=
+    finiteCurvatureEnergy_finite_interval_positive_negative_variation_decomposition
+      curvature s t hst
+  rcases h with ⟨hp, hn⟩
+  rw [hp, hn]
+  ring
+
+
 end CRPCRD
