@@ -585,6 +585,98 @@ an arbitrary real directed edge current, a real vertex test function,
 a finite target region, subregions contained in the target, exhaustive
 coverage of the target, and pairwise disjointness of distinct pieces.
 No sign, symmetry, or nonvanishing condition is imposed. -/
+
+/--
+For an arbitrary directed finite edge current, the excess of the sum
+of the outward fluxes of a disjoint partition over the outward flux
+of the whole region is exactly the total current crossing between
+distinct partition blocks. This identifies the complete interface
+defect without assuming edge antisymmetry.
+
+**Assumptions:** a finite vertex type and finite partition-index type,
+an arbitrary real directed edge current, a finite target region,
+subregions contained in and covering the target, and pairwise
+disjointness of distinct pieces. No symmetry or sign condition is
+imposed.
+-/
+theorem finiteCutFlux_finite_partition_interface_defect
+    {n m : ℕ} (J : Fin n → Fin n → ℝ)
+    (S : Finset (Fin n)) (A : Finset (Fin m))
+    (R : Fin m → Finset (Fin n))
+    (hcontained : ∀ a ∈ A, R a ⊆ S)
+    (hcover : ∀ i ∈ S, ∃ a ∈ A, i ∈ R a)
+    (hdisj : ∀ a ∈ A, ∀ b ∈ A, a ≠ b → Disjoint (R a) (R b)) :
+    (∑ a ∈ A, finiteCutFlux J (R a)) - finiteCutFlux J S =
+      ∑ a ∈ A, ∑ b ∈ A, ∑ i ∈ R a, ∑ j ∈ R b,
+        (if a = b then 0 else J i j) := by
+  classical
+  have hunion : A.biUnion R = S := by
+    ext i
+    simp only [Finset.mem_biUnion]
+    constructor
+    · rintro ⟨a, ha, hi⟩
+      exact hcontained a ha hi
+    · intro hi
+      obtain ⟨a, ha, hiR⟩ := hcover i hi
+      exact ⟨a, ha, hiR⟩
+  have hdiv (T : Finset (Fin n)) :
+      (∑ i ∈ T, finiteDivergence J i) =
+        finiteCutFlux J T +
+          ∑ i ∈ T, ∑ j ∈ T, J i j := by
+    unfold finiteDivergence finiteDivergence finiteCutFlux
+    have hsplit (i : Fin n) :
+        (∑ j, J i j) =
+          (∑ j ∈ T, J i j) + (∑ j ∈ Tᶜ, J i j) := by
+      calc
+        (∑ j, J i j) = ∑ j ∈ T ∪ Tᶜ, J i j := by
+          rw [Finset.union_compl]
+        _ = (∑ j ∈ T, J i j) + (∑ j ∈ Tᶜ, J i j) := by
+          rw [Finset.sum_union (Finset.disjoint_compl_right)]
+    calc
+      (∑ i ∈ T, ∑ j, J i j) =
+          ∑ i ∈ T,
+            ((∑ j ∈ T, J i j) + (∑ j ∈ Tᶜ, J i j)) := by
+              apply Finset.sum_congr rfl
+              intro i hi
+              exact hsplit i
+      _ = (∑ i ∈ T, ∑ j ∈ T, J i j) +
+          (∑ i ∈ T, ∑ j ∈ Tᶜ, J i j) := by
+            rw [Finset.sum_add_distrib]
+      _ = (∑ i ∈ T, ∑ j ∈ T, J i j) +
+          finiteCutFlux J T := by rfl
+      _ = finiteCutFlux J T +
+          (∑ i ∈ T, ∑ j ∈ T, J i j) := by ring
+  have hdiv_partition :
+      (∑ a ∈ A, ∑ i ∈ R a, finiteDivergence J i) =
+        ∑ i ∈ S, finiteDivergence J i := by
+    rw [← hunion]
+    exact Finset.sum_biUnion
+      (fun a ha b hb hab =>
+        hdisj a (Finset.mem_coe.mp ha) b (Finset.mem_coe.mp hb) hab)
+  have hpieces :
+      (∑ a ∈ A, finiteCutFlux J (R a)) =
+        (∑ i ∈ S, finiteDivergence J i) -
+          ∑ a ∈ A, ∑ i ∈ R a, ∑ j ∈ R a, J i j := by
+    have h := hdiv_partition
+    have hsum :
+        (∑ a ∈ A, finiteCutFlux J (R a)) =
+          ∑ a ∈ A,
+            ((∑ i ∈ R a, finiteDivergence J i) -
+              ∑ i ∈ R a, ∑ j ∈ R a, J i j) := by
+      apply Finset.sum_congr rfl
+      intro a ha
+      have := hdiv (R a)
+      linarith
+    rw [hsum]
+    rw [Finset.sum_sub_distrib, hdiv_partition]
+  have hwhole := hdiv S
+  rw [hpieces, hwhole]
+  simp_rw [Finset.sum_ite_irrel]
+  simp_rw [Finset.sum_ite]
+  simp_rw [Finset.sum_ite_eq']
+  simp [Finset.sum_sub_distrib]
+
+
 theorem finiteDensityDerivative_weighted_partition_additive
     {n m : ℕ} (J : Fin n → Fin n → ℝ)
     (φ : Fin n → ℝ) (S : Finset (Fin n))
