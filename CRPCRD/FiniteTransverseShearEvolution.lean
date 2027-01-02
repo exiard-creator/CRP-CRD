@@ -621,7 +621,7 @@ theorem finiteCross3_opposite_increment_response_inner_product_balance
             dot3 (cross3 gradρ phase) (cross3 dGradρ dPhase)
         - t ^ 2 *
             normSq3 (finiteCross3FirstVariation gradρ dGradρ phase dPhase)
-        - t ^ 4 * normSq3 (cross3 dGradρ dPhase) := by
+        + t ^ 4 * normSq3 (cross3 dGradρ dPhase) := by
   rw [finiteCross3_two_increment_response_cross_inner_polarization
     gradρ dGradρ phase dPhase t (-t)]
   ring
