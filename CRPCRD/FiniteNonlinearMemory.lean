@@ -1221,4 +1221,72 @@ theorem finiteNonlinearUnresolvedErrorEnvelope_difference_eq_finite_source_respo
           ring
 
 
+
+/-- Horizon composition law for the difference of two finite nonlinear
+memory error envelopes. The discrepancy between two input profiles
+at the split time is transported through the common suffix propagator;
+the differences introduced by later inputs contribute a separate
+finite source-response sum. This composes the exact sensitivity
+identity across two adjacent time intervals.
+
+**Assumptions:** arbitrary real feedback coefficients, input gains,
+two real input-error profiles, a common real initial bound, and
+natural split time and suffix length. No sign, contraction, or
+time-homogeneity assumptions are imposed.
+-/
+theorem finiteNonlinearUnresolvedErrorEnvelope_difference_split_at_horizon
+    (r c δ₁ δ₂ : ℕ → ℝ) (D₀ : ℝ) (N L : ℕ) :
+    finiteNonlinearUnresolvedErrorEnvelope r c δ₁ D₀ (N + L) -
+      finiteNonlinearUnresolvedErrorEnvelope r c δ₂ D₀ (N + L) =
+    finiteNonlinearUnresolvedPropagator r N L *
+        (finiteNonlinearUnresolvedErrorEnvelope r c δ₁ D₀ N -
+          finiteNonlinearUnresolvedErrorEnvelope r c δ₂ D₀ N) +
+      ∑ j ∈ Finset.range L,
+        (c (N + j) * (δ₁ (N + j) - δ₂ (N + j)) *
+          finiteNonlinearUnresolvedPropagator r (N + j + 1)
+            (L - 1 - j)) := by
+  rw [finiteNonlinearUnresolvedErrorEnvelope_split_at_horizon,
+    finiteNonlinearUnresolvedErrorEnvelope_split_at_horizon]
+  calc
+    (finiteNonlinearUnresolvedPropagator r N L *
+        finiteNonlinearUnresolvedErrorEnvelope r c δ₁ D₀ N +
+      ∑ j ∈ Finset.range L,
+        c (N + j) * δ₁ (N + j) *
+          finiteNonlinearUnresolvedPropagator r (N + j + 1)
+            (L - 1 - j)) -
+    (finiteNonlinearUnresolvedPropagator r N L *
+        finiteNonlinearUnresolvedErrorEnvelope r c δ₂ D₀ N +
+      ∑ j ∈ Finset.range L,
+        c (N + j) * δ₂ (N + j) *
+          finiteNonlinearUnresolvedPropagator r (N + j + 1)
+            (L - 1 - j)) =
+      finiteNonlinearUnresolvedPropagator r N L *
+          (finiteNonlinearUnresolvedErrorEnvelope r c δ₁ D₀ N -
+            finiteNonlinearUnresolvedErrorEnvelope r c δ₂ D₀ N) +
+        ((∑ j ∈ Finset.range L,
+            c (N + j) * δ₁ (N + j) *
+              finiteNonlinearUnresolvedPropagator r (N + j + 1)
+                (L - 1 - j)) -
+          ∑ j ∈ Finset.range L,
+            c (N + j) * δ₂ (N + j) *
+              finiteNonlinearUnresolvedPropagator r (N + j + 1)
+                (L - 1 - j)) := by
+          ring
+    _ = finiteNonlinearUnresolvedPropagator r N L *
+          (finiteNonlinearUnresolvedErrorEnvelope r c δ₁ D₀ N -
+            finiteNonlinearUnresolvedErrorEnvelope r c δ₂ D₀ N) +
+        ∑ j ∈ Finset.range L,
+          (c (N + j) * (δ₁ (N + j) - δ₂ (N + j)) *
+            finiteNonlinearUnresolvedPropagator r (N + j + 1)
+              (L - 1 - j)) := by
+          rw [← Finset.sum_sub_distrib]
+          apply congrArg (fun z : ℝ =>
+            finiteNonlinearUnresolvedPropagator r N L *
+              (finiteNonlinearUnresolvedErrorEnvelope r c δ₁ D₀ N -
+                finiteNonlinearUnresolvedErrorEnvelope r c δ₂ D₀ N) + z)
+          apply Finset.sum_congr rfl
+          intro j hj
+          ring
+
+
 end CRPCRD.Omnidirectional
