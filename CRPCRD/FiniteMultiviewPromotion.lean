@@ -114,14 +114,13 @@ theorem finiteMultiviewObjective_pairwise_gap_polarization
     abel
   have hsum : e + f = x + y - (2 : ℝ) • x₀ := by
     dsimp [e, f]
-    simp only [sub_add_sub_comm]
-    module
+    abel
   have hquad :
       dot3 (H (e - f)) (e + f) =
         dot3 (H e) e - dot3 (H f) f := by
     rw [map_sub, multiview_dot3_sub_left,
       multiview_dot3_add_right, multiview_dot3_add_right]
-    rw [hself e f]
+    rw [hself e f, multiview_dot3_comm e (H f)]
     ring
   have hx := finiteMultiviewObjective_difference H b x₀ x hself hnormal
   have hy := finiteMultiviewObjective_difference H b x₀ y hself hnormal
