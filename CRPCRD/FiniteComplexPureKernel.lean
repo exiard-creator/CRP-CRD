@@ -316,6 +316,47 @@ theorem finiteComplexPureKernelOperator_compose_output_normSq_cross_gain
 
 
 
+/-- Three successive finite rank-one pure-kernel operators collapse
+to one outer feature vector, with the two intermediate oriented
+feature overlaps and the innermost input pairing as scalar factors.
+
+**Assumptions:** three arbitrary finite complex feature vectors and
+an arbitrary finite complex input vector. Zero features and zero
+pairings are allowed; no normalization or nonvanishing assumptions
+are imposed. -/
+theorem finiteComplexPureKernelOperator_triple_compose_factorization
+    {N : ℕ} (ψ φ χ f : Fin N → ℂ) :
+    finiteComplexPureKernelOperator ψ
+        (finiteComplexPureKernelOperator φ
+          (finiteComplexPureKernelOperator χ f)) =
+      ((∑ j, ψ j * star (φ j)) *
+        (∑ k, φ k * star (χ k)) *
+        (∑ l, χ l * f l)) •
+          (fun i => star (ψ i)) := by
+  rw [finiteComplexPureKernelOperator_compose_cross_factorization]
+  have hpair :
+      (∑ k, φ k *
+          finiteComplexPureKernelOperator χ f k) =
+        (∑ k, φ k * star (χ k)) *
+          (∑ l, χ l * f l) := by
+    calc
+      (∑ k, φ k *
+          finiteComplexPureKernelOperator χ f k) =
+        ∑ k, (φ k * star (χ k)) *
+          (∑ l, χ l * f l) := by
+            apply Finset.sum_congr rfl
+            intro k hk
+            rw [finiteComplexPureKernelOperator_factorization]
+            simp only [Pi.smul_apply, smul_eq_mul]
+            ring
+      _ = (∑ k, φ k * star (χ k)) *
+          (∑ l, χ l * f l) := by
+            rw [Finset.sum_mul]
+  rw [hpair]
+  congr 1
+  ring
+
+
 /-- The composition of two finite pure-kernel operators is the zero
 operator exactly when the outer feature vanishes, the oriented
 cross-feature overlap vanishes, or the inner feature vanishes. This
