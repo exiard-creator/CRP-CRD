@@ -3374,21 +3374,21 @@ theorem finiteWeightedCrossCovariance_biscalar_homogeneous
   have hfirst :
       (∑ a, α a * (r * c a)) =
         r * (∑ a, α a * c a) := by
-    rw [← Finset.mul_sum]
+    rw [Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro a ha
     ring
   have hsecond :
       (∑ a, α a * (s * d a)) =
         s * (∑ a, α a * d a) := by
-    rw [← Finset.mul_sum]
+    rw [Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro a ha
     ring
   have hcross :
       (∑ a, α a * (r * c a) * (s * d a)) =
         (r * s) * (∑ a, α a * c a * d a) := by
-    rw [← Finset.mul_sum]
+    rw [Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro a ha
     ring
