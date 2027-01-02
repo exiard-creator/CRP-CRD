@@ -2065,6 +2065,7 @@ theorem pairExchangeFlow_finite_rate_time_schedule_weighted_sum_zero_iff_initial
           (fun p state => pairExchangeFlow p.1 p.2 state) (0, 0) = (0, 0) := by
       rw [pairExchangeFlow_finite_rate_time_schedule]
       simp [pairExchangeFlow, pairRotation]
+    simp only [] at hinv
     rw [hzeroInv] at hinv
     exact hcancel.symm.trans hinv
   · intro hzero
