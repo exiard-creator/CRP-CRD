@@ -2003,6 +2003,62 @@ theorem finiteComplexCutFlux_disjoint_union_defect
   linear_combination hdiv + hswap
 
 
+/-- The union/intersection modularity law for complex cut fluxes
+has an exact defect formula even when the directed current is not
+antisymmetric. The correction is the symmetric-current defect across
+the two exclusive parts of the regions; shared vertices contribute
+only through the common intersection.
+
+**Assumptions:** a finite vertex type, an arbitrary complex directed
+edge current, and two arbitrary finite vertex regions. No
+antisymmetry, disjointness, Hermiticity, positivity, or
+nonvanishing assumption is required. -/
+theorem finiteComplexCutFlux_union_intersection_defect
+    {n : ℕ} (J : Fin n → Fin n → ℂ)
+    (S T : Finset (Fin n)) :
+    finiteComplexCutFlux J (S ∪ T) +
+        finiteComplexCutFlux J (S ∩ T) +
+        (∑ i ∈ S \\ T, ∑ j ∈ T \\ S, (J i j + J j i)) =
+      finiteComplexCutFlux J S + finiteComplexCutFlux J T := by
+  classical
+  let C : Finset (Fin n) := S ∩ T
+  let A : Finset (Fin n) := S \\ T
+  let B : Finset (Fin n) := T \\ S
+  have hSC : C ∪ A = S := by
+    ext i
+    simp [C, A]
+  have hTC : C ∪ B = T := by
+    ext i
+    simp [C, B]
+  have hUC : (C ∪ A) ∪ B = S ∪ T := by
+    ext i
+    simp [C, A, B]
+  have hCB : Disjoint C B := by
+    apply Finset.disjoint_left.mpr
+    intro i hiC hiB
+    exact (Finset.mem_sdiff.mp hiB).2 (Finset.mem_inter.mp hiC).1
+  have hCAB : Disjoint (C ∪ A) B := by
+    apply Finset.disjoint_left.mpr
+    intro i hiCA hiB
+    rcases Finset.mem_union.mp hiCA with hiC | hiA
+    · exact (Finset.mem_sdiff.mp hiB).2 (Finset.mem_inter.mp hiC).1
+    · exact (Finset.mem_sdiff.mp hiA).2 (Finset.mem_sdiff.mp hiB).1
+  have hcross :
+      (∑ i ∈ C ∪ A, ∑ j ∈ B, (J i j + J j i)) =
+        (∑ i ∈ C, ∑ j ∈ B, (J i j + J j i)) +
+          (∑ i ∈ A, ∑ j ∈ B, (J i j + J j i)) := by
+    rw [Finset.sum_union (Finset.disjoint_left.mpr (by
+      intro i hiC hiA
+      exact (Finset.mem_sdiff.mp hiA).2 (Finset.mem_inter.mp hiC).2))]
+  have hCBflux :=
+    finiteComplexCutFlux_disjoint_union_defect J C B hCB
+  rw [hTC] at hCBflux
+  have hCABflux :=
+    finiteComplexCutFlux_disjoint_union_defect J (C ∪ A) B hCAB
+  rw [hUC, hSC, hcross] at hCABflux
+  linear_combination hCABflux - hCBflux
+
+
 /-- Under antisymmetry of the complex edge current, the weighted
 regional density rate splits exactly into internal antisymmetric
 transport and weighted outward boundary flux; the symmetric-current
