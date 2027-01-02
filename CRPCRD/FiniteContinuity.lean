@@ -2708,6 +2708,67 @@ theorem finiteComplexCutFlux_coarsening_interface_correction
                 rw [mul_sub]
 
 
+
+/-- For an arbitrary complex directed current, the coarse-label-weighted
+cut flux equals the sum of the fine-block weighted cut fluxes exactly
+when the weighted total of all within-label directed interface
+corrections vanishes. This is a necessary-and-sufficient criterion:
+individual interfaces may be nonzero and cancel in the weighted sum.
+
+**Assumptions:** finite vertex, fine-block, and coarse-label types;
+an arbitrary complex directed edge current; a finite region exactly
+covered by pairwise disjoint fine blocks; and arbitrary complex
+coarse-label weights. No antisymmetry, Hermiticity, positivity,
+surjectivity, or nonvanishing assumption is imposed. -/
+theorem finiteComplexCutFlux_weighted_coarsening_additive_iff_interface_correction_zero
+    {n m k : ℕ} (J : Fin n → Fin n → ℂ)
+    (S : Finset (Fin n)) (A : Finset (Fin m))
+    (R : Fin m → Finset (Fin n)) (q : Fin m → Fin k)
+    (d : Fin k → ℂ)
+    (hcontained : ∀ a ∈ A, R a ⊆ S)
+    (hcover : ∀ i ∈ S, ∃ a ∈ A, i ∈ R a)
+    (hdisj : ∀ a ∈ A, ∀ b ∈ A, a ≠ b →
+      Disjoint (R a) (R b)) :
+    ((∑ b ∈ A.image q,
+        d b * finiteComplexCutFlux J
+          ((A.filter (fun a => q a = b)).biUnion R)) =
+      (∑ b ∈ A.image q,
+        d b * (∑ a ∈ A.filter (fun a => q a = b),
+          finiteComplexCutFlux J (R a)))) ↔
+    (∑ b ∈ A.image q,
+      d b *
+        ((∑ a ∈ A.filter (fun a => q a = b),
+          ∑ c ∈ A.filter (fun c => q c = b),
+            ∑ i ∈ R a, ∑ j ∈ R c, J i j) -
+         (∑ a ∈ A.filter (fun a => q a = b),
+            ∑ i ∈ R a, ∑ j ∈ R a, J i j))) = 0 := by
+  classical
+  rw [finiteComplexCutFlux_coarsening_interface_correction
+    J S A R q d hcontained hcover hdisj]
+  constructor
+  · intro h
+    have hzero :
+        (∑ b ∈ A.image q,
+          d b *
+            ((∑ a ∈ A.filter (fun a => q a = b),
+              ∑ c ∈ A.filter (fun c => q c = b),
+                ∑ i ∈ R a, ∑ j ∈ R c, J i j) -
+             (∑ a ∈ A.filter (fun a => q a = b),
+                ∑ i ∈ R a, ∑ j ∈ R a, J i j))) =
+          (∑ b ∈ A.image q,
+            d b * (∑ a ∈ A.filter (fun a => q a = b),
+              finiteComplexCutFlux J (R a))) -
+          (∑ b ∈ A.image q,
+            d b * (∑ a ∈ A.filter (fun a => q a = b),
+              finiteComplexCutFlux J (R a))) := by
+      rw [← h]
+      ring
+    simpa using hzero
+  · intro h
+    rw [h]
+    ring
+
+
 /-- Under an antisymmetric complex edge current, grouping a finite
 family of pairwise disjoint blocks by an arbitrary finite label map
 does not change any coarse-label-weighted total cut flux. The identity
