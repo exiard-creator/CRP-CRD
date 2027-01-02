@@ -1227,17 +1227,7 @@ theorem finiteComplexRelationalDirichlet_affine_mixture_strict_iff_positive_edge
     nlinarith
 
 
-/-- The weighted mean energy of a finite ensemble of complex amplitude
-fields splits exactly into the energy of its weighted barycenter and
-the weighted energy of the centered deviations. This is the
-Dirichlet-form variance decomposition: it quantifies the relational
-energy carried by ensemble disagreement, not merely the energy of the
-mean field.
 
-**Assumptions:** a finite vertex set and finite ensemble, arbitrary
-real directed edge weights, arbitrary real coupling, arbitrary real
-ensemble coefficients, and nonzero total ensemble mass. No positivity,
-symmetry, connectivity, or normalization of the weights is required. -/
 /-- Equality in the finite complex Dirichlet affine-mixture
 convexity bound holds exactly when the profile difference is constant
 along every positively weighted directed edge. This is the equality
@@ -1282,6 +1272,17 @@ theorem finiteComplexRelationalDirichlet_affine_mixture_eq_iff_positive_edge_dif
     ring
 
 
+/-- The weighted mean energy of a finite ensemble of complex amplitude
+fields splits exactly into the energy of its weighted barycenter and
+the weighted energy of the centered deviations. This is the
+Dirichlet-form variance decomposition: it quantifies the relational
+energy carried by ensemble disagreement, not merely the energy of the
+mean field.
+
+**Assumptions:** a finite vertex set and finite ensemble, arbitrary
+real directed edge weights, arbitrary real coupling, arbitrary real
+ensemble coefficients, and nonzero total ensemble mass. No positivity,
+symmetry, connectivity, or normalization of the weights is required. -/
 theorem finiteComplexRelationalDirichlet_weighted_ensemble_variance_decomposition
     {n k : ℕ} (γ : ℝ) (W : Fin n → Fin n → ℝ)
     (ψ : Fin k → Fin n → ℂ) (β : Fin k → ℝ)
