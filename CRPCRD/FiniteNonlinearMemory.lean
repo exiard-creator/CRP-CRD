@@ -1771,4 +1771,110 @@ theorem finiteNonlinearUnresolvedErrorEnvelope_source_response_lower_bound
   linarith
 
 
+
+
+/-- Lower stability estimate for the inherited discrepancy across a
+finite suffix interval. The magnitude of the discrepancy present at
+the split, after propagation through the suffix, can exceed the final
+envelope discrepancy by no more than the total absolute propagated
+input discrepancy introduced within that suffix. This quantifies the
+maximum masking of inherited information by later forcing.
+
+**Assumptions:** arbitrary real feedback coefficients and input
+gains, two real input-error profiles, a common real initial bound,
+and natural split time and suffix length. No sign or contraction
+assumptions are imposed.
+-/
+theorem finiteNonlinearUnresolvedErrorEnvelope_difference_split_lower_bound
+    (r c δ₁ δ₂ : ℕ → ℝ) (D₀ : ℝ) (N L : ℕ) :
+    |finiteNonlinearUnresolvedPropagator r N L| *
+        |finiteNonlinearUnresolvedErrorEnvelope r c δ₁ D₀ N -
+          finiteNonlinearUnresolvedErrorEnvelope r c δ₂ D₀ N| -
+      ∑ j ∈ Finset.range L,
+        (|c (N + j)| * |δ₁ (N + j) - δ₂ (N + j)| *
+          |finiteNonlinearUnresolvedPropagator r (N + j + 1)
+            (L - 1 - j)|) ≤
+    |finiteNonlinearUnresolvedErrorEnvelope r c δ₁ D₀ (N + L) -
+      finiteNonlinearUnresolvedErrorEnvelope r c δ₂ D₀ (N + L)| := by
+  have hsource :
+      |∑ j ∈ Finset.range L,
+          (c (N + j) * (δ₁ (N + j) - δ₂ (N + j)) *
+            finiteNonlinearUnresolvedPropagator r (N + j + 1)
+              (L - 1 - j))| ≤
+        ∑ j ∈ Finset.range L,
+          |c (N + j) * (δ₁ (N + j) - δ₂ (N + j)) *
+            finiteNonlinearUnresolvedPropagator r (N + j + 1)
+              (L - 1 - j)| :=
+    Finset.abs_sum_le_sum_abs _ _
+  have htriangle :
+      |finiteNonlinearUnresolvedPropagator r N L *
+          (finiteNonlinearUnresolvedErrorEnvelope r c δ₁ D₀ N -
+            finiteNonlinearUnresolvedErrorEnvelope r c δ₂ D₀ N)| ≤
+        |finiteNonlinearUnresolvedPropagator r N L *
+            (finiteNonlinearUnresolvedErrorEnvelope r c δ₁ D₀ N -
+              finiteNonlinearUnresolvedErrorEnvelope r c δ₂ D₀ N) +
+          ∑ j ∈ Finset.range L,
+            (c (N + j) * (δ₁ (N + j) - δ₂ (N + j)) *
+              finiteNonlinearUnresolvedPropagator r (N + j + 1)
+                (L - 1 - j))| +
+        |∑ j ∈ Finset.range L,
+            (c (N + j) * (δ₁ (N + j) - δ₂ (N + j)) *
+              finiteNonlinearUnresolvedPropagator r (N + j + 1)
+                (L - 1 - j))| := by
+    calc
+      |finiteNonlinearUnresolvedPropagator r N L *
+          (finiteNonlinearUnresolvedErrorEnvelope r c δ₁ D₀ N -
+            finiteNonlinearUnresolvedErrorEnvelope r c δ₂ D₀ N)| =
+        |(finiteNonlinearUnresolvedPropagator r N L *
+            (finiteNonlinearUnresolvedErrorEnvelope r c δ₁ D₀ N -
+              finiteNonlinearUnresolvedErrorEnvelope r c δ₂ D₀ N) +
+          ∑ j ∈ Finset.range L,
+            (c (N + j) * (δ₁ (N + j) - δ₂ (N + j)) *
+              finiteNonlinearUnresolvedPropagator r (N + j + 1)
+                (L - 1 - j)) -
+          ∑ j ∈ Finset.range L,
+            (c (N + j) * (δ₁ (N + j) - δ₂ (N + j)) *
+              finiteNonlinearUnresolvedPropagator r (N + j + 1)
+                (L - 1 - j))| := by
+                  congr 1
+                  ring
+      _ ≤
+        |finiteNonlinearUnresolvedPropagator r N L *
+            (finiteNonlinearUnresolvedErrorEnvelope r c δ₁ D₀ N -
+              finiteNonlinearUnresolvedErrorEnvelope r c δ₂ D₀ N) +
+          ∑ j ∈ Finset.range L,
+            (c (N + j) * (δ₁ (N + j) - δ₂ (N + j)) *
+              finiteNonlinearUnresolvedPropagator r (N + j + 1)
+                (L - 1 - j))| +
+        |-(∑ j ∈ Finset.range L,
+            (c (N + j) * (δ₁ (N + j) - δ₂ (N + j)) *
+              finiteNonlinearUnresolvedPropagator r (N + j + 1)
+                (L - 1 - j))| := abs_add _ _
+      _ = _ := by simp
+  rw [finiteNonlinearUnresolvedErrorEnvelope_difference_split_at_horizon]
+  have hprod :
+      |finiteNonlinearUnresolvedPropagator r N L *
+          (finiteNonlinearUnresolvedErrorEnvelope r c δ₁ D₀ N -
+            finiteNonlinearUnresolvedErrorEnvelope r c δ₂ D₀ N)| =
+        |finiteNonlinearUnresolvedPropagator r N L| *
+          |finiteNonlinearUnresolvedErrorEnvelope r c δ₁ D₀ N -
+            finiteNonlinearUnresolvedErrorEnvelope r c δ₂ D₀ N| := by
+    rw [abs_mul]
+  rw [hprod]
+  have hsum :
+      ∑ j ∈ Finset.range L,
+          |c (N + j) * (δ₁ (N + j) - δ₂ (N + j)) *
+            finiteNonlinearUnresolvedPropagator r (N + j + 1)
+              (L - 1 - j)| =
+        ∑ j ∈ Finset.range L,
+          (|c (N + j)| * |δ₁ (N + j) - δ₂ (N + j)| *
+            |finiteNonlinearUnresolvedPropagator r (N + j + 1)
+              (L - 1 - j)|) := by
+    apply Finset.sum_congr rfl
+    intro j hj
+    simp only [abs_mul]
+  rw [hsum]
+  linarith [hsource, htriangle]
+
+
 end CRPCRD.Omnidirectional
