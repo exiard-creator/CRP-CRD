@@ -1389,4 +1389,56 @@ theorem finiteNonlinearUnresolvedErrorEnvelope_equal_at_horizon_iff_zero_net_sou
     finiteNonlinearUnresolvedErrorEnvelope_difference_eq_finite_source_response]
 
 
+/-- Single-horizon observational equivalence when both the initial
+error bound and the time-varying input-error profile may differ.
+Equality at the selected horizon holds exactly when the propagated
+initial-bound discrepancy cancels the total propagator-weighted
+input-source discrepancy. This exposes the finite-horizon
+confounding between initial memory and accumulated forcing.
+
+**Assumptions:** arbitrary real feedback coefficients, input gains,
+two input-error profiles, two real initial bounds, and a natural
+finite horizon. No sign, contraction, or stationarity assumptions
+are imposed.
+-/
+theorem finiteNonlinearUnresolvedErrorEnvelope_equal_at_horizon_iff_initial_source_balance
+    (r c δ₁ δ₂ : ℕ → ℝ) (D₁ D₂ : ℝ) (n : ℕ) :
+    finiteNonlinearUnresolvedErrorEnvelope r c δ₁ D₁ n =
+      finiteNonlinearUnresolvedErrorEnvelope r c δ₂ D₂ n ↔
+    finiteNonlinearUnresolvedPropagator r 0 n * (D₁ - D₂) +
+      ∑ k ∈ Finset.range n,
+        (c k * (δ₁ k - δ₂ k) *
+          finiteNonlinearUnresolvedPropagator r (k + 1) (n - 1 - k)) = 0 := by
+  rw [← sub_eq_zero,
+    finiteNonlinearUnresolvedErrorEnvelope_eq_propagator_sum,
+    finiteNonlinearUnresolvedErrorEnvelope_eq_propagator_sum]
+  calc
+    (finiteNonlinearUnresolvedPropagator r 0 n * D₁ +
+        ∑ k ∈ Finset.range n,
+          c k * δ₁ k *
+            finiteNonlinearUnresolvedPropagator r (k + 1) (n - 1 - k)) -
+      (finiteNonlinearUnresolvedPropagator r 0 n * D₂ +
+        ∑ k ∈ Finset.range n,
+          c k * δ₂ k *
+            finiteNonlinearUnresolvedPropagator r (k + 1) (n - 1 - k)) =
+      finiteNonlinearUnresolvedPropagator r 0 n * (D₁ - D₂) +
+        ((∑ k ∈ Finset.range n,
+            c k * δ₁ k *
+              finiteNonlinearUnresolvedPropagator r (k + 1) (n - 1 - k)) -
+          ∑ k ∈ Finset.range n,
+            c k * δ₂ k *
+              finiteNonlinearUnresolvedPropagator r (k + 1) (n - 1 - k)) := by
+                ring
+    _ = finiteNonlinearUnresolvedPropagator r 0 n * (D₁ - D₂) +
+        ∑ k ∈ Finset.range n,
+          (c k * (δ₁ k - δ₂ k) *
+            finiteNonlinearUnresolvedPropagator r (k + 1) (n - 1 - k)) := by
+          rw [← Finset.sum_sub_distrib]
+          apply congrArg (fun z : ℝ =>
+            finiteNonlinearUnresolvedPropagator r 0 n * (D₁ - D₂) + z)
+          apply Finset.sum_congr rfl
+          intro k hk
+          ring
+
+
 end CRPCRD.Omnidirectional
