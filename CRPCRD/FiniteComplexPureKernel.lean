@@ -366,13 +366,15 @@ theorem finiteComplexPureKernelOperator_compose_eq_zero_iff_outer_zero_or_overla
   · rintro (hψ | hoverlap | hφ)
     · intro f
       subst ψ
-      simp [finiteComplexPureKernelOperator, finiteComplexPureKernel]
-    · intro f
       rw [finiteComplexPureKernelOperator_compose_cross_factorization]
-      simp [hoverlap]
+      simp
+    · intro f
+      rw [finiteComplexPureKernelOperator_compose_cross_factorization,
+        hoverlap, zero_mul, zero_smul]
     · intro f
       subst φ
-      simp [finiteComplexPureKernelOperator, finiteComplexPureKernel]
+      rw [finiteComplexPureKernelOperator_compose_cross_factorization]
+      simp
 
 /-- The finite trace of the composition of two pure-kernel
 operators is the product of their opposite cross-feature pairings.
