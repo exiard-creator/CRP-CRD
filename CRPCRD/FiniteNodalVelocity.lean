@@ -4489,4 +4489,64 @@ theorem finiteWeightedVariance_zero_iff_constant_on_support
 
 
 
+/--
+A finite nonnegative weighted variance vanishes exactly when all
+coordinates in the support carry the same profile value. This is a
+pairwise, reference-free characterization: zero-weight coordinates
+remain unrestricted.
+
+**Assumptions:** a finite coordinate type, an arbitrary real profile,
+nonnegative real weights, and nonzero total weight.
+-/
+theorem finiteWeightedVariance_zero_iff_pairwise_equal_on_support
+    {k : ℕ} (c : Fin k → ℝ) (α : Fin k → ℝ)
+    (hnonnegative : ∀ a, 0 ≤ α a)
+    (hmass : (∑ a, α a) ≠ 0) :
+    (∑ a, α a *
+      (c a - (∑ b, α b * c b) / (∑ b, α b)) ^ 2) = 0 ↔
+      ∀ a b, α a ≠ 0 → α b ≠ 0 → c a = c b := by
+  classical
+  have hsupport :=
+    finiteWeightedVariance_zero_iff_constant_on_support
+      (c := c) (α := α) hnonnegative hmass
+  constructor
+  · intro hzero a b ha hb
+    have hmean := hsupport.mp hzero
+    rw [hmean a ha, hmean b hb]
+  · intro hpairs
+    apply hsupport.mpr
+    obtain ⟨a₀, ha₀⟩ : ∃ a, α a ≠ 0 := by
+      by_contra hnone
+      apply hmass
+      simp only [Finset.sum_eq_zero_iff_of_nonneg] at *
+      apply Finset.sum_eq_zero
+      intro a _
+      exact (hnone a) ▸ (mul_zero _)
+    intro a ha
+    have hconst : ∀ b, α b ≠ 0 → c b = c a₀ := by
+      intro b hb
+      exact (hpairs b a₀ hb ha₀).symm
+    have hnum :
+        (∑ b, α b * c b) = c a₀ * (∑ b, α b) := by
+      calc
+        (∑ b, α b * c b) =
+            ∑ b, α b * c a₀ := by
+              apply Finset.sum_congr rfl
+              intro b _
+              by_cases hb : α b = 0
+              · simp [hb]
+              · rw [hconst b hb]
+        _ = c a₀ * (∑ b, α b) := by
+              rw [Finset.mul_sum]
+              apply Finset.sum_congr rfl
+              intro b _
+              ring
+    have hden : (∑ b, α b) ≠ 0 := hmass
+    have hmean : (∑ b, α b * c b) / (∑ b, α b) = c a₀ := by
+      rw [hnum]
+      field_simp
+    rw [hmean]
+    exact hpairs a a₀ ha ha₀
+
+
 end CRPCRD.SpatialClosure
