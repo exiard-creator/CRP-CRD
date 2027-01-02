@@ -779,11 +779,17 @@ theorem finiteCross3_opposite_increment_response_gram_determinant_pos_iff_nonzer
       intro hz
       have hz' := (normSq3_eq_zero_iff _).2 hz
       exact (ne_of_gt hnorm) hz'
-    have hindependent :=
-      (cross3_eq_zero_iff_parallel
-        (cross3 gradρ phase + t ^ 2 • cross3 dGradρ dPhase)
-        (finiteCross3FirstVariation gradρ dGradρ phase dPhase)).not.mpr hcross
-    exact ⟨ht, hindependent.1, hindependent.2⟩
+    have hindependent :
+        ¬ ((cross3 gradρ phase + t ^ 2 • cross3 dGradρ dPhase) = 0 ∨
+          ∃ c : ℝ, finiteCross3FirstVariation gradρ dGradρ phase dPhase =
+            c • (cross3 gradρ phase + t ^ 2 • cross3 dGradρ dPhase)) := by
+      intro hpar
+      exact hcross
+        ((cross3_eq_zero_iff_parallel
+          (cross3 gradρ phase + t ^ 2 • cross3 dGradρ dPhase)
+          (finiteCross3FirstVariation gradρ dGradρ phase dPhase)).mpr hpar)
+    exact ⟨ht, fun hz => hindependent (Or.inl hz),
+      fun hpar => hindependent (Or.inr hpar)⟩
   · rintro ⟨ht, heven, hnotparallel⟩
     have hnorm : 0 < normSq3
         (cross3
