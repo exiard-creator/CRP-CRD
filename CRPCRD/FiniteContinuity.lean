@@ -2316,6 +2316,50 @@ theorem finiteComplexCutFlux_union_intersection_defect
   linear_combination hCABflux - hCBflux
 
 
+/-- For an arbitrary finite complex directed edge current, the
+union-intersection cut-flux modularity identity holds exactly when
+the symmetric-current defect summed across the two exclusive
+subregions vanishes. Shared vertices do not enter this correction.
+
+**Assumptions:** a finite vertex type, an arbitrary complex directed
+edge current, and two arbitrary finite vertex regions. No
+antisymmetry, disjointness, Hermiticity, positivity, or
+nonvanishing assumption is required. -/
+theorem finiteComplexCutFlux_union_intersection_modular_iff_exclusive_boundary_defect_zero
+    {n : ℕ} (J : Fin n → Fin n → ℂ)
+    (S T : Finset (Fin n)) :
+    finiteComplexCutFlux J (S ∪ T) +
+        finiteComplexCutFlux J (S ∩ T) =
+      finiteComplexCutFlux J S + finiteComplexCutFlux J T ↔
+      (∑ i ∈ S \\ T, ∑ j ∈ T \\ S, (J i j + J j i)) = 0 := by
+  have h := finiteComplexCutFlux_union_intersection_defect J S T
+  constructor
+  · intro hmod
+    have hsum :
+        finiteComplexCutFlux J (S ∪ T) +
+            finiteComplexCutFlux J (S ∩ T) +
+            (∑ i ∈ S \\ T, ∑ j ∈ T \\ S, (J i j + J j i)) =
+          finiteComplexCutFlux J S + finiteComplexCutFlux J T := h
+    rw [hmod] at hsum
+    calc
+      (∑ i ∈ S \\ T, ∑ j ∈ T \\ S, (J i j + J j i)) =
+          (finiteComplexCutFlux J S + finiteComplexCutFlux J T) -
+            (finiteComplexCutFlux J (S ∪ T) +
+              finiteComplexCutFlux J (S ∩ T)) := by
+                linear_combination hsum
+      _ = 0 := by rw [hmod]; ring
+  · intro hdefect
+    calc
+      finiteComplexCutFlux J (S ∪ T) +
+          finiteComplexCutFlux J (S ∩ T) =
+        finiteComplexCutFlux J (S ∪ T) +
+          finiteComplexCutFlux J (S ∩ T) +
+            (∑ i ∈ S \\ T, ∑ j ∈ T \\ S, (J i j + J j i)) := by
+              rw [hdefect]
+              simp
+      _ = finiteComplexCutFlux J S + finiteComplexCutFlux J T := h
+
+
 /-- Under antisymmetry of the complex edge current, the weighted
 regional density rate splits exactly into internal antisymmetric
 transport and weighted outward boundary flux; the symmetric-current
