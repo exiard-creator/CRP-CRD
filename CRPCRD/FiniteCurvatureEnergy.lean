@@ -4428,4 +4428,77 @@ theorem finiteCurvatureEnergy_finite_window_squared_excursion_minimized_iff_anch
   have hsq : (μ - a) ^ 2 = (a - μ) ^ 2 := by ring
   simpa [N, μ, sq_abs, hsq] using hidentity
 
+
+/--
+The total variation of squared-curvature energy on a finite interval
+splits exactly into its positive and negative increments. Each part is
+also determined by the total variation and the signed endpoint energy
+change: positive variation is half their sum, while negative variation
+is half their difference.
+
+**Assumptions:** an arbitrary real-valued curvature trajectory and
+ordered natural-number endpoints s ≤ t. No update law, monotonicity,
+or sign restriction is required.
+-/
+theorem finiteCurvatureEnergy_finite_interval_positive_negative_variation_decomposition
+    (curvature : ℕ → ℝ) (s t : ℕ) (hst : s ≤ t) :
+    (∑ j in Finset.range (t - s),
+      (|curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| +
+        (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)) / 2) =
+      ((∑ j in Finset.range (t - s),
+        |curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2|) +
+        (curvature t ^ 2 - curvature s ^ 2)) / 2 ∧
+    (∑ j in Finset.range (t - s),
+      (|curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| -
+        (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)) / 2) =
+      ((∑ j in Finset.range (t - s),
+        |curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2|) -
+        (curvature t ^ 2 - curvature s ^ 2)) / 2 := by
+  let f : ℕ → ℝ := fun j => curvature (s + j) ^ 2
+  have htel : ∀ q : ℕ,
+      (∑ j in Finset.range q, (f (j + 1) - f j)) = f q - f 0 := by
+    intro q
+    induction q with
+    | zero => simp
+    | succ q ih =>
+        rw [Finset.sum_range_succ, ih]
+        ring
+  have hnet :
+      (∑ j in Finset.range (t - s),
+        (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)) =
+        curvature t ^ 2 - curvature s ^ 2 := by
+    simpa [f, Nat.add_assoc, Nat.add_sub_of_le hst] using htel (t - s)
+  constructor
+  · calc
+      (∑ j in Finset.range (t - s),
+          (|curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| +
+            (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)) / 2) =
+        (∑ j in Finset.range (t - s),
+          (|curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| +
+            (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2))) / 2 := by
+              rw [← Finset.sum_div]
+      _ =
+        ((∑ j in Finset.range (t - s),
+          |curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2|) +
+          (∑ j in Finset.range (t - s),
+            (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2))) / 2 := by
+              rw [Finset.sum_add_distrib]
+      _ = _ := by rw [hnet]
+  · calc
+      (∑ j in Finset.range (t - s),
+          (|curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| -
+            (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)) / 2) =
+        (∑ j in Finset.range (t - s),
+          (|curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| -
+            (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2))) / 2 := by
+              rw [← Finset.sum_div]
+      _ =
+        ((∑ j in Finset.range (t - s),
+          |curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2|) -
+          (∑ j in Finset.range (t - s),
+            (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2))) / 2 := by
+              rw [Finset.sum_sub_distrib]
+      _ = _ := by rw [hnet]
+
+
 end CRPCRD
