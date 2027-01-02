@@ -8726,6 +8726,113 @@ theorem finiteModeHeatEvolution_two_distinct_spectra_weighted_quadratic_energy_e
       1 1 combined weight f)
 
 
+
+/--
+Two successive finite diagonal heat evolutions with distinct
+spectral profiles are nonincreasing for every nonnegative weighted
+quadratic energy and every initial profile exactly when the combined
+coordinatewise exposure is nonnegative wherever the weight is
+nonzero. The two spectral contributions may have opposite signs and
+cancel; neither exposure is required to be nonnegative separately.
+
+**Assumptions:** a finite coordinate type, arbitrary real damping
+coefficients and times, arbitrary real spectral profiles,
+nonnegative coordinate weights, and arbitrary real initial profiles.
+The criterion is pointwise nonnegativity of the sum of the two
+effective exposures on the support of the weights.
+-/
+theorem finiteModeHeatEvolution_two_distinct_spectra_weighted_quadratic_energy_nonincreasing_for_all_profiles_iff_nonnegative_combined_exposure_on_weight_support
+    {n : ℕ} (κ₁ κ₂ t₁ t₂ : ℝ)
+    (eigenvalue₁ eigenvalue₂ weight : Fin n → ℝ)
+    (hweight : ∀ i, 0 ≤ weight i) :
+    (∀ f : Fin n → ℝ,
+      (∑ i : Fin n, weight i *
+        (finiteModeHeatEvolution κ₁ t₁ eigenvalue₁
+          (finiteModeHeatEvolution κ₂ t₂ eigenvalue₂ f i) i) ^ 2) ≤
+      ∑ i : Fin n, weight i * f i ^ 2) ↔
+    ∀ i, weight i = 0 ∨
+      0 ≤ κ₁ * t₁ * eigenvalue₁ i +
+        κ₂ * t₂ * eigenvalue₂ i := by
+  constructor
+  · intro h i
+    by_cases hw : weight i = 0
+    · exact Or.inl hw
+    · right
+      by_contra hnonneg
+      have hexposure :
+          κ₁ * t₁ * eigenvalue₁ i +
+            κ₂ * t₂ * eigenvalue₂ i < 0 :=
+        lt_of_not_ge hnonneg
+      have hwpos : 0 < weight i :=
+        lt_of_le_of_ne (hweight i) (Ne.symm hw)
+      let f : Fin n → ℝ := fun j => if j = i then 1 else 0
+      have htest := h f
+      have hexp :
+          1 < Real.exp (-(2 *
+            (κ₁ * t₁ * eigenvalue₁ i +
+              κ₂ * t₂ * eigenvalue₂ i))) :=
+        Real.one_lt_exp_iff.mpr (by nlinarith)
+      have hterm :
+          0 < weight i *
+            ((Real.exp (-(2 *
+              (κ₁ * t₁ * eigenvalue₁ i +
+                κ₂ * t₂ * eigenvalue₂ i))) - 1) *
+              (1 : ℝ) ^ 2) := by
+        have hgap :
+            0 < Real.exp (-(2 *
+              (κ₁ * t₁ * eigenvalue₁ i +
+                κ₂ * t₂ * eigenvalue₂ i))) - 1 := by
+          linarith
+        positivity
+      have hsum :
+          0 < ∑ j : Fin n, weight j *
+            ((Real.exp (-(2 *
+              (κ₁ * t₁ * eigenvalue₁ j +
+                κ₂ * t₂ * eigenvalue₂ j))) - 1) * f j ^ 2) := by
+        rw [Finset.sum_eq_single i]
+        · simpa [f] using hterm
+        · intro j hj hji
+          simp [f, hji]
+        · intro hi
+          exact (hi (Finset.mem_univ i)).elim
+      have hbalance :=
+        finiteModeHeatEvolution_two_distinct_spectra_weighted_quadratic_energy_exact_cumulative_exposure_defect
+          κ₁ κ₂ t₁ t₂ eigenvalue₁ eigenvalue₂ weight f
+      have hle :
+          (∑ j : Fin n, weight j *
+            (finiteModeHeatEvolution κ₁ t₁ eigenvalue₁
+              (finiteModeHeatEvolution κ₂ t₂ eigenvalue₂ f j) j) ^ 2) -
+            (∑ j : Fin n, weight j * f j ^ 2) ≤ 0 := by
+        exact sub_nonpos.mpr htest
+      rw [hbalance] at hle
+      have hsum' :
+          0 < ∑ j : Fin n, weight j *
+            ((Real.exp (-(2 *
+              (κ₁ * t₁ * eigenvalue₁ j +
+                κ₂ * t₂ * eigenvalue₂ j))) - 1) * f j ^ 2) := by
+        simpa using hsum
+      linarith
+  · intro hexposure f
+    rw [← sub_nonpos]
+    rw [finiteModeHeatEvolution_two_distinct_spectra_weighted_quadratic_energy_exact_cumulative_exposure_defect]
+    apply Finset.sum_nonpos
+    intro i hi
+    rcases hexposure i with hw | he
+    · simp [hw]
+    · have harg :
+          -(2 * (κ₁ * t₁ * eigenvalue₁ i +
+            κ₂ * t₂ * eigenvalue₂ i)) ≤ 0 := by
+        nlinarith
+      have hexp :
+          Real.exp (-(2 * (κ₁ * t₁ * eigenvalue₁ i +
+            κ₂ * t₂ * eigenvalue₂ i))) ≤ 1 :=
+        Real.exp_le_one_iff.mpr harg
+      have hgap :
+          (Real.exp (-(2 * (κ₁ * t₁ * eigenvalue₁ i +
+            κ₂ * t₂ * eigenvalue₂ i))) - 1) * f i ^ 2 ≤ 0 :=
+        mul_nonpos_of_nonpos_of_nonneg (by linarith) (sq_nonneg _)
+      exact mul_nonpos_of_nonneg_of_nonpos (hweight i) hgap
+
 /--
 Two successive finite diagonal heat exposures with distinct spectral
 profiles preserve every signed weighted bilinear pairing between
