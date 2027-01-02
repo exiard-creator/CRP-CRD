@@ -2162,3 +2162,49 @@ theorem finiteVectorBlockEvolution_conserved_linear_observable_iff_block_row_inv
           _ = P.mulVec z₀.1 + Q.mulVec z₀.2 := ih
 
 end CRPCRD.Omnidirectional
+
+namespace CRPCRD.Omnidirectional
+
+variable {r s q : ℕ}
+
+/-- One-step criterion for conservation of a finite vector-valued
+linear observable. Conservation for every initial block state and
+every horizon is equivalent to checking the observable after only
+one update for every initial block state. The criterion is valid for
+arbitrary real finite-dimensional block matrices, including
+rectangular couplings, without symmetry, positivity, invertibility,
+or rank assumptions.
+
+**Assumptions:** finite dimensions r, s, q; arbitrary real square
+blocks A and D, rectangular coupling blocks B and C, arbitrary
+observation matrices P and Q, and all initial states in the finite
+product space. -/
+theorem finiteVectorBlockEvolution_conserved_linear_observable_iff_one_step
+    (A : Matrix (Fin r) (Fin r) ℝ)
+    (B : Matrix (Fin r) (Fin s) ℝ)
+    (C : Matrix (Fin s) (Fin r) ℝ)
+    (D : Matrix (Fin s) (Fin s) ℝ)
+    (P : Matrix (Fin q) (Fin r) ℝ)
+    (Q : Matrix (Fin q) (Fin s) ℝ) :
+    (∀ z₀ : (Fin r → ℝ) × (Fin s → ℝ), ∀ n : ℕ,
+      P.mulVec (finiteVectorBlockEvolution A B C D z₀ n).1 +
+        Q.mulVec (finiteVectorBlockEvolution A B C D z₀ n).2 =
+          P.mulVec z₀.1 + Q.mulVec z₀.2) ↔
+    (∀ z₀ : (Fin r → ℝ) × (Fin s → ℝ),
+      P.mulVec (finiteVectorBlockEvolution A B C D z₀ 1).1 +
+        Q.mulVec (finiteVectorBlockEvolution A B C D z₀ 1).2 =
+          P.mulVec z₀.1 + Q.mulVec z₀.2) := by
+  constructor
+  · intro h z₀
+    exact h z₀ 1
+  · intro hone
+    rw [finiteVectorBlockEvolution_conserved_linear_observable_iff_block_row_invariant]
+    constructor
+    · intro x
+      have h := hone (x, 0)
+      simpa [finiteVectorBlockEvolution, finiteVectorBlockStep] using h
+    · intro y
+      have h := hone (0, y)
+      simpa [finiteVectorBlockEvolution, finiteVectorBlockStep] using h
+
+end CRPCRD.Omnidirectional
