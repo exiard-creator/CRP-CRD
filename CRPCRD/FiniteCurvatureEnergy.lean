@@ -6647,4 +6647,58 @@ theorem finiteCurvatureEnergy_finite_interval_directional_variation_pair_subinte
     exact ⟨hdir.1.mpr (by linarith), hdir.2.mpr (by linarith)⟩
 
 
+/-- Strict superadditivity of the positive-negative variation product
+across a finite cut is equivalent to observing opposite-direction
+energy steps on opposite sides of the cut.
+
+**Assumptions:** an arbitrary real-valued curvature trajectory and
+ordered natural endpoints m ≤ k ≤ n. No Euler update law,
+monotonicity, or sign restriction is imposed. -/
+theorem finiteCurvatureEnergy_finite_interval_directional_product_strict_iff_opposing_step_witnesses
+    (curvature : ℕ → ℝ) (m k n : ℕ)
+    (hmk : m ≤ k) (hkn : k ≤ n) :
+    (let positive : ℕ → ℕ → ℝ := fun a b =>
+      ∑ j in Finset.range (b - a),
+        (|curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2| +
+          (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)) / 2
+     let negative : ℕ → ℕ → ℝ := fun a b =>
+      ∑ j in Finset.range (b - a),
+        (|curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2| -
+          (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)) / 2
+     positive m n * negative m n >
+       positive m k * negative m k + positive k n * negative k n) ↔
+    ((∃ j ∈ Finset.range (k - m),
+        curvature (m + j) ^ 2 < curvature (m + j + 1) ^ 2) ∧
+      (∃ j ∈ Finset.range (n - k),
+        curvature (k + j + 1) ^ 2 < curvature (k + j) ^ 2)) ∨
+    ((∃ j ∈ Finset.range (k - m),
+        curvature (m + j + 1) ^ 2 < curvature (m + j) ^ 2) ∧
+      (∃ j ∈ Finset.range (n - k),
+        curvature (k + j) ^ 2 < curvature (k + j + 1) ^ 2)) := by
+  have hcut :=
+    finiteCurvatureEnergy_finite_interval_directional_variation_product_strictly_superadditive_iff_cross_interaction
+      curvature m k n hmk hkn
+  have hleft :=
+    finiteCurvatureEnergy_finite_interval_directional_variation_positive_iff_opposite_step_exists
+      curvature m k hmk
+  have hright :=
+    finiteCurvatureEnergy_finite_interval_directional_variation_positive_iff_opposite_step_exists
+      curvature k n hkn
+  constructor
+  · intro h
+    have hc := hcut.mp h
+    rcases hc with ⟨hp, hn⟩ | ⟨hp, hn⟩
+    · left
+      exact ⟨hleft.1.mp hp, hright.2.mp hn⟩
+    · right
+      exact ⟨hleft.2.mp hp, hright.1.mp hn⟩
+  · intro h
+    apply hcut.mpr
+    rcases h with ⟨⟨hp, hn⟩⟩ | ⟨⟨hp, hn⟩⟩
+    · left
+      exact ⟨hleft.1.mpr hp, hright.2.mpr hn⟩
+    · right
+      exact ⟨hleft.2.mpr hp, hright.1.mpr hn⟩
+
+
 end CRPCRD
