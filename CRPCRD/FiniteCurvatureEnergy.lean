@@ -7085,4 +7085,81 @@ theorem finiteCurvatureEnergy_finite_interval_directional_product_pos_iff_strict
     apply (div_pos_iff_of_pos_right (by norm_num : (0 : ℝ) < 4)).mpr
     linarith [hsquares]
 
+
+/--
+The smaller directional-variation budget is strictly positive exactly
+when the finite interval contains both an increasing and a decreasing
+squared-curvature energy step. Thus the residual opposing-variation
+quantity is positive precisely when neither directional ledger
+vanishes.
+
+**Assumptions:** an arbitrary real-valued curvature trajectory and
+ordered natural endpoints s ≤ t. No update law, monotonicity, or sign
+restriction is imposed.
+-/
+theorem finiteCurvatureEnergy_finite_interval_min_opposing_variation_positive_iff_bidirectional_energy_steps
+    (curvature : ℕ → ℝ) (s t : ℕ) (hst : s ≤ t) :
+    0 < min
+      (∑ j in Finset.range (t - s),
+        (|curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| +
+          (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)) / 2)
+      (∑ j in Finset.range (t - s),
+        (|curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| -
+          (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)) / 2) ↔
+    (∃ j ∈ Finset.range (t - s),
+      curvature (s + j) ^ 2 < curvature (s + j + 1) ^ 2) ∧
+    (∃ j ∈ Finset.range (t - s),
+      curvature (s + j + 1) ^ 2 < curvature (s + j) ^ 2) := by
+  let positive : ℝ := ∑ j in Finset.range (t - s),
+    (|curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| +
+      (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)) / 2
+  let negative : ℝ := ∑ j in Finset.range (t - s),
+    (|curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2| -
+      (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)) / 2
+  change 0 < min positive negative ↔ _
+  have hpositive : 0 ≤ positive := by
+    dsimp [positive]
+    apply Finset.sum_nonneg
+    intro j hj
+    apply div_nonneg
+    · have hx := neg_le_abs
+        (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)
+      linarith
+    · norm_num
+  have hnegative : 0 ≤ negative := by
+    dsimp [negative]
+    apply Finset.sum_nonneg
+    intro j hj
+    apply div_nonneg
+    · have hx := le_abs_self
+        (curvature (s + j + 1) ^ 2 - curvature (s + j) ^ 2)
+      linarith
+    · norm_num
+  have hproduct :=
+    finiteCurvatureEnergy_finite_interval_directional_variation_product_pos_iff_bidirectional_energy_steps
+      curvature s t hst
+  change 0 < positive * negative ↔ _ at hproduct
+  constructor
+  · intro hmin
+    have hp : 0 < positive :=
+      lt_of_le_of_lt (min_le_left _ _) hmin
+    have hn : 0 < negative :=
+      lt_of_le_of_lt (min_le_right _ _) hmin
+    exact hproduct.mp (mul_pos hp hn)
+  · intro hwitness
+    have hprod : 0 < positive * negative := hproduct.mpr hwitness
+    have hp : 0 < positive := by
+      by_contra h
+      have hle : positive ≤ 0 := le_of_not_gt h
+      nlinarith [hpositive, hnegative, hprod]
+    have hn : 0 < negative := by
+      by_contra h
+      have hle : negative ≤ 0 := le_of_not_gt h
+      nlinarith [hpositive, hnegative, hprod]
+    by_cases horder : positive ≤ negative
+    · rw [min_eq_left horder]
+      exact hp
+    · rw [min_eq_right (le_of_not_ge horder)]
+      exact hn
+
 end CRPCRD
