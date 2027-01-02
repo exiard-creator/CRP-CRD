@@ -4555,4 +4555,56 @@ theorem finiteWeightedVariance_zero_iff_pairwise_equal_on_support
     exact hpairs a a₀ ha ha₀
 
 
+/--
+A finite weighted variance with nonnegative weights and positive
+total mass is strictly positive exactly when two positively weighted
+coordinates carry different profile values. This gives a strict
+nondegeneracy criterion complementary to the zero-variance support
+characterization.
+
+**Assumptions:** a finite coordinate type, a real profile,
+coordinatewise nonnegative real weights, and strictly positive total
+weight.
+-/
+theorem finiteWeightedVariance_positive_iff_two_positive_weight_coordinates_differ
+    {k : ℕ} (c : Fin k → ℝ) (α : Fin k → ℝ)
+    (hnonnegative : ∀ a, 0 ≤ α a)
+    (hmass : 0 < ∑ a, α a) :
+    0 < ∑ a, α a *
+      (c a - (∑ b, α b * c b) / (∑ b, α b)) ^ 2 ↔
+    ∃ a b, 0 < α a ∧ 0 < α b ∧ c a ≠ c b := by
+  have hzero :=
+    finiteWeightedVariance_zero_iff_pairwise_equal_on_support
+      (c := c) (α := α) hnonnegative (ne_of_gt hmass)
+  have hvariance_nonnegative :
+      0 ≤ ∑ a, α a *
+        (c a - (∑ b, α b * c b) / (∑ b, α b)) ^ 2 := by
+    apply Finset.sum_nonneg
+    intro a ha
+    exact mul_nonneg (hnonnegative a) (sq_nonneg _)
+  constructor
+  · intro hpositive
+    by_contra hnone
+    push_neg at hnone
+    have hvanishes :
+        (∑ a, α a *
+          (c a - (∑ b, α b * c b) / (∑ b, α b)) ^ 2) = 0 :=
+      hzero.mpr (by
+        intro a b ha hb
+        by_contra hneq
+        exact hnone a b
+          (lt_of_le_of_ne (hnonnegative a) (Ne.symm ha))
+          (lt_of_le_of_ne (hnonnegative b) (Ne.symm hb))
+          hneq)
+    linarith
+  · rintro ⟨a, b, ha, hb, hneq⟩
+    by_contra hnot
+    have hvanishes :
+        (∑ j, α j *
+          (c j - (∑ x, α x * c x) / (∑ x, α x)) ^ 2) = 0 :=
+      le_antisymm hvariance_nonnegative (le_of_not_gt hnot)
+    have hequal := hzero.mp hvanishes a b (ne_of_gt ha) (ne_of_gt hb)
+    exact hneq hequal
+
+
 end CRPCRD.SpatialClosure
