@@ -4384,4 +4384,60 @@ theorem finiteWeightedCrossCovariance_pairwise_difference_identity
   <;> ring
 
 
+/--
+For a finite signed weight family with positive total mass, the
+centered weighted variance is nonnegative for every real profile if
+and only if every coordinate weight is nonnegative. Thus positivity
+of the total mass alone does not conceal negative coordinate weights.
+
+**Assumptions:** a finite coordinate type and strictly positive total
+weight. The profile is arbitrary; no coordinatewise sign condition is
+assumed in the forward implication.
+-/
+theorem finiteWeightedVariance_nonnegative_for_all_profiles_iff_weights_nonnegative
+    {k : ℕ} (α : Fin k → ℝ)
+    (hmass : 0 < ∑ a, α a) :
+    (∀ c : Fin k → ℝ,
+      0 ≤ ∑ a, α a *
+        (c a - (∑ b, α b * c b) / (∑ b, α b)) ^ 2) ↔
+      ∀ a, 0 ≤ α a := by
+  classical
+  constructor
+  · intro hall a
+    by_contra hnot
+    have hneg : α a < 0 := lt_of_not_ge hnot
+    let e : Fin k → ℝ := fun b => if b = a then 1 else 0
+    have hfirst : (∑ b, α b * e b) = α a := by
+      simp [e]
+    have hsecond : (∑ b, α b * e b * e b) = α a := by
+      simp [e]
+    have hraw :=
+      finiteWeightedCrossCovariance_centered_eq_raw_moment
+        (c := e) (d := e) (α := α) (ne_of_gt hmass)
+    have hvariance :
+        (∑ b, α b *
+          (e b - (∑ x, α x * e x) / (∑ x, α x)) ^ 2) =
+          α a - α a * α a / (∑ x, α x) := by
+      simpa [pow_two, hfirst, hsecond] using hraw
+    have hvariance_nonneg := hall e
+    have hfactor :
+        α a * ((∑ b, α b) - α a) < 0 :=
+      mul_neg_of_neg_of_pos hneg (by linarith [hmass])
+    have hformula :
+        α a - α a * α a / (∑ b, α b) =
+          (α a * ((∑ b, α b) - α a)) / (∑ b, α b) := by
+      field_simp [ne_of_gt hmass]
+      <;> ring
+    have hvariance_neg :
+        α a - α a * α a / (∑ b, α b) < 0 := by
+      rw [hformula]
+      exact div_neg_of_neg_of_pos hfactor hmass
+    rw [hvariance] at hvariance_nonneg
+    linarith
+  · intro hnonnegative c
+    apply Finset.sum_nonneg
+    intro a ha
+    exact mul_nonneg (hnonnegative a) (sq_nonneg _)
+
+
 end CRPCRD.SpatialClosure
