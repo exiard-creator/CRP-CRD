@@ -844,12 +844,12 @@ theorem finiteResolvedReturnWork_heterogeneous_weighted_family_pos_iff_positive_
       (∑ j, deficit j) =
         (∑ j, max (deficit j) 0) -
           ∑ j, max (-(deficit j)) 0 := by
-    rw [Finset.sum_sub_distrib]
+    rw [← Finset.sum_sub_distrib]
     apply Finset.sum_congr rfl
     intro j hj
     exact hsplit j
   have hledger :
-      finiteResolvedReturnWork x₀ x₁ ν Dₓ = ∑ j, deficit j := by
+      finiteResolvedReturnWork x₀ x₁ ν Dₓ = (1 / 2 : ℝ) * ∑ j, deficit j := by
     rw [finiteResolvedReturnWork_heterogeneous_weighted_family_ledger_identity
       x₀ x₁ w y₀ y₁ νᵧ Dᵧ ν Dₓ hfull]
     dsimp [deficit]
@@ -872,7 +872,8 @@ theorem finiteResolvedReturnWork_heterogeneous_weighted_family_pos_iff_positive_
     rw [hdist, htwo]
     ring
   rw [hledger, hsum]
-  linarith
+  dsimp [deficit]
+  constructor <;> intro h <;> linarith
 
 
 end CRPCRD.Omnidirectional
