@@ -1325,4 +1325,47 @@ theorem finiteNonlinearUnresolvedErrorEnvelope_equal_all_horizons_iff_weighted_s
         simp only [finiteNonlinearUnresolvedErrorEnvelope, ih, h n]
 
 
+/-- Complete identifiability of the initial bound and gain-weighted
+input sources from the entire finite-horizon envelope trajectory.
+Two envelopes agree at every horizon exactly when their initial
+bounds agree and every gain-weighted input error agrees.
+
+**Assumptions:** arbitrary real time-varying feedback coefficients,
+input gains, input-error profiles, and initial bounds. No sign,
+contraction, or stationarity restrictions are imposed.
+-/
+theorem finiteNonlinearUnresolvedErrorEnvelope_equal_all_horizons_iff_initial_and_weighted_sources_equal
+    (r c δ₁ δ₂ : ℕ → ℝ) (D₁ D₂ : ℝ) :
+    (∀ n,
+      finiteNonlinearUnresolvedErrorEnvelope r c δ₁ D₁ n =
+        finiteNonlinearUnresolvedErrorEnvelope r c δ₂ D₂ n) ↔
+      D₁ = D₂ ∧ ∀ n, c n * δ₁ n = c n * δ₂ n := by
+  constructor
+  · intro h
+    have hinit :
+        finiteNonlinearUnresolvedErrorEnvelope r c δ₁ D₁ 0 =
+          finiteNonlinearUnresolvedErrorEnvelope r c δ₂ D₂ 0 := h 0
+    have hD : D₁ = D₂ := by
+      simpa [finiteNonlinearUnresolvedErrorEnvelope] using hinit
+    have hsource : ∀ n, c n * δ₁ n = c n * δ₂ n := by
+      intro n
+      have hprev := h n
+      have hnext := h (n + 1)
+      have hstep :
+          r n * finiteNonlinearUnresolvedErrorEnvelope r c δ₁ D₁ n +
+              c n * δ₁ n =
+            r n * finiteNonlinearUnresolvedErrorEnvelope r c δ₂ D₂ n +
+              c n * δ₂ n := by
+        simpa only [finiteNonlinearUnresolvedErrorEnvelope] using hnext
+      rw [hprev] at hstep
+      linarith
+    exact ⟨hD, hsource⟩
+  · rintro ⟨hD, hsource⟩ n
+    induction n with
+    | zero =>
+        simp [finiteNonlinearUnresolvedErrorEnvelope, hD]
+    | succ n ih =>
+        simp [finiteNonlinearUnresolvedErrorEnvelope, ih, hsource n]
+
+
 end CRPCRD.Omnidirectional
