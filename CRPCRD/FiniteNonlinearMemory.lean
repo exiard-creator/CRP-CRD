@@ -1173,4 +1173,52 @@ theorem finiteNonlinearUnresolvedErrorEnvelope_positive_iff_surviving_source
       exact add_pos_of_nonneg_of_pos hbase hsumpos
 
 
+
+/-- Exact finite source-response sensitivity identity. For two
+time-varying input-error profiles with the same initial discrepancy
+bound and the same feedback and input-gain sequences, the difference
+between their propagated envelopes is the finite sum of the input
+profile differences, each weighted by its gain and its subsequent
+feedback propagator. Coefficients and profiles may have either sign;
+no contraction or positivity assumption is needed.
+
+**Assumptions:** arbitrary real sequences of feedback coefficients,
+input gains, and two input-error profiles, a common real initial
+bound, and a natural finite horizon.
+-/
+theorem finiteNonlinearUnresolvedErrorEnvelope_difference_eq_finite_source_response
+    (r c δ₁ δ₂ : ℕ → ℝ) (D₀ : ℝ) (n : ℕ) :
+    finiteNonlinearUnresolvedErrorEnvelope r c δ₁ D₀ n -
+      finiteNonlinearUnresolvedErrorEnvelope r c δ₂ D₀ n =
+    ∑ k ∈ Finset.range n,
+      (c k * (δ₁ k - δ₂ k) *
+        finiteNonlinearUnresolvedPropagator r (k + 1) (n - 1 - k)) := by
+  rw [finiteNonlinearUnresolvedErrorEnvelope_eq_propagator_sum,
+    finiteNonlinearUnresolvedErrorEnvelope_eq_propagator_sum]
+  calc
+    (finiteNonlinearUnresolvedPropagator r 0 n * D₀ +
+        ∑ k ∈ Finset.range n,
+          c k * δ₁ k *
+            finiteNonlinearUnresolvedPropagator r (k + 1) (n - 1 - k)) -
+      (finiteNonlinearUnresolvedPropagator r 0 n * D₀ +
+        ∑ k ∈ Finset.range n,
+          c k * δ₂ k *
+            finiteNonlinearUnresolvedPropagator r (k + 1) (n - 1 - k))
+        =
+      (∑ k ∈ Finset.range n,
+          c k * δ₁ k *
+            finiteNonlinearUnresolvedPropagator r (k + 1) (n - 1 - k)) -
+        (∑ k ∈ Finset.range n,
+          c k * δ₂ k *
+            finiteNonlinearUnresolvedPropagator r (k + 1) (n - 1 - k)) := by
+            ring
+    _ = ∑ k ∈ Finset.range n,
+          (c k * (δ₁ k - δ₂ k) *
+            finiteNonlinearUnresolvedPropagator r (k + 1) (n - 1 - k)) := by
+          rw [← Finset.sum_sub_distrib]
+          apply Finset.sum_congr rfl
+          intro k hk
+          ring
+
+
 end CRPCRD.Omnidirectional
