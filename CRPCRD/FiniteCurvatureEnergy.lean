@@ -3096,6 +3096,43 @@ theorem finiteCurvatureEnergy_finite_interval_total_variation_subinterval_le
           linarith
 
 
+/--
+The energy difference between any two observation times in a finite
+window is bounded by the total variation budget of the entire window.
+Unlike an estimate anchored at the initial time, this controls the
+full pairwise oscillation and is independent of the ordering of the
+two selected times.
+
+**Assumptions:** an arbitrary real-valued curvature trajectory and
+finite endpoints satisfying s ≤ u ≤ t and s ≤ v ≤ t. No update law,
+monotonicity, or sign condition is required.
+-/
+theorem finiteCurvatureEnergy_finite_window_pairwise_oscillation_le_global_total_variation
+    (curvature : ℕ → ℝ) (s u v t : ℕ)
+    (hsu : s ≤ u) (hsv : s ≤ v)
+    (hut : u ≤ t) (hvt : v ≤ t) :
+    |curvature v ^ 2 - curvature u ^ 2| ≤
+      ∑ j in Finset.range (t - s),
+        |curvature (s + j + 1) ^ 2 -
+          curvature (s + j) ^ 2| := by
+  by_cases huv : u ≤ v
+  · have hgap :=
+      finiteCurvatureEnergy_finite_interval_endpoint_gap_le_total_variation
+        curvature u v huv
+    have hbudget :=
+      finiteCurvatureEnergy_finite_interval_total_variation_subinterval_le
+        curvature s u v t hsu huv hvt
+    exact le_trans (by simpa [abs_sub_comm] using hgap) hbudget
+  · have hvu : v ≤ u := Nat.le_of_not_ge huv
+    have hgap :=
+      finiteCurvatureEnergy_finite_interval_endpoint_gap_le_total_variation
+        curvature v u hvu
+    have hbudget :=
+      finiteCurvatureEnergy_finite_interval_total_variation_subinterval_le
+        curvature s v u t hsv hvu hut
+    exact le_trans hgap hbudget
+
+
 /-- Every intermediate squared-energy excursion from the beginning of
 a finite observation window is bounded by the total variation budget
 of the entire window. The estimate is pathwise: it requires neither
