@@ -2975,8 +2975,8 @@ theorem finiteComplexCoarseGrainedQuadraticSymmetryDefect_invisible_iff_each_lab
       (∑ a ∈ A.image q, ∑ b ∈ A.image q,
         (φ a + ψ a) * (φ b + ψ b) * D a b) =
       (∑ a ∈ A.image q, ∑ b ∈ A.image q,
-        (φ a * φ b * D a b + φ a * ψ b * D a b) +
-        (ψ a * φ b * D a b + ψ a * ψ b * D a b)) := by
+        ((φ a * φ b * D a b + φ a * ψ b * D a b) +
+        (ψ a * φ b * D a b + ψ a * ψ b * D a b))) := by
           apply Finset.sum_congr rfl
           intro a ha
           apply Finset.sum_congr rfl
@@ -2986,7 +2986,8 @@ theorem finiteComplexCoarseGrainedQuadraticSymmetryDefect_invisible_iff_each_lab
           (∑ a ∈ A.image q, ∑ b ∈ A.image q,
             ψ a * φ b * D a b) + B ψ ψ := by
           simp_rw [Finset.sum_add_distrib]
-          rfl
+          dsimp [B]
+          ring
       _ = B φ φ + B φ ψ + B φ ψ + B ψ ψ := by
           rw [hcross]
   constructor
