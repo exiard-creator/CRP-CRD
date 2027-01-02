@@ -5038,7 +5038,6 @@ theorem finiteCurvatureEnergy_finite_interval_directional_variation_subinterval_
           (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)) / 2
      (P u v = P s t ↔ P s u + P v t = 0) ∧
      (N u v = N s t ↔ N s u + N v t = 0)) := by
-  dsimp
   let P : ℕ → ℕ → ℝ := fun a b =>
     ∑ j in Finset.range (b - a),
       (|curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2| +
@@ -5047,6 +5046,8 @@ theorem finiteCurvatureEnergy_finite_interval_directional_variation_subinterval_
     ∑ j in Finset.range (b - a),
       (|curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2| -
         (curvature (a + j + 1) ^ 2 - curvature (a + j) ^ 2)) / 2
+  change (P u v = P s t ↔ P s u + P v t = 0) ∧
+    (N u v = N s t ↔ N s u + N v t = 0)
   have hst :=
     finiteCurvatureEnergy_finite_interval_positive_negative_variation_additive
       curvature s u t hsu (le_trans huv hvt)
