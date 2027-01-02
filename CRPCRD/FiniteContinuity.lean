@@ -2291,6 +2291,44 @@ theorem finiteComplexCutFlux_finite_partition_cross_current
 
 
 
+/-- For an arbitrary complex directed current on a finite disjoint
+partition, additivity of the block outward cut fluxes is equivalent
+to equality between the total ordered block-pair current and the
+within-block current. This is an exact criterion: nonzero interface
+currents may cancel in the aggregate, so pointwise antisymmetry is
+not required.
+
+**Assumptions:** finite vertex and block-index types, an arbitrary
+complex directed edge current, a finite region exactly covered by
+pairwise disjoint blocks, and no further condition on the current. -/
+theorem finiteComplexCutFlux_finite_partition_additive_iff_aggregate_cross_current_matches_internal_current
+    {n m : ℕ} (J : Fin n → Fin n → ℂ)
+    (S : Finset (Fin n)) (A : Finset (Fin m))
+    (R : Fin m → Finset (Fin n))
+    (hcontained : ∀ a ∈ A, R a ⊆ S)
+    (hcover : ∀ i ∈ S, ∃ a ∈ A, i ∈ R a)
+    (hdisj : ∀ a ∈ A, ∀ b ∈ A, a ≠ b →
+      Disjoint (R a) (R b)) :
+    (∑ a ∈ A, finiteComplexCutFlux J (R a)) =
+      finiteComplexCutFlux J S ↔
+    (∑ a ∈ A, ∑ b ∈ A, ∑ i ∈ R a, ∑ j ∈ R b, J i j) =
+      (∑ a ∈ A, ∑ i ∈ R a, ∑ j ∈ R a, J i j) := by
+  classical
+  have h := finiteComplexCutFlux_finite_partition_cross_current
+    J S A R hcontained hcover hdisj
+  constructor
+  · intro hsum
+    rw [hsum] at h
+    linear_combination h
+  · intro hcross
+    calc
+      (∑ a ∈ A, finiteComplexCutFlux J (R a)) =
+          finiteComplexCutFlux J S +
+            (∑ a ∈ A, ∑ b ∈ A, ∑ i ∈ R a, ∑ j ∈ R b, J i j) -
+            (∑ a ∈ A, ∑ i ∈ R a, ∑ j ∈ R a, J i j) := h
+      _ = finiteComplexCutFlux J S := by rw [hcross]; ring
+
+
 /-- For a finite disjoint partition, the total symmetric-current
 defect on the region is exactly the sum of all ordered block-pair
 defects. Thus the region-level defect is reconstructed without loss
