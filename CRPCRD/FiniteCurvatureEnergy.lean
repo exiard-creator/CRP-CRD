@@ -5064,22 +5064,20 @@ theorem finiteCurvatureEnergy_finite_interval_directional_variation_subinterval_
     ring
   constructor
   · constructor
-    · constructor
-      · intro heq
-        have hzero : P s u + P v t = 0 := by
-          linarith [hdecompP, heq]
-        exact hzero
-      · intro hzero
-        rw [hdecompP]
-        linarith
-    · constructor
-      · intro heq
-        have hzero : N s u + N v t = 0 := by
-          linarith [hdecompN, heq]
-        exact hzero
-      · intro hzero
-        rw [hdecompN]
-        linarith
-
+    · intro heq
+      have hzero : P s u + P v t = 0 := by
+        linarith [hdecompP, heq]
+      exact hzero
+    · intro hzero
+      rw [hdecompP]
+      linarith
+  · constructor
+    · intro heq
+      have hzero : N s u + N v t = 0 := by
+        linarith [hdecompN, heq]
+      exact hzero
+    · intro hzero
+      rw [hdecompN]
+      linarith
 
 end CRPCRD
