@@ -939,6 +939,68 @@ theorem finiteModeHeatEvolution_two_exposure_distinct_spectra_weighted_quadratic
     exact ⟨i, hwi, hfi, hci⟩
 
 
+/--
+The weighted quadratic energy after two successive finite diagonal
+heat exposures with distinct spectra strictly decreases exactly when
+some positively weighted, initially nonzero mode has positive
+cumulative exposure. Unlike the preceding criterion, each damping-time
+product may be zero; only nonnegativity of each exposure product is
+required, and the two spectral contributions are tested through their
+sum.
+
+**Assumptions:** a finite coordinate type, arbitrary real damping
+coefficients and times whose two products are nonnegative, pointwise
+nonnegative values of both spectral profiles and coordinate weights,
+and an arbitrary real initial profile. No strict positivity of an
+individual damping coefficient, time, or exposure is required.
+-/
+theorem finiteModeHeatEvolution_two_exposure_distinct_spectra_weighted_quadratic_energy_strict_iff_positive_combined_exposure
+    {n : ℕ} (κ₁ κ₂ t₁ t₂ : ℝ)
+    (eigenvalue₁ eigenvalue₂ weight f : Fin n → ℝ)
+    (hExposure₁ : 0 ≤ κ₁ * t₁)
+    (hExposure₂ : 0 ≤ κ₂ * t₂)
+    (heigenvalue₁ : ∀ i, 0 ≤ eigenvalue₁ i)
+    (heigenvalue₂ : ∀ i, 0 ≤ eigenvalue₂ i)
+    (hweight : ∀ i, 0 ≤ weight i) :
+    (∑ i : Fin n, weight i *
+      (finiteModeHeatEvolution κ₁ t₁ eigenvalue₁
+        (finiteModeHeatEvolution κ₂ t₂ eigenvalue₂ f) i) ^ 2) <
+        ∑ i : Fin n, weight i * f i ^ 2 ↔
+      ∃ i, 0 < weight i ∧ f i ≠ 0 ∧
+        0 < κ₁ * t₁ * eigenvalue₁ i +
+          κ₂ * t₂ * eigenvalue₂ i := by
+  let combined : Fin n → ℝ := fun i =>
+    κ₁ * t₁ * eigenvalue₁ i + κ₂ * t₂ * eigenvalue₂ i
+  have hprofile :
+      finiteModeHeatEvolution κ₁ t₁ eigenvalue₁
+        (finiteModeHeatEvolution κ₂ t₂ eigenvalue₂ f) =
+      finiteModeHeatEvolution 1 1 combined f := by
+    funext i
+    simp only [finiteModeHeatEvolution, combined, one_mul, mul_one]
+    calc
+      Real.exp (-κ₁ * t₁ * eigenvalue₁ i) *
+          (Real.exp (-κ₂ * t₂ * eigenvalue₂ i) * f i) =
+        (Real.exp (-κ₁ * t₁ * eigenvalue₁ i) *
+          Real.exp (-κ₂ * t₂ * eigenvalue₂ i)) * f i := by ring
+      _ = Real.exp (-(κ₁ * t₁ * eigenvalue₁ i +
+            κ₂ * t₂ * eigenvalue₂ i)) * f i := by
+          rw [← Real.exp_add]
+          congr 2 <;> ring
+      _ = Real.exp (-1 * 1 * combined i) * f i := by
+          congr 2
+          ring
+  have hcombined : ∀ i, 0 ≤ combined i := by
+    intro i
+    dsimp [combined]
+    exact add_nonneg
+      (mul_nonneg hExposure₁ (heigenvalue₁ i))
+      (mul_nonneg hExposure₂ (heigenvalue₂ i))
+  rw [hprofile]
+  exact
+    finiteModeHeatEvolution_weighted_quadratic_energy_strict_iff_positive_exposure_or_zero_initial
+      1 1 combined weight f (by norm_num) hcombined hweight
+
+
 /-- A selected finite spectral sector, represented by a coordinate
 projection. -/
 def finiteModeCutoff {n : ℕ}
