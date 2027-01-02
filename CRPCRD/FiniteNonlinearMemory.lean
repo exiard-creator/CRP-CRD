@@ -1368,4 +1368,25 @@ theorem finiteNonlinearUnresolvedErrorEnvelope_equal_all_horizons_iff_initial_an
         simp [finiteNonlinearUnresolvedErrorEnvelope, ih, hsource n]
 
 
+/-- Equality of two finite-horizon error envelopes is equivalent to
+exact cancellation of the accumulated, propagator-weighted difference
+between their input-error sources. Unlike all-horizon identifiability,
+this permits nonzero source differences at distinct times to cancel
+at the selected horizon.
+
+**Assumptions:** arbitrary real feedback coefficients, input gains,
+two input-error profiles, a common real initial bound, and a natural
+finite horizon. No sign or contraction assumptions are imposed.
+-/
+theorem finiteNonlinearUnresolvedErrorEnvelope_equal_at_horizon_iff_zero_net_source_response
+    (r c δ₁ δ₂ : ℕ → ℝ) (D₀ : ℝ) (n : ℕ) :
+    finiteNonlinearUnresolvedErrorEnvelope r c δ₁ D₀ n =
+      finiteNonlinearUnresolvedErrorEnvelope r c δ₂ D₀ n ↔
+    ∑ k ∈ Finset.range n,
+      (c k * (δ₁ k - δ₂ k) *
+        finiteNonlinearUnresolvedPropagator r (k + 1) (n - 1 - k)) = 0 := by
+  rw [← sub_eq_zero,
+    finiteNonlinearUnresolvedErrorEnvelope_difference_eq_finite_source_response]
+
+
 end CRPCRD.Omnidirectional
