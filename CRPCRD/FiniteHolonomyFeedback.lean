@@ -1709,6 +1709,24 @@ theorem finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normal
     ext b
     simp only [Finset.mem_inter, Finset.mem_union]
     tauto
+  have hpairLM :
+      (left ∩ fourth) ∩ (middle ∩ fourth) =
+        left ∩ middle ∩ fourth := by
+    ext b
+    simp only [Finset.mem_inter]
+    tauto
+  have hpairLR :
+      (left ∩ fourth) ∩ (right ∩ fourth) =
+        left ∩ right ∩ fourth := by
+    ext b
+    simp only [Finset.mem_inter]
+    tauto
+  have hpairMR :
+      (middle ∩ fourth) ∩ (right ∩ fourth) =
+        middle ∩ right ∩ fourth := by
+    ext b
+    simp only [Finset.mem_inter]
+    tauto
   have hquad :
       (left ∩ fourth) ∩ (middle ∩ fourth) ∩
           (right ∩ fourth) =
@@ -1736,22 +1754,16 @@ theorem finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normal
         (∑ b ∈ middle ∩ fourth, phase b) +
         (∑ b ∈ right ∩ fourth, phase b) +
         (∑ b ∈ left ∩ middle ∩ right ∩ fourth, phase b) := by
-    simpa [phase, hleftUnion, hquad] using
-      (finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normalized_phase_inclusion_exclusion_three_families
+    have hthree :=
+      finiteHolonomyFeedback_fullyVarying_overlapping_blocks_background_normalized_phase_inclusion_exclusion_three_families
         damping returned start vertices τ η coupling
-        (left ∩ fourth) (middle ∩ fourth) (right ∩ fourth))
+        (left ∩ fourth) (middle ∩ fourth) (right ∩ fourth)
+    rw [hquad, hpairLM, hpairLR, hpairMR, ← hleftUnion] at hthree
+    simpa [phase] using hthree
   have hunionFourth :=
     Finset.sum_union_inter
       (s₁ := left ∪ middle ∪ right) (s₂ := fourth) (f := phase)
-  rw [hleftUnion] at hunionFourth
-  dsimp [phase] at hunionFourth
-  change
-    (∑ b ∈ left ∪ middle ∪ right ∪ fourth, phase b) +
-      (∑ b ∈ (left ∪ middle ∪ right) ∩ fourth, phase b) =
-      (∑ b ∈ left ∪ middle ∪ right, phase b) +
-        (∑ b ∈ fourth, phase b) at hunionFourth
-  dsimp [phase] at hbase hinter
-  dsimp [phase]
+  dsimp only [phase] at hbase hinter hunionFourth
   linear_combination hunionFourth + hbase - hinter
 
 
